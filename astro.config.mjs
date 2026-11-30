@@ -15,6 +15,7 @@ import { collectPublicationStyles, finishPublicationStyles, withCspSafeStyleshee
 import { prepareScriptPolicy, scriptAssetInlineLimit } from './scripts/script-csp.mjs';
 import { BENTO_PARTYTOWN_FORWARD } from './src/lib/bento-config.mjs';
 import precompiledImages from './integrations/precompiled-images.mjs';
+import { readingTimeModules } from './integrations/reading-time.mjs';
 import internalWorkspace from './integrations/internal-workspace.mjs';
 import publicationBoundary from './integrations/publication-boundary.mjs';
 import verifiedVendorAssets from './integrations/verified-vendor-assets.mjs';
@@ -49,6 +50,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   vite: {
+    plugins: [readingTimeModules()],
     // The deployed Worker needs React's edge renderer; local development runs in Node.
     resolve: { alias: process.env.NODE_ENV === 'production'
       ? [{ find: /^react-dom\/server$/, replacement: 'react-dom/server.edge' }] : [] },

@@ -22,7 +22,7 @@ interface Heading {
   text: string;
 }
 
-const { frontmatter, headings = [] as Heading[], relatedPosts = [], noindex = false } = Astro.props;
+const { frontmatter, readingTime, headings = [] as Heading[], relatedPosts = [], noindex = false } = Astro.props;
 // Per-post opt-in: set headerLayout: rich-content in frontmatter, or choose
 // "Rich content first screen" in the blog editor. Missing values stay standard.
 // This moves both the top-interactive slot and normal MDX body below the first
@@ -38,18 +38,8 @@ const formattedUpdatedDate = frontmatter.updatedDate
   ? getFriendlyDate(frontmatter.updatedDate)
   : null;
 
-// 3. Dynamic Reading Time Range Formula
 const htmlContent = await Astro.slots.render('default');
-const plainText = htmlContent.replace(/<[^>]+>/g, '').trim();
-const wordCount = plainText ? plainText.split(/\s+/).length : 0;
-// Using 250 wpm for fast readers, 180 wpm for relaxed readers
-const minReadingTime = Math.max(1, Math.floor(wordCount / 250));
-const maxReadingTime = Math.max(1, Math.ceil(wordCount / 180));
-const calculatedReadTime = minReadingTime === maxReadingTime 
-  ? `${minReadingTime} min read` 
-  : `${minReadingTime}-${maxReadingTime} min read`;
-
-const finalReadTime = frontmatter.readTime || calculatedReadTime;
+const finalReadTime = frontmatter.readTime || readingTime;
 
 // 4. Author Data
 const author = getAuthor(frontmatter.author);
@@ -217,9 +207,11 @@ if (priorityImgMatch) {
                 )}
               </div>
               
-              <div class="article-read-time text-sm font-bold text-gray-500 dark:text-[var(--blog-ink)] bg-[#F8EDD9] dark:bg-[var(--blog-surface)] px-3 py-1 rounded-full border border-transparent dark:border-[var(--blog-rule)] transition-colors duration-300">
-                {finalReadTime}
-              </div>
+              {finalReadTime && (
+                <div class="article-read-time text-sm font-bold text-gray-500 dark:text-[var(--blog-ink)] bg-[#F8EDD9] dark:bg-[var(--blog-surface)] px-3 py-1 rounded-full border border-transparent dark:border-[var(--blog-rule)] transition-colors duration-300">
+                  {finalReadTime}
+                </div>
+              )}
               
               <div class={`article-reading-controls flex gap-2 ${frontmatter.heroFigure ? 'ml-auto' : ''}`}>
                 <button id="theme-toggle" class="w-10 h-10 rounded-full border-2 border-[#E5D3B3] dark:border-[var(--blog-control)] flex items-center justify-center hover:bg-white dark:hover:bg-[var(--blog-surface)] transition-all duration-300 group" title="Toggle Theme" aria-label="Toggle between dark and light mode">

@@ -30,7 +30,7 @@ const headings = post.document.getHeadings();
 const previous = posts[index - 1];
 const next = posts[index + 1];
 ---
-<BlogPostLayout frontmatter={frontmatter} headings={headings} noindex>
+<BlogPostLayout frontmatter={frontmatter} headings={headings} readingTime={post.readingTime} noindex>
   <nav slot="top-interactive" aria-label="Preview navigation" class="max-w-7xl mx-auto px-4 md:px-12 mb-8 font-sans text-sm flex flex-wrap justify-between gap-4">
     <a class="text-[#a33300] dark:text-[#ff7635] underline" href="/preview/staging">← All {posts.length} posts</a>
     <span>{post.label} · /posts/{post.slug}<br />{post.pubDate ? <time datetime={post.pubDate}>{post.publicationLabel}</time> : post.publicationLabel}</span>
