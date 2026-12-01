@@ -1,4 +1,5 @@
 import { getCachedCollection as getCollection } from './cached-content';
+import { getPostReadTime } from './post-reading-time';
 import type { CollectionEntry } from 'astro:content';
 import { isPublished } from './content-status';
 import { EVERGREEN_RESOURCE_SLUGS } from './evergreen-content';
@@ -85,11 +86,12 @@ export function formatVideoDuration(dur?: string, isShort = false): string {
   return `${roundedMins} min watch`;
 }
 
-export function getEstimatedReadTime(body?: string, fallback = '4 min read'): string {
-  if (!body) return fallback;
-  const words = body.replace(/[^\w\s]/g, '').trim().split(/\s+/).length;
-  const mins = Math.max(1, Math.round(words / 200));
-  return `${mins} min read`;
+function getPostDuration(post: CollectionEntry<'posts'>): string | undefined {
+  const type = post.data.postType;
+  if (type?.discriminant === 'video' || type?.discriminant === 'short') {
+    return formatVideoDuration(type.value?.duration, type.discriminant === 'short');
+  }
+  return getPostReadTime(post);
 }
 
 export async function getKnowledgeHubData() {
@@ -148,7 +150,7 @@ export async function getKnowledgeHubData() {
         author: post.data.author || 'Joe Fitzpatrick',
         cardImage: post.data.cardImage,
         cardAlt: post.data.cardAlt || post.data.title,
-        readTime: post.data.readTime || getEstimatedReadTime(post.body),
+        readTime: getPostDuration(post),
         isCustomPage: false
       });
     }
@@ -184,7 +186,7 @@ export async function getKnowledgeHubData() {
     const author = isVideoItem ? 'Nick Rakovsky, CEO' : (post.data.author || 'DataDocks');
     const readTime = isVideoItem 
       ? formatVideoDuration(rawDur, pType === 'short')
-      : (post.data.readTime || getEstimatedReadTime(post.body));
+      : getPostReadTime(post);
 
     liveFeedItems.push({
       id: `post-${post.slug}`,
@@ -405,7 +407,7 @@ export async function getModularHubData(asOf: Date = new Date()) {
       author: post.data.author || 'Joe Fitzpatrick',
       cardImage: post.data.cardImage,
       cardAlt: post.data.cardAlt || post.data.title,
-      readTime: post.data.readTime || getEstimatedReadTime(post.body),
+      readTime: getPostDuration(post),
       isCustomPage: false
     };
   };
@@ -475,7 +477,7 @@ export async function getModularHubData(asOf: Date = new Date()) {
     author: post.data.author || 'DataDocks',
     cardImage: post.data.cardImage,
     cardAlt: post.data.cardAlt || post.data.title,
-    readTime: post.data.readTime || getEstimatedReadTime(post.body),
+    readTime: getPostDuration(post),
     topic: post.data.category?.trim() || 'Other topics',
     postType: 'article' as const,
     pubDateValue: new Date(post.data.pubDate).valueOf()
@@ -570,7 +572,7 @@ export async function getModularHubData(asOf: Date = new Date()) {
     author: post.data.author || 'DataDocks',
     cardImage: post.data.cardImage,
     cardAlt: post.data.cardAlt || post.data.title,
-    readTime: post.data.readTime || getEstimatedReadTime(post.body),
+    readTime: getPostDuration(post),
     topic: post.data.category?.trim() || 'Other topics',
     postType: 'article' as const,
     pubDateValue: new Date(post.data.pubDate).valueOf()

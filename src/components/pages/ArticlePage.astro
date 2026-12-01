@@ -1,5 +1,6 @@
 ---
 import { getCachedCollection as getCollection } from '../../lib/cached-content';
+import { getPostReadTime } from '../../lib/post-reading-time';
 import type { CollectionEntry } from 'astro:content';
 import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
 import Layout from '../../layouts/Layout.astro';
@@ -216,17 +217,6 @@ if (relatedPosts.length < 3) {
   relatedPosts = [...relatedPosts, ...otherPosts];
 }
 
-const getReadTime = (body: string) => {
-  if (!body) return '1 min read';
-  const plainText = body.replace(/[^\w\s]/g, '').trim();
-  const wordCount = plainText ? plainText.split(/\s+/).length : 0;
-  const minReadingTime = Math.max(1, Math.floor(wordCount / 250));
-  const maxReadingTime = Math.max(1, Math.ceil(wordCount / 180));
-  return minReadingTime === maxReadingTime 
-    ? `${minReadingTime} min read` 
-    : `${minReadingTime}-${maxReadingTime} min read`;
-};
-
 // Image loading priority belongs to this request, including concurrent visits.
 Astro.locals.mdxImageCount = 0;
 // Top-of-article tools put the following raster images below the initial view.
@@ -294,11 +284,10 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
           
           {relatedPosts.map((post: any) => {
             const relPostType = post.data.postType?.discriminant || 'article';
-            const finalReadTime = post.data.readTime || getReadTime(post.body || '');
-            
+            const videoLabel = relPostType === 'short' ? 'Watch Short' : 'Watch Video';
+
             if ((relPostType === 'video' || relPostType === 'short') && post.data.postType?.value && 'youtubeId' in post.data.postType.value && post.data.postType.value.youtubeId) {
               const videoId = post.data.postType.value.youtubeId;
-              const isShort = relPostType === 'short';
               return (
                 <a 
                   href={`${import.meta.env.BASE_URL}/${post.collection === 'videos' ? 'videos' : 'posts'}/${post.slug}${post.collection === 'videos' ? '?autoplay=1' : ''}`.replace('//', '/')}
@@ -316,7 +305,7 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
                    <div class="flex-grow min-w-0 py-1">
                      <h4 class="text-sm md:text-base lg:text-lg font-bold font-bruta uppercase leading-[1.15] line-clamp-3 text-white group-hover:text-[#fd4f00] transition-colors">{post.data.title}</h4>
                      <div class="mt-2 text-[10px] font-bold uppercase tracking-widest text-[#fd4f00] opacity-80">
-                        {isShort ? 'Watch Short' : 'Watch Video'}
+                        {videoLabel}
                      </div>
                    </div>
                 </div>
@@ -324,6 +313,9 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
             );
           }
 
+          const label = relPostType === 'article'
+            ? ['Article', getPostReadTime(post)?.replace(/ read$/i, '')].filter(Boolean).join(' • ')
+            : videoLabel;
           return (
             <a 
               href={`${import.meta.env.BASE_URL}/${post.collection === 'videos' ? 'videos' : 'posts'}/${post.slug}`.replace('//', '/')} 
@@ -336,7 +328,7 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
                    <div class="flex-grow min-w-0 py-1">
                      <h4 class="text-sm md:text-base lg:text-lg font-bold font-bruta uppercase leading-[1.15] line-clamp-3 text-white group-hover:text-[#fd4f00] transition-colors">{post.data.title}</h4>
                      <div class="mt-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                        Article • {finalReadTime.replace(/ read$/i, '')}
+                        {label}
                      </div>
                    </div>
               </div>
@@ -351,7 +343,7 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
     <Footer />
   </Layout>
 ) : (
-  <BlogPostLayout frontmatter={entry.data} headings={headings} relatedPosts={relatedPosts}>
+  <BlogPostLayout frontmatter={entry.data} headings={headings} relatedPosts={relatedPosts} readingTime={getPostReadTime(entry)}>
     {hasCareerDiagram && <CareerPathDiagram slot="top-interactive" />}
     {hasYardSelector && (
       <YardTypeSelector slot="top-interactive" client:visible />
