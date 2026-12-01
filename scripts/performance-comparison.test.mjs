@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { formatComparisonSummary, formatRunMetrics, summarizeComparisons } from './performance-comparison.mjs';
+import { measureDocument, waitForDocument } from './lighthouse-document.mjs';
 
 const baseline = { score: 95, lcp: 2000, tbt: 10, cls: 0 };
 function compare(preview, production = baseline) {
@@ -74,4 +75,78 @@ test('per-run and summary output include TBT and CLS even when nothing fails', (
   const summary = formatComparisonSummary([comparison]);
   assert.ok(summary.includes('Production TBT | Preview TBT | Production CLS | Preview CLS'));
   assert.ok(summary.includes('| 10.00 ms | 23.45 ms | 0.00000 | 0.00123 | None detected |'));
+});
+
+const articleUrl = 'https://preview.example/posts/best-yard-management-options';
+const htmlResponse = (status = 200) =>
+  new Response('<!doctype html><title>Article</title>', { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+
+function documentError(status) {
+  const message = `Lighthouse was unable to reliably load the page you requested. (Status code: ${status})`;
+  return Object.assign(new Error(message), { runtimeError: { code: 'ERRORED_DOCUMENT_REQUEST', message } });
+}
+
+test('readiness retries a temporary 503 on the exact article URL until it serves HTML', async t => {
+  const fetchImpl = t.mock.fn(() => htmlResponse(503));
+  fetchImpl.mock.mockImplementationOnce(() => htmlResponse(), 1);
+  const sleep = t.mock.fn();
+  await waitForDocument(articleUrl, { fetchImpl, sleep });
+  assert.deepEqual(fetchImpl.mock.calls.map(call => String(call.arguments[0])), [articleUrl, articleUrl]);
+  assert.equal(sleep.mock.callCount(), 1);
+});
+
+test('readiness stops after four attempts on a persistent 503', async t => {
+  const fetchImpl = t.mock.fn(() => htmlResponse(503));
+  const sleep = t.mock.fn();
+  await assert.rejects(() => waitForDocument(articleUrl, { fetchImpl, sleep }));
+  assert.equal(fetchImpl.mock.callCount(), 4);
+  assert.equal(sleep.mock.callCount(), 3);
+});
+
+test('readiness fails immediately on a 404 and requires a 200 HTML response', async t => {
+  const notFound = t.mock.fn(() => htmlResponse(404));
+  const sleep = t.mock.fn();
+  await assert.rejects(() => waitForDocument(articleUrl, { fetchImpl: notFound, sleep }));
+  assert.equal(notFound.mock.callCount(), 1);
+  assert.equal(sleep.mock.callCount(), 0);
+  for (const fetchImpl of [() => Response.json({ status: 'ok' }), () => htmlResponse(201)]) {
+    await assert.rejects(() => waitForDocument(articleUrl, { fetchImpl, sleep }));
+  }
+});
+
+test('a document 503 triggers one readiness check before a fresh measurement of the same URL', async () => {
+  const calls = [];
+  const report = { categories: { performance: { score: 0.51 } } };
+  const result = await measureDocument(articleUrl, {
+    audit(attempt) {
+      calls.push(attempt);
+      if (attempt === 1) throw documentError(503);
+      return report;
+    },
+    waitForReady(url) { calls.push(url); },
+  });
+  assert.deepEqual(calls, [1, articleUrl, 2]);
+  assert.equal(result, report);
+});
+
+test('a persistent Lighthouse document 503 fails after a single retry', async t => {
+  const audit = t.mock.fn(() => { throw documentError(503); });
+  const waitForReady = t.mock.fn();
+  await assert.rejects(() => measureDocument(articleUrl, { audit, waitForReady }));
+  assert.deepEqual(audit.mock.calls.map(call => call.arguments[0]), [1, 2]);
+  assert.equal(waitForReady.mock.callCount(), 1);
+});
+
+test('a completed low score, a 404 and unrelated browser errors never trigger another measurement', async t => {
+  const report = { categories: { performance: { score: 0.51 } } };
+  const waitForReady = t.mock.fn();
+  const completed = t.mock.fn(() => report);
+  assert.equal(await measureDocument(articleUrl, { audit: completed, waitForReady }), report);
+  assert.equal(completed.mock.callCount(), 1);
+  for (const failure of [documentError(404), new Error('Chrome failed to launch')]) {
+    const audit = t.mock.fn(() => { throw failure; });
+    await assert.rejects(() => measureDocument(articleUrl, { audit, waitForReady }));
+    assert.equal(audit.mock.callCount(), 1);
+  }
+  assert.equal(waitForReady.mock.callCount(), 0);
 });
