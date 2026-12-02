@@ -7,12 +7,13 @@ export const PINNED_BENTO_UUID = 'b4cb9a34a989bcc643714151df7b7154';
 export const VENDOR_SOURCES = {
   calendlyJs: {
     url: 'https://assets.calendly.com/assets/external/widget.js',
-    integrity: 'sha384-awkjqjft67LVVNwOWu0qZqx+dlqVH579sQCuh4s2MWJ+CG1/ibi/ithni5O6Xoxb',
+    // Reviewed December 2, 2026 with widget.css: keyboard controls and modal focus handling.
+    integrity: 'sha384-4JzKjdcsO0JnQshItcDW2JXSrZqAd9DyGTGZpskpQL/hAjqy/F1ST577AClenIok',
     extension: 'js',
   },
   calendlyCss: {
     url: 'https://assets.calendly.com/assets/external/widget.css',
-    integrity: 'sha384-67uIdVe4m4TxxjpfwKVZM7pU9wV+C8zVGqwoIeqLy3XlM72ibZRsmeq4FEvaFTdp',
+    integrity: 'sha384-wW9qX7ABCsMWQvu5c3IugVHzO5hH+LKqxNAq+4TGqQJ0tnPiCTtjdMSeudPWkwAx',
     extension: 'css',
   },
   calendlyCloseIcon: {
