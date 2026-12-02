@@ -48,10 +48,8 @@ async function fixture(t, videos = [video()], overrides = {}) {
     const fetchImpl = async (input, options) => {
         const url = new URL(input);
         calls.push({ url, options });
-        const resource = url.pathname.split('/').at(-1);
-        if (url.hostname === 'www.youtube.com') {
-            return new Response(`<link rel="canonical" href="https://www.youtube.com/shorts/${resource}">`);
-        }
+        assert.equal(url.origin, 'https://www.googleapis.com');
+        const resource = url.searchParams.has('videoId') ? 'shorts' : url.pathname.split('/').at(-1);
         const response = responses[resource];
         if (typeof response === 'function') return response(input, options);
         if (response instanceof Response) return response.clone();
@@ -149,36 +147,38 @@ test('hours and videos longer than three minutes never trigger Shorts probes', a
     await assertNoFiles(f.targetDir);
 });
 
-test('only explicit Shorts canonical pages classify 91–180 second videos as Shorts', async t => {
-    const f = await fixture(t, [video(FIRST, { contentDetails: { duration: 'PT3M' } }), video(SECOND, { contentDetails: { duration: 'PT91S' } })]);
-    const apiFetch = f.options.fetchImpl;
-    const summary = await f.run({
-        shortsOnly: true,
-        fetchImpl: (url, options) => url === `https://www.youtube.com/shorts/${SECOND}`
-            ? Promise.resolve(new Response('<html>Generic YouTube page</html>')) : apiFetch(url, options),
+test('91–180 second uploads require exact Shorts playlist membership', async t => {
+    const uploads = [video(FIRST, { contentDetails: { duration: 'PT3M' } }), video(SECOND, { contentDetails: { duration: 'PT91S' } })];
+    const f = await fixture(t, uploads, {
+        shorts: input => {
+            const url = new URL(input);
+            assert.equal(url.pathname, '/youtube/v3/playlistItems');
+            assert.equal(url.searchParams.get('playlistId'), 'UUSHtest-channel');
+            assert.equal(url.searchParams.get('part'), 'contentDetails');
+            const items = url.searchParams.get('videoId') === FIRST ? [{ contentDetails: { videoId: FIRST } }] : [];
+            return Response.json({ items });
+        },
     });
+    const summary = await f.run({ shortsOnly: true });
+    assert.deepEqual(f.calls.slice(3).map(({ url }) => url.searchParams.get('videoId')), [FIRST, SECOND]);
     assert.equal(summary.added, 1);
     assert.equal(summary.skipped, 1);
     assert.deepEqual(summary.shortIds, [FIRST]);
     assert.deepEqual(await fs.readdir(f.targetDir), [`yt-${FIRST}.mdx`]);
 });
 
-test('a Shorts redirect excludes the video and an HTTP failure stops all writes', async t => {
-    for (const status of [302, 429]) {
-        const f = await fixture(t, [video(), video(SECOND, { contentDetails: { duration: 'PT2M' } })]);
-        const apiFetch = f.options.fetchImpl;
-        const options = { shortsOnly: true, fetchImpl: (url, init) => url.startsWith('https://www.youtube.com/')
-            ? Promise.resolve(new Response(null, { status })) : apiFetch(url, init) };
-        if (status === 302) {
-            const summary = await f.run(options);
-            assert.deepEqual(summary.shortIds, [FIRST]);
-            assert.equal(summary.skipped, 1);
-        } else {
-            await assert.rejects(f.run(options), /Shorts check failed \(HTTP 429\)/);
-            await assertNoFiles(f.targetDir);
-        }
-    }
-});
+for (const [name, shorts, expectedError] of [
+    ['unavailable playlist', new Response(null, { status: 404 }), /HTTP 404/],
+    ['rate limit', new Response(null, { status: 429 }), /HTTP 429/],
+    ['wrong video', { items: [{ contentDetails: { videoId: FIRST } }] }, /unexpected playlist items/],
+    ['malformed item', { items: [null] }, /unexpected playlist items/],
+]) {
+    test(`Shorts lookup fails before writing on ${name}`, async t => {
+        const f = await fixture(t, [video(), video(SECOND, { contentDetails: { duration: 'PT2M' } })], { shorts });
+        await assert.rejects(f.run({ shortsOnly: true }), expectedError);
+        await assertNoFiles(f.targetDir);
+    });
+}
 
 test('excludes private, unlisted, nonembeddable, unprocessed, live, upcoming and future uploads', async t => {
     const variants = [

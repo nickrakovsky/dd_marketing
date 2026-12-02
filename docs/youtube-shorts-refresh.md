@@ -46,9 +46,11 @@ rerun it. GitHub's normal failed-workflow notifications apply.
 Development startup uses `--if-configured` to allow development without a key;
 an explicitly requested or scheduled sync requires credentials.
 
-The importer retains the existing duration heuristic: videos up to 90 seconds
-are treated as Shorts; videos up to three minutes also receive a Shorts URL
-check. This is not a general audit of the channel's historical classification.
+The importer treats uploads up to 90 seconds as Shorts. For uploads longer
+than 90 seconds and up to three minutes, it checks for the exact video ID in
+the channel's generated Shorts playlist through the YouTube Data API. An empty
+match excludes that upload. An unavailable playlist fails the refresh before
+any files are written.
 
 ## Verification
 

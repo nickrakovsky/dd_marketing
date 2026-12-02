@@ -70,12 +70,12 @@ postType:
 ${snippet.description.trim() ? `\n${escapeMarkdownLiteral(snippet.description.trim())}\n` : ''}`;
 }
 
-async function timedRequest({ fetchImpl, timeoutMs }, label, url, consume, options = {}) {
+async function timedRequest({ fetchImpl, timeoutMs }, label, url, consume) {
     const controller = new AbortController();
     let timer;
     try {
         return await Promise.race([
-            (async () => consume(await fetchImpl(url, { ...options, signal: controller.signal })))(),
+            (async () => consume(await fetchImpl(url, { signal: controller.signal })))(),
             new Promise((_, reject) => {
                 timer = setTimeout(() => {
                     controller.abort();
@@ -91,7 +91,7 @@ async function timedRequest({ fetchImpl, timeoutMs }, label, url, consume, optio
     }
 }
 
-async function apiRequest(context, resource, parameters, label) {
+async function apiRequest(context, resource, parameters, label, { allowEmpty = false } = {}) {
     const url = new URL(resource, API_ROOT);
     url.search = new URLSearchParams({ ...parameters, key: context.apiKey }).toString();
     return timedRequest(context, label, url.toString(), async response => {
@@ -110,7 +110,7 @@ async function apiRequest(context, resource, parameters, label) {
         if (!data || typeof data !== 'object' || data.error || !Array.isArray(data.items)) {
             throw new YouTubeSyncError(`${label} returned an invalid API response. Check API access and retry.`);
         }
-        if (data.items.length === 0) {
+        if (!allowEmpty && data.items.length === 0) {
             throw new YouTubeSyncError(`${label} returned no items. Verify the channel and API access.`);
         }
         return data.items;
@@ -154,20 +154,20 @@ function validateVideo(video, channelId, now) {
 }
 
 async function isShortVideo(context, video, seconds) {
-    // Retain the existing <=90s rule. Hours and >3-minute videos never probe Shorts.
     if (seconds <= 90) return true;
     if (seconds > 180) return false;
-    return timedRequest(context, 'YouTube Shorts check', `https://www.youtube.com/shorts/${video.id}`, async response => {
-        if ([301, 302, 303, 307, 308].includes(response.status)) return false;
-        if (response.status !== 200) {
-            throw new YouTubeSyncError(`YouTube Shorts check failed (HTTP ${response.status}). Retry the sync.`);
-        }
-        const html = await response.text();
-        // A generic 200 page is insufficient: require a Shorts canonical URL for this ID.
-        const links = html.match(/<link\b[^>]*>/gi) || [];
-        return links.some(link => /\brel\s*=\s*["']canonical["']/i.test(link)
-            && new RegExp(`\\bhref\\s*=\\s*["']https://www\\.youtube\\.com/shorts/${video.id}["']`, 'i').test(link));
-    }, { redirect: 'manual' });
+
+    // YouTube's generated Shorts playlist uses UUSH in place of the channel's UC prefix.
+    // Filter by ID so membership is independent of playlist size or ordering.
+    const label = `YouTube Shorts playlist lookup for ${video.id}`;
+    const items = await apiRequest(context, 'playlistItems', {
+        playlistId: `UUSH${video.snippet.channelId.slice(2)}`, videoId: video.id, part: 'contentDetails',
+    }, label, { allowEmpty: true });
+    if (items.length === 0) return false;
+    if (items.length !== 1 || items[0]?.contentDetails?.videoId !== video.id) {
+        throw new YouTubeSyncError(`${label} returned unexpected playlist items. No new files were written.`);
+    }
+    return true;
 }
 
 export async function syncYouTube({
