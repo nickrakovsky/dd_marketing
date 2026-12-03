@@ -26,7 +26,7 @@ export function collectPublicationStyles(file, buildRoot, before, after, output)
   output[pathname.toLowerCase()] = styles(after).filter(css => !originalStyles.has(css)).join('\n');
 }
 
-export function finishPublicationStyles(buildRoot, criticalByPath) {
+export function finishPublicationStyles(buildRoot, criticalByPath, homepageStylesheet) {
   if (!criticalByPath['/'] || !criticalByPath['/posts']) {
     throw new Error('Missing publication critical CSS: build-only samples must be rendered and processed.');
   }
@@ -44,7 +44,7 @@ export function finishPublicationStyles(buildRoot, criticalByPath) {
     }
     byPath[pathname] = index;
   }
-  const packed = JSON.stringify(JSON.stringify({ styles, byPath }));
+  const packed = JSON.stringify(JSON.stringify({ styles, byPath, homepageStylesheet }));
   let injected = 0;
   const visit = directory => {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {

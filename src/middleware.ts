@@ -28,7 +28,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     if (response.status === 404) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
   // Homepage clones share the same layout and build-generated critical styles.
-  if (!context.isPrerendered) response = await withPublicationStyles(response, usesHomePage ? '/' : pathname);
+  if (!context.isPrerendered) response = await withPublicationStyles(response, pathname, usesHomePage ? '/' : pathname);
   if (isCampaignPage) response.headers.set('X-Robots-Tag', CAMPAIGN_ROBOTS);
   response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
