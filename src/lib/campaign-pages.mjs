@@ -41,6 +41,8 @@ export function usesCurrentHomepage(pathname) {
 
 export function isNoindexAdsUrl(url) {
   const normalized = normalizePath(url.pathname);
-  return isCampaignLandingPath(normalized) || KEYWORD_LANDING_PATHS.includes(normalized)
-    || (normalized === '/comparison' && url.searchParams.has('compare'));
+  // Keep exclusions path-based: the edge cache can ignore query parameters.
+  // /comparison?compare= only selects columns in the same public guide, so its
+  // cached response must remain as indexable as the clean /comparison URL.
+  return isCampaignLandingPath(normalized) || KEYWORD_LANDING_PATHS.includes(normalized);
 }

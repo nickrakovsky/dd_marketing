@@ -502,18 +502,23 @@ export default {
 
   assert.ok(staticSitemap.text.includes('https://datadocks.com/comparison</loc>'));
   assert.ok(!staticSitemap.text.includes('compare='));
-  for (const query of ['', '?compare=opendock,c3-solutions', '?compare=', '?compare=unknown', '?utm_source=google&compare=c3-solutions']) {
+  // Any query variant may populate an edge cache that ignores the query string.
+  // Every response must therefore carry the clean guide's indexing policy.
+  for (const query of [
+    '?compare=opendock,c3-solutions', '?compare=', '?compare=unknown',
+    '?compare=unknown,%3Cscript%3E,constructor', '?utm_source=google&compare=c3-solutions',
+    '?utm_source=google&gclid=test', '?bento_uuid=test', '',
+  ]) {
     const { response, text } = await request('/comparison' + query, Date.parse(slots[0].pubDate));
     assert.equal(response.status, 200);
-    assert.ok(text.includes('rel="canonical" href="https://datadocks.com/comparison"'));
+    const document = new JSDOM(text).window.document;
+    assert.equal(document.querySelectorAll('link[rel="canonical"]').length, 1);
+    assert.equal(document.querySelector('link[rel="canonical"]')?.getAttribute('href'), 'https://datadocks.com/comparison');
     assert.ok(text.includes('data-publication-critical'), 'Comparison must retain optimized styles');
-    if (query) {
-      assert.equal(response.headers.get('x-robots-tag'), CAMPAIGN_ROBOTS);
-      assert.ok(text.includes(`name="robots" content="${CAMPAIGN_ROBOTS}"`));
-    } else {
-      assert.ok(!response.headers.get('x-robots-tag')?.includes('noindex'));
-      assert.ok(text.includes('name="robots" content="index, follow"'));
-    }
+    assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /\b(?:noindex|nofollow|nosnippet|noimageindex)\b/i,
+      `/comparison${query}: HTTP indexing policy must match the clean guide`);
+    assert.deepEqual([...document.querySelectorAll('meta[name="robots"]')].map(meta => meta.getAttribute('content')), ['index, follow'],
+      `/comparison${query}: HTML indexing policy must match the clean guide`);
     checks++;
   }
 

@@ -120,3 +120,23 @@ describe.each(['/outbound-dock-management', '/inbound-dock-management'])('paid c
       expect(response.headers.get('X-Robots-Tag')).toBe('index, follow');
     });
 });
+
+describe('public comparison response indexing', () => {
+  for (const method of ['GET', 'HEAD']) {
+    it.each([
+      '?compare=opendock,c3-solutions', '?compare=', '?compare=unknown',
+      '?compare=unknown,%3Cscript%3E,constructor', '?utm_source=google&compare=c3-solutions',
+      '?utm_source=google&gclid=test', '?bento_uuid=test', '',
+    ])(`does not add search exclusions to ${method} /comparison%s`, async query => {
+      const expected = new Response(method === 'HEAD' ? null : 'public comparison guide', {
+        headers: { 'Content-Type': 'text/html', 'Cache-Control': 'public, max-age=0, s-maxage=86400' },
+      });
+      adapterFetch.mockResolvedValue(expected);
+      const response = await request('/comparison' + query, method);
+      expect(response).toBe(expected);
+      expect(response.headers.get('X-Robots-Tag')).toBeNull();
+      expect(adapterFetch).toHaveBeenCalledOnce();
+      expect(adapterFetch.mock.calls[0][0].url).toBe('https://preview.example/comparison' + query);
+    });
+  }
+});
