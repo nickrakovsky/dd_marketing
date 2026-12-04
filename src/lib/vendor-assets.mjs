@@ -9,6 +9,8 @@ export const VENDOR_SOURCES = {
     url: 'https://assets.calendly.com/assets/external/widget.js',
     integrity: 'sha384-awkjqjft67LVVNwOWu0qZqx+dlqVH579sQCuh4s2MWJ+CG1/ibi/ithni5O6Xoxb',
     extension: 'js',
+    // Keep clean builds on the reviewed bytes when the mutable upstream changes.
+    snapshot: 'src/assets/vendor/calendly.js',
   },
   calendlyCss: {
     url: 'https://assets.calendly.com/assets/external/widget.css',

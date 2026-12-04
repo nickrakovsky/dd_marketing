@@ -34,13 +34,14 @@ test('a different Bento site cannot silently receive the wrong tracker', () => {
   assert.throws(() => bentoScriptPath('different-site'), /does not match/);
 });
 
-test('upstream HTTP errors and changed bytes fail before publishing', async t => {
+test('upstream HTTP errors and changed bytes never publish unverified assets', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dd-vendor-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const build = path.join(root, 'dist');
   await assert.rejects(prepareVendorAssets(build, path.join(root, 'cache'), async () => new Response('', { status: 503 })), /HTTP 503/);
   await assert.rejects(prepareVendorAssets(build, path.join(root, 'cache'), async () => new Response('modified code')), /failed SHA-384/);
-  await assert.rejects(fs.access(build));
+  // Reviewed snapshots may already be written; the failed upstream asset must not be.
+  await assert.rejects(fs.access(path.join(build, VENDOR_ASSETS.calendlyCss.path.slice(1))));
 });
 
 test('cached vendor bytes are checked rather than trusted', async t => {
@@ -48,12 +49,12 @@ test('cached vendor bytes are checked rather than trusted', async t => {
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const cache = path.join(root, 'cache');
   await fs.mkdir(cache);
-  const key = createHash('sha384').update(VENDOR_SOURCES.calendlyJs.integrity).digest('hex');
+  const key = createHash('sha384').update(VENDOR_SOURCES.calendlyCss.integrity).digest('hex');
   await fs.writeFile(path.join(cache, key), 'corrupted cached code');
   await assert.rejects(prepareVendorAssets(path.join(root, 'dist'), cache, async () => { throw new Error('must not fetch'); }), /failed SHA-384/);
 });
 
-for (const [name, label] of [['bentoSdk', 'Bento SDK'], ['dealfront', 'Dealfront tracker']]) {
+for (const [name, label] of [['calendlyJs', 'Calendly widget'], ['bentoSdk', 'Bento SDK'], ['dealfront', 'Dealfront tracker']]) {
   test(`the reviewed ${label} snapshot loads without requesting its upstream URL`, async () => {
     let networkRequests = 0;
     const bytes = await loadVendorSource(name, '/unused-cache', async () => {
