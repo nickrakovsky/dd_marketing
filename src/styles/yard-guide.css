@@ -1,0 +1,33 @@
+@media screen and (width < 768px) {
+  @supports (contain-intrinsic-block-size: auto 1px) {
+    #content {
+      /* Measured on this guide, from narrow phones with enlarged fonts up to
+         the 42rem prose column cap. */
+      --yard-column: min(42rem, 100vw - 2rem);
+      --yard-body-height: max(
+        6650rem - 193 * var(--yard-column),
+        4890rem - 95 * var(--yard-column),
+        3730rem - 44 * var(--yard-column),
+        3110rem - 23 * var(--yard-column)
+      );
+      --yard-reserve: var(--yard-body-height);
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto var(--yard-reserve);
+      /* Containment stops the first heading and last paragraph margins collapsing. */
+      margin-block: 3rem 1.5rem;
+    }
+
+    #content.text-scaled {
+      --yard-reserve: calc(1.4 * var(--yard-body-height) - 500rem);
+    }
+
+    /* A skipped article can remember its height from before a resize or font
+       change. Use the current column and text size until the next natural layout. */
+    #content[data-yard-skipped] {
+      block-size: var(--yard-reserve);
+    }
+
+    #content > h2:first-child { margin-block-start: 0; }
+    #content > p:last-child { margin-block-end: 0; }
+  }
+}

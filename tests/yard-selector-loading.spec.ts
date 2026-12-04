@@ -27,6 +27,29 @@ async function openSelector(page: Page) {
   return selector;
 }
 
+for (const { width, largeText } of [{ width: 360, largeText: false }, { width: 600, largeText: true }]) {
+  test(`deferred article reserves space and supports heading links at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.addInitScript(scaled => localStorage.setItem('text-scaled', String(scaled)), largeText);
+    const url = '/posts/best-yard-management-options';
+    await page.goto(url);
+    const article = page.locator('article#content');
+    await expect(article).toHaveCSS('content-visibility', 'auto');
+    await expect(article).not.toBeInViewport();
+    await expect(article).toHaveAttribute('data-yard-skipped', '');
+    const reservedHeight = await article.evaluate(element => element.getBoundingClientRect().height);
+
+    const heading = article.locator('h3[id]').last();
+    const anchor = await heading.getAttribute('id');
+    await page.goto(`${url}#${anchor}`);
+    await expect(heading).toBeInViewport();
+    await expect(article).not.toHaveAttribute('data-yard-skipped', '');
+    await page.evaluate(() => document.fonts.ready);
+    const renderedHeight = await article.evaluate(element => element.getBoundingClientRect().height);
+    expect(Math.abs(reservedHeight - renderedHeight)).toBeLessThan(renderedHeight * 0.05);
+  });
+}
+
 test('article screenshots apply outline styles without animating them', async ({ page }) => {
   await page.goto('/posts/best-yard-management-options', { waitUntil: 'domcontentloaded' });
   const screenshot = page.locator('article#content p > img').first();
