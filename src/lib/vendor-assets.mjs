@@ -14,8 +14,11 @@ export const VENDOR_SOURCES = {
   },
   calendlyCss: {
     url: 'https://assets.calendly.com/assets/external/widget.css',
-    integrity: 'sha384-67uIdVe4m4TxxjpfwKVZM7pU9wV+C8zVGqwoIeqLy3XlM72ibZRsmeq4FEvaFTdp',
+    // Reviewed December 4, 2026: keyboard-focus styles and close-button resets.
+    // No new URL/import; keep the reviewed bytes when the upstream URL changes.
+    integrity: 'sha384-wW9qX7ABCsMWQvu5c3IugVHzO5hH+LKqxNAq+4TGqQJ0tnPiCTtjdMSeudPWkwAx',
     extension: 'css',
+    snapshot: 'src/assets/vendor/calendly.css',
   },
   calendlyCloseIcon: {
     url: 'https://assets.calendly.com/assets/external/close-icon.svg',
