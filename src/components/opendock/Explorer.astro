@@ -1,0 +1,347 @@
+---
+import examples from './workflow-examples.json';
+import permissions from '@/assets/opendock/booking-permissions.webp';
+import unbooked from '@/assets/opendock/unbooked-orders.webp';
+import arrivals from '@/assets/opendock/arrival-times.webp';
+import scorecard from '@/assets/opendock/scorecard.webp';
+import bookingRule from '@/assets/opendock/booking-rule.webp';
+import productLimit from '@/assets/opendock/product-limit.webp';
+import triggerConditions from '@/assets/opendock/trigger-conditions.webp';
+import triggerActions from '@/assets/opendock/trigger-actions.webp';
+import bulkTypes from '@/assets/opendock/bulk-upload-types.webp';
+
+const groups = [
+  { id: 'industry', name: 'By industry' },
+  { id: 'challenge', name: 'By challenge' },
+];
+---
+<section class="operation-explorer" id="explore" data-operation-explorer aria-labelledby="operation-explorer-title">
+  <div class="c-wrap">
+    <header class="ex-intro">
+      <h2 class="c-display" id="operation-explorer-title">How would it work <span>at your dock?</span></h2>
+      <p>Choose your type of operation or the work you want to improve.</p>
+    </header>
+    <div class="ex-modes" role="group" aria-label="Browse examples by">
+      {groups.map(group => <button type="button" data-ex-mode={group.id} aria-pressed={group.id === 'industry'} aria-controls={`ex-${group.id}`}>{group.name}</button>)}
+    </div>
+    <div class="ex-index">
+      {groups.map(group => (
+        <section id={`ex-${group.id}`} data-ex-group={group.id} aria-label={group.name}>
+          <h3 class="editorial-signpost">{group.name}</h3>
+          <div>
+            {examples.filter(example => example.group === group.id).map(example => (
+              <button type="button" data-ex-pick={example.key} aria-controls="ex-result" aria-pressed="false">{example.label}</button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <p class="ex-live" data-ex-live aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="ex-noscript">Browse the comparisons below. Open a walkthrough for the steps.</p></noscript>
+
+    <div class="ex-result" id="ex-result">
+      <div class="ex-empty" data-ex-empty><h3>See how it works</h3><p>Choose an industry or challenge to compare the two systems.</p></div>
+      {examples.map(scenario => <article class={`ex-detail ex-detail-${scenario.proof}`} data-ex-detail={scenario.key} aria-labelledby={`ex-${scenario.key}-title`}>
+        <button type="button" class="ex-index-close" data-ex-close>Clear selection</button>
+        <header class="ex-detail-heading"><h2 class="c-display" id={`ex-${scenario.key}-title`}>{scenario.heading}</h2><p>{scenario.intro}</p></header>
+        <section class="ex-comparison" aria-labelledby={`ex-${scenario.key}-comparison`}>
+          <h3 tabindex="-1" id={`ex-${scenario.key}-comparison`}>{scenario.comparison.topic}</h3>
+          <dl class="ex-provider-pair">
+            <div class="ex-provider ex-provider-dd">
+              <dt>DataDocks</dt>
+              <dd>
+                {scenario.comparison.datadocks}
+                <a href={scenario.url} target="_blank" rel="noopener noreferrer">DataDocks guide</a>
+              </dd>
+            </div>
+            <div class="ex-provider ex-provider-od">
+              <dt>Opendock</dt><dd>{scenario.comparison.opendock}</dd>
+            </div>
+          </dl>
+        </section>
+        <details class="ex-workflow" id={`ex-${scenario.key}-workflow`}>
+          <summary>See the DataDocks walkthrough</summary>
+          <div class="ex-detail-grid">
+            <div class="ex-tutorial"><ol>{scenario.steps.map(([title,copy]) => <li><h3>{title}</h3><p>{copy}</p></li>)}</ol></div>
+            <figure class="ex-proof">
+              {scenario.proof === 'busy-slots' && <table class="ex-slot-example">
+                <caption>Example booking window</caption>
+                <thead><tr><th scope="col">Start</th><th scope="col">Openings</th><th scope="col">Offered?</th></tr></thead>
+                <tbody>{[['8 am',1],['10 am',3],['1 pm',3]].map(([start,open]) => <tr>
+                  <th scope="row">{start}</th><td>{open}</td><td>{open === 3 ? <strong>Yes</strong> : 'No'}</td>
+                </tr>)}</tbody>
+              </table>}
+              {scenario.proof === 'walk-ins' && <div class="ex-score-crop">
+                <svg viewBox="0 0 417 131" role="img" aria-label="DataDocks demo scorecard. ABC Shipments has 12 scheduled appointments and zero unscheduled arrivals.">
+                  <svg width="299" height="131" viewBox="8 158 299 131"><image href={scorecard.src} width="1912" height="487" /></svg>
+                  <svg x="299" width="118" height="131" viewBox="1312 158 118 131"><image href={scorecard.src} width="1912" height="487" /></svg>
+                </svg>
+              </div>}
+              {scenario.proof === 'unbooked' && <div class="ex-unbooked">
+                <img src={unbooked.src} width={unbooked.width} height={unbooked.height} loading="lazy" alt="Unbooked orders for ABC Shipments include flour and bolts." />
+              </div>}
+              {scenario.proof === 'arrivals' && <img class="ex-arrival-table" src={arrivals.src} width="372" height="160" alt="Appointment 310 booked for 7:00 am arrived at 8:35 am. Appointment 311 booked for 8:15 am arrived on time." loading="lazy" />}
+              {scenario.proof === 'adoption' && <dl class="ex-key"><div><dt>Internal</dt><dd>Your team entered the booking.</dd></div><div><dt>External</dt><dd>A customer or carrier booked through the portal.</dd></div></dl>}
+              {scenario.proof === 'permissions' && <div class="ex-permissions"><img src={permissions.src} width={permissions.width} height={permissions.height} alt="Company Booking Permissions. DHG Trucking can book for ABC Shipments, Acme Shipping and Carryon." loading="lazy" /></div>}
+              {scenario.proof === 'rules' && <div class="ex-shot ex-rule-shot" data-ex-rule tabindex="0" role="region" aria-label="A DataDocks override rule, scroll horizontally to inspect"><img src={bookingRule.src} alt="Override rule with Direction equals Inbound and Customer equals ABC Shipments. Both criteria must match." width="982" height="526" loading="lazy" /></div>}
+              {scenario.proof === 'capacity' && <>
+                <div class="ex-shot ex-limit-shot" tabindex="0" role="region" aria-label="Product-limit form showing quantity or weight and time conditions; scroll horizontally to inspect"><img src={productLimit.src} alt="DataDocks product-limit setup with quantity or weight, a limit value, dates and hourly, daily or weekly time conditions." width="1897" height="846" loading="lazy" /></div>
+                <div class="ex-limit-mobile"><svg viewBox="24 260 600 90" role="img" aria-label="Quantity or Weight selector and Limit field in the DataDocks product-limit form"><image href={productLimit.src} width="1897" height="846" /></svg><svg viewBox="24 520 600 210" role="img" aria-label="The time-condition type shows Daily, with a weekday selector below"><image href={productLimit.src} width="1897" height="846" /></svg></div>
+              </>}
+              {scenario.proof === 'documents' && <>
+                <ol class="ex-document-flow" aria-label="Missing-document follow-up"><li><strong>At booking</strong><p>The appointment is created.</p></li><li><strong>Before arrival</strong><p>Check for the missing document.</p></li><li><strong>Follow-up</strong><p>Notify the people who can supply it.</p></li></ol>
+                <div class="ex-shot ex-document-shot" tabindex="0" role="region" aria-label="DataDocks condition menu includes Documents are missing"><img src={triggerConditions.src} alt="The DataDocks trigger condition menu includes Documents are missing and Checklist is not filled on appointment state." width="1057" height="337" loading="lazy" /></div>
+              </>}
+              {scenario.proof === 'triggers' && <div class="ex-trigger-proof"><div><h3>Choose the condition.</h3><div class="ex-shot ex-condition-shot" tabindex="0" role="region" aria-label="DataDocks trigger conditions, scroll horizontally to inspect"><img src={triggerConditions.src} alt="The trigger menu includes an empty checklist at a chosen appointment status, missing documents and external reschedules." width="1057" height="337" loading="lazy" /></div></div><div><h3>Choose the action.</h3><div class="ex-shot ex-action-shot" tabindex="0" role="region" aria-label="DataDocks trigger actions, scroll horizontally to inspect"><img src={triggerActions.src} alt="Available trigger actions include custom notifications, in-app notifications, tags and appointment-state changes." width="947" height="724" loading="lazy" /></div></div></div>}
+              {scenario.proof === 'accountability' && <div class="ex-shot ex-report-shot" data-ex-report tabindex="0" role="region" aria-label="Reschedule and Internal Reschedule columns shown together; scroll for other columns"><img src={scorecard.src} alt="The ABC Shipments demo account shows zero reschedules and three internal reschedules." width="1912" height="487" loading="lazy" /></div>}
+              {scenario.proof === 'imports' && <div class="ex-po-proof">
+                <svg viewBox="0 145 467 230" role="img" aria-label="Purchase orders is available in the Bulk Upload type menu."><image href={bulkTypes.src} width="1906" height="376" /></svg>
+                <svg viewBox="955 143 455 64" role="img" aria-label="Use Mapping Flow is an option on the same Bulk Upload screen."><image href={bulkTypes.src} width="1906" height="376" /></svg>
+              </div>}
+              {scenario.caption && <figcaption>{scenario.caption}</figcaption>}
+            </figure>
+          </div>
+          <button type="button" class="ex-index-close ex-index-close-bottom" data-ex-close>Close example and return to choices</button>
+        </details>
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  function initOperationExplorer() {
+    const root = document.querySelector<HTMLElement>('[data-operation-explorer]');
+    if (!root || root.dataset.ready) return;
+
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-ex-detail]'));
+    const picks = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ex-pick]'));
+    const modes = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ex-mode]'));
+    const placeholder = root.querySelector<HTMLElement>('[data-ex-empty]')!;
+    const live = root.querySelector<HTMLElement>('[data-ex-live]')!;
+    let selected: HTMLButtonElement | undefined;
+
+    function setGroup(group: string) {
+      root!.dataset.group = group;
+      for (const mode of modes) mode.setAttribute('aria-pressed', String(mode.dataset.exMode === group));
+    }
+
+    function positionScreenshots() {
+      const panel = panels.find(item => !item.hidden);
+      const rule = panel?.querySelector<HTMLElement>('[data-ex-rule]');
+      const report = panel?.querySelector<HTMLElement>('[data-ex-report]');
+      if (rule?.clientWidth) rule.scrollLeft = innerWidth < 650 ? 355 : 0;
+      if (report?.clientWidth) report.scrollLeft = Math.max(0, 975 - report.clientWidth / 2);
+    }
+
+    function select(pick?: HTMLButtonElement) {
+      selected = pick;
+      const key = pick?.dataset.exPick;
+      if (pick) setGroup(pick.closest<HTMLElement>('[data-ex-group]')!.dataset.exGroup!);
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.exDetail !== key;
+        panel.querySelector('details')?.removeAttribute('open');
+      }
+      for (const button of picks) button.setAttribute('aria-pressed', String(button === pick));
+      placeholder.hidden = Boolean(pick);
+      live.textContent = pick ? `Showing ${pick.textContent}. The comparison follows the choices.` : '';
+      requestAnimationFrame(positionScreenshots);
+    }
+
+    function showLinkedExample() {
+      const target = document.getElementById(location.hash.slice(1));
+      const panel = target?.closest<HTMLElement>('[data-ex-detail]');
+      const key = panel?.dataset.exDetail ?? new URLSearchParams(location.search).get('example');
+      select(picks.find(pick => pick.dataset.exPick === key));
+      if (target && panel && panels.includes(panel)) {
+        const details = target.closest('details');
+        if (details) details.open = true;
+        const focusTarget = target instanceof HTMLDetailsElement ? target.querySelector('summary') : target;
+        focusTarget?.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+      }
+    }
+
+    for (const pick of picks) pick.addEventListener('click', () => select(pick));
+    for (const mode of modes) mode.addEventListener('click', () => {
+      if (mode.dataset.exMode === root.dataset.group) return;
+      setGroup(mode.dataset.exMode!);
+      select();
+    });
+    for (const close of root.querySelectorAll('[data-ex-close]')) close.addEventListener('click', () => {
+      const origin = selected;
+      select();
+      origin?.focus({ preventScroll: true });
+      origin?.scrollIntoView({ block: 'nearest' });
+    });
+    for (const details of root.querySelectorAll('details')) details.addEventListener('toggle', () => {
+      if (details.open) positionScreenshots();
+    });
+    window.addEventListener('resize', positionScreenshots, { passive: true });
+    window.addEventListener('hashchange', () => {
+      if (document.getElementById(location.hash.slice(1))?.closest('[data-ex-detail]')) showLinkedExample();
+    });
+    root.dataset.ready = 'true';
+    setGroup('industry');
+    showLinkedExample();
+  }
+  initOperationExplorer();
+  document.addEventListener('astro:page-load', initOperationExplorer);
+</script>
+
+<style>
+  .ex-slot-example{width:100%;background:#fffaf0;border-collapse:collapse;text-align:left;font-size:clamp(14px,1.15vw,17px);font-variant-numeric:tabular-nums}
+  .ex-slot-example caption{text-align:left;background:var(--ink);color:var(--paper);padding:14px 16px;font-weight:600}
+  .ex-slot-example :is(th,td){padding:10px clamp(6px,1.25vw,16px);border-bottom:1px solid #d5c8b7}
+  .ex-slot-example thead th{font-size:.9em;font-weight:500}.ex-slot-example tbody th{font-weight:650}
+  .ex-slot-example strong{color:#2e6047}.ex-score-crop{background:white;padding:clamp(8px,2vw,24px)}.ex-score-crop svg{width:100%;height:auto;display:block}
+  .ex-unbooked{background:#fff;padding:clamp(10px,3vw,24px)}.ex-unbooked img{display:block;width:100%;max-width:320px;height:auto;margin:auto}
+  .ex-index,.ex-modes,.ex-empty,.ex-index-close{display:none}
+
+  .operation-explorer[data-ready] .ex-index{display:grid;grid-template-columns:minmax(210px,1fr) 2fr;gap:clamp(30px,5vw,80px)}
+  .ex-index h3{font:500 23px/1.2 'DD-Recoleta',Georgia,serif;padding-bottom:12px;border-bottom:2px solid #24221f}
+  .ex-index section>div{display:grid;grid-template-columns:1fr}
+  .ex-index section:nth-child(2)>div{grid-template-columns:1fr 1fr;column-gap:22px}
+  .ex-index button{display:block;text-align:left;padding:13px 4px;min-height:48px;border-bottom:1px solid #b8ad99;line-height:1.35;font-size:16px}
+  .ex-index button[aria-pressed="true"]{font-weight:700;box-shadow:inset 0 -2px var(--orange)}
+  .ex-index button:hover{background:#efe2d2}
+  .operation-explorer[data-ready] .ex-index-close{display:block;margin:0 0 22px auto;padding:10px 0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+  .operation-explorer[data-ready] .ex-index-close-bottom{margin:18px 0 0 auto}
+  @media(max-width:720px){
+    .operation-explorer[data-ready] .ex-index{grid-template-columns:1fr;gap:25px}
+    .ex-index section:nth-child(2)>div{grid-template-columns:1fr}
+  }
+  #operation-explorer-title span{display:inline-block;max-width:100%;color:var(--orange)}
+
+  .operation-explorer { padding: 76px 0 88px; background: var(--paper); color: var(--ink); }
+  .ex-intro { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 38px; }
+  .ex-intro h2 { font-size: clamp(44px,4.5vw,60px); line-height: 1; text-wrap: balance; }
+  .ex-intro > p { max-width: 700px; font-size: 18px; line-height: 1.6; }
+
+  .ex-detail[hidden] { display: none; }
+  .ex-detail { margin-top: 56px; padding-top: 42px; border-top: 3px solid var(--ink); }
+  .ex-detail-heading { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: end; margin-bottom: 38px; }
+  .ex-detail-heading h2 { font-size: clamp(42px,4.8vw,67px); line-height: .99; }
+  .ex-detail-heading > p { font-size: 18px; line-height: 1.6; max-width: 490px; }
+  .ex-detail-imports .ex-detail-heading { grid-template-columns: 1fr; gap: 24px; }
+  .ex-detail-imports .ex-detail-heading > p { max-width: 800px; }
+  .ex-detail-grid { display: grid; grid-template-columns: .76fr 1.4fr; gap: 56px; align-items: start; }
+  .ex-tutorial ol { list-style: none; counter-reset: steps; padding: 0; margin: 0; }
+  .ex-tutorial li { position: relative; padding-left: 41px; counter-increment: steps; }
+  .ex-tutorial li::before { content: counter(steps); position: absolute; left: 0; top: -2px; font: 400 28px/1.2 'DD-Recoleta',Georgia,serif; }
+  .ex-tutorial li + li { margin-top: 26px; }
+  .ex-tutorial h3 { font-size: 17px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+  .ex-tutorial p { font-size: 15px; line-height: 1.65; }
+  .ex-tutorial > a { display: inline-block; margin-top: 26px; font-size: 14px; font-weight: 600; text-decoration: underline; }
+  .ex-proof { min-width: 0; }
+  .ex-po-proof { display:grid; justify-items:start; gap:22px; padding:clamp(12px,3vw,28px); background:#fff; }
+  .ex-po-proof svg { display:block; width:100%; max-width:467px; height:auto; }
+  .ex-shot { overflow: auto hidden; background: #fff; }
+  .ex-shot img { display: block; max-width: none; }
+  .ex-rule-shot img { width: 100%; height: auto; }
+  .ex-limit-shot { height: 596px; }
+  .ex-limit-mobile { display: none; }
+  .ex-limit-shot img { width: 1517px; height: auto; margin-top: -80px; }
+  .ex-report-shot { height: 132px; }
+  .ex-report-shot img { width: 1912px; height: 487px; margin-top: -154px; }
+  .ex-proof figcaption { margin-top: 16px; font-size: 13px; line-height: 1.55; max-width: 760px; }
+  .ex-trigger-proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; min-width: 0; }
+  .ex-trigger-proof > div { min-width: 0; }
+  .ex-trigger-proof h3 { margin-bottom: 12px; font-size: 18px; font-weight: 650; }
+  .ex-condition-shot { height: 230px; }
+  .ex-condition-shot img { width: 1057px; height: 337px; margin-top: -104px; }
+  .ex-action-shot { height: 240px; }
+  .ex-action-shot img { width: 947px; height: 724px; margin-top: -165px; }
+  .ex-document-flow { display: grid; grid-template-columns: 1fr 1fr 1fr; list-style: none; margin: 0 0 30px; padding: 0; border-top: 4px solid var(--orange); gap: 26px; }
+  .ex-document-flow li { position: relative; padding-top: 22px; }
+  .ex-document-flow li::before { content: ''; position: absolute; width: 14px; height: 14px; top: -9px; left: 0; border-radius: 50%; background: var(--ink); }
+  .ex-document-flow strong { display: block; font-size: 17px; margin-bottom: 10px; }
+  .ex-document-flow p { font-size: 14px; line-height: 1.55; }
+  .ex-document-shot { height: 156px; }
+  .ex-document-shot img { width: 1057px; height: 337px; margin-top: -180px; }
+
+  .ex-comparison { container: comparison / inline-size; margin-top: 32px; padding: 26px 30px; background: var(--beige); }
+  .ex-comparison > h3 { font-size: 19px; line-height: 1.3; font-weight: 650; }
+  .ex-provider-pair { display: grid; gap: 16px; margin: 16px 0 0; }
+  .ex-provider { min-width: 0; padding-top: 9px; border-top: 2px solid; }
+  .ex-provider-dd { border-color: var(--orange); }
+  .ex-provider-od { border-color: var(--opendock); }
+  .ex-provider dt { font: 650 16px/1.35 Inter,Arial,sans-serif; }
+  .ex-provider dd { margin: 5px 0 0; font-size: 16px; line-height: 1.5; max-width: 52ch; }
+  @container comparison (min-width: 480px) {
+    .ex-provider-pair { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,4cqw,42px); }
+  }
+  .ex-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .ex-noscript { margin-top: 24px; }
+  .operation-explorer :is(select,a,[tabindex]):focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+  @media(max-width:1100px) {
+    .ex-intro { grid-template-columns: 1fr; gap: 20px; }
+    .ex-intro > p { max-width: 680px; }
+    .ex-detail-heading { grid-template-columns: 1fr; gap: 24px; }
+    .ex-detail-heading > p { max-width: 740px; }
+    .ex-detail-grid { grid-template-columns: .85fr 1.3fr; gap: 34px; }
+    .ex-rule-shot img { width: 720px; }
+    .ex-rule-shot { height: 386px; }
+    .ex-document-flow { gap: 18px; }
+  }
+  @media(max-width:760px) {
+    .operation-explorer { padding: 48px 0 56px; }
+    .ex-intro { margin-bottom: 26px; }
+    .ex-intro h2 { font-size: 42px; }
+    .ex-intro h2 br { display: none; }
+    .ex-intro > p { font-size: 16px; }
+
+    .ex-detail { margin-top: 36px; padding-top: 30px; }
+    .ex-detail-heading { margin-bottom: 30px; }
+    .ex-detail-heading h2 { font-size: clamp(35px,9.8vw,52px); }
+    .ex-detail-heading > p { font-size: 16px; }
+    .ex-detail-grid { grid-template-columns: 1fr; gap: 30px; }
+    .ex-tutorial li { padding-left: 36px; }
+    .ex-tutorial li + li { margin-top: 22px; }
+    .ex-tutorial h3 { font-size: 16px; }
+    .ex-rule-shot { height: 150px; }
+    .ex-rule-shot img { width: 720px; margin-top: -58px; }
+    .ex-limit-shot { display: none; }
+    .ex-limit-mobile { display: grid; gap: 20px; }
+    .ex-limit-mobile svg { display: block; width: 100%; height: auto; background: #fff; }
+    .ex-condition-shot { height: 125px; }
+    .ex-condition-shot img { margin-top: -192px; }
+    .ex-action-shot { height: 130px; }
+    .ex-document-flow { grid-template-columns: 1fr; border-top: 0; border-left: 4px solid var(--orange); gap: 24px; padding-left: 22px; }
+    .ex-document-flow li { padding-top: 0; }
+    .ex-document-flow li::before { left: -31px; top: 5px; }
+    .ex-document-flow strong { margin-bottom: 5px; }
+    .ex-comparison { padding: 20px 16px; margin-top: 24px; }
+    .ex-comparison > h3 { font-size: 18px; }
+  }
+  .operation-explorer .ex-result{margin-top:24px;background:#f0e6d6;border:1px solid #cbbda9;padding:clamp(20px,3vw,38px);scroll-margin-top:80px}
+  .operation-explorer[data-ready] .ex-empty:not([hidden]){display:grid;align-content:center;gap:10px;min-height:132px}
+  .operation-explorer .ex-empty h3,.operation-explorer .ex-detail-heading h2{font:500 clamp(24px,2.6vw,35px)/1.14 'DD-Recoleta',Georgia,serif;text-transform:none;letter-spacing:-.025em}
+  .operation-explorer .ex-empty p,.operation-explorer .ex-detail-heading p{max-width:70ch;font-size:clamp(15px,1.25vw,17px);line-height:1.55}
+  .operation-explorer .ex-detail{position:relative;margin:0;padding:0;border:0;min-height:132px}
+  .operation-explorer .ex-detail-heading{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 10px;padding-right:94px}
+  .operation-explorer[data-ready] .ex-index-close:not(.ex-index-close-bottom){position:absolute;right:0;top:0;margin:0;font-size:13px}
+  .ex-workflow{margin-top:10px}
+  .ex-workflow>summary{display:list-item;width:fit-content;cursor:pointer;font-weight:650;padding:11px 0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+  .ex-workflow[open]>.ex-detail-grid{border-top:1px solid #c9baa3;margin-top:10px;padding-top:24px}
+  .operation-explorer .ex-comparison{background:#fffaf0;margin-top:18px}
+  .ex-comparison h3[id],.ex-workflow[id]{scroll-margin-top:80px}
+  .ex-comparison a{display:block;width:fit-content;margin-top:8px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+  .ex-key{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;padding:clamp(12px,2vw,24px);gap:18px}.ex-key dt{font-weight:650;font-size:18px;margin-bottom:8px}.ex-key dd{font-size:15px;line-height:1.5}
+  .ex-permissions{background:#fff;padding:clamp(10px,2vw,24px)}.ex-permissions img{display:block;max-width:100%}.ex-permissions>img{width:100%;max-width:470px;height:auto}
+  .ex-arrival-table{display:block;width:100%;height:auto;max-width:480px}
+  .operation-explorer :is(button,summary):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  @media(max-width:720px){
+    .operation-explorer[data-ready] .ex-modes{display:flex;border-bottom:1px solid #b8ad99;margin-bottom:4px;gap:18px}
+    .ex-modes button{font-weight:600;color:#554e44;min-height:44px;padding:8px 0}.ex-modes button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
+    .ex-index h3{display:none}
+    .ex-index section>div,.ex-index section:nth-child(2)>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+    .ex-index button{font-size:14px;line-height:1.3;padding:9px 1px}
+    [data-group="industry"] [data-ex-group="challenge"],[data-group="challenge"] [data-ex-group="industry"]{display:none}
+    .operation-explorer .ex-result{padding:17px;margin-top:16px}
+    .operation-explorer .ex-detail-heading{padding:0}
+    .operation-explorer .ex-detail,.operation-explorer[data-ready] .ex-empty:not([hidden]){min-height:160px}
+    .operation-explorer[data-ready] .ex-index-close:not(.ex-index-close-bottom){position:static;float:right;min-height:32px;padding:4px 0;margin:0 0 4px 12px}
+    .operation-explorer .ex-detail-heading{display:block}.operation-explorer .ex-detail-heading p{margin-top:8px}
+    .ex-key{grid-template-columns:1fr}
+  }
+</style>

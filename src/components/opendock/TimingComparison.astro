@@ -1,0 +1,158 @@
+<section class="timing-comparison" aria-labelledby="timing-title">
+ <div class="c-wrap timing-layout">
+  <h2 class="c-serif" id="timing-title">Time to ROI.</h2>
+  <figure class="roi-timeline" aria-label="A shared 24-month timeline. DataDocks observed customer ROI ranges from 4 to 12 months. Opendock ROI is a G2 user-reported average of 20 months. The range and average are different measures.">
+   <div class="timeline-sheet">
+    <div class="roi-axis">
+     <div class="month-track" aria-hidden="true">
+       {Array.from({ length: 24 }, (_, i) => <span class="month-cell">
+         <span class="tick-value" data-key={[4,8,12,16,20,24].includes(i+1) || undefined}>{i+1}</span>
+       </span>)}
+     </div>
+     <div class="roi-range roi-dd">
+      <div class="roi-label">
+        <h3>DataDocks</h3>
+        <div class="calendar-leaf">
+          <span class="leaf-cap">Months</span>
+          <strong>4–12</strong>
+          <span class="leaf-result">Observed ROI range</span>
+        </div>
+      </div>
+      <svg class="span-bracket" aria-hidden="true" viewBox="0 0 180 30" preserveAspectRatio="none">
+        <path d="M57 2 V8 Q57 13 52 13 H13 Q8 13 8 18 V30 M123 2 V8 Q123 13 128 13 H167 Q172 13 172 18 V30"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+      </svg>
+      <div class="range-band" aria-hidden="true"></div>
+     </div>
+     <div class="roi-milestone roi-od">
+      <div class="roi-label"><h3>Opendock</h3><div class="calendar-leaf"><span class="leaf-cap">Month</span><strong>20</strong><span class="leaf-result">User-reported<br />average on <a href="https://www.g2.com/products/opendock/reviews" target="_blank" rel="noopener noreferrer" aria-label="G2 user-reported average ROI for Opendock (opens in a new tab)">G2</a></span></div></div>
+      <i aria-hidden="true"></i>
+     </div>
+    </div>
+   </div>
+  </figure>
+ </div>
+</section>
+<style>
+.timing-comparison{background:var(--paper);color:#000;padding-block:52px 44px}
+.timing-layout{max-width:1160px}
+.timing-comparison h2{font:500 48px/1.15 'DD-Recoleta',Georgia,serif;letter-spacing:-.025em;margin-bottom:28px}
+.roi-timeline{margin:0!important}.timeline-sheet{background:#f8eedc;padding:22px 34px 24px;box-shadow:0 2px 0 #c7bba7,0 9px 18px #52412b0b;position:relative}
+.roi-axis{--track-top:232px;position:relative;padding-top:232px;padding-bottom:72px;margin-inline:4px}
+.month-track{display:grid;grid-template-columns:repeat(24,1fr);position:absolute;inset:232px 0 auto;height:29px;background:#e9decb;border-bottom:2px solid #776952}
+.month-cell{font:400 10px/27px Inter,Arial,sans-serif;text-align:center;border-left:1px solid #cabcaa;color:#574c3d}
+.month-cell:first-child{border-left:0}
+
+.roi-milestone{position:absolute;top:0;left:81.25%;transform:translateX(-50%);height:232px;width:150px}
+.roi-range{container-type:inline-size;position:absolute;top:0;left:calc(4/24*100%);width:calc(8/24*100%);height:261px}
+.roi-range>.roi-label{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px}
+.range-band{position:absolute;bottom:0;left:0;right:0;height:29px;border:2px solid var(--orange);background:#fd4f0026}
+.roi-label{width:100%;text-align:center}.roi-label h3{font:650 17px/1.3 Inter,Arial,sans-serif;margin-bottom:12px}
+.calendar-leaf{width:134px;position:relative;margin:auto;background:#fff9ee;box-shadow:0 2px 0 #bdb09c,0 5px 0 #e4d8c5,0 7px 0 #bbac95,0 14px 20px #47362413;min-height:149px;display:flex;flex-direction:column;align-items:center}
+.calendar-leaf::before,.calendar-leaf::after{content:'';position:absolute;top:-5px;z-index:1;width:5px;height:13px;border-radius:3px;background:#645745}.calendar-leaf::before{left:24px}.calendar-leaf::after{right:24px}
+.leaf-cap{display:block;width:100%;background:#000;color:#fff;font:500 12px/29px Inter,Arial,sans-serif}.roi-dd .leaf-cap{background:var(--orange)}
+.calendar-leaf strong{font:800 70px/1 Bruta,Impact,sans-serif;display:block;padding:10px 0 3px}.roi-dd .calendar-leaf strong{color:var(--orange);font-size:64px}
+.leaf-result{display:block;font:500 13px/1.3 Inter,Arial,sans-serif;padding:0 6px 13px}
+.leaf-result a{color:inherit;text-decoration:underline;text-decoration-color:#8b7e69;text-underline-offset:3px;text-decoration-thickness:1px}.leaf-result a:hover{text-decoration-color:currentColor}.leaf-result a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.roi-milestone>i{position:absolute;bottom:0;left:50%;height:29px;width:2px;background:#000}
+.roi-milestone>i::after{content:'';position:absolute;bottom:-18px;left:-5px;width:12px;height:12px;border-radius:50%;background:#000;box-shadow:0 0 0 4px #fff5e1}.roi-dd>i::after{background:var(--orange)}
+.roi-od .leaf-cap{background:var(--opendock);color:#000}
+.roi-od .calendar-leaf strong{color:color-mix(in srgb,var(--opendock) 75%,#000)}
+.roi-od .leaf-result a{text-decoration-color:currentColor}
+.roi-od>i,.roi-od>i::after{background:color-mix(in srgb,var(--opendock) 55%,#000)}
+@media(min-width:601px) and (max-width:900px){
+ .timeline-sheet{padding-inline:22px}.roi-axis{--track-top:216px;padding-top:216px}.month-track{top:216px}.roi-milestone{height:216px;width:125px}.roi-range{height:245px}.roi-range>.roi-label{width:125px}.calendar-leaf{width:112px;min-height:139px}.calendar-leaf strong{font-size:61px}.roi-dd .calendar-leaf strong{font-size:55px}.roi-label h3{font-size:15px}.month-cell{font-size:8px}
+}
+@media(max-width:600px){
+ .timing-comparison{padding-block:36px 32px}.timing-comparison h2{font-size:38px;margin-bottom:25px}.timeline-sheet{padding:0;background:transparent;box-shadow:none}
+ .roi-axis{--track-top:153px;padding-top:153px;padding-bottom:70px;margin-inline:5px}.month-track{top:153px;height:16px;border-bottom-width:1px;background:#e9decb}.month-cell{font-size:0;line-height:0}.month-cell:nth-child(18),.month-cell:nth-child(24){font-size:10px;line-height:1;position:relative;padding-top:24px;overflow:visible}
+.roi-milestone{height:153px;width:112px}.roi-od{transform:translateX(-64%)}.roi-od>i{left:64%}
+ .roi-range{height:169px}.roi-range>.roi-label{width:112px}.range-band{height:16px;border-width:1.5px}
+ .roi-label h3{font-size:14px;margin-bottom:9px}.calendar-leaf{width:94px;min-height:100px;box-shadow:0 2px 0 #c4b59d,0 5px 0 #e5d8c3}.calendar-leaf:before,.calendar-leaf:after{display:none}.leaf-cap{font-size:10px;line-height:20px}.calendar-leaf strong{font-size:43px;padding:6px 0 0}.roi-dd .calendar-leaf strong{font-size:40px}.leaf-result{font-size:11px;padding-bottom:9px}.roi-milestone>i{height:20px;width:1px}.roi-milestone>i:after{bottom:-12px;left:-4px;width:9px;height:9px;box-shadow:0 0 0 2px var(--paper)}
+}
+ .timing-comparison .roi-axis { padding-bottom:43px }
+ .timing-comparison .month-track { align-items:stretch }
+ .timing-comparison .month-cell { position:relative;padding:0; }
+ .timing-comparison .tick-value { position:absolute;top:50%;right:0;transform:translate(50%,-50%);z-index:1;padding-inline:2px;background:#e9decb;color:#504538;font:500 12px/1 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums }
+ .timing-comparison .month-cell:last-child .tick-value{right:0;transform:translateY(-50%)}
+ .timing-comparison .month-cell:nth-child(n+4):nth-child(-n+12) .tick-value{background:#efd2b8}
+ .timing-comparison .month-cell:nth-child(4) .tick-value,.timing-comparison .month-cell:nth-child(12) .tick-value{color:#853408;font-weight:700}
+ .timing-comparison .month-cell:nth-child(20) .tick-value{color:#154f43;font-weight:700}
+ .timing-comparison .roi-milestone>i::after{bottom:-3px;width:7px;height:7px;left:-3px;box-shadow:0 0 0 1px var(--paper)}
+ .timing-comparison .range-band { border-width:1.5px;background:#fd4f0018 }
+ @media(max-width:900px){
+   .timing-comparison .tick-value { visibility:hidden }
+   .timing-comparison .tick-value[data-key] { visibility:visible }
+ }
+ @media(max-width:600px){
+   .timing-comparison .roi-axis{padding-bottom:34px}
+   .timing-comparison .month-track,.timing-comparison .range-band{height:23px}
+   .timing-comparison .roi-range{height:calc(var(--track-top) + 23px)}
+   .timing-comparison .month-cell:nth-child(n) { padding:0 }
+   .timing-comparison .tick-value{font-size:11px}
+ }
+/* Month labels sit in their cells. The range encloses all nine cells,
+   while the average uses the center of just one. */
+.timing-comparison .month-track{
+  --track-rule:#cbbfae;grid-template-columns:repeat(24,minmax(0,1fr));
+  background:#eee4d4;border:0;box-shadow:0 1px 0 #ac9c85;border-radius:3px;
+}
+.timing-comparison .month-cell{border-color:var(--track-rule);display:grid;grid-template-columns:minmax(0,1fr);min-width:0;place-items:center}
+.timing-comparison .month-cell:first-child{border-radius:3px 0 0 3px}
+.timing-comparison .month-cell:last-child{border-radius:0 3px 3px 0}
+.timing-comparison .month-cell:nth-child(6n+1):not(:first-child){border-left-color:#ab9a80}
+.timing-comparison .month-cell:nth-child(n+4):nth-child(-n+12){background:#f4d5ba;border-color:#d7ae8f}
+.timing-comparison .month-cell:nth-child(20){background:#c5dfd0}
+.timing-comparison .month-track .month-cell .tick-value{position:static;transform:none;background:transparent;padding:0;font-variant-numeric:tabular-nums}
+.timing-comparison{--band-depth:29px}
+.timing-comparison .roi-axis .month-track{height:var(--band-depth)}
+.timing-comparison .roi-axis .roi-dd{
+  /* Months 4 through 12 occupy nine complete blocks. Center the calendar and
+     connector together within those blocks, including at the narrowest width. */
+  left:12.5%;width:37.5%;height:calc(var(--track-top) + var(--band-depth));display:grid;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) var(--band-depth);
+}
+.timing-comparison .roi-dd>.roi-label{position:relative;inset:auto;transform:none;justify-self:center;z-index:1}
+.timing-comparison .roi-dd>.range-band{position:static;height:var(--band-depth);background:transparent;border:1px solid #bb4718;border-radius:4px}
+.span-bracket{display:block;width:100%;height:100%;min-height:0;overflow:visible;pointer-events:none;color:#b9461c}
+
+.timing-comparison .roi-milestone>i{background:#347965;width:1.5px;transform:translateX(-50%)}
+.timing-comparison .roi-axis .roi-milestone>i::after{background:#347965;box-shadow:none;width:6px;height:6px;left:50%;transform:translateX(-50%);bottom:-2px}
+@media(max-width:600px){
+ .timing-comparison{--band-depth:25px}
+ .timing-comparison .month-cell .tick-value{font-size:clamp(11px,3.15vw,13px);line-height:1}
+ .timing-comparison .month-cell{border-left-width:0;box-shadow:inset 1px 0 0 #d1c4ae}
+ .timing-comparison .month-cell:nth-child(n+4):nth-child(-n+12){box-shadow:inset 1px 0 0 #dbb99c}
+ .timing-comparison .month-cell:nth-child(4){box-shadow:none}
+}
+@media(max-width:420px){.timing-comparison .month-track .month-cell .tick-value{transform:scaleX(.84);letter-spacing:-.02em}}
+</style>
+
+<script>
+  // Draw in CSS pixels. Each arm is a single stroke from the calendar to the
+  // range, with the same elbow radius on different aspect ratios and screens.
+  const fitBracket = new ResizeObserver(entries => {
+    for (const { target, contentRect } of entries) {
+      const svg = target as SVGSVGElement;
+      const { width, height } = contentRect;
+      const path = svg.querySelector('path');
+      if (!width || !height || !path) continue;
+      const { x, y } = svg.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      const snap = (n: number, origin: number) => Math.round((n + origin) * ratio) / ratio - origin;
+      const inset = Math.max(7, Math.min(15, width * .04));
+      const anchor = Math.min(40, width * .17);
+      const top = 2;
+      const turn = snap(Math.round(height * .48), y);
+      const radius = Math.min(5, (turn - top) / 2);
+      const arm = (side: number) => {
+        const start = snap(width / 2 + side * anchor, x);
+        const foot = snap(side < 0 ? inset : width - inset, x);
+        return `M${start} ${top} V${turn-radius} Q${start} ${turn} ${start+side*radius} ${turn} H${foot-side*radius} Q${foot} ${turn} ${foot} ${turn+radius} V${height+.5}`;
+      };
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      path.setAttribute('d', arm(-1) + ' ' + arm(1));
+    }
+  });
+  document.querySelectorAll('.span-bracket').forEach(svg => fitBracket.observe(svg));
+</script>

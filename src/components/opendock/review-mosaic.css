@@ -1,0 +1,168 @@
+.review-mosaic{container:review-gallery / inline-size}
+.review-mosaic__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:stretch}
+.review-mosaic__item{display:flex;min-width:0;min-height:0;width:100%}
+.review-mosaic__item[hidden]{display:none}
+.review-mosaic__item>.ugc-card{display:flex;align-items:stretch;min-height:0}
+.concept .review-mosaic .review-card{flex:1;height:auto;min-height:0;padding:24px;border:0;border-radius:0}
+@media(max-width:700px){
+ .review-mosaic{overflow-anchor:none}
+}
+.concept .review-mosaic .review-card__attribution{font:400 14px/1.4 Inter,Arial,sans-serif;letter-spacing:-.015em}
+.concept .review-mosaic .review-card__name{display:inline;font-size:14px;line-height:inherit}
+.concept .review-mosaic .review-card__relationship{font-weight:400}
+.concept .review-mosaic .review-card__meta{font-size:12px}
+.concept .review-mosaic .review-card__body{font-size:18px;line-height:1.5;font-weight:400;margin-top:22px}
+.concept .review-mosaic .review-card--reddit .review-card__source img{width:91px;height:26px}
+.review-mosaic__controls{display:flex;justify-content:flex-end;gap:20px;align-items:center;margin-bottom:20px}
+.review-mosaic__controls[hidden]{display:none}
+.review-mosaic__controls>div{display:flex;gap:10px}
+.review-mosaic__controls button{font:500 14px/1.4 Inter,Arial,sans-serif;min-height:44px;padding:10px 20px;border:1px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer}
+.review-mosaic__controls [data-review-next]{background:var(--paper);color:#000}
+.review-mosaic__controls button:hover:not(:disabled){background:#fff;color:#000}
+.review-mosaic__controls button:disabled{opacity:.35;cursor:default}
+.review-mosaic :is(button,[tabindex]):focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+@media(max-width:760px){
+ .concept .review-mosaic .review-card{padding:20px}
+ .concept .review-mosaic .review-card__header{gap:10px}
+ .concept .review-mosaic .review-card__person{gap:8px}
+ .concept .review-mosaic .review-card__initials{width:27px;height:27px;font-size:11px}
+ .concept .review-mosaic .review-card__source img{width:27px;height:27px}
+ .review-mosaic__controls{gap:10px;margin-bottom:16px}
+ .review-mosaic__controls>div{gap:7px}
+ .review-mosaic__controls button{padding-inline:14px;font-size:13px}
+}
+@media(min-width:540px) and (max-width:760px){
+ .concept .review-mosaic .review-card--reddit .review-card__header{position:relative}
+ .concept .review-mosaic .review-card--reddit .review-card__person{width:100%}
+ .concept .review-mosaic .review-card--reddit .review-card__identity{flex:1}
+ .concept .review-mosaic .review-card--reddit .review-card__name{display:block;padding-right:84px}
+ .concept .review-mosaic .review-card--reddit .review-card__source{position:absolute;right:0;top:0}
+ .concept .review-mosaic .review-card--reddit .review-card__source img{width:76px;height:auto}
+}
+.review-mosaic__heading {
+  margin: 0; padding: 14px 0 16px; border-top: 2px solid var(--opendock);
+  color: var(--paper); font: 500 clamp(23px,2.3vw,34px)/1.15 'DD-Recoleta',Georgia,serif;
+}
+/* Compare the same evidence at each width, keeping the controls in one place. */
+.composition-measure{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;contain:layout style}
+#opendock-reviews {
+ --mosaic-gap:clamp(10px,1.15vw,17px);
+}
+#opendock-reviews .review-mosaic__grid{gap:var(--mosaic-gap)}
+#opendock-reviews .review-mosaic__controls{margin:14px 0 0;justify-content:space-between}
+#opendock-reviews .review-mosaic__status{
+ margin:0;color:var(--paper);font:500 14px/1.4 Inter,Arial,sans-serif;
+}
+#opendock-reviews .review-mosaic__heading span{color:var(--opendock)}
+@media(min-width:701px) and (max-width:1100px){
+ #opendock-reviews .review-card--reddit .review-card__header{position:relative;display:block}
+ #opendock-reviews .review-card--reddit .review-card__source{position:absolute;top:0;right:0}
+ #opendock-reviews .review-card--reddit .review-card__name{display:block;padding-right:86px}
+ #opendock-reviews .review-card--reddit .review-card__source img{width:76px;height:auto}
+}
+/* The compact phone stack shares a measured height. Wider mosaics can size to
+   each sheet's content; controls sit above the cards at every breakpoint. */
+#opendock-reviews {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ border-top:2px solid var(--opendock);padding-top:12px;column-gap:16px;
+}
+#opendock-reviews .review-mosaic__heading{border:0;padding:0}
+#opendock-reviews .review-mosaic__controls{margin:0;gap:12px}
+#opendock-reviews .review-mosaic__grid{grid-column:1/-1;margin-top:17px}
+#opendock-reviews .review-mosaic__status{color:#d7d4cb;font-variant-numeric:tabular-nums}
+#opendock-reviews .review-mosaic__controls button{padding:6px 12px;min-height:36px}
+@media(min-width:701px){
+ #opendock-reviews .review-card{padding:clamp(18px,1.7vw,27px)}
+ #opendock-reviews :is(.review-card__body,.outage-summary__statement){text-wrap:pretty}
+}
+@media(max-width:700px){
+ #opendock-reviews .review-mosaic__heading{font-size:24px}
+ #opendock-reviews .review-mosaic__controls{gap:8px}
+ #opendock-reviews .review-mosaic__controls button{min-height:38px;padding:5px 9px}
+}
+@media(max-width:550px){
+ #opendock-reviews{grid-template-columns:1fr;row-gap:8px}
+ #opendock-reviews .review-mosaic__controls{justify-content:space-between}
+ #opendock-reviews .review-mosaic__grid{margin-top:0}
+}
+@media(max-width:480px){
+ #opendock-reviews .review-mosaic__grid{gap:0;background:#f7f9fb}
+ #opendock-reviews .review-mosaic__item{border-block-end:1px solid #cbd2d7}
+ #opendock-reviews .review-card{display:flex;flex-direction:column;justify-content:center;background:transparent;padding:11px 14px}
+ #opendock-reviews .review-card__initials{display:none}
+ #opendock-reviews .review-card__source img{width:20px;height:20px}
+ #opendock-reviews .review-card--reddit .review-card__source img{width:62px;height:auto}
+ #opendock-reviews .review-card__header{align-items:flex-start;gap:9px}
+ #opendock-reviews .review-card__identity{font:400 11.5px/1.38 Inter,Arial,sans-serif}
+ #opendock-reviews .review-card__attribution{line-height:1.32;margin-bottom:2px}
+ #opendock-reviews .review-card--reddit .review-card__name{display:block;margin-bottom:2px}
+ #opendock-reviews .review-card__meta{display:inline;font-size:11.5px;line-height:1.35;margin:0}
+ #opendock-reviews .review-card__meta + .review-card__meta::before{content:' · ';white-space:pre}
+ #opendock-reviews [data-review-item] .review-card__body,
+ #opendock-reviews .outage-summary__statement{font:450 16px/1.38 Inter,Arial,sans-serif;letter-spacing:-.012em;margin-top:6px}
+ #opendock-reviews .outage-summary__source img{width:104px}
+ #opendock-reviews .outage-summary__retrieved{margin-top:8px}
+}
+/* Use the extra phone width for a longer reading line and a quieter byline. */
+@media (min-width: 481px) and (max-width: 700px) {
+  #opendock-reviews {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  #opendock-reviews .review-mosaic__controls {
+    justify-content: space-between;
+  }
+  #opendock-reviews .review-mosaic__grid {
+    margin-top: 0;
+    gap: 0;
+    background: #f7f9fb;
+  }
+  #opendock-reviews .review-mosaic__item:not(:last-child) {
+    border-bottom: 1px solid #cbd2d7;
+  }
+  #opendock-reviews .review-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(11px, 2.4vw, 16px) clamp(14px, 3.3vw, 20px);
+    background: transparent;
+  }
+  #opendock-reviews .review-card__initials {
+    display: none;
+  }
+  #opendock-reviews .review-card__source img {
+    width: 23px;
+    height: 23px;
+  }
+  #opendock-reviews .review-card--reddit .review-card__source img {
+    width: 65px;
+    height: auto;
+  }
+  #opendock-reviews .review-card__identity {
+    font: 400 12px/1.45 Inter, Arial, sans-serif;
+  }
+  #opendock-reviews .review-card__name,
+  #opendock-reviews .review-card__attribution {
+    font-size: 14px;
+  }
+  #opendock-reviews .review-card--reddit .review-card__name {
+    display: block;
+  }
+  #opendock-reviews .review-card__meta {
+    display: inline;
+    margin: 0;
+  }
+  #opendock-reviews .review-card__meta + .review-card__meta::before {
+    content: ' · ';
+    white-space: pre;
+  }
+  #opendock-reviews [data-review-item] .review-card__body,
+  #opendock-reviews .outage-summary__statement {
+    margin-top: 8px;
+    font: 450 clamp(16px, 3vw, 18px)/1.4 Inter, Arial, sans-serif;
+    letter-spacing: -.014em;
+  }
+  #opendock-reviews .outage-summary__source img { width: 110px; }
+  #opendock-reviews .outage-summary__retrieved,
+  #opendock-reviews .review-card__context { margin-top: 8px; }
+}

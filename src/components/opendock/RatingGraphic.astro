@@ -1,0 +1,59 @@
+---
+import LinaTestimonial from './LinaTestimonial.astro';
+const secondary=[{label:'Ease of use',dd:4.9,od:4.8},{label:'Features',dd:4.8,od:4.4},{label:'Value for money',dd:4.8,od:4.5}];
+---
+<div class="rating-poster">
+ <div class="service-feature" id="service-ratings">
+  <figure class="service-bars" aria-label="Customer service ratings. DataDocks 5.0, Opendock 4.4. The graphic expands the 4 to 5 star range.">
+   <figcaption class="c-serif">Customer service</figcaption>
+   <div class="service-scale">
+    <span class="scale-top" aria-hidden="true">5.0</span><span class="scale-bottom" aria-hidden="true">4.0</span>
+    <div class="service-column dd-column"><div class="service-bar"><strong>5.0</strong></div><p>DataDocks</p></div>
+    <div class="service-column od-column"><div class="service-bar"><strong>4.4</strong></div><p>Opendock</p></div>
+   </div>
+  </figure>
+  <div class="service-story">
+   <p class="service-callout c-serif">A perfect score for showing up when it counts.</p>
+   <LinaTestimonial />
+  </div>
+ </div>
+ <div class="rating-supporting">
+  {secondary.map(rating=><figure class="rating-pair" aria-label={`${rating.label}: DataDocks ${rating.dd.toFixed(1)}, Opendock ${rating.od.toFixed(1)}, out of five. Expanded four-to-five range.`}>
+   <figcaption class="c-serif">{rating.label}</figcaption>
+   <div class="score-row score-dd"><span>DataDocks</span><div class="score-lane"><i style={`width:${Math.round((rating.dd-4)*100)}%`}></i></div><strong>{rating.dd.toFixed(1)}</strong></div>
+   <div class="score-row score-od"><span>Opendock</span><div class="score-lane"><i style={`width:${Math.round((rating.od-4)*100)}%`}></i></div><strong>{rating.od.toFixed(1)}</strong></div>
+  </figure>)}
+ </div>
+</div>
+<style>
+.rating-scale-note{display:block;margin-top:10px;font:400 12px/1.5 Inter,Arial,sans-serif;color:#cfc7b9}.rating-pair{min-width:0}
+
+.rating-poster{padding-top:5px}.service-feature{display:grid;grid-template-columns:1.05fr 1fr;gap:110px;align-items:center}.service-scale{height:350px;margin:34px 0 0 38px;position:relative;display:flex;align-items:flex-end;gap:50px;padding:0 20px 47px 24px;border-top:1px dashed #fff5}.service-scale:after{content:'';position:absolute;bottom:47px;left:0;right:0;border-top:1px solid #fff7}.scale-top,.scale-bottom{position:absolute;left:-37px;font-size:13px;color:#d5cdbf}.scale-top{top:-9px}.scale-bottom{bottom:38px}.service-column{width:calc((100% - 50px)/2);height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;z-index:1}.service-column>p{position:absolute;top:calc(100% + 17px);font-size:17px;font-weight:650;width:100%;text-align:center}.service-bar{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.dd-column .service-bar{height:100%;background:var(--orange);color:#fff}.od-column .service-bar{height:40%;background:var(--opendock);color:#000}.service-bar strong{font:800 clamp(65px,6.5vw,94px)/1 Bruta,Impact,sans-serif;white-space:nowrap}.service-bar>span{font:400 20px/1.3 'DD-Recoleta',Georgia,serif}.dd-column>p{color:var(--orange)}.od-column>p{color:var(--opendock)}.service-story{padding-bottom:23px}.service-story figure{margin-top:36px!important;max-width:440px;border-left:4px solid var(--orange);padding-left:25px}.service-story blockquote{font-size:25px;line-height:1.32}.service-story figcaption{font-size:12px;line-height:1.6;margin-top:17px}.rating-supporting{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:48px;padding-top:34px;border-top:1px solid #fff4}.rating-pair>figcaption{font-size:26px;margin-bottom:22px}.score-row{display:grid;grid-template-columns:70px minmax(0,1fr) 46px;align-items:center;gap:12px}.score-row+.score-row{margin-top:15px}.score-row>span{font-size:12px}.score-row>strong{font:650 25px/1 Inter,Arial,sans-serif;text-align:right}.score-dd{color:var(--orange)}.score-od{color:var(--opendock)}.score-lane{height:18px;background:#fff2}.score-lane i{display:block;height:100%;background:currentColor}.rating-range{margin-top:25px!important;font-size:12px;color:#cfc7b9;line-height:1.5}
+@media(max-width:1150px){.service-feature{gap:65px}.service-scale{gap:36px;padding-inline:10px}.service-column{width:calc((100% - 36px)/2)}.service-story blockquote{font-size:23px}.rating-supporting{gap:32px}.score-row{grid-template-columns:65px minmax(0,1fr) 46px;gap:8px}.rating-pair>figcaption{font-size:24px}}
+@media(max-width:850px){.service-feature{gap:42px;grid-template-columns:1fr 1fr}.service-scale{height:310px;margin-left:29px;gap:28px;padding-inline:7px}.scale-top,.scale-bottom{left:-30px;font-size:11px}.service-column{width:calc((100% - 28px)/2)}.service-bar strong{font-size:60px}.service-bar>span{font-size:17px}.service-story blockquote{font-size:21px}.service-story figure{padding-left:18px;margin-top:25px!important}.rating-supporting{grid-template-columns:1fr;gap:26px}.rating-pair{display:grid;grid-template-columns:1fr 1.1fr;gap:12px 32px;align-items:center}.rating-pair>figcaption{grid-row:span 2;margin:0}.score-row+.score-row{margin-top:0}.score-row{grid-template-columns:70px minmax(0,1fr) 46px}}
+@media(max-width:600px){.service-feature{grid-template-columns:1fr;gap:35px}.service-scale{height:315px;margin-top:30px;gap:42px;padding-inline:16px}.service-column{width:calc((100% - 42px)/2)}.service-bar strong{font-size:72px}.service-bar>span{font-size:18px}.service-column>p{font-size:15px}.service-story{padding:0}.service-callout br:nth-of-type(2){display:none}.service-story figure{margin-top:25px!important}.service-story blockquote{font-size:25px}.rating-supporting{margin-top:32px;padding-top:28px;gap:27px}.rating-pair{grid-template-columns:1fr;gap:0}.rating-pair>figcaption{margin-bottom:17px;font-size:26px}.score-row+.score-row{margin-top:12px}.rating-range{font-size:11px}}
+.service-feature{--service-quote-size:clamp(23px,2vw,28px);--service-size-step:3px}
+.service-feature .service-bars>figcaption{font-size:calc(var(--service-quote-size) + 2 * var(--service-size-step))}
+.service-feature .service-callout{font-size:calc(var(--service-quote-size) + var(--service-size-step));line-height:1.18;max-width:32ch;text-wrap:balance}
+/* Bruta's numeral ink sits above the middle of its line box. */
+.od-column .service-bar strong{transform:translateY(.11em)}
+@media(max-width:380px){.service-bar strong{font-size:clamp(50px,17vw,65px)}}
+.service-story{min-width:0}.service-feature{min-width:0}
+@media(max-width:600px){
+  .service-feature{grid-template-columns:minmax(0,1fr);gap:28px}
+  .service-scale{height:clamp(226px,63vw,270px);margin-top:20px}
+  .service-bar strong{font-size:clamp(50px,14.5vw,66px)}
+}
+@media (min-width:601px) and (max-width:950px){.service-feature{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px}}
+@media (min-width:601px) and (max-width:760px){.service-feature{grid-template-columns:1fr;gap:30px}.service-bars{width:min(100%,470px)}}
+@media(max-width:600px){
+  .service-feature{gap:18px}
+  .service-story{border-top:1px solid #fff4;padding-top:16px}
+  .service-feature .service-callout{
+    font-family:Inter,Arial,sans-serif;font-weight:550;line-height:1.45;color:#e1d7c6;max-width:none;text-wrap:balance;
+  }
+}
+@media(max-width:550px){
+  .service-feature .service-callout{font-size:15px}
+}
+</style>

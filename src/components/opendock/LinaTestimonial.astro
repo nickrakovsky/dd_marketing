@@ -1,0 +1,38 @@
+---
+import portrait from '@/assets/opendock/lina-wong.webp';
+---
+<div id="lina-quote" class="lina-testimonial">
+  <figure>
+    <div class="lina-photo"><img src={portrait.src} width={portrait.width} height={portrait.height} alt="" loading="lazy" /></div>
+    <blockquote>“Whenever we need them, the team is quick to help us resolve any issues.”</blockquote>
+    <figcaption>
+      <span class="lina-person"><strong>Lina Wong</strong><span>Transportation Operations</span></span>
+      <img class="lina-mark" src="/images/Group.svg" width="166" height="20" alt="Stitch Fix" loading="lazy" />
+    </figcaption>
+  </figure>
+</div>
+<style>
+  .lina-testimonial{container-type:inline-size;scroll-margin-top:75px;margin-top:clamp(20px,2.5vw,34px);border-top:1px solid #fff5;padding-top:clamp(20px,2.1vw,29px)}
+  .lina-testimonial figure{display:grid;align-items:center;color:var(--paper);grid-template-columns:clamp(82px,24cqw,150px) minmax(0,1fr);gap:20px clamp(15px,4.3cqw,30px)}
+  .lina-photo{background:#efe2d2;aspect-ratio:1/1.07;overflow:hidden;align-self:center}
+  .lina-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+  .lina-testimonial blockquote{font:400 var(--service-quote-size)/1.19 'DD-Recoleta',Georgia,serif;text-wrap:pretty;letter-spacing:-.015em}
+  .lina-testimonial figcaption{font:400 13px/1.4 Inter,Arial,sans-serif;display:flex;align-items:center;gap:clamp(12px,4cqw,30px)}
+  .lina-person{display:grid;gap:2px;color:#e6ded0}
+  .lina-person strong{font-weight:650;color:var(--paper)}
+  .lina-mark{filter:brightness(0) invert(1);display:block;width:clamp(95px,30cqw,178px);height:auto;flex:none}
+  .lina-testimonial figure{row-gap:14px}
+  .lina-testimonial .lina-photo{grid-row:1 / 3;align-self:stretch;position:relative;aspect-ratio:auto;min-height:clamp(90px,24cqw,150px)}
+  .lina-testimonial .lina-photo img{position:absolute;inset:0}
+  .lina-testimonial blockquote{align-self:end}
+  .lina-testimonial figcaption{grid-column:2;align-self:start;flex-wrap:wrap;row-gap:8px}
+  @container(max-width:405px){
+    .lina-testimonial figure{grid-template-columns:clamp(68px,22cqw,85px) minmax(0,1fr)}
+    .lina-testimonial .lina-photo{grid-row:1;min-height:clamp(67px,23cqw,85px)}
+    .lina-testimonial figcaption{grid-column:1/-1;justify-content:space-between}
+    .lina-testimonial .lina-mark{width:clamp(112px,37cqw,150px)}
+  }
+  @media(max-width:600px){
+    .lina-testimonial{border-top:0;margin-top:12px;padding-top:0}
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+const summaryRows = [
+  { label: 'Early', value: 268 },
+  { label: 'On time', value: 260 },
+  { label: 'Late', value: 94 },
+];
+const longestBar = Math.max(...summaryRows.map(row => row.value));
+const total = summaryRows.reduce((sum, row) => sum + row.value, 0);
+---
+<div class="report-surface">
+  <figure class="summary-report" aria-labelledby="sample-report-title">
+    <figcaption>
+      <span class="report-kind">Sample report</span>
+      <h4 id="sample-report-title">Inbound arrivals</h4>
+      <p class="report-period">Jan–Nov 2027</p>
+    </figcaption>
+    <table class="report-table" aria-labelledby="sample-report-title">
+      <tbody>
+        {summaryRows.map(row => <tr>
+          <th scope="row">{row.label}</th>
+          <td class="report-plot"><span aria-hidden="true" style={`width:${100 * row.value / longestBar}%`}></span></td>
+          <td class="report-value">{row.value}</td>
+        </tr>)}
+      </tbody>
+      <tfoot><tr><th colspan="2" scope="row">Total arrivals</th><td>{total}</td></tr></tfoot>
+    </table>
+  </figure>
+</div>
+<style>
+  .report-surface {
+    container-type:inline-size; display:grid; align-content:center; min-width:0;
+    align-self:stretch; margin:0; background:#fff; color:#26221f;
+    font:400 15px/1.4 Inter,Arial,sans-serif; font-variant-numeric:tabular-nums;
+  }
+  .summary-report { padding:clamp(22px,7cqw,34px) clamp(16px,6.5cqw,32px) }
+  .summary-report figcaption { display:block; padding:0; border:0 }
+  .summary-report h4 { margin:0; font:600 clamp(20px,6.25cqw,26px)/1.2 Inter,Arial,sans-serif; letter-spacing:-.025em }
+  .report-period { margin-top:4px; color:#656059; font:400 clamp(12px,3.5cqw,14px)/1.5 Inter,Arial,sans-serif }
+  .summary-report .report-kind {display:block;margin-bottom:5px;font:400 13px/1.5 Inter,Arial,sans-serif;color:#62584b}
+  .report-table { width:100%; margin-top:clamp(19px,6cqw,28px); border-collapse:collapse; font-size:clamp(14px,4cqw,16px) }
+  .report-table tbody tr { border:0 }
+  .report-table th,.report-table td { padding:7px 0; text-align:left; font-weight:400; vertical-align:middle }
+  .report-table th { width:1px; white-space:nowrap }
+  .report-table .report-plot { width:100%; padding-inline:clamp(12px,4.5cqw,20px) }
+  .report-plot span { display:block; height:6px; background:#bdb1a1; border-radius:2px }
+  .report-table tbody tr:last-child .report-plot span { background:var(--orange) }
+  .report-table .report-value,.report-table tfoot td { text-align:right; font-weight:550; white-space:nowrap }
+  .report-table tfoot { border-top:1px solid #d8d2ca }
+  .report-table tfoot :is(th,td) { padding-top:10px; font-weight:600 }
+  .report-table tbody tr:last-child :is(th,td) { padding-bottom:12px }
+  .report-table { line-height:1.4; font-variant-numeric:tabular-nums; }
+  .summary-report figcaption { font-size:clamp(12px,4cqw,14px); line-height:1.3; }
+</style>
