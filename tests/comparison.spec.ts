@@ -66,18 +66,17 @@ test('comparison link preserves requested order and safely falls back for invali
   }
 });
 
-test('comparison ad variants are noindexed while the base guide remains searchable', async ({ page }) => {
-  for (const query of ['?compare=opendock,c3-solutions', '?compare=unknown', '?compare=']) {
+test('comparison query variants and the base guide share indexable canonical metadata', async ({ page }) => {
+  // Visit variants first: an edge cache that ignores the query string must never
+  // populate the clean guide's cache with a response that excludes it from search.
+  for (const query of [
+    '?compare=opendock,c3-solutions', '?compare=unknown', '?compare=',
+    '?compare=unknown,%3Cscript%3E,constructor', '?utm_source=google&compare=c3-solutions',
+    '?utm_source=google&gclid=test', '?bento_uuid=test', '',
+  ]) {
     const response = await page.goto(`/comparison${query}`);
     expect(response?.status()).toBe(200);
-    expect(response?.headers()['x-robots-tag']).toMatch(/\bnoindex\b/);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /\bnoindex\b/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://datadocks.com/comparison');
-  }
-  for (const query of ['', '?utm_source=google']) {
-    const response = await page.goto(`/comparison${query}`);
-    expect(response?.status()).toBe(200);
-    expect(response?.headers()['x-robots-tag'] ?? '').not.toMatch(/\bnoindex\b/);
+    expect(response?.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|nofollow|nosnippet|noimageindex)\b/);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://datadocks.com/comparison');
   }

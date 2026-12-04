@@ -65,8 +65,12 @@ describe('all ads destination indexing', () => {
       expect(isNoindexAdsUrl(new URL(path + suffix, 'https://datadocks.com'))).toBe(true);
     }
   });
-  it.each(['?compare=opendock,c3-solutions', '?compare=', '?compare=unknown', '?utm_source=google&compare=c3-solutions'])('excludes comparison ad variant %s', query => {
-    expect(isNoindexAdsUrl(new URL('https://datadocks.com/comparison' + query))).toBe(true);
+  it.each([
+    '', '?compare=opendock,c3-solutions', '?compare=', '?compare=unknown',
+    '?compare=unknown,%3Cscript%3E,constructor', '?utm_source=google&compare=c3-solutions',
+    '?utm_source=google&gclid=test', '?bento_uuid=test',
+  ])('keeps the public comparison guide indexable for %s', query => {
+    expect(isNoindexAdsUrl(new URL('https://datadocks.com/comparison' + query))).toBe(false);
   });
   it.each(['/comparison', '/comparison?utm_source=newsletter', '/', '/yard-management', '/posts/example'])('preserves organic indexing for %s', path => {
     expect(isNoindexAdsUrl(new URL(path, 'https://datadocks.com'))).toBe(false);
