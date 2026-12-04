@@ -1,0 +1,39 @@
+---
+import ajcLogo from '@/assets/testimonials/ajc.svg';
+import portrait from '@/assets/opendock/salah-el-jamil.webp';
+---
+<section class="trust-conclusion" id="salah-quote" aria-label="Customer confidence in DataDocks"><div class="c-wrap">
+ <figure><div class="trust-portrait-frame"><img class="trust-portrait" src={portrait.src} alt="Salah El-Jamil" width={portrait.width} height={portrait.height} loading="lazy" /></div><blockquote class="c-serif">“DataDocks blew the competition <br />out of the water.”</blockquote><figcaption><span class="trust-identity"><span class="trust-name">Salah El-Jamil</span><span>Senior Business Analyst</span></span><img class="trust-logo" src={ajcLogo.src} alt="AJC Logistics" width="104" height="43" loading="lazy" /></figcaption></figure>
+
+</div></section>
+<style>
+.trust-conclusion{background:var(--paper);padding-block:48px}
+.trust-conclusion figure{display:grid;grid-template-columns:176px minmax(0,1fr);column-gap:38px;row-gap:20px;align-items:center;max-width:940px;margin-inline:auto;text-align:left}
+.trust-portrait-frame{grid-column:1;grid-row:1 / 3;width:176px;aspect-ratio:1;background:var(--beige);overflow:hidden;border-radius:2px}
+.trust-portrait{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transform-origin:50% 25%}
+.trust-conclusion blockquote{grid-column:2;align-self:end;font-size:clamp(32px,3.1vw,42px);font-weight:500;line-height:1.22;text-wrap:balance}
+.trust-conclusion figcaption{grid-column:2;align-self:start;display:flex;align-items:center;gap:24px;font:400 13px/1.5 Inter,Arial,sans-serif;text-align:left}
+.trust-identity{display:flex;flex-direction:column;gap:2px}
+.trust-name{font-weight:550}
+.trust-logo{display:block;width:76px;height:32px;object-fit:contain;filter:brightness(0);flex-shrink:0}
+@media(max-width:900px){.trust-conclusion figure{column-gap:28px}.trust-conclusion blockquote br{display:none}}
+@media(max-width:600px){
+ .trust-conclusion{padding-block:34px}
+ .trust-conclusion figure{grid-template-columns:136px minmax(0,1fr);column-gap:22px;row-gap:24px;max-width:460px}
+ .trust-conclusion blockquote{grid-column:1 / -1;grid-row:1;font-size:clamp(29px,7.5vw,36px)}
+ .trust-portrait-frame{grid-column:1;grid-row:2;width:136px}
+ .trust-conclusion figcaption{grid-column:2;grid-row:2;align-self:center;flex-direction:column;align-items:flex-start;gap:14px}
+ .trust-logo{width:72px;height:30px}
+}
+@media(max-width:550px){
+  .trust-conclusion{padding-block:26px 34px}
+  .trust-conclusion figure{grid-template-columns:56px minmax(0,1fr);column-gap:13px;row-gap:16px}
+  .trust-conclusion blockquote{font-size:clamp(26px,6.7vw,32px);line-height:1.16;max-width:23ch}
+  .trust-portrait-frame{width:56px;height:61px}
+  .trust-portrait{object-position:center 25%}
+  .trust-conclusion figcaption{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+  .trust-identity{font-size:13px;line-height:1.35}
+  .trust-name{font-weight:650}
+  .trust-logo{width:clamp(52px,14vw,66px);height:auto}
+}
+</style>

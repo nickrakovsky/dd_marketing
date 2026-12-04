@@ -6,6 +6,18 @@ import type { DemoBento, Lead, Subscriber } from './demo-types';
 export interface BentoCredentials { siteUuid: string; publishableKey: string; secretKey: string }
 export class BentoRejected extends Error {}
 
+function preserveOriginalAttribution(event: ReturnType<typeof buildBentoEvent>) {
+  const fields = event.fields as Record<string, unknown>;
+  const currentAnswers = ['appointments_per_day', 'minutes_per_appointment', 'what_matters_most'];
+  for (const key of Object.keys(fields)) {
+    if (key !== 'source' && !key.startsWith('last_') && !key.startsWith('dd_') && !currentAnswers.includes(key)) {
+      delete fields[key];
+    }
+  }
+  delete event.landing_page_url;
+  delete event.visitor_id;
+}
+
 /** All calls are injectable. No SDK, automatic retries, or browser credentials. */
 export class BentoDemoClient implements DemoBento {
   constructor(private credentials: BentoCredentials, private request: typeof fetch = fetch) {}
@@ -54,8 +66,7 @@ export class BentoDemoClient implements DemoBento {
     const fields = event.fields as Record<string, unknown>;
     if (lead.preexisting) {
       // Historical evidence stays in event details; existing profile history stays intact.
-      for (const key of Object.keys(fields)) if (key !== 'source' && !key.startsWith('last_') && !key.startsWith('dd_')) delete fields[key];
-      delete event.landing_page_url; delete event.visitor_id;
+      preserveOriginalAttribution(event);
     } else if (needsWorkEmail(lead.email)) fields[PERSONAL_FIELD] = lead.email;
     fields[CAPTURE_FIELD] = lead.id;
     const response = await this.call('batch/events', {}, { events: [event] });
@@ -67,8 +78,7 @@ export class BentoDemoClient implements DemoBento {
     const event = buildBentoEvent({ ...lead.context, email: lead.workEmail, event: lead.context.leadEvent || 'Demo Subscriber' });
     const fields = event.fields as Record<string, unknown>;
     if (lead.workTarget) {
-      for (const key of Object.keys(fields)) if (key !== 'source' && !key.startsWith('last_') && !key.startsWith('dd_')) delete fields[key];
-      delete event.landing_page_url; delete event.visitor_id;
+      preserveOriginalAttribution(event);
     }
     // Preserve an earlier personal address. Every association remains in event history.
     if (!lead.workTarget?.fields[PERSONAL_FIELD]) fields[PERSONAL_FIELD] = lead.email;

@@ -1,0 +1,54 @@
+---
+import portrait from '@/assets/opendock/cleartech-portrait.webp';
+import logo from '@/assets/opendock/cleartech-logo.webp';
+---
+<aside class="cleartech" id="carla-quote" aria-label="Clara Thorel on adapting DataDocks to ClearTech’s operation">
+  <div class="c-wrap">
+    <figure>
+      <blockquote>“…the DataDocks team has been accommodating in making the software fit with what we need.”</blockquote>
+      <figcaption>
+        <span class="cleartech-portrait"><img src={portrait.src} alt="" width="564" height="564" loading="lazy" /></span>
+        <span class="cleartech-person"><strong>Clara Thorel</strong><span>Information Systems Manager</span></span>
+        <img class="cleartech-logo" src={logo.src} alt="ClearTech" width="450" height="229" loading="lazy" />
+      </figcaption>
+    </figure>
+  </div>
+</aside>
+<style>
+  .cleartech { background:var(--beige); color:var(--ink); scroll-margin-top:45px; }
+  .cleartech figure {
+    display:grid;
+    grid-template-columns:minmax(0,760px) auto;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(28px,5vw,76px);
+    padding-block:clamp(32px,4vw,58px);
+  }
+  .cleartech blockquote { font:500 clamp(26px,2.8vw,41px)/1.18 'DD-Recoleta',Georgia,serif; text-wrap:pretty; letter-spacing:-.01em; }
+  .cleartech figcaption {
+    display:grid;
+    grid-template-columns:auto auto;
+    align-items:center;
+    gap:8px 16px;
+    font:600 clamp(15px,1.16vw,17px)/1.25 Inter,Arial,sans-serif;
+  }
+  .cleartech-portrait {
+    grid-row:span 2;
+    width:clamp(72px,6.7vw,104px);
+    aspect-ratio:1 / 1.08;
+    position:relative;
+    overflow:hidden;
+  }
+  .cleartech-portrait img { position:absolute; top:-2%; left:50%; width:175%; max-width:none; height:auto; transform:translateX(-50%); filter:grayscale(1); }
+  .cleartech-person { align-self:end; display:grid; gap:3px; }
+  .cleartech-person strong { font-weight:650; }
+  .cleartech-person span { font:400 13px/1.35 Inter,Arial,sans-serif; }
+  .cleartech-logo { align-self:start; width:clamp(66px,5.8vw,84px); height:auto; filter:brightness(0); }
+  @media (max-width:740px) {
+    .cleartech figure { grid-template-columns:1fr; gap:22px; }
+    .cleartech figcaption { grid-template-columns:auto minmax(0,max-content) auto; justify-content:start; gap:12px; }
+    .cleartech-portrait { grid-row:auto; width:53px; }
+    .cleartech-person,.cleartech-logo { align-self:center; }
+    .cleartech-logo { border-left:1px solid #ac9982; padding-left:13px; width:79px; }
+  }
+</style>

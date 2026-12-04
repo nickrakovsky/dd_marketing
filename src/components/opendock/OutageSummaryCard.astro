@@ -1,0 +1,24 @@
+---
+import wordmark from '@/assets/opendock/outage-source.png';
+import { outageSource, formatSourceDate } from './outage-source';
+const retrievedDate = formatSourceDate(outageSource.retrievedAt);
+---
+<div class="ugc-card" data-evidence-id="outage-summary" data-card-kind="data-summary">
+  <article class="review-card outage-summary" aria-label="Data summary of user-reported Opendock availability issues in 2026">
+    <a class="outage-summary__source" href={outageSource.url} target="_blank" rel="noopener noreferrer" aria-label="View Opendock user reports on Is It Down Or Just Me (opens in a new tab)">
+      <img src={wordmark.src} width={wordmark.width} height={wordmark.height} alt="Is It Down Or Just Me" />
+    </a>
+    <p class="outage-summary__statement">Users reported Opendock outages on at least five separate occasions in 2026.</p>
+    <footer class="outage-summary__retrieved">Retrieved <time datetime={outageSource.retrievedAt}>{retrievedDate}</time></footer>
+  </article>
+</div>
+<style>
+  .outage-summary__source { display: block; width: fit-content; margin-left: auto; line-height: 0; text-decoration: none; }
+  .outage-summary__source img { display: block; width: 142px; height: auto; }
+  .outage-summary__source:focus-visible { outline: 3px solid #125ea4; outline-offset: 5px; }
+  .outage-summary .outage-summary__statement { margin-top: 22px; font: 400 20px/1.45 Inter,Arial,sans-serif; letter-spacing: -.015em; color: #16191d; }
+  .outage-summary__retrieved { margin-top: 22px; font: 400 11.5px/1.4 Inter,Arial,sans-serif; color: #58616c; }
+  @media (min-width:540px) and (max-width:760px) {
+    .outage-summary .outage-summary__statement { font-size: 18px; }
+  }
+</style>

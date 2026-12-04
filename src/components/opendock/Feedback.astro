@@ -1,0 +1,143 @@
+---
+import ReviewCarousel from './ReviewCarousel.astro';
+import SecondaryDemo from './SecondaryDemo.astro';
+import TimingComparison from './TimingComparison.astro';
+import capterra from '@/assets/opendock/capterra-logo.png';
+import { outageSource, formatSourceDate } from './outage-source';
+---
+
+<section class="feedback-board" aria-labelledby="feedback-title">
+  <div class="c-wrap">
+    <header class="feedback-heading">
+      <h2 class="c-display" id="feedback-title">Your schedule<br /> <span>shouldn’t be</span><br /> <span>the hard part.</span></h2>
+      <div>
+        <p class="c-serif">You put time and money into going digital and expect the working day to get easier.</p>
+        <p>These Opendock users describe frustrations they encountered: changes made without approval, extra steps to view appointments, and exceptions handled over email.</p>
+      </div>
+    </header>
+
+    <ReviewCarousel />
+
+    <details class="review-context">
+      <summary>About these reviews and data</summary>
+      <div>
+        <p>The G2 and Capterra excerpts come from reviewers describing what they disliked about Opendock. Each source logo links to the review or its listing, where you can read the full account.</p>
+        <p>Some excerpts include minor spelling, capitalization and punctuation edits for readability.</p>
+        <p>The separate data-summary card counts dates with user-submitted reports for opendock.com on Is It Down Or Just Me. Multiple reports on one date count once; these reports are not independently confirmed service-wide outages.</p>
+        <p>The five reporting dates were 16 January, 30 March, 15 April, 27 May and 28 October 2026. <a href={outageSource.url} target="_blank" rel="noopener noreferrer">Source reports</a> retrieved <time datetime={outageSource.retrievedAt}>{formatSourceDate(outageSource.retrievedAt)}</time>.</p>
+      </div>
+    </details>
+
+    <div class="feedback-turn" id="gallery-exit">
+      <header class="feedback-turn__heading">
+        <p class="feedback-turn__eyebrow editorial-signpost font-mono">There’s a better alternative.</p>
+        <h2 class="c-serif">DataDocks means less chasing after every booking.</h2>
+      </header>
+      <div class="feedback-turn__body">
+        <p>Make your load requirements part of the booking process, send notifications automatically and keep track of appointment changes.</p>
+        <p class="feedback-turn__closing"><strong>You set the rules. You stay in control.</strong></p>
+        <SecondaryDemo placement="control" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<TimingComparison />
+
+<section id="nick-quote" class="roi-answer c-wrap" aria-labelledby="nick-question">
+  <h2 id="nick-question" class="editorial-signpost">How do DataDocks users get value so quickly?</h2>
+  <figure>
+    <blockquote>“Being able to ask <span>follow up</span> questions and receive <span>immediate feedback</span> played <span>a major part.”</span></blockquote>
+    <figcaption>
+      <p class="nick-credit"><strong>Nick Steinman</strong>, Warehouse Supervisor</p>
+      <div class="nick-context">
+        <span>Food production / wholesale</span>
+        <span class="nick-source"><img src={capterra.src} alt="" width="17" height="17" loading="lazy" />Capterra</span>
+      </div>
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .roi-answer {
+    max-width: 860px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(10px, 1.1vw, 14px);
+    padding-block: 4px clamp(35px, 4.5vw, 62px);
+  }
+  .roi-answer h2 {font: 400 14px/1.5 Inter,Arial,sans-serif; text-wrap: balance}
+  .roi-answer blockquote {
+    max-width: 40ch;
+    font: 400 clamp(24px, calc(20px + 1.6vw), 38px)/1.18 'DD-Recoleta',Georgia,serif;
+    letter-spacing: -.014em;
+    text-indent: -.34em;
+    text-wrap: balance;
+  }
+  .roi-answer figcaption {
+    display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 14px;
+    margin-top:clamp(14px,1.3vw,19px); font:400 14px/1.45 Inter,Arial,sans-serif;
+  }
+  .roi-answer blockquote span {white-space: nowrap}
+  .nick-credit strong {font-weight: 650}
+  .nick-context {display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;color:#594f43;font-size:13px}
+  .nick-source {display:inline-flex;align-items:center;gap:4px;padding-left:10px;border-left:1px solid #b8ac99;color:var(--ink);font-weight:550;white-space:nowrap}
+  .nick-source img {display:block;width:17px;height:17px}
+  @media(max-width: 600px) {
+    .roi-answer {padding-top:0}
+    .roi-answer figcaption {display:grid;justify-items:start}
+  }
+  .feedback-board { background: #000; color: var(--paper); padding-block: 72px 76px; }
+  .feedback-heading { display: grid; grid-template-columns: 1.12fr 1fr; gap: 70px; align-items: end; margin-bottom: 48px; }
+  .feedback-heading h2 { font-size: clamp(64px,6.2vw,86px); line-height: .98; }
+  .feedback-heading h2 span:last-child { color: var(--orange); }
+  .feedback-heading .c-serif { font-size: clamp(27px,2.6vw,36px); line-height: 1.2; margin-bottom: 20px; }
+  .feedback-heading > div > p + p { max-width: 440px; font-size: 16px; line-height: 1.7; }
+  .review-context { margin-top: 24px; color: #c9c4bc; font-size: 13px; line-height: 1.65; }
+  .review-context summary { display: block; list-style: none; width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  .review-context summary::-webkit-details-marker { display: none; }
+  .review-context > div { max-width: 900px; padding-top: 14px; }
+  .review-context p + p { margin-top: 10px; }
+  .review-context a { text-decoration: underline; text-underline-offset: 3px; }
+  .feedback-turn { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 60px; padding-top: 44px; border-top: 1px solid #fff4; }
+  .feedback-turn__heading { display: grid; gap: 14px; }
+  .feedback-turn__eyebrow { font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
+  .feedback-turn h2 { font-size: clamp(40px,4.6vw,60px); line-height: 1.12; max-width: 980px; text-wrap: balance; }
+  .feedback-turn__body { max-width: 780px; }
+  .feedback-turn__body p { font: 400 22px/1.55 Inter,Arial,sans-serif; }
+  .feedback-turn .feedback-turn__closing { margin-top: 18px; font-size: 24px; line-height: 1.4; }
+  .feedback-turn__closing strong { font-weight: 650; }
+  @media(max-width:1050px) {
+    .feedback-heading { gap: 40px; }
+    .feedback-heading h2 { font-size: 66px; }
+    .feedback-heading .c-serif { font-size: 29px; }
+  }
+  @media(min-width:761px) and (max-width:1000px) {
+    .feedback-heading { grid-template-columns: 1fr; gap: 27px; margin-bottom: 36px; }
+    .feedback-heading h2 { font-size: 66px; max-width: 720px; }
+    .feedback-heading > div { max-width: 620px; }
+    .feedback-heading .c-serif { margin-bottom: 12px; font-size: 30px; }
+    .feedback-heading .c-serif br { display: none; }
+    .feedback-heading > div > p + p { max-width: 560px; font-size: 16px; line-height: 1.6; }
+  }
+  @media(max-width:760px) {
+    .feedback-board { padding-block: 48px; }
+    .feedback-heading { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; container-type: inline-size; }
+    /* Each of the two longest lines is about 6.5 em in Bruta. */
+    .feedback-heading h2 { font-size: min(14.55cqi, 5.25rem); line-height: .98; }
+    .feedback-heading .c-serif { font-size: 28px; margin-bottom: 14px; }
+    .feedback-heading .c-serif br { display: none; }
+    .feedback-turn { gap: 20px; margin-top: 38px; padding-top: 30px; }
+    .feedback-turn__heading { gap: 12px; }
+    .feedback-turn__eyebrow { font-size: 13px; }
+    .feedback-turn h2 { font-size: clamp(32px,7.4vw,42px); max-width: 620px; }
+    .feedback-turn__body p { font-size: 18px; line-height: 1.6; }
+    .feedback-turn .feedback-turn__closing { margin-top: 16px; font-size: 20px; line-height: 1.4; }
+  }
+  @media(max-width:550px) {
+    .feedback-heading { gap: 16px; margin-bottom: 24px; }
+    .feedback-heading .c-serif,
+    .feedback-heading > div > p + p { font: 400 16px/1.5 Inter,Arial,sans-serif; }
+    .feedback-heading .c-serif { margin-bottom: 8px; }
+  }
+</style>

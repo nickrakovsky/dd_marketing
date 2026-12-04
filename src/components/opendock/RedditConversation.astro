@@ -1,0 +1,62 @@
+---
+import redditLogo from '@/assets/opendock/reddit-official-lockup.svg';
+
+const thread = 'https://www.reddit.com/r/logistics/comments/1c4o3me/dock_scheduling_tool/';
+const comment = 'https://www.reddit.com/r/logistics/comments/1c4o3me/comment/nayir7y/';
+
+---
+<section class="reddit-conversation" id="reddit-thread" aria-label="A question and reply from r/logistics on Reddit">
+  <div class="reddit-community">
+    <a href={thread} target="_blank" rel="noopener noreferrer">r/logistics</a>
+    <a class="reddit-source" href={thread} target="_blank" rel="noopener noreferrer" aria-label="Read the discussion on Reddit"><img src={redditLogo.src} width="774" height="216" alt="Reddit" /></a>
+  </div>
+  <div class="reddit-parent">
+    <div class="reddit-parent-meta"><span>u/palletized</span></div>
+    <h3>Dock scheduling tool</h3>
+    <blockquote cite={thread}>Do you use any dock scheduling platform?</blockquote>
+    <div class="reddit-actions">
+      <a class="reddit-votes" href={thread} target="_blank" rel="noopener noreferrer" aria-label="View the original Reddit post, score 3"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 7h-4v8H7V9H3Z" /></svg><span>3</span><svg class="reddit-downvote" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 7h-4v8H7V9H3Z" /></svg></a>
+      <a href={thread} target="_blank" rel="noopener noreferrer" aria-label="Read the original discussion, 18 comments">18 comments</a>
+    </div>
+  </div>
+  <figure class="reddit-response">
+    <figcaption>
+      <a class="reddit-username" href={comment} target="_blank" rel="noopener noreferrer">u/I-Ate-Soup</a>
+    </figcaption>
+    <blockquote cite={comment}>How many docks do you have? <strong>DataDocks is pretty awesome</strong>, got on-boarded very quickly and there’s a real time dashboard which I haven’t seen in any of the others I’ve used</blockquote>
+    <div class="reddit-actions">
+      <a class="reddit-votes" href={comment} target="_blank" rel="noopener noreferrer" aria-label="View the original Reddit comment, score 1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 7h-4v8H7V9H3Z" /></svg><span>1</span><svg class="reddit-downvote" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 7 7h-4v8H7V9H3Z" /></svg></a>
+      <a href={comment} target="_blank" rel="noopener noreferrer" aria-label="Reply to I-Ate-Soup on Reddit">Reply</a>
+    </div>
+  </figure>
+</section>
+<style>
+  .reddit-conversation{--post-inset:clamp(16px,3.8vw,21px);background:#fff;color:#16191d;border:1px solid #dedfe1;border-radius:13px;font-family:Inter,Arial,sans-serif;text-align:left}
+  .reddit-conversation a{display:inline-flex;align-items:center;min-width:44px;color:inherit;text-decoration:none;border-radius:3px}
+  .reddit-conversation a:focus-visible{outline:3px solid #16191d;outline-offset:3px}
+  .reddit-community{display:flex;align-items:center;justify-content:space-between;padding:7px var(--post-inset);border-bottom:1px solid #e7e9e9}
+  .reddit-community a{min-height:33px;font:650 14px/1.4 Inter,Arial,sans-serif}
+  .reddit-community .reddit-source{line-height:0}
+  .reddit-source img{width:80px;height:auto;display:block}
+  .reddit-parent{padding:13px var(--post-inset) 0}
+  .reddit-parent-meta{font:600 12px/1.4 Inter,Arial,sans-serif;color:#37444a}
+  .reddit-parent h3{font:650 22px/1.3 Inter,Arial,sans-serif;letter-spacing:-.02em;margin-top:4px}
+  .reddit-parent blockquote{font:400 15px/1.5 Inter,Arial,sans-serif;color:#29343a;margin-top:4px}
+  .reddit-actions{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 12px/1 Inter,Arial,sans-serif}
+  .reddit-actions a{min-height:30px;padding-inline:10px;justify-content:center}
+  .reddit-actions .reddit-votes{gap:9px;padding:3px 9px;background:#f1f3f5;border-radius:24px;font-variant-numeric:tabular-nums}
+  @media (hover:hover) {
+    .reddit-conversation a:not(.reddit-votes):not(.reddit-source):hover,
+    .reddit-votes:hover span {text-decoration:underline;text-underline-offset:3px}
+  }
+  .reddit-votes svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round}
+  .reddit-downvote{transform:rotate(180deg)}
+  .reddit-response{margin:16px var(--post-inset) 18px!important;padding-left:11px;border-left:1px solid #d9dedf}
+  .reddit-response figcaption{display:flex}
+  .reddit-username{font:650 13px/1.4 Inter,Arial,sans-serif;min-height:28px}
+  .reddit-response blockquote{font:400 16px/1.46 Inter,Arial,sans-serif;letter-spacing:-.015em;margin-top:3px}
+  .reddit-response strong{font-weight:650}
+  @media(max-width:760px){.reddit-parent-meta{font-size:11px}.reddit-votes svg{width:16px;height:16px}}
+  @media(max-width:700px){.reddit-source img{width:90px}}
+  @media(max-width:450px){.reddit-parent h3{font-size:20px}}
+</style>

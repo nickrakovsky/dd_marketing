@@ -1,0 +1,302 @@
+[
+  {
+    "id": "g2-jennifer",
+    "name": "Jennifer Boyce",
+    "source": "G2",
+    "role": "Shipping and Receiving Specialist",
+    "company": "Cold-Link Logistics Holland",
+    "size": "50 or fewer employees",
+    "date": "24 Apr 2026",
+    "quote": "Opendock freezes a lot throughout the day and I get booted from it at least once per day. It will randomly freeze and no one can access it.",
+    "url": "https://www.g2.com/products/opendock/reviews/opendock-review-12686349"
+  },
+  {
+    "id": "capterra-martin",
+    "name": "Martin S.",
+    "source": "Capterra",
+    "role": "Supply Chain Leader",
+    "date": "1 Oct 2025",
+    "quote": "It can be difficult to manage the allocation of appointments among multiple carriers. Essentially, it is a first-come, first-served arrangement so the more aggressive carriers can scoop up close-in appointments.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-sandy-approval",
+    "name": "Sandy W.",
+    "source": "Capterra",
+    "role": "Warehouse Coordinator",
+    "industry": "Consumer Goods",
+    "date": "29 Aug 2024",
+    "rating": 3,
+    "quote": "Appts can get changed without my approval",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/?page=4#:~:text=it%20has%20issues"
+  },
+  {
+    "id": "capterra-kimone",
+    "name": "Kimone A.",
+    "source": "Capterra",
+    "role": "Operations Supervisor",
+    "date": "29 Sept 2025",
+    "quote": "Carriers sometimes have difficulty rescheduling appointments. They then need to reach out to us to reschedule their appointments.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/#:~:text=Organization%20of%20Appointments%20made%20easier"
+  },
+  {
+    "id": "capterra-tanisha",
+    "name": "Tanisha H.",
+    "source": "Capterra",
+    "role": "Warehouse Supervisor",
+    "date": "22 Jan 2025",
+    "rating": 3,
+    "quote": "You couldn't capture actual loading times. It only captured the time of arrival and departure.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/#:~:text=Opendock%20appointment%20logs"
+  },
+  {
+    "id": "g2-brian",
+    "name": "Brian Martinez",
+    "source": "G2",
+    "size": "51–1,000 employees",
+    "rating": 1.5,
+    "quote": "The legacy version of Opendock was a better fit for my needs. The legacy Opendock I had 24-hour phone support. I tried using the added little help tab, and I couldn't resolve my question. Finally, I got a phone number to call after trying several times. Someone answered and was able to help me with my problem halfway, still having issues.",
+    "url": "https://www.g2.com/products/opendock/reviews"
+  },
+  {
+    "id": "capterra-shri",
+    "name": "Shri K.",
+    "source": "Capterra",
+    "role": "Warehouse Clerk",
+    "size": "51–200 employees",
+    "industry": "Warehousing",
+    "date": "30 Sept 2025",
+    "quote": "What I liked least was the system’s allowance for multiple appointments to be booked on continuous time slots without adequate buffer or overlap checks. This sometimes led to congestion and delays at the dock, especially during peak hours. Additionally, the lack of customization in notification settings and occasional performance lags could be improved.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-amanda-notes",
+    "name": "Amanda P.",
+    "source": "Capterra",
+    "role": "Customer Services Representative",
+    "size": "51–200 employees",
+    "industry": "Food & Beverages",
+    "date": "30 Sept 2025",
+    "quote": "I don't like how the entire screen will refresh after any change is made by a user. My coworkers and I have lost numerous appointment notes due to this.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/#:~:text=Nice%20scheduling%20UI%20that%20is%20constantly%20improving"
+  },
+  {
+    "id": "capterra-koustav",
+    "name": "Koustav G.",
+    "source": "Capterra",
+    "role": "Supply Chain Analyst",
+    "date": "16 Oct 2025",
+    "tenure": "1–3 years",
+    "quote": "The user interface is a bit janky. Once an appointment detail is updated, the page completely refreshes randomly, and it is impossible to find where you had last made an update. Also, it only allows updates to appointments 2 at a time. Then, you'll have to refresh the page to update again.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "g2-amy",
+    "name": "Amy McMichael",
+    "source": "G2",
+    "role": "Building Materials Purchaser",
+    "company": "Mans Lumber and Millwork",
+    "size": "51–1,000 employees",
+    "date": "26 Sept 2023",
+    "quote": "Some users were frustrated when their slot was filled but they were coming anyway and had no choice, like coming across multiple states. What to do? We told them just to email us but pick the closest available slot anyway.",
+    "url": "https://www.g2.com/products/opendock/reviews#:~:text=Some%20users%20were%20frustrated%20when%20their%20slot%20was%20filled"
+  },
+  {
+    "id": "g2-karen",
+    "name": "Karen Velasco",
+    "source": "G2",
+    "role": "Material Coordinator",
+    "size": "51–1,000 employees",
+    "date": "26 Sept 2023",
+    "quote": "I wish there was functionality where businesses with multiple warehouses can change warehouses as an option when carriers set up appointments at the wrong facility.",
+    "url": "https://www.g2.com/products/opendock/reviews#:~:text=functionality%20where%20businesses%20with%20multiple%20warehouses"
+  },
+  {
+    "id": "capterra-karl",
+    "name": "Karl S.",
+    "source": "Capterra",
+    "role": "Receiving Manager IT Operations Technician",
+    "date": "6 Sept 2024",
+    "quote": "Difficulty navigating to setting times for our docks. Trucking companies not seeing the available docks in OpenDock",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/?page=3#:~:text=Difficulty%20navigating%20to%20setting%20times%20for%20our%20docks."
+  },
+  {
+    "id": "g2-sheila",
+    "name": "Sheila Atkinson",
+    "source": "G2",
+    "size": "51–1,000 employees",
+    "date": "7 Sept 2023",
+    "quote": "With the recent update you can no longer get all your appointments on one screen. You only get 30 now and have to go to the next page. Also, you cannot click on the appointment and pull it up. You have to go to the eye to pull the appointment up.",
+    "url": "https://www.g2.com/products/opendock/reviews#:~:text=With%20the%20recent%20update%20you%20can%20no%20longer%20get%20all%20your%20appointments%20on%20one%20screen."
+  },
+  {
+    "id": "g2-jane",
+    "name": "Jane Stevens",
+    "source": "G2",
+    "size": "51–1,000 employees",
+    "date": "16 Feb 2023",
+    "quote": "It can be hard to quickly click on appointments on the grid view without the program thinking you want to reschedule an appointment by moving it. When you click on days on the calendar drop-down, it also tends to think you're trying to click on the grid behind.",
+    "url": "https://www.g2.com/products/opendock/reviews?page=3#:~:text=It%20can%20be%20hard%20to%20quickly%20click%20on%20appointments%20on%20the%20grid%20view"
+  },
+  {
+    "id": "g2-dawn",
+    "name": "Dawn Marshall",
+    "source": "G2",
+    "size": "50 or fewer employees",
+    "date": "15 Feb 2023",
+    "quote": "What I schedule is not viewable to others in my facility. I feel if all scheduled appt. were viewable to everyone in the facility it would make it much more user friendly",
+    "url": "https://www.g2.com/products/opendock/reviews?page=5#:~:text=What%20I%20schedule%20is%20not%20viewable"
+  },
+  {
+    "id": "g2-heather",
+    "name": "Heather Johnson",
+    "source": "G2",
+    "size": "More than 1,000 employees",
+    "date": "15 Feb 2023",
+    "quote": "Locked into features based on whole company, not specific to my site/timetable.",
+    "url": "https://www.g2.com/products/opendock/reviews?page=6#:~:text=Locked%20into%20features%20based%20on%20whole%20company"
+  },
+  {
+    "id": "capterra-kiera",
+    "name": "Kiera J.",
+    "source": "Capterra",
+    "role": "CSR",
+    "industry": "Warehousing",
+    "date": "1 Oct 2025",
+    "quote": "Sometimes, processing the load updates can take a while, requiring me to log out completely and log back in to refresh the system. This helps ensure the loads go through properly, even though it adds a bit of delay.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-dana",
+    "name": "Dana M.",
+    "source": "Capterra",
+    "role": "Fulfillment Manager",
+    "date": "29 Sept 2025",
+    "quote": "I wish that I could scroll easier in Opendock. It also doesn't seem to update automatically without refreshing or logging back in. It seems to stay on the same day as the last which results in more scrolling and clicking on my part.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "g2-christopher",
+    "name": "Christopher Colgan",
+    "source": "G2",
+    "role": "Shipping Office Dispatcher",
+    "company": "Adirondack Beverages",
+    "date": "28 Sept 2023",
+    "quote": "Random service outages at unexpected times",
+    "url": "https://www.g2.com/products/opendock/reviews"
+  },
+  {
+    "id": "capterra-greg",
+    "name": "Greg W.",
+    "source": "Capterra",
+    "role": "Plant Superintendent",
+    "date": "6 Sept 2024",
+    "quote": "I don't like that there is extra work on the backside to finish an appointment.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-micki",
+    "name": "Micki D.",
+    "source": "Capterra",
+    "role": "Sr. CSR",
+    "date": "9 Sept 2024",
+    "rating": 3,
+    "quote": "I was originally the Admin and then all of a sudden I can't make changes… Can't get it changed back. I can't make it effective for us to work with our schedule. I can't help carriers or change the format of the schedule to what my facility needs.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-kelly",
+    "name": "Kelly F.",
+    "source": "Capterra",
+    "role": "Customer Service Manager",
+    "date": "6 Sept 2024",
+    "rating": 3,
+    "quote": "Not being able to arrange the order in which the data shows on the appt request. In the monthly view, I like to see who the customer is at the top of the data, not the carrier. I think you should be able to change this per user specification.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-marc",
+    "name": "Marc C.",
+    "source": "Capterra",
+    "role": "Inventory Control and Food Safety Manager",
+    "quote": "Sometimes it takes extra time to search for the information I need. I often have to click around or look through multiple areas before finding the details I’m looking for, which can slow down the process.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-patrick",
+    "name": "Patrick R.",
+    "source": "Capterra",
+    "role": "Warehouse and Distribution Manager",
+    "date": "12 Feb 2025",
+    "quote": "Couldn't get run a good shipping report.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "g2-catherine",
+    "name": "Catherine Smithson",
+    "source": "G2",
+    "size": "More than 1,000 employees",
+    "date": "23 Feb 2023",
+    "rating": 3,
+    "quote": "There was functionality that was in the previous system that does not exist in the current version. When I asked our contact who went through the training of the new version with us about some of this functionality, it seemed like an inconvenience that he wasn't able to really help with.",
+    "url": "https://www.g2.com/products/opendock/reviews?page=6#:~:text=There%20was%20functionality%20that%20was%20in%20the%20previous%20system"
+  },
+  {
+    "id": "g2-angie",
+    "name": "Angie I.",
+    "source": "G2",
+    "size": "51–1,000 employees",
+    "date": "15 Feb 2023",
+    "rating": 3.5,
+    "quote": "It is hard to drill around in there, always having to go back and reopen the appt I am working on. I prefer the old version we started with, it was much smoother.",
+    "url": "https://www.g2.com/products/opendock/reviews?page=5#:~:text=It%20is%20hard%20to%20drill%20around"
+  },
+  {
+    "id": "capterra-mark-r",
+    "name": "Mark R.",
+    "source": "Capterra",
+    "role": "Inventory Control Supervisor",
+    "date": "5 Sept 2024",
+    "rating": 3,
+    "quote": "No instructions and no one to call when need help. Missing a way to see next appointments at a glance.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-tabitha",
+    "name": "Tabitha H.",
+    "source": "Capterra",
+    "role": "Materials Processing Coordinator",
+    "date": "5 Sept 2024",
+    "quote": "I don't like that we already have a subscription and have to pay more for other usage options.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-heather-c",
+    "name": "Heather C.",
+    "source": "Capterra",
+    "role": "Shipping Clerk Lead",
+    "date": "6 Sept 2024",
+    "quote": "Only two hour-long appointments can be created in an hour slot and you cannot un-cancel an appointment.\n\nIt can clutter the board... and the appointments can look clogged with multiple accidental cancellations.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "capterra-noorul",
+    "name": "Noorul A.",
+    "source": "Capterra",
+    "role": "Analyst",
+    "size": "1,001–5,000 employees",
+    "industry": "Logistics and Supply Chain",
+    "date": "14 Oct 2025",
+    "quote": "Sometimes Opendock can be a bit slow or laggy, especially when there’s a lot of data. Also, a few features are not very intuitive, so it takes some time to figure out.",
+    "url": "https://www.capterra.com/p/246239/Opendock/reviews/"
+  },
+  {
+    "id": "g2-oscar",
+    "name": "Oscar Pinto",
+    "source": "G2",
+    "size": "51–1,000 employees",
+    "date": "16 Feb 2023",
+    "quote": "Having carriers to log in or create profiles, some of them really dislike that.",
+    "url": "https://www.g2.com/products/opendock/reviews?page=4#:~:text=Having%20carriers%20to%20log%20in%20or%20create%20profiles"
+  }
+]

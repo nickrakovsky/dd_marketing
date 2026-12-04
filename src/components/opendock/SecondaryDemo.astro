@@ -1,0 +1,23 @@
+---
+interface Props { placement: 'control' | 'customers' | 'proof' }
+const {placement} = Astro.props;
+---
+{placement === 'control' && <a class="control-demo" href="#book-demo">Book a DataDocks demo</a>}
+{placement === 'customers' && <div class="calculator-return" id="mobile-demo-link"><a href="#book-demo">Book a DataDocks demo</a></div>}
+{placement === 'proof' && <aside class="calculator-panel" id="proof-invitation" aria-label="Scheduling workload calculator">
+  <div><h3>How much of your week goes into scheduling?</h3><p>Estimate the time your team spends coordinating appointments.</p></div>
+  <a href="#workload-calculator" data-calculator-trigger aria-haspopup="dialog">Calculate my weekly hours</a>
+</aside>}
+<style>
+  .control-demo,.calculator-return a{font:600 16px/1.4 Inter,Arial,sans-serif;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+  .control-demo{margin-top:10px}
+  .calculator-return{display:none}
+  .calculator-panel{display:flex;align-items:center;justify-content:space-between;gap:30px;background:#eee2d2;border-left:5px solid var(--orange);margin-top:40px;padding:25px 30px;scroll-margin-top:140px}
+  .calculator-panel h3{font:500 clamp(25px,2.3vw,34px)/1.15 'DD-Recoleta',Georgia,serif}
+  .calculator-panel p{font-size:16px;margin-top:8px}
+  .calculator-panel a{flex:none;background:#171511;color:#fff9ed;font:600 16px/1.35 Inter,Arial,sans-serif;padding:15px 22px;text-decoration:none}
+  @media(max-width:760px){
+    .calculator-panel{display:none}
+    .calculator-return{display:flex;justify-content:center;background:var(--beige);padding:3px 18px 12px;scroll-margin-top:80px;text-align:center}
+  }
+</style>

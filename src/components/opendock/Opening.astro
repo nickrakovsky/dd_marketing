@@ -1,0 +1,150 @@
+---
+import SecondaryDemo from './SecondaryDemo.astro';
+import Navigation from '@/components/Navigation.astro';
+import OpeningForm from './OpeningForm.astro';
+import DeviceScene from './DeviceScene.astro';
+import TrustConclusion from './TrustConclusion.astro';
+import PublishingReview from './PublishingReview.astro';
+import RedditConversation from './RedditConversation.astro';
+import AtAGlance from './AtAGlance.astro';
+import TrustedTeams from './TrustedTeams.astro';
+import BookingComparison from './BookingComparison.astro';
+---
+<Navigation demoHref="#book-demo" />
+<section class="opening-hero c-wrap" aria-labelledby="opening-title">
+  <div class="opening-copy">
+    <h1 id="opening-title" class="c-display"><span>DataDocks</span><br />{' '}<span class="versus">vs Opendock.</span></h1>
+    <p class="opening-intro">This guide will help you compare how each system works for your team, the rules you can set, and what it means for your working day</p>
+  </div>
+  <div class="opening-visual"><BookingComparison /></div>
+  <div class="opening-conversion" id="workload-calculator" tabindex="-1"><OpeningForm /></div>
+</section>
+<AtAGlance />
+<TrustConclusion />
+<section class="designed-section" id="designed-for-your-team">
+  <div class="c-wrap"><header><h2 class="c-display"><span>Designed for the people</span><span>who actually use it.</span></h2><p class="designed-subtitle">At the desk. On the dock floor.</p></header>
+    <div class="device-row">
+      <div class="device-visual"><DeviceScene /></div>
+      <div class="device-feedback"><RedditConversation /></div>
+    </div>
+  </div>
+</section>
+<TrustedTeams />
+<SecondaryDemo placement="customers" />
+<section class="choice c-wrap" id="buying-choice">
+  <header><h2 class="c-display">What matters<br />{' '}at your dock?</h2></header>
+  <div class="choice-columns"><article class="choice-dd"><h3 class="c-serif">Choose DataDocks if…</h3><p>you want to stay in control, with scheduling built around your facility’s rules and load requirements.</p></article><article class="choice-od"><h3 class="c-serif">Choose Opendock if…</h3><p>you’re on a path to outsourcing more of your operations to brokers like Opendock’s parent company Loadsmart.</p></article></div>
+  <aside class="carrier-adoption" aria-labelledby="carrier-adoption-title">
+    <h3 class="c-serif" id="carrier-adoption-title">But will your carriers really use it?</h3>
+    <div class="carrier-adoption__accounts">
+      <div class="carrier-adoption__reviews" id="carrier-reviews">
+        <PublishingReview product="Opendock" /><PublishingReview product="DataDocks" />
+      </div>
+      <div class="carrier-adoption__swipe">
+        <span>Swipe to compare</span>
+        <button type="button" aria-controls="carrier-reviews" data-change-review>DataDocks <span aria-hidden="true">→</span></button>
+      </div>
+      <span class="carrier-adoption__announcement" role="status" aria-live="polite"></span>
+    </div>
+  </aside>
+</section>
+
+<style>
+:global(#comparison-content > nav[data-nav]),:global(#comparison-content > nav[data-nav] [data-mobile-menu]){background:var(--paper)}
+.opening-hero{grid-template-areas:"copy visual" "conversion visual";grid-template-rows:auto 1fr;row-gap:0!important}
+.opening-copy{grid-area:copy}
+.opening-visual{grid-area:visual;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.opening-conversion{grid-area:conversion;min-width:0}
+/* Stack before the booking illustration falls below roughly 470px in a column. */
+@media(max-width:1100px){
+ .opening-hero{grid-template-areas:"copy" "visual" "conversion";grid-template-rows:auto;row-gap:30px!important}
+ .opening-conversion :global(.opening-journey){margin-top:0}
+}
+.carrier-adoption{display:grid;grid-template-columns:minmax(200px,.72fr) minmax(0,1.6fr);gap:clamp(30px,5vw,80px);margin:48px auto 0;padding-top:28px;border-top:2px solid #181713}
+.carrier-adoption #carrier-adoption-title{max-width:12em;font-size:clamp(28px,2.65vw,39px);line-height:1.12;margin:0}
+.carrier-adoption__accounts,.carrier-adoption__reviews{min-width:0}
+.carrier-adoption__swipe,.carrier-adoption__announcement{display:none}
+@media(max-width:600px){
+  .designed-section header .designed-subtitle{display:none}
+  .designed-section .device-row{margin-top:18px}
+}
+@media(max-width:480px){
+  .carrier-adoption__reviews{display:flex;overflow:auto;gap:16px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .carrier-adoption__reviews::-webkit-scrollbar{display:none}
+  .carrier-adoption__reviews :global(.publishing-review){width:100%;min-width:0;flex:0 0 100%;align-content:start;scroll-snap-align:start;scroll-snap-stop:always;margin:0;border:0;padding-top:2px}
+  .carrier-adoption__swipe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;border-block:1px solid #d1c4b1}
+  .carrier-adoption__swipe>span{color:#625a4f;font:500 12px/1.35 Inter,Arial,sans-serif}
+  .carrier-adoption__swipe button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:8px 0;font:600 14px/1.35 Inter,Arial,sans-serif;cursor:pointer}
+  .carrier-adoption__swipe button:focus-visible{outline:2px solid #8e390a;outline-offset:-2px}
+  .carrier-adoption__announcement{display:block;position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+}
+.choice-columns .choice-od{border-color:var(--opendock)}
+@media(min-width:1101px){
+  .choice .choice-columns p{max-width:none;font-size:22px;line-height:1.6;text-wrap:pretty}
+}
+@media(max-width:900px){.carrier-adoption{grid-template-columns:1fr;gap:24px}.carrier-adoption #carrier-adoption-title{max-width:none}}
+@media(max-width:760px){.carrier-adoption{margin-top:34px;padding-top:22px}}
+
+.opening-hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:stretch;padding-block:52px 60px}.opening-copy{container-type:inline-size;min-width:0}.opening-copy h1{font-size:16.5cqw;line-height:.94}.opening-copy h1 .versus{color:#000;white-space:nowrap}.opening-copy h1 span{color:var(--orange)}.opening-copy .opening-intro{max-width:590px;margin-top:25px;font:24px/1.45 'DD-Recoleta',Georgia,serif}.opening-image{min-width:0;min-height:100%;overflow:hidden}.opening-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% center}.choice{padding-block:70px}.choice header{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.choice h2{font-size:clamp(44px,5vw,66px)}.choice header>p{font-size:20px;max-width:500px;line-height:1.55}.choice-columns{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:35px}.choice-columns article{padding-top:24px;border-top:3px solid #000}.choice-columns .choice-dd{border-color:var(--orange)}.choice h3{font-size:31px}.choice-columns p{margin-top:18px;max-width:520px;font-size:17px;line-height:1.65}.designed-section{background:var(--beige);padding-top:50px;overflow:hidden}.designed-section header{text-align:center}.designed-section h2{font-size:44px}.designed-section header p{font-size:17px;margin-top:16px}.buyer-bridge{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:center;padding-block:64px}.buyer-bridge h2{font-size:46px}.buyer-bridge h2 span{color:var(--orange)}.buyer-bridge p{font-size:18px;line-height:1.65}
+@media(max-width:1100px){.opening-hero{gap:40px;padding-block:42px 50px}.opening-copy .opening-intro{font-size:22px}.choice header,.choice-columns{gap:40px}.buyer-bridge{gap:40px}}
+@media(max-width:760px){.opening-hero{grid-template-columns:1fr;padding-block:30px 35px;gap:30px}.opening-copy h1{font-size:16.5cqw}.opening-copy .opening-intro{font-size:22px;line-height:1.45;margin-top:20px;max-width:600px}.opening-image{height:300px;min-height:0}.opening-image img{object-position:60% 65%}.choice{padding-block:40px}.choice header,.choice-columns{grid-template-columns:1fr;gap:24px}.choice header>p{font-size:18px}.choice h2 br{display:none}.choice h3{font-size:28px}.choice-columns p{font-size:16px;margin-top:12px}.choice-columns{margin-top:26px}.designed-section{padding-top:35px}.designed-section h2{font-size:31px}.designed-section header p{font-size:15px;margin-top:12px}.buyer-bridge{grid-template-columns:1fr;padding-block:40px;gap:22px}.buyer-bridge h2{font-size:38px}.buyer-bridge p{font-size:16px}}
+@media(min-width:761px) and (max-width:1100px){.opening-hero{grid-template-columns:1fr;gap:30px}.opening-copy h1{font-size:86px}.opening-copy .opening-intro{max-width:650px}.opening-image{height:350px;min-height:0}.opening-image img{object-position:58% 65%}}
+@media(max-width:360px){.opening-image{height:270px}}
+
+/* Compose the monitor/phone silhouettes and the thread on a shared lower edge. */
+.designed-section>.c-wrap{width:min(1480px,calc(100% - 64px))}
+.designed-section header h2.c-display{max-width:1180px;margin-inline:auto;font-size:clamp(42px,5vw,70px);line-height:1.02}
+.designed-section header h2 span{display:block}
+.designed-section header h2 span:last-child{color:var(--orange)}
+.designed-section header .designed-subtitle{font:400 clamp(22px,1.8vw,26px)/1.45 Inter,Arial,sans-serif;margin-top:14px}
+.device-row{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:36px;padding-bottom:28px}
+.device-visual{width:100%;max-width:1050px;min-width:0;margin-inline:auto}
+.device-visual :global(.device-scene){width:100%;max-width:none;margin:0!important}
+.device-feedback{position:relative;width:100%;max-width:720px;min-width:0;margin:0 auto}
+.device-feedback :global(.reddit-response blockquote){max-width:60ch}
+@media(min-width:1280px){
+  .device-row{width:min(100%,1320px);margin-inline:auto;grid-template-columns:minmax(0,1fr) 420px;gap:36px;align-items:end;padding-bottom:28px}
+  .device-visual{max-width:none;margin-inline:0}
+  /* The monitor starts near 8%; the phone's projected hardware ends near 94%.
+     Frame that 86% footprint without cropping or changing either device. */
+  .device-visual :global(.device-scene){width:116.2790697674%;margin-left:-8.7209302326%!important;margin-right:0!important}
+  /* The photographed stand ends about 8px above the complete scene's base. */
+  .device-feedback{max-width:none;margin:0 0 8px}
+}
+@media(max-width:760px){
+  .designed-section>.c-wrap{width:calc(100% - 40px)}
+  .designed-section header h2.c-display{font-size:clamp(36px,8.4vw,54px)}
+  .designed-section header .designed-subtitle{font-size:clamp(18px,4.6vw,20px);margin-top:12px}
+  .device-row{gap:24px;margin-top:28px;padding-bottom:24px}
+}
+</style>
+<script>
+  const reviewTrack = document.getElementById('carrier-reviews');
+  if (reviewTrack) {
+    const switchButton = document.querySelector<HTMLButtonElement>('[data-change-review]')!;
+    const announcement = document.querySelector<HTMLElement>('.carrier-adoption__announcement')!;
+    const [first, second] = Array.from(reviewTrack.querySelectorAll<HTMLElement>('figure'));
+    const phoneWidth = matchMedia('(max-width:480px)');
+    const offset = () => second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const activeIndex = () => Number(reviewTrack.scrollLeft > offset() / 2);
+    const syncReview = () => {
+      if (!phoneWidth.matches) return;
+      const secondActive = Boolean(activeIndex());
+      switchButton.textContent = secondActive ? '← Opendock' : 'DataDocks →';
+      switchButton.setAttribute('aria-label',secondActive ? 'Show the Opendock review' : 'Show the DataDocks review');
+      const current = secondActive ? 'DataDocks review, 2 of 2' : 'Opendock review, 1 of 2';
+      if (announcement.textContent !== current) announcement.textContent = current;
+    };
+    const switchTo = (review:number, smooth:boolean) => {
+      reviewTrack.scrollTo({left:review ? offset() : 0,behavior:smooth && !matchMedia('(prefers-reduced-motion:reduce)').matches ? 'smooth' : 'instant'});
+    };
+    const start = () => {
+      if (phoneWidth.matches) switchTo(0,false);
+      syncReview();
+    };
+    switchButton.addEventListener('click', () => switchTo(1-activeIndex(),true));
+    reviewTrack.addEventListener('scroll',syncReview,{passive:true});
+    phoneWidth.addEventListener('change',start);
+    start();
+  }
+</script>
