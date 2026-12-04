@@ -1,5 +1,6 @@
 ---
-// Query-specific indexing is evaluated on each request; the base guide stays searchable.
+// Keep request rendering and the shared critical styles for this public guide.
+// Query parameters select table columns without changing its indexing policy.
 export const prerender = false;
 import ComparisonPage from '../components/pages/ComparisonPage.astro';
 ---

@@ -22,10 +22,15 @@ test('the Bento bootstrap loads the pinned local SDK, with no CDN fallback', () 
   assert.throws(() => transformVendorSource('bentoBootstrap', Buffer.concat([source, source])), /Unexpected Bento/);
 });
 
-test('Calendly CSS resolves its close icon on the first-party origin', () => {
-  const css = Buffer.from('background:url(/assets/external/close-icon.svg)');
+test('reviewed Calendly CSS resolves its only asset on the first-party origin', async () => {
+  const css = await loadVendorSource('calendlyCss', '/unused-cache', async () => {
+    throw new Error('must not fetch');
+  });
   const result = transformVendorSource('calendlyCss', css).toString();
-  assert.equal(result, `background:url(${VENDOR_ASSETS.calendlyCloseIcon.path})`);
+  assert.deepEqual(result.match(/url\([^)]*\)/g), [`url(${VENDOR_ASSETS.calendlyCloseIcon.path})`]);
+  assert.doesNotMatch(result, /@import|\/assets\/external\/close-icon\.svg/);
+  assert.throws(() => transformVendorSource('calendlyCss', Buffer.from('missing icon')), /Unexpected Calendly/);
+  assert.throws(() => transformVendorSource('calendlyCss', Buffer.concat([css, css])), /Unexpected Calendly/);
 });
 
 test('a different Bento site cannot silently receive the wrong tracker', () => {
@@ -34,13 +39,14 @@ test('a different Bento site cannot silently receive the wrong tracker', () => {
   assert.throws(() => bentoScriptPath('different-site'), /does not match/);
 });
 
-test('upstream HTTP errors and changed bytes fail before publishing', async t => {
+test('upstream HTTP errors and changed bytes never publish unverified assets', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dd-vendor-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const build = path.join(root, 'dist');
   await assert.rejects(prepareVendorAssets(build, path.join(root, 'cache'), async () => new Response('', { status: 503 })), /HTTP 503/);
   await assert.rejects(prepareVendorAssets(build, path.join(root, 'cache'), async () => new Response('modified code')), /failed SHA-384/);
-  await assert.rejects(fs.access(build));
+  // Reviewed snapshots may already be written; the failed upstream asset must not be.
+  await assert.rejects(fs.access(path.join(build, VENDOR_ASSETS.calendlyCloseIcon.path.slice(1))));
 });
 
 test('cached vendor bytes are checked rather than trusted', async t => {
@@ -48,12 +54,12 @@ test('cached vendor bytes are checked rather than trusted', async t => {
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const cache = path.join(root, 'cache');
   await fs.mkdir(cache);
-  const key = createHash('sha384').update(VENDOR_SOURCES.calendlyJs.integrity).digest('hex');
+  const key = createHash('sha384').update(VENDOR_SOURCES.calendlyCloseIcon.integrity).digest('hex');
   await fs.writeFile(path.join(cache, key), 'corrupted cached code');
   await assert.rejects(prepareVendorAssets(path.join(root, 'dist'), cache, async () => { throw new Error('must not fetch'); }), /failed SHA-384/);
 });
 
-for (const [name, label] of [['bentoSdk', 'Bento SDK'], ['dealfront', 'Dealfront tracker']]) {
+for (const [name, label] of [['calendlyJs', 'Calendly widget'], ['calendlyCss', 'Calendly stylesheet'], ['bentoSdk', 'Bento SDK'], ['dealfront', 'Dealfront tracker']]) {
   test(`the reviewed ${label} snapshot loads without requesting its upstream URL`, async () => {
     let networkRequests = 0;
     const bytes = await loadVendorSource(name, '/unused-cache', async () => {

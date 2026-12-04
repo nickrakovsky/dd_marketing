@@ -10,11 +10,16 @@ export const VENDOR_SOURCES = {
     // Reviewed December 2, 2026 with widget.css: keyboard controls and modal focus handling.
     integrity: 'sha384-4JzKjdcsO0JnQshItcDW2JXSrZqAd9DyGTGZpskpQL/hAjqy/F1ST577AClenIok',
     extension: 'js',
+    // Keep clean builds on the reviewed bytes when the mutable upstream changes.
+    snapshot: 'src/assets/vendor/calendly.js',
   },
   calendlyCss: {
     url: 'https://assets.calendly.com/assets/external/widget.css',
+    // Reviewed December 4, 2026: keyboard-focus styles and close-button resets.
+    // No new URL/import; keep the reviewed bytes when the upstream URL changes.
     integrity: 'sha384-wW9qX7ABCsMWQvu5c3IugVHzO5hH+LKqxNAq+4TGqQJ0tnPiCTtjdMSeudPWkwAx',
     extension: 'css',
+    snapshot: 'src/assets/vendor/calendly.css',
   },
   calendlyCloseIcon: {
     url: 'https://assets.calendly.com/assets/external/close-icon.svg',
