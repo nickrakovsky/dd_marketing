@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Beasties from 'beasties';
 import { collectPublicationStyles, finishPublicationStyles, withCspSafeStylesheets } from './scripts/publication-build.mjs';
+import { createHomepageStylesheet } from './scripts/homepage-stylesheet.mjs';
 import { prepareScriptPolicy, scriptAssetInlineLimit } from './scripts/script-csp.mjs';
 import { BENTO_PARTYTOWN_FORWARD } from './src/lib/bento-config.mjs';
 import precompiledImages from './integrations/precompiled-images.mjs';
@@ -169,6 +170,8 @@ export default defineConfig({
           };
 
           const publicationStyles = {};
+          const homeSample = path.join(distDir, '_build/publication/home.html');
+          let homepageStylesheet;
           const htmlFiles = collectHtml(distDir);
           // Include runtime/future render samples before their normal cleanup.
           // Fail the build if a paid-only page leaks into organic discovery.
@@ -183,6 +186,7 @@ export default defineConfig({
             const rel = path.relative(distDir, filePath);
             try {
               const html = fs.readFileSync(filePath, 'utf-8');
+              if (filePath === homeSample) homepageStylesheet = createHomepageStylesheet(distDir, html);
               // Nothing render-blocking left to fix (e.g. a page with no
               // stylesheet link at all) — leave it byte-for-byte unchanged.
               if (!/<link[^>]+rel="stylesheet"[^>]+href="\/_astro\//.test(html)) {
@@ -207,7 +211,7 @@ export default defineConfig({
             }
           }
           console.log(`[critical-css] inlined critical CSS for ${processed}/${htmlFiles.length} pages (${alreadyAsync} had no blocking stylesheet)`);
-          finishPublicationStyles(distDir, publicationStyles);
+          finishPublicationStyles(distDir, publicationStyles, homepageStylesheet);
           if (missingRealFaces > 0) {
             throw new Error(`[critical-css] ${missingRealFaces} page(s) lost their real @font-face url() — check the Layout.astro font block and reduceInlineStyles`);
           }

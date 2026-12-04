@@ -31,9 +31,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
-
+      # The selected test uses Playwright's HTTP request fixture.
       - name: Run live Calendly test
         run: npx playwright test calendly-attribution.spec.ts -g "actually reachable"
         env:

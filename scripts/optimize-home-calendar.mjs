@@ -8,7 +8,7 @@ const source = fileURLToPath(new URL('DataDocks-Calendar-Screenshot.webp', direc
 const mobileCrop = { left: 178, top: 160, width: 749, height: 540 };
 const avif = { quality: 55, effort: 7, chromaSubsampling: '4:4:4' };
 
-for (const width of [400, 560, 749]) {
+for (const width of [350, 400, 560, 749]) {
   const image = sharp(source).extract(mobileCrop).resize({ width, withoutEnlargement: true });
   await image.clone().avif(avif).toFile(fileURLToPath(new URL(`calendar-hero-mobile-${width}.avif`, directory)));
   if (width < mobileCrop.width) {

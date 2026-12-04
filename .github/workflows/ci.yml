@@ -57,7 +57,7 @@ jobs:
         run: npm run test:script-csp
 
       - name: Publication CSS regression tests
-        run: node --test scripts/publication-build.test.mjs
+        run: node --test scripts/publication-build.test.mjs scripts/homepage-stylesheet.test.mjs
 
       - name: Preview link checker regression tests
         run: npm run test:preview-links

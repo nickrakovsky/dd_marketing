@@ -129,6 +129,7 @@ if (priorityImgMatch) {
         infer these tokens from the server-rendered page. Keep them available
         before the first paint, including while the full stylesheet loads. */}
     <style is:inline set:html={blogThemeCss} />
+    <slot name="head" />
     <script is:inline>
       // Resolve the reader's preference before the article paints. Storage may
       // be blocked, in which case the operating-system preference still works.

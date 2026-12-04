@@ -3,6 +3,7 @@ import { getCachedCollection as getCollection } from '../../lib/cached-content';
 import { getPostReadTime } from '../../lib/post-reading-time';
 import type { CollectionEntry } from 'astro:content';
 import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import yardGuideCss from '../../styles/yard-guide.css?inline';
 import Layout from '../../layouts/Layout.astro';
 import Navigation from '../../components/Navigation.astro';
 import Footer from '../../components/Footer.astro';
@@ -346,6 +347,18 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
   </Layout>
 ) : (
   <BlogPostLayout frontmatter={entry.data} headings={headings} relatedPosts={relatedPosts} readingTime={getPostReadTime(entry)}>
+    <Fragment slot="head">
+      {hasYardSelector && (
+        <Fragment>
+          <style is:inline set:html={yardGuideCss} />
+          <script is:inline>
+            document.addEventListener('contentvisibilityautostatechange', event => {
+              if (event.target.id === 'content') event.target.toggleAttribute('data-yard-skipped', event.skipped);
+            }, true);
+          </script>
+        </Fragment>
+      )}
+    </Fragment>
     {hasCareerDiagram && <CareerPathDiagram slot="top-interactive" />}
     {hasYardSelector && (
       <YardTypeSelector slot="top-interactive" client:visible />
