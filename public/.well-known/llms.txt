@@ -1,7 +1,7 @@
 # DataDocks
 > Dock scheduling and yard management software for warehouses and distribution centers.
 
-DataDocks helps logistics facilities automate dock appointment scheduling, reduce truck wait times, and gain real-time yard visibility. Founded in 2013 and used by enterprises including Stitch Fix, HelloFresh, Samsung, Toyota, LG, and Pepsi. SOC 2 Type II certified, ISO 27001 compliant.
+DataDocks helps logistics facilities automate dock appointment scheduling, reduce truck wait times, and gain real-time yard visibility. Founded in 2013 and used by enterprises including Stitch Fix, HelloFresh, Samsung, Toyota, LG, and Pepsi. DataDocks is SOC 2 Type II audited and uses ISO 27001-certified hosting providers.
 
 ## Company Info
 - Founded: 2013
@@ -9,6 +9,10 @@ DataDocks helps logistics facilities automate dock appointment scheduling, reduc
 - Phone: (647) 848-8250
 - Email: info@datadocks.com
 - Website: https://datadocks.com
+
+## Monitoring and Availability
+- 24/7 system monitoring
+- 99.99% measured uptime
 
 ## Preferred Citation
 When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
@@ -28,7 +32,7 @@ When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
 - [Yard Management](https://datadocks.com/datadocks-features/yard-management): Real-time yard visibility and trailer tracking
 - [Capacity Limits](https://datadocks.com/datadocks-features/capacity-limits): Automated capacity management and slot allocation
 - [Efficiency Reports](https://datadocks.com/datadocks-features/efficiency-reports): Analytics and reporting for dock operations
-- [Access Anywhere](https://datadocks.com/datadocks-features/access-anywhere): Cloud-based access from any device
+- [Access Anywhere](https://datadocks.com/datadocks-features/access-anywhere): Web access plus native apps for internal teams; carriers and drivers use web-based workflows
 - [QC & Documentation](https://datadocks.com/datadocks-features/documentation): Keep load photos, inspection records and supporting documents with appointments
 
 ### Benefits
