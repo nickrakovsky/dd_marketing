@@ -11,6 +11,7 @@ import DailyBlogPreviewBanner from '../../components/preview/DailyBlogPreviewBan
 import { isPublished } from '../../lib/content-status';
 import { getFeaturedEvergreenPost } from '../../lib/evergreen-content';
 import interFont from '../../assets/fonts/Inter-Latin-Variable.woff2';
+import heroBruta from '../../assets/fonts/Home-Bruta-Hero.woff2?inline';
 const calendar = { src: '/images/DataDocks-Calendar-Screenshot.webp', width: 2000, height: 717 };
 // Share selection hints with the preload so only the displayed candidate is fetched.
 // Mobile uses the existing crop; desktop still displays a zoomed/cropped full image.
@@ -131,6 +132,9 @@ const faqs = [
   <Fragment slot="head">
     <style is:inline set:html={`
       @font-face { font-family: 'Inter'; src: url('${interFont}') format('woff2'); font-style: normal; font-weight: 400 700; font-display: swap; }
+      /* Keep the headline's line breaks stable before the shared Bruta font arrives. */
+      @font-face { font-family: 'Home-Bruta'; src: url('${heroBruta}') format('woff2'); font-weight: 800; font-display: block; }
+      #hero-title { font-family: 'Home-Bruta', Bruta, Impact, sans-serif; }
     `} />
     <link rel="stylesheet" href="/css/lite-yt-embed.css" media="print" data-dd-async-css />
     <script is:inline src="/css/lite-yt-embed.js" defer></script>
