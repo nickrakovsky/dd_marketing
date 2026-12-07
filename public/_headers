@@ -73,8 +73,6 @@
   Cache-Control: public, max-age=0, must-revalidate, s-maxage=86400, stale-while-revalidate=604800
 /support
   Cache-Control: public, max-age=0, must-revalidate, s-maxage=86400, stale-while-revalidate=604800
-/yard-management
-  Cache-Control: public, max-age=0, must-revalidate, s-maxage=86400, stale-while-revalidate=604800
 # /comparison is request-rendered; middleware sets caching. All query variants stay indexable.
 # Keyword landing pages (noindexed and out of the sitemap, but still real URLs
 # we drive paid/direct traffic to — without an s-maxage they miss the edge cache

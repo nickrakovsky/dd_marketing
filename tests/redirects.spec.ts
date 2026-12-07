@@ -1,14 +1,18 @@
 import { test, expect } from '@playwright/test';
 
-const comparisonRedirects = [
+const yardGuide = '/posts/best-yard-management-options';
+const guideRedirects = [
   ['/posts/comparison', '/comparison'],
   ['/posts/datadocks-vs-opendock', '/datadocks-vs-opendock'],
+  ['/yard-management', yardGuide],
+  ['/posts/what-is-a-yard-management-system-yms', yardGuide],
+  ['/posts/yard-management-vs-dock-scheduling-vs-yms', yardGuide],
 ] as const;
 
 const trackingQuery = '?utm_source=redirect-regression&utm_campaign=comparison%20test';
 
-test.describe('Legacy comparison redirects', () => {
-  for (const [source, destination] of comparisonRedirects) {
+test.describe('Legacy guide redirects', () => {
+  for (const [source, destination] of guideRedirects) {
     for (const method of ['GET', 'HEAD']) {
       for (const suffix of ['', '/', trackingQuery, `/${trackingQuery}`]) {
         test(`${method} ${source}${suffix} returns a permanent redirect`, async ({ request }) => {
@@ -29,13 +33,27 @@ test.describe('Legacy comparison redirects', () => {
         });
       }
     }
+  }
 
+  for (const destination of new Set(guideRedirects.map(([, path]) => path))) {
     test(`${destination} remains directly available`, async ({ request }) => {
       const response = await request.get(destination, { maxRedirects: 0 });
       expect(response.status()).toBe(200);
       expect(response.headers()['content-type']).toContain('text/html');
     });
   }
+
+  test('only the canonical yard guide appears across the static and article sitemaps', async ({ request }) => {
+    const retired = guideRedirects.filter(([, target]) => target === yardGuide).map(([source]) => source);
+    for (const sitemap of ['/sitemap-0.xml', '/sitemap-posts.xml']) {
+      const response = await request.get(sitemap);
+      expect(response.status()).toBe(200);
+      const xml = await response.text();
+      const paths = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]).pathname);
+      expect(paths.filter(path => path === yardGuide)).toHaveLength(sitemap === '/sitemap-posts.xml' ? 1 : 0);
+      for (const path of retired) expect(paths).not.toContain(path);
+    }
+  });
 
   test('published articles still render and unknown article URLs remain missing', async ({ request }) => {
     const article = await request.get('/posts/what-is-dock-scheduling', { maxRedirects: 0 });

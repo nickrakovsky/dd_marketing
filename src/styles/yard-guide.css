@@ -21,6 +21,13 @@
       --yard-reserve: calc(1.4 * var(--yard-body-height) - 500rem);
     }
 
+    /* A heading link can reveal the body while the saved text size is still
+       animating. Lay it out at its final size so the target stays in place. */
+    #content.text-scaled:has(:target),
+    #content.text-scaled:has(:target) :is(p, li) {
+      transition-property: none;
+    }
+
     /* A skipped article can remember its height from before a resize or font
        change. Use the current column and text size until the next natural layout. */
     #content[data-yard-skipped] {

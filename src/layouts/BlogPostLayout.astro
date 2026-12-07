@@ -22,7 +22,7 @@ interface Heading {
   text: string;
 }
 
-const { frontmatter, readingTime, headings = [] as Heading[], relatedPosts = [], noindex = false } = Astro.props;
+const { frontmatter, readingTime, headings = [] as Heading[], relatedPosts = [], noindex = false, isYardGuide = false } = Astro.props;
 // Per-post opt-in: set headerLayout: rich-content in frontmatter, or choose
 // "Rich content first screen" in the blog editor. Missing values stay standard.
 // This moves both the top-interactive slot and normal MDX body below the first
@@ -33,6 +33,7 @@ const h2Headings = headings.filter((h: Heading) => h.depth === 2);
 
 // 2. Date Formatting
 const formattedDate = getFriendlyDate(frontmatter.pubDate);
+const guideRevision: Date | undefined = isYardGuide ? frontmatter.updatedDate : undefined;
 
 const formattedUpdatedDate = frontmatter.updatedDate 
   ? getFriendlyDate(frontmatter.updatedDate)
@@ -174,6 +175,16 @@ if (priorityImgMatch) {
                 <h1 class="text-5xl md:text-6xl lg:text-7xl font-bruta uppercase text-[#fd4f00] dark:text-[var(--blog-orange)] leading-[1.05] break-words transition-colors duration-300 text-left w-full">
                   {frontmatter.title}
                 </h1>
+                {isYardGuide && frontmatter.description && (
+                  <>
+                    <p class="mt-4 max-w-3xl text-lg leading-relaxed md:text-xl">
+                      {frontmatter.description}
+                    </p>
+                    <a class="mt-2 inline-block font-semibold underline underline-offset-4" href="#freight-yard-software-comparison">
+                      Jump to the comparison table
+                    </a>
+                  </>
+                )}
               </div>
             </div>
             
@@ -202,9 +213,17 @@ if (priorityImgMatch) {
               </div>
               
               <div class="article-dates flex flex-col text-sm text-gray-600 dark:text-[var(--blog-muted)] transition-colors duration-300">
-                <span>{frontmatter.pubDate ? `First Published: ${formattedDate}` : 'Unscheduled draft'}</span>
-                {formattedUpdatedDate && (
-                  <span>Last Updated: {formattedUpdatedDate}</span>
+                {guideRevision ? (
+                  <span class="font-semibold">
+                    Last updated <time datetime={guideRevision.toISOString()}>
+                      {guideRevision.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+                    </time>
+                  </span>
+                ) : (
+                  <>
+                    <span>{frontmatter.pubDate ? `First Published: ${formattedDate}` : 'Unscheduled draft'}</span>
+                    {formattedUpdatedDate && <span>Last Updated: {formattedUpdatedDate}</span>}
+                  </>
                 )}
               </div>
               

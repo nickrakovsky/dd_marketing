@@ -1,11 +1,12 @@
-"""Generate standalone WOFF2 subsets for the comparison page's initial text.
+"""Generate standalone WOFF2 subsets for the comparison and homepage heroes.
 
 Run manually with fonttools[woff]==4.60.2; generated assets are committed.
-The source copy is shared with the page so changed text must regenerate its
-subsets. No font tooling is needed by the production build.
+The comparison subsets follow its copy. The homepage and campaign headlines
+share an uppercase alphabet. No font tooling is needed by the production build.
 """
 import json
 from pathlib import Path
+from string import ascii_uppercase
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -15,6 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FONT_DIR = ROOT / "src/assets/fonts"
 HERO = json.loads((ROOT / "src/data/comparison-hero.json").read_text())
 FACES = (
+    (
+        "BrutaGlbCompressed-ExtraBold.woff2",
+        "Home-Bruta-Hero.woff2",
+        ascii_uppercase + " .",
+    ),
     (
         "BrutaGlbCompressed-ExtraBold.woff2",
         "Comparison-Bruta-Hero.woff2",

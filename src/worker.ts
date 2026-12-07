@@ -1,4 +1,5 @@
 import type { SSRManifest } from 'astro';
+import { legacyGuideRedirects } from './lib/legacy-guide-redirects.mjs';
 import { isInternalPath } from './lib/internal-paths.mjs';
 import { CAMPAIGN_ROBOTS, isNoindexAdsUrl } from './lib/campaign-pages.mjs';
 import { createExports as createAstroExports } from '@astrojs/cloudflare/entrypoints/server.js';
@@ -18,12 +19,12 @@ export function createExports(manifest: SSRManifest) {
             headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
           });
         }
-        // These prerendered redirects also match /posts/* Worker routing.
+        // Some Pages redirects also match /posts/* Worker routing.
         // The adapter's ASSETS.fetch follows them internally and serves a 200
         // duplicate, so return the redirect before entering its asset fallback.
-        const legacyPath = pathname.replace(/\/$/, '');
-        if (legacyPath === '/posts/comparison' || legacyPath === '/posts/datadocks-vs-opendock') {
-          url.pathname = legacyPath.slice('/posts'.length);
+        const destination = legacyGuideRedirects.get(pathname.replace(/\/$/, ''));
+        if (destination) {
+          url.pathname = destination;
           return new Response(null, {
             status: 301,
             headers: { Location: url.href },

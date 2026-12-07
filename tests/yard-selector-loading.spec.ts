@@ -27,6 +27,54 @@ async function openSelector(page: Page) {
   return selector;
 }
 
+for (const width of [390, 1280]) {
+  test(`category buttons reserve their grid columns before images load at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    let releaseImages!: () => void;
+    const imageGate = new Promise<void>(resolve => { releaseImages = resolve; });
+    const imageRequests = new Set<string>();
+    await page.route('**/images/temp/yard-quadrant-*', async route => {
+      imageRequests.add(route.request().url());
+      await imageGate;
+      await route.continue();
+    });
+
+    try {
+      await page.goto('/posts/best-yard-management-options', { waitUntil: 'domcontentloaded' });
+      const buttons = page.getByRole('button', { name: /^Select .+ category$/ });
+      const images = buttons.locator('img');
+      await expect(buttons).toHaveCount(4);
+      await buttons.last().scrollIntoViewIfNeeded();
+      await expect.poll(() => imageRequests.size).toBeGreaterThanOrEqual(4);
+      await expect(page.locator('link[data-dd-async-css]')).toHaveCount(0);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await images.evaluateAll(nodes => nodes.map(node => (node as HTMLImageElement).naturalWidth))).toEqual([0, 0, 0, 0]);
+
+      const geometry = () => buttons.evaluateAll(nodes => {
+        const gridTop = nodes[0].parentElement!.offsetTop;
+        return nodes.map(node => {
+          const button = node as HTMLButtonElement;
+          const cell = button.parentElement!;
+          return {
+            width: button.offsetWidth,
+            height: button.offsetHeight,
+            columnWidth: cell.clientWidth,
+            rowTop: cell.offsetTop - gridTop,
+          };
+        });
+      });
+      const before = await geometry();
+      releaseImages();
+      await images.evaluateAll(nodes => Promise.all(nodes.map(node => (node as HTMLImageElement).decode())));
+
+      expect(before.map(button => button.width)).toEqual(before.map(button => button.columnWidth));
+      expect(await geometry()).toEqual(before);
+    } finally {
+      releaseImages();
+    }
+  });
+}
+
 for (const { width, largeText } of [{ width: 360, largeText: false }, { width: 600, largeText: true }]) {
   test(`deferred article reserves space and supports heading links at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });

@@ -66,9 +66,8 @@ When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
 - [How to Run Peak Season Without Dock Chaos](https://datadocks.com/posts/peak-season-without-dock-chaos-a-complete-playbook): Complete peak season playbook
 
 ### Guides -- Yard Management
-- [Yard Management](https://datadocks.com/yard-management): What yard management is, how it differs from dock scheduling and YMS, and when you need each
+- [Best Yard Management Software for Freight Yards](https://datadocks.com/posts/best-yard-management-options): Compare 15 systems by facility type, gate check-in, trailer tracking and dock scheduling
 - [Yard Management Process Flow](https://datadocks.com/posts/yard-management-process-flow): Steps, roles, and best practices for yard operations
-- [Best Yard Management Software Platforms in 2026](https://datadocks.com/posts/best-yard-management-options): Software comparison guide for warehouse and logistics buyers
 - [The Path to Automated Yard Operations](https://datadocks.com/posts/automated-yard-operations): Automation roadmap for yard management
 - [Yard Visibility](https://datadocks.com/posts/yard-visibility): 3 easy ways to improve yard visibility fast
 
