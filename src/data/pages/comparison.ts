@@ -593,7 +593,7 @@ export const comparisonFaqs: FAQItem[] = [
   {
     question: "What is the difference between dock scheduling and yard management?",
     answer:
-      "Dock scheduling controls appointments: when trucks arrive and which door they are assigned to. Yard management controls physical location: where each trailer is parked, which one is ready to work, and which yard driver is moving it. DataDocks combines both so appointment data flows through gate arrival, yard staging, dock assignment, and departure as one continuous system.",
+      'Dock scheduling controls appointments: when trucks arrive and which door they are assigned to. <a href="/posts/best-yard-management-options">Yard management</a> controls physical location: where each trailer is parked, which one is ready to work, and which yard driver is moving it. DataDocks combines both so appointment data flows through gate arrival, yard staging, dock assignment, and departure as one continuous system.',
   },
   {
     question: "How much does dock scheduling software cost?",
