@@ -32,6 +32,9 @@ describe('legacy guide redirects', () => {
     ['/yard-management', yardGuide],
     ['/posts/what-is-a-yard-management-system-yms', yardGuide],
     ['/posts/yard-management-vs-dock-scheduling-vs-yms', yardGuide],
+    ['/posts/time-slot-', '/posts/time-slot-management'],
+    ['/posts/yard-management-recommendations', yardGuide],
+    ['/posts/how-shippers-and-receivers-are-eliminating-detention-and-demurrage-fees', '/posts/truck-detention-accessorial-fees'],
   ]) {
     for (const method of ['GET', 'HEAD']) {
       it.each(['', '/', '?utm_source=search&ref=a%2Fb', '/?utm_source=search'])(
@@ -47,6 +50,7 @@ describe('legacy guide redirects', () => {
   }
 
   it.each(['/comparison', '/datadocks-vs-opendock', yardGuide, '/datadocks-features/yard-management',
+    '/posts/time-slot-management', '/posts/truck-detention-accessorial-fees',
     '/posts/what-is-dock-scheduling', '/posts/comparison-extra', '/posts/comparison/extra'])(
     'leaves %s with the adapter', async path => {
       const expected = new Response('page content');
