@@ -66,7 +66,6 @@ const BadgeList = ({ mode, content, images }: { mode: "carousel" | "desktop"; co
         href={content.g2Link}
         target="_blank"
         rel="noopener noreferrer"
-        title={`Based on ${content.g2ReviewCount} G2 reviews. Checked ${content.reviewsCheckedAt}.`}
         className={`${cardContainerClass} bg-[#FF492C] gap-3`}
       >
         <div className={`flex items-center justify-center flex-shrink-0 ${isDesktop ? "h-10 w-10" : "h-8 w-8"}`}>
@@ -74,8 +73,12 @@ const BadgeList = ({ mode, content, images }: { mode: "carousel" | "desktop"; co
         </div>
 
         <div className="flex-1 min-w-0 flex flex-col justify-center items-start">
-          <div className="text-[10px] text-white/90 mb-1 whitespace-nowrap">
-            {content.g2ReviewCount} customer reviews
+          <div className="flex gap-0.5 mb-0.5">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <svg key={i} className={isDesktop ? "w-3.5 h-3.5" : "w-3 h-3"} viewBox="0 0 24 24" fill="#FFD700">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+              </svg>
+            ))}
           </div>
           <div className={`font-bold text-white whitespace-nowrap leading-none ${isDesktop ? "text-sm" : "text-sm"}`}>
             {content.g2Rating}
@@ -109,7 +112,6 @@ const BadgeList = ({ mode, content, images }: { mode: "carousel" | "desktop"; co
         href={content.capterraLink}
         target="_blank"
         rel="noopener noreferrer"
-        title={`Based on ${content.capterraReviewCount} Capterra reviews. Checked ${content.reviewsCheckedAt}.`}
         className={`${cardContainerClass} bg-[#134B70] gap-2 xl:gap-3 pr-4`}
       >
         <img src={images.capterra} alt="Capterra" width={24} height={24} loading="lazy" className={`${isDesktop ? "h-6 w-6" : "h-6 w-6"} flex-shrink-0`} />
@@ -118,8 +120,12 @@ const BadgeList = ({ mode, content, images }: { mode: "carousel" | "desktop"; co
           <div className={`text-white font-bold whitespace-nowrap leading-tight ${isDesktop ? "text-sm" : "text-sm"}`}>
             Capterra
           </div>
-          <div className="text-[10px] text-white/90 mt-0.5 whitespace-nowrap">
-            {content.capterraReviewCount} customer reviews
+          <div className="flex gap-0.5 mt-0.5">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <svg key={i} className={isDesktop ? "w-2.5 h-2.5" : "w-2 h-2"} viewBox="0 0 24 24" fill="#FF8C00">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+              </svg>
+            ))}
           </div>
         </div>
         <div className="h-3/5 w-px bg-white/20 mx-1 flex-shrink-0"></div>
