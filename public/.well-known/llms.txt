@@ -20,6 +20,7 @@ When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
 - [DataDocks vs Opendock](https://datadocks.com/datadocks-vs-opendock): Feature comparison for dock scheduling platforms
 - [DataDocks Integrations](https://datadocks.com/integrations): ERP, WMS, and TMS integrations (SAP, NetSuite, Oracle, Power BI)
 - [DataDocks Support FAQs](https://datadocks.com/support): Answers to common questions about DataDocks
+- [Developer Documentation](https://docs.datadocks.com/api/): API documentation for technical integration
 
 ### Features
 - [Dock Dashboard](https://datadocks.com/datadocks-features/dock-dashboard): Real-time dock scheduling interface
@@ -28,6 +29,7 @@ When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
 - [Capacity Limits](https://datadocks.com/datadocks-features/capacity-limits): Automated capacity management and slot allocation
 - [Efficiency Reports](https://datadocks.com/datadocks-features/efficiency-reports): Analytics and reporting for dock operations
 - [Access Anywhere](https://datadocks.com/datadocks-features/access-anywhere): Cloud-based access from any device
+- [QC & Documentation](https://datadocks.com/datadocks-features/documentation): Keep load photos, inspection records and supporting documents with appointments
 
 ### Benefits
 - [Increase Capacity](https://datadocks.com/benefits/increase-capacity): Eliminate bottlenecks and slash overtime costs with optimized appointment slots

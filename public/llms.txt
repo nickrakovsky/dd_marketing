@@ -9,7 +9,7 @@ DataDocks helps logistics facilities automate dock appointment scheduling, reduc
 - Phone: (647) 848-8250
 - Email: info@datadocks.com
 - Website: https://datadocks.com
-- Last Updated: 2026-04-23
+- Last Updated: 2026-12-07
 
 ## Preferred Citation
 When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
@@ -44,7 +44,8 @@ When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
 - [Live Editing](https://datadocks.com/datadocks-features/access-anywhere): Real-time collaborative schedule editing
 - [Access Anywhere](https://datadocks.com/datadocks-features/access-anywhere): Cloud-based access from any device — native iOS and Android apps available
 - [Integration](https://datadocks.com/datadocks-features/integration): WMS/TMS/ERP integration capabilities
-- [Documentation](https://datadocks.com/datadocks-features/documentation): Product documentation and developer guides
+- [QC & Documentation](https://datadocks.com/datadocks-features/documentation): Keep load photos, inspection records and supporting documents with appointments
+- [Developer Documentation](https://docs.datadocks.com/api/): API documentation for technical integration
 
 ### Mobile App
 - [DataDocks Mobile App](https://datadocks.com/mobile-app): Native iOS and Android app for dock scheduling and yard management on the go
