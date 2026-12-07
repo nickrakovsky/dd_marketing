@@ -40,8 +40,11 @@ export function initReviewGallery(root: HTMLElement) {
       item.setAttribute('aria-label', `${kind}, card ${offset + index + 1} of ${items.length}`);
     });
     status.textContent = `Page ${pageIndex + 1} of ${pages.length}`;
+    const focused = document.activeElement;
     previous.disabled = pageIndex === 0;
     next.disabled = pageIndex === pages.length - 1;
+    if (focused === previous && previous.disabled) next.focus({ preventScroll: true });
+    if (focused === next && next.disabled) previous.focus({ preventScroll: true });
   }
 
   // Keep the phone's reading position steady when switching between long and short reviews.
@@ -92,8 +95,8 @@ export function initReviewGallery(root: HTMLElement) {
 
   previous.addEventListener('click', () => show(pageIndex - 1));
   next.addEventListener('click', () => show(pageIndex + 1));
-  grid.addEventListener('keydown', event => {
-    if (event.target !== grid) return;
+  controls.addEventListener('keydown', event => {
+    if (event.target !== previous && event.target !== next) return;
     const keys: Record<string, number> = { ArrowRight: pageIndex + 1, ArrowLeft: pageIndex - 1, Home: 0, End: pages.length - 1 };
     if (Object.hasOwn(keys, event.key)) {
       event.preventDefault();

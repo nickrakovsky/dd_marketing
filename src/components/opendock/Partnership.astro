@@ -73,7 +73,23 @@ const groups = [
   <section class="partnership-features after-story" aria-labelledby="partnership-features-title">
     <div class="c-wrap">
       <h2 class="c-display" id="partnership-features-title">Dive deeper into specific workflows.</h2>
-      <nav class="feature-groups" aria-label="Explore DataDocks features">{groups.map(group => <section class="feature-group"><h3>{group.title}</h3><ul class="feature-list">{group.items.map(([label, slug, icon]) => <li><a href={`/datadocks-features/${slug}`}><img src={`/images/features/${icon}.svg`} width="23" height="23" alt="" loading="lazy" /><span>{label}</span></a></li>)}</ul></section>)}</nav>
+      <nav class="feature-groups" aria-label="Explore DataDocks features">
+        {groups.map(group => (
+          <section class="feature-group">
+            <h3>{group.title}</h3>
+            <ul class="feature-list">
+              {group.items.map(([label, slug, icon]) => (
+                <li>
+                  <a href={'/datadocks-features/' + slug}>
+                    <img src={`/images/features/${icon}.svg`} width="23" height="23" alt="" loading="lazy" />
+                    <span>{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
     </div>
   </section>
 

@@ -83,17 +83,17 @@ const groups = [
               {scenario.proof === 'arrivals' && <img class="ex-arrival-table" src={arrivals.src} width="372" height="160" alt="Appointment 310 booked for 7:00 am arrived at 8:35 am. Appointment 311 booked for 8:15 am arrived on time." loading="lazy" />}
               {scenario.proof === 'adoption' && <dl class="ex-key"><div><dt>Internal</dt><dd>Your team entered the booking.</dd></div><div><dt>External</dt><dd>A customer or carrier booked through the portal.</dd></div></dl>}
               {scenario.proof === 'permissions' && <div class="ex-permissions"><img src={permissions.src} width={permissions.width} height={permissions.height} alt="Company Booking Permissions. DHG Trucking can book for ABC Shipments, Acme Shipping and Carryon." loading="lazy" /></div>}
-              {scenario.proof === 'rules' && <div class="ex-shot ex-rule-shot" data-ex-rule tabindex="0" role="region" aria-label="A DataDocks override rule, scroll horizontally to inspect"><img src={bookingRule.src} alt="Override rule with Direction equals Inbound and Customer equals ABC Shipments. Both criteria must match." width="982" height="526" loading="lazy" /></div>}
+              {scenario.proof === 'rules' && <div class="ex-shot ex-rule-shot" data-ex-rule role="region" aria-label="A DataDocks override rule, scroll horizontally to inspect"><img src={bookingRule.src} alt="Override rule with Direction equals Inbound and Customer equals ABC Shipments. Both criteria must match." width="982" height="526" loading="lazy" /></div>}
               {scenario.proof === 'capacity' && <>
-                <div class="ex-shot ex-limit-shot" tabindex="0" role="region" aria-label="Product-limit form showing quantity or weight and time conditions; scroll horizontally to inspect"><img src={productLimit.src} alt="DataDocks product-limit setup with quantity or weight, a limit value, dates and hourly, daily or weekly time conditions." width="1897" height="846" loading="lazy" /></div>
+                <div class="ex-shot ex-limit-shot" role="region" aria-label="Product-limit form showing quantity or weight and time conditions; scroll horizontally to inspect"><img src={productLimit.src} alt="DataDocks product-limit setup with quantity or weight, a limit value, dates and hourly, daily or weekly time conditions." width="1897" height="846" loading="lazy" /></div>
                 <div class="ex-limit-mobile"><svg viewBox="24 260 600 90" role="img" aria-label="Quantity or Weight selector and Limit field in the DataDocks product-limit form"><image href={productLimit.src} width="1897" height="846" /></svg><svg viewBox="24 520 600 210" role="img" aria-label="The time-condition type shows Daily, with a weekday selector below"><image href={productLimit.src} width="1897" height="846" /></svg></div>
               </>}
               {scenario.proof === 'documents' && <>
                 <ol class="ex-document-flow" aria-label="Missing-document follow-up"><li><strong>At booking</strong><p>The appointment is created.</p></li><li><strong>Before arrival</strong><p>Check for the missing document.</p></li><li><strong>Follow-up</strong><p>Notify the people who can supply it.</p></li></ol>
-                <div class="ex-shot ex-document-shot" tabindex="0" role="region" aria-label="DataDocks condition menu includes Documents are missing"><img src={triggerConditions.src} alt="The DataDocks trigger condition menu includes Documents are missing and Checklist is not filled on appointment state." width="1057" height="337" loading="lazy" /></div>
+                <div class="ex-shot ex-document-shot" role="region" aria-label="DataDocks condition menu includes Documents are missing"><img src={triggerConditions.src} alt="The DataDocks trigger condition menu includes Documents are missing and Checklist is not filled on appointment state." width="1057" height="337" loading="lazy" /></div>
               </>}
-              {scenario.proof === 'triggers' && <div class="ex-trigger-proof"><div><h3>Choose the condition.</h3><div class="ex-shot ex-condition-shot" tabindex="0" role="region" aria-label="DataDocks trigger conditions, scroll horizontally to inspect"><img src={triggerConditions.src} alt="The trigger menu includes an empty checklist at a chosen appointment status, missing documents and external reschedules." width="1057" height="337" loading="lazy" /></div></div><div><h3>Choose the action.</h3><div class="ex-shot ex-action-shot" tabindex="0" role="region" aria-label="DataDocks trigger actions, scroll horizontally to inspect"><img src={triggerActions.src} alt="Available trigger actions include custom notifications, in-app notifications, tags and appointment-state changes." width="947" height="724" loading="lazy" /></div></div></div>}
-              {scenario.proof === 'accountability' && <div class="ex-shot ex-report-shot" data-ex-report tabindex="0" role="region" aria-label="Reschedule and Internal Reschedule columns shown together; scroll for other columns"><img src={scorecard.src} alt="The ABC Shipments demo account shows zero reschedules and three internal reschedules." width="1912" height="487" loading="lazy" /></div>}
+              {scenario.proof === 'triggers' && <div class="ex-trigger-proof"><div><h3>Choose the condition.</h3><div class="ex-shot ex-condition-shot" role="region" aria-label="DataDocks trigger conditions, scroll horizontally to inspect"><img src={triggerConditions.src} alt="The trigger menu includes an empty checklist at a chosen appointment status, missing documents and external reschedules." width="1057" height="337" loading="lazy" /></div></div><div><h3>Choose the action.</h3><div class="ex-shot ex-action-shot" role="region" aria-label="DataDocks trigger actions, scroll horizontally to inspect"><img src={triggerActions.src} alt="Available trigger actions include custom notifications, in-app notifications, tags and appointment-state changes." width="947" height="724" loading="lazy" /></div></div></div>}
+              {scenario.proof === 'accountability' && <div class="ex-shot ex-report-shot" data-ex-report role="region" aria-label="Reschedule and Internal Reschedule columns shown together; scroll for other columns"><img src={scorecard.src} alt="The ABC Shipments demo account shows zero reschedules and three internal reschedules." width="1912" height="487" loading="lazy" /></div>}
               {scenario.proof === 'imports' && <div class="ex-po-proof">
                 <svg viewBox="0 145 467 230" role="img" aria-label="Purchase orders is available in the Bulk Upload type menu."><image href={bulkTypes.src} width="1906" height="376" /></svg>
                 <svg viewBox="955 143 455 64" role="img" aria-label="Use Mapping Flow is an option on the same Bulk Upload screen."><image href={bulkTypes.src} width="1906" height="376" /></svg>
@@ -127,8 +127,13 @@ const groups = [
 
     function positionScreenshots() {
       const panel = panels.find(item => !item.hidden);
-      const rule = panel?.querySelector<HTMLElement>('[data-ex-rule]');
-      const report = panel?.querySelector<HTMLElement>('[data-ex-report]');
+      if (!panel) return;
+      for (const shot of panel.querySelectorAll<HTMLElement>('.ex-shot')) {
+        if (shot.clientWidth && shot.scrollWidth > shot.clientWidth) shot.tabIndex = 0;
+        else shot.removeAttribute('tabindex');
+      }
+      const rule = panel.querySelector<HTMLElement>('[data-ex-rule]');
+      const report = panel.querySelector<HTMLElement>('[data-ex-report]');
       if (rule?.clientWidth) rule.scrollLeft = innerWidth < 650 ? 355 : 0;
       if (report?.clientWidth) report.scrollLeft = Math.max(0, 975 - report.clientWidth / 2);
     }

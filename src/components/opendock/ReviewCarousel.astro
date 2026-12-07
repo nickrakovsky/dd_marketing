@@ -23,12 +23,12 @@ const cards = desktopPages.flatMap(page => page.keys);
   <h3 id="gallery-heading" class="review-mosaic__heading"><span>Opendock</span> reviews and reports</h3>
   <div class="review-mosaic__controls" hidden>
     <p class="review-mosaic__status" data-review-status aria-live="polite" aria-atomic="true"></p>
-    <div>
+    <div role="group" aria-label="Gallery pages" aria-keyshortcuts="ArrowLeft ArrowRight Home End">
       <button type="button" data-review-previous aria-controls="review-list" aria-label="Previous gallery cards">Previous</button>
       <button type="button" data-review-next aria-controls="review-list" aria-label="Next gallery cards">Next</button>
     </div>
   </div>
-  <div id="review-list" class="review-mosaic__grid" data-review-grid tabindex="0" role="group" aria-label="Reviews and a data summary; use left and right arrow keys to change the collection">
+  <div id="review-list" class="review-mosaic__grid" data-review-grid role="group" aria-label="Reviews and a data summary">
     {cards.map((id, index) => (
       <div class="review-mosaic__item" data-review-item data-evidence-key={id} role="group" aria-label={`${id === 'report-outages' ? 'Data summary' : 'Review excerpt'}, card ${index + 1} of ${cards.length}`}>
         {id === 'report-outages' ? <OutageSummaryCard /> : id === 'reddit-kyach' ? <GalleryRedditReview /> : <ReviewCard card={reviewsById.get(id)!} />}

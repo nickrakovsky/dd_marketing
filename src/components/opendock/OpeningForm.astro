@@ -40,6 +40,10 @@ import { openingComparisons, formatWeeklyAdminHours } from './comparison-data';
     const loads = journey.querySelector<HTMLInputElement>('#daily-loads')!;
     const minutes = journey.querySelector<HTMLInputElement>('#daily-minutes')!;
     const priorities = [...journey.querySelectorAll<HTMLInputElement>('input[name="opening-priority"]')];
+    const panels = journey.querySelectorAll<HTMLElement>('[data-step]');
+    const stepButtons = journey.querySelectorAll<HTMLButtonElement>('[data-next], [data-back]');
+    const priorityContinue = journey.querySelector<HTMLButtonElement>('[data-next="3"]')!;
+    const intro = journey.querySelector<HTMLElement>('[data-journey-intro]')!;
     const form = journey.querySelector<HTMLFormElement>('.opening-form')!;
     const stepNames = ['Your scheduling time', 'Your priority', 'Your next step'];
     const update = () => {
@@ -50,7 +54,7 @@ import { openingComparisons, formatWeeklyAdminHours } from './comparison-data';
       journey.querySelector('[data-hours]')!.textContent = estimate.hours;
       journey.querySelector('[data-hours-unit]')!.textContent = estimate.unit;
       const priority = priorities.find(input => input.checked)?.value;
-      journey.querySelector<HTMLButtonElement>('[data-next="3"]')!.disabled = !priority;
+      priorityContinue.disabled = !priority;
       const comparison = openingComparisons.find(choice => choice.key === priority);
       if (comparison) {
         journey.querySelector('[data-priority-recap]')!.textContent = comparison.copy(estimate.phrase);
@@ -58,8 +62,8 @@ import { openingComparisons, formatWeeklyAdminHours } from './comparison-data';
     };
     const showStep = (step: number) => {
       if (step === 3 && !priorities.some(input => input.checked)) return;
-      journey.querySelectorAll<HTMLElement>('[data-step]').forEach(panel => { panel.hidden = Number(panel.dataset.step) !== step; });
-      journey.querySelector<HTMLElement>('[data-journey-intro]')!.hidden = step !== 1;
+      panels.forEach(panel => { panel.hidden = Number(panel.dataset.step) !== step; });
+      intro.hidden = step !== 1;
       journey.querySelector('[data-current-step]')!.textContent = String(step);
       journey.querySelector('[data-step-name]')!.textContent = stepNames[step - 1];
       update();
@@ -124,7 +128,7 @@ import { openingComparisons, formatWeeklyAdminHours } from './comparison-data';
     }
     [loads, minutes].forEach(input => input.addEventListener('input', update));
     priorities.forEach(input => input.addEventListener('change', update));
-    journey.querySelectorAll<HTMLButtonElement>('[data-next],[data-back]').forEach(button => button.addEventListener('click', () => showStep(Number(button.dataset.next || button.dataset.back))));
+    stepButtons.forEach(button => button.addEventListener('click', () => showStep(Number(button.dataset.next || button.dataset.back))));
     update();
   }
 </script>
