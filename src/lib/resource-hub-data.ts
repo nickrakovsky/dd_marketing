@@ -128,7 +128,7 @@ export async function getKnowledgeHubData() {
     guideCandidates.push({
       slug: 'comparison',
       title: 'Dock Scheduling Software Comparison Guide',
-      description: 'Side-by-side evaluation of leading warehouse dock scheduling and yard management software platforms.',
+      description: 'Compare dock scheduling tools by appointment rules, door capacity and carrier self-booking.',
       url: '/comparison',
       displayDate: 'Updated Aug 2026',
       author: 'DataDocks Operations Team',
@@ -341,7 +341,7 @@ export async function getModularHubData(asOf: Date = new Date()) {
       return {
         slug: 'comparison',
         title: 'Dock Scheduling Software Comparison',
-        description: 'Comprehensive, side-by-side evaluation of leading warehouse dock scheduling and yard management software platforms.',
+        description: 'Compare dock scheduling tools by appointment rules, door capacity and carrier self-booking.',
         url: '/comparison',
         displayDate: 'Updated Sep 2026',
         author: 'DataDocks Operations Team',

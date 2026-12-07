@@ -21,6 +21,7 @@ import internalWorkspace from './integrations/internal-workspace.mjs';
 import publicationBoundary from './integrations/publication-boundary.mjs';
 import verifiedVendorAssets from './integrations/verified-vendor-assets.mjs';
 import { isInternalPath, internalPrefixes } from './src/lib/internal-paths.mjs';
+import { legacyGuideRedirects } from './src/lib/legacy-guide-redirects.mjs';
 import { isCampaignLandingPath } from './src/lib/campaign-pages.mjs';
 import { assertCampaignSources, assertCampaignOutput } from './scripts/campaign-isolation.mjs';
 
@@ -67,15 +68,12 @@ export default defineConfig({
     },
   },
   redirects: {
+    ...Object.fromEntries(legacyGuideRedirects),
     '/compare/opendock': '/datadocks-vs-opendock',
     '/datadocks-vs/opendock': '/datadocks-vs-opendock',
-    '/posts/datadocks-vs-opendock': '/datadocks-vs-opendock',
-    '/posts/comparison': '/comparison',
     '/privacy-policy-datadocks': '/privacy-policy',
     '/posts/yt-:id': '/videos/yt-:id',
     '/datadocks-features/live-editing': '/datadocks-features/access-anywhere',
-    '/posts/what-is-a-yard-management-system-yms': '/yard-management',
-    '/posts/yard-management-vs-dock-scheduling-vs-yms': '/yard-management',
     '/posts/crucial-components-to-successful-yard-management': '/posts/yard-management-process-flow',
     '/posts/how-shippers-and-receivers-are-eliminating-detention-and-demurrage-fees': '/posts/truck-detention-accessorial-fees',
   },
@@ -245,7 +243,6 @@ export default defineConfig({
         'https://datadocks.com/',
         'https://datadocks.com/posts',
         'https://datadocks.com/comparison',
-        'https://datadocks.com/yard-management',
         'https://datadocks.com/datadocks-features/dock-dashboard',
         'https://datadocks.com/datadocks-features/carrier-portal',
         'https://datadocks.com/datadocks-features/yard-management',

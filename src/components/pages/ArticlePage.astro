@@ -346,7 +346,7 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
     <Footer />
   </Layout>
 ) : (
-  <BlogPostLayout frontmatter={entry.data} headings={headings} relatedPosts={relatedPosts} readingTime={getPostReadTime(entry)}>
+  <BlogPostLayout frontmatter={entry.data} headings={headings} relatedPosts={relatedPosts} readingTime={getPostReadTime(entry)} isYardGuide={hasYardSelector}>
     <Fragment slot="head">
       {hasYardSelector && (
         <Fragment>
@@ -368,15 +368,15 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
     )}
     {hasYardSelector && (
       <div slot="intro" class="mb-8 not-prose">
-        <h3 class="text-xl sm:text-2xl font-bold font-recoleta text-neutral-950 dark:text-[color:var(--blog-ink,#fff)] mb-4">
-          The 8 Best Yard Management Systems At a Glance
-        </h3>
+        <h2 class="text-xl sm:text-2xl font-bold font-recoleta text-neutral-950 dark:text-[color:var(--blog-ink,#fff)] mb-4">
+          8 Yard Management Systems by Use Case
+        </h2>
         <ul class="space-y-2 mb-6 text-sm sm:text-base text-neutral-800 dark:text-[color:var(--blog-ink,#e5e5e5)] list-disc pl-5 leading-relaxed">
           <li><strong>DataDocks:</strong> Best for yards that deal primarily with truck freight.</li>
           <li><strong>Hexagon Smart Yard:</strong> Best for heavy engineering yards managing large-scale staging and assembly.</li>
-          <li><strong>Navis N4 TOS:</strong> Best for highly automated container terminals.</li>
-          <li><strong>Kaleris:</strong> Best for hybrid facilities that deal with a combination of trailers, industrial processing and container stacking or intermodal operations.</li>
-          <li><strong>YardView:</strong> Best for small asset 3PLs and manufacturers that need trailer management but not dock scheduling.</li>
+          <li><strong>Kaleris N4</strong> helps container terminals coordinate vessel, yard and rail moves.</li>
+          <li><strong>Kaleris YMS</strong> helps freight yards track trailers and containers and assign moves to spotters.</li>
+          <li><strong>YardView</strong> gives regional drop-trailer yards trailer maps, move requests and dwell alerts.</li>
           <li><strong>C3 Yard:</strong> Best for IT-led operations with dense trailer lots where governance and security are the top priorities.</li>
           <li><strong>GoRamp:</strong> Best for smaller warehouses and retailers where truck traffic is already highly predictable.</li>
           <li><strong>Opendock:</strong> Best for facilities whose inbound and outbound traffic is primarily handled by large asset carriers or via freight brokers.</li>

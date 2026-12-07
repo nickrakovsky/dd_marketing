@@ -72,7 +72,7 @@ describe('all ads destination indexing', () => {
   ])('keeps the public comparison guide indexable for %s', query => {
     expect(isNoindexAdsUrl(new URL('https://datadocks.com/comparison' + query))).toBe(false);
   });
-  it.each(['/comparison', '/comparison?utm_source=newsletter', '/', '/yard-management', '/posts/example'])('preserves organic indexing for %s', path => {
+  it.each(['/comparison', '/comparison?utm_source=newsletter', '/', '/posts/best-yard-management-options', '/posts/example'])('preserves organic indexing for %s', path => {
     expect(isNoindexAdsUrl(new URL(path, 'https://datadocks.com'))).toBe(false);
   });
   it.each(['/', '/yard-management-software', '/dock-scheduling-software', ...CAMPAIGN_PATHS])('shares homepage critical styles for %s', path => {

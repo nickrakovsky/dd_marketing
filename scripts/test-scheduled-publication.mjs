@@ -377,6 +377,22 @@ export default {
   const yardGuide = await request('/posts/best-yard-management-options', Date.parse(manifest.previewAsOf));
   assert.equal(yardGuide.response.status, 200);
   const yardPage = JSDOM.fragment(yardGuide.text);
+  const guideURL = 'https://datadocks.com/posts/best-yard-management-options';
+  const article = JSON.parse(yardPage.querySelector('script[type="application/ld+json"]').textContent)['@graph']
+    .find(node => node['@type'] === 'BlogPosting');
+  assert.equal(yardPage.querySelector('link[rel="canonical"]').getAttribute('href'), guideURL);
+  assert.equal(article.mainEntityOfPage['@id'], guideURL);
+  assert.equal(article.headline, yardPage.querySelector('h1').textContent.trim());
+  assert.equal(yardPage.querySelector('.article-title p').textContent.trim(), article.description);
+  assert.equal(yardPage.querySelector('meta[name="description"]').getAttribute('content'), article.description);
+  const tableLink = yardPage.querySelector('.article-title a[href^="#"]');
+  assert.ok(yardPage.getElementById(tableLink.hash.slice(1)), 'The summary link must reach the freight comparison');
+  assert.match(article.datePublished, /^2025-05-26T/);
+  const revision = yardPage.querySelector('.article-dates time');
+  assert.equal(revision.getAttribute('datetime'), article.dateModified);
+  assert.equal(revision.textContent.trim(), new Date(article.dateModified).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }));
+  const guideSitemap = await request('/sitemap-posts.xml', Date.parse(article.dateModified));
+  assert.ok(guideSitemap.text.includes(`<loc>${guideURL}</loc><lastmod>${article.dateModified}</lastmod>`));
   const articleOnlyStyles = /\.(?:t2-applet|a[1-7]-figure|delivery-cost|outage-handoff|forklift-downtime-impact|uc-figure)\b/;
   const sheets = new Set([...yardPage.querySelectorAll('link[rel="stylesheet"], link[as="style"]')]
     .map(link => link.getAttribute('href')).filter(href => href?.startsWith('/_astro/')));
