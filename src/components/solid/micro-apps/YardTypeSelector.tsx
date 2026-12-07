@@ -242,7 +242,7 @@ function CategoryCard(props: {
       style={delayStyle()}
       data-home-card={isHomeCard() ? "true" : undefined}
       aria-label={`Select ${props.title} category`}
-      class={`group relative rounded-xl overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fd4f00] focus-visible:ring-offset-2 transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none ${
+      class={`group relative w-full rounded-xl overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fd4f00] focus-visible:ring-offset-2 transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none ${
         isFlippingCard()
           ? "!opacity-0 !animation-none invisible"
           : props.isExitingCards
