@@ -27,7 +27,7 @@ const pages = [
   ...features,
   {
     path: '/datadocks-vs-opendock',
-    title: 'DataDocks vs OpenDock: Dock Scheduling Software Comparison',
+    title: 'DataDocks vs Opendock: Dock Scheduling Software Comparison',
   },
 ];
 
@@ -72,7 +72,10 @@ for (const { path, title, pubDate } of pages) {
     if (path.startsWith('/datadocks-features/')) {
       expect(text(findAll(document, node => node.tagName === 'h1')[0]).trim()).toBe(title);
     } else {
-      expect(graphs.find(node => node['@type'] === 'FAQPage')?.mainEntity).toHaveLength(6);
+      const questions = findAll(document, node => attr(node, 'class')?.split(' ').includes('consideration-question'));
+      expect(questions).toHaveLength(3);
+      expect(graphs.find(node => node['@type'] === 'FAQPage')?.mainEntity.map(entry => entry.name))
+        .toEqual(questions.map(node => text(findAll(node, child => child.tagName === 'h3')[0]).trim()));
     }
     expect(article).not.toHaveProperty('dateModified');
   });

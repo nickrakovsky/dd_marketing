@@ -1,0 +1,58 @@
+---
+import './review-card.css';
+import capterra from '@/assets/opendock/capterra-logo.png';
+import g2 from '@/assets/g2-logo.webp';
+import type reviews from './review-quotes.json';
+
+interface Props { card: typeof reviews[number] }
+const { card } = Astro.props;
+const source = card.url;
+const logo = card.source === 'G2' ? g2 : capterra;
+const initials = card.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+const needsProductContext = !/open\s?dock/i.test(card.quote);
+const workplace = [card.role, card.company].filter(Boolean).join(', ');
+const metadata = [workplace, card.size, card.industry, card.date, card.tenure && `Used for ${card.tenure}`].filter(Boolean);
+const rating = card.rating;
+const star = 'M12 2.8 14.8 8.6 21.3 9.5 16.6 14.1 17.7 20.6 12 17.5 6.3 20.6 7.4 14.1 2.7 9.5 9.2 8.6Z';
+const sourceLabel = source.includes('/opendock-review-') || source.includes('#:~:text=')
+  ? `Read the Opendock review by ${card.name} on ${card.source} (opens in a new tab)`
+  : `View Opendock reviews on ${card.source} (opens in a new tab)`;
+---
+<div class="ugc-card" data-review-id={card.id}>
+  <figure class="review-card" aria-label={`${card.source} review excerpt by ${card.name}`}>
+    <figcaption class="review-card__header">
+      <div class="review-card__person">
+        <span class="review-card__initials" aria-hidden="true">{initials}</span>
+        <div class="review-card__identity">
+          <div class="review-card__attribution"><span class="review-card__name">{card.name}</span>{needsProductContext && <span class="review-card__relationship">, Opendock user</span>}</div>
+          {metadata.map(text => (
+            <span class:list={['review-card__meta', {'review-card__meta--workplace': text === workplace}]}>
+              {text === card.date ? <span class="review-card__date">{text}</span> : text}
+            </span>
+          ))}
+        </div>
+      </div>
+      <a class="review-card__source" href={source} target="_blank" rel="noopener noreferrer" aria-label={sourceLabel}>
+        <img src={logo.src} alt={card.source} width="32" height="32" />
+      </a>
+    </figcaption>
+    {rating !== undefined && <div class="review-score" role="img" aria-label={`Opendock overall rating: ${rating} out of 5`}>
+      <span class="review-score__value" aria-hidden="true">{rating}<span> / 5</span></span>
+      <span class="review-score__detail" aria-hidden="true">
+        <span class="review-score__stars">
+          {[0,1,2,3,4].map(index => (
+            <svg viewBox="1 1 22 22" focusable="false">
+              <path class="review-score__empty" d={star} />
+              {rating > index && <path class="review-score__fill" d={star}
+                style={rating < index + 1 ? 'clip-path:inset(0 50% 0 0)' : undefined} />}
+            </svg>
+          ))}
+        </span>
+        <span class="review-score__label">Opendock overall rating</span>
+      </span>
+    </div>}
+    <div class="review-card__body">
+      <blockquote cite={source}>{card.quote.split(/\n+/).map(paragraph => <p>{paragraph}</p>)}</blockquote>
+    </div>
+  </figure>
+</div>

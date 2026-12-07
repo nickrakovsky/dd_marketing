@@ -1,0 +1,437 @@
+[
+  {
+    "group": "industry",
+    "key": "food",
+    "label": "Food and cold chain",
+    "heading": "Get the paperwork ahead of the truck.",
+    "intro": "A carrier has booked a slot for a refrigerated delivery. Will receiving have the paperwork when the truck gets here? Set a check before arrival so there is still time to request a missing file.",
+    "comparison": {
+      "topic": "Paperwork before delivery",
+      "datadocks": "Get an alert before delivery if paperwork is missing. Receiving can follow up before the driver reaches the gate.",
+      "opendock": "Carriers can attach documents when they book. Drivers can also provide them at check-in."
+    },
+    "steps": [
+      [
+        "Name the missing information.",
+        "Use the “Documents are missing” condition for appointment paperwork that still needs to be supplied."
+      ],
+      [
+        "Check before the delivery.",
+        "Set how many hours before the scheduled appointment the check should run."
+      ],
+      [
+        "Put the request in the right hands.",
+        "Send a custom notification to the customer, carrier or internal team with the appointment details they need."
+      ]
+    ],
+    "proof": "documents",
+    "caption": "",
+    "url": "https://docs.datadocks.com/locations/current/advanced/triggers/"
+  },
+  {
+    "group": "industry",
+    "key": "manufacturing",
+    "label": "Plant receiving",
+    "heading": "Fit receiving to the shift’s capacity.",
+    "intro": "Can the morning shift take another load of this component? Set a limit for the amount your team can receive, then apply it during the hours the shift works.",
+    "comparison": {
+      "topic": "Making room for a restock",
+      "datadocks": "Make room for an extra shipment of one material on delivery day. Its usual limit applies again the next day.",
+      "opendock": "Set how many pallets or other handling units the plant can receive. The dock calendar shows the remaining capacity."
+    },
+    "steps": [
+      [
+        "Choose what the shift can take.",
+        "Select the component or product category, then enter the maximum quantity or weight."
+      ],
+      [
+        "Choose the shift.",
+        "Set the days and hours when this limit applies. Narrow it by company or direction if needed."
+      ],
+      [
+        "Allow for an unusual day.",
+        "Adjust a daily limit for a specific date. Matching loads can book only while they fit within the limit."
+      ]
+    ],
+    "proof": "capacity",
+    "caption": "Set a quantity or weight limit, then choose when it applies.",
+    "url": "https://docs.datadocks.com/locations/current/advanced/product-daily-limits/"
+  },
+  {
+    "group": "industry",
+    "key": "returns",
+    "label": "Reverse logistics",
+    "heading": "Flag a return with an empty checklist.",
+    "intro": "A return has arrived, but its intake checklist is still empty. Who needs to know? A rule can flag the appointment for the team handling the return.",
+    "comparison": {
+      "topic": "Handing a return to the next shift",
+      "datadocks": "Flag returns that arrive with an empty inspection checklist. The next shift can see which loads still need an inspection record.",
+      "opendock": "A submitted damage report flags the appointment and keeps the inspection notes and photos with the return."
+    },
+    "steps": [
+      [
+        "Choose the handoff.",
+        "Set up a trigger to check when the appointment is updated."
+      ],
+      [
+        "Look for the empty checklist.",
+        "Choose the condition for an empty checklist and set the appointment status to Arrived in the rule."
+      ],
+      [
+        "Alert the returns team.",
+        "Send an internal notification or add a tag. Check the trigger log to see when the rule ran."
+      ]
+    ],
+    "proof": "triggers",
+    "caption": "",
+    "url": "https://docs.datadocks.com/locations/current/advanced/triggers/"
+  },
+  {
+    "group": "industry",
+    "key": "third-party",
+    "label": "Third-party logistics",
+    "heading": "Who can book for each customer?",
+    "intro": "When several customers share a warehouse, which customers can each carrier book for? Choose the customer and give the carrier permission to book on its behalf.",
+    "comparison": {
+      "topic": "Giving partners access",
+      "datadocks": "Authorize a carrier once to book for a particular customer. Its dispatchers can handle repeat deliveries without calling your team.",
+      "opendock": "Carriers book available slots through the portal. Partners who also manage your warehouse schedule get a warehouse login."
+    },
+    "steps": [
+      [
+        "Identify the two companies.",
+        "Choose the customer whose freight is being booked and the carrier that will book for them."
+      ],
+      [
+        "Link the carrier to that customer.",
+        "Add the pairing in Company Booking Permissions. Review the broader account permissions if you need to limit who can book for a customer."
+      ],
+      [
+        "Keep the list current.",
+        "Disallow the pairing when the carrier should no longer book on that customer’s behalf."
+      ]
+    ],
+    "proof": "permissions",
+    "caption": "In this DataDocks demo, DHG Trucking has permission to book for three companies.",
+    "url": "https://docs.datadocks.com/locations/current/advanced/company-booking-permissions/"
+  },
+  {
+    "group": "industry",
+    "key": "retail",
+    "label": "Retail DC",
+    "heading": "Which orders still need a delivery slot?",
+    "intro": "Tomorrow’s inbound schedule looks quiet. Are all your vendors booked? Check which purchase orders still need a slot before you plan the receiving shift.",
+    "comparison": {
+      "topic": "Matching orders to delivery slots",
+      "datadocks": "Spot purchase orders that still need a delivery slot and drag one straight onto the calendar.",
+      "opendock": "When a carrier books, check the order number and delivery date against the DC’s purchase orders."
+    },
+    "steps": [
+      [
+        "Start with the orders you expect.",
+        "Bring your purchase orders into DataDocks and record the delivery window for each order."
+      ],
+      [
+        "Check the unbooked orders.",
+        "The Unbooked drawer on the calendar shows the orders that still need an appointment. Search for a particular PO when a vendor calls."
+      ],
+      [
+        "Book the delivery.",
+        "Drag an order onto an available time. The appointment number now appears on the purchase order, so receiving can follow up on that delivery."
+      ]
+    ],
+    "proof": "unbooked",
+    "caption": "The Unbooked drawer in the DataDocks demo shows purchase orders still available to schedule.",
+    "url": "https://docs.datadocks.com/locations/current/advanced/purchase-orders/"
+  },
+  {
+    "group": "challenge",
+    "key": "rules",
+    "label": "Handling booking exceptions by hand",
+    "heading": "Give the right loads an exception.",
+    "intro": "A customer needs a different cutoff. A product needs more time. Set a default, then give the loads that need an exception their own booking rule.",
+    "comparison": {
+      "topic": "Handling booking exceptions",
+      "datadocks": "Set a later cutoff for one customer. Its carriers can then book those slots without calling for an exception.",
+      "opendock": "Set booking notice by dock. Carriers see the hours offered for their chosen load type."
+    },
+    "steps": [
+      [
+        "Start with the default.",
+        "Choose how much notice you need for bookings or how long an appointment should last."
+      ],
+      [
+        "Describe the exception.",
+        "Match the customer, carrier, product, direction or quantity. When you combine criteria, all must match."
+      ],
+      [
+        "Set the rule and its priority.",
+        "Apply the different booking period or duration, then decide which override takes precedence."
+      ]
+    ],
+    "proof": "rules",
+    "caption": "This example combines inbound direction with customer ABC Shipments. Both conditions must match.",
+    "url": "https://docs.datadocks.com/locations/current/advanced/location-settings/"
+  },
+  {
+    "group": "challenge",
+    "key": "capacity",
+    "label": "More freight than the shift can handle",
+    "heading": "Limit what the shift can receive.",
+    "intro": "An appointment count does not describe every workload. In DataDocks, set product limits by quantity or weight, then decide when and to whom those limits apply.",
+    "comparison": {
+      "topic": "Limiting the shift’s workload",
+      "datadocks": "When one product reaches its limit, bookings for it close automatically. Other freight can still use the remaining slots.",
+      "opendock": "Count appointments or pallets by dock or load type. The portal closes a slot when it reaches its limit."
+    },
+    "steps": [
+      [
+        "Choose the product.",
+        "Set a quantity or weight limit for one product or a group of products."
+      ],
+      [
+        "Set the receiving window.",
+        "Choose an hourly, daily or weekly limit. Use weekdays and working hours to match the shift."
+      ],
+      [
+        "Account for exceptions.",
+        "Apply the limit to matching loads. If a particular day has more or less capacity, adjust that day’s daily limit."
+      ]
+    ],
+    "proof": "capacity",
+    "caption": "Set a quantity or weight limit, then choose when it applies.",
+    "url": "https://docs.datadocks.com/locations/current/advanced/product-daily-limits/"
+  },
+  {
+    "group": "challenge",
+    "key": "documents",
+    "label": "Missing paperwork before arrival",
+    "heading": "Catch missing paperwork before arrival.",
+    "intro": "Some information is not ready when the appointment is booked. DataDocks can check for missing documents closer to arrival and start the follow-up while there is still time to act.",
+    "comparison": {
+      "topic": "When a document comes later",
+      "datadocks": "Let the carrier reserve a slot now. DataDocks can send a reminder before arrival if the file is still missing.",
+      "opendock": "Require the file at booking, or make it optional so the carrier can upload it later."
+    },
+    "steps": [
+      [
+        "Choose the condition.",
+        "Use the “Documents are missing” trigger condition."
+      ],
+      [
+        "Choose when to check.",
+        "Set how many hours before the scheduled appointment the check should run."
+      ],
+      [
+        "Send the next message.",
+        "Notify the internal team, customer or carrier with the appointment details they need."
+      ]
+    ],
+    "proof": "documents",
+    "caption": "",
+    "url": "https://docs.datadocks.com/locations/current/advanced/triggers/"
+  },
+  {
+    "group": "challenge",
+    "key": "triggers",
+    "label": "Checks get missed at receiving",
+    "heading": "Flag unfinished work at arrival.",
+    "intro": "If a truck arrives with its checklist empty, the team still has work to do. Set up a rule to flag the appointment and notify receiving.",
+    "comparison": {
+      "topic": "Catching a missed receiving check",
+      "datadocks": "Alert receiving as soon as a truck arrives with an empty checklist. The crew can catch the missed check at the door.",
+      "opendock": "Staff can flag a load with a tag. Adding that tag can send receiving an email."
+    },
+    "steps": [
+      [
+        "Choose when to check.",
+        "Run the rule when the appointment is updated."
+      ],
+      [
+        "Look at the checklist.",
+        "Check for an empty checklist when the appointment reaches Arrived."
+      ],
+      [
+        "Choose who acts next.",
+        "Add a tag, send an internal notification, or do both. The trigger log shows when the rule ran."
+      ]
+    ],
+    "proof": "triggers",
+    "caption": "",
+    "url": "https://docs.datadocks.com/locations/current/advanced/triggers/"
+  },
+  {
+    "group": "challenge",
+    "key": "accountability",
+    "label": "Disputes over who rescheduled",
+    "heading": "See who changed the plan.",
+    "intro": "The carrier says receiving moved the slot. Receiving remembers it the other way round. Open the reschedule count to check whether the change came from inside or outside the warehouse.",
+    "comparison": {
+      "topic": "Tracing a reschedule",
+      "datadocks": "Select a carrier’s reschedule count to open the affected bookings. Changes made by your warehouse have their own count.",
+      "opendock": "Review how often carriers or warehouse staff move appointments. The reason for each change is in the appointment notes."
+    },
+    "steps": [
+      [
+        "Choose the period and company.",
+        "Filter a scorecard by date, customer or carrier."
+      ],
+      [
+        "Read the right column.",
+        "Review Reschedule and Internal Reschedule separately, alongside late arrivals, no-shows and cancellations."
+      ],
+      [
+        "Open the appointments.",
+        "Select a count to open the filtered appointment report and follow up on the actual records."
+      ]
+    ],
+    "proof": "accountability",
+    "caption": "In this demo account, zero external reschedules sit beside three internal reschedules.",
+    "url": "https://docs.datadocks.com/locations/current/reports/scorecard-reports/"
+  },
+  {
+    "group": "challenge",
+    "key": "imports",
+    "label": "Rekeying purchase orders",
+    "heading": "Bring in your purchase orders.",
+    "intro": "A customer sends tomorrow’s orders in a spreadsheet. Receiving can bring them in together and save the column mapping for the next file.",
+    "comparison": {
+      "topic": "Using the order file your customer sends",
+      "datadocks": "Keep your customer’s column layout. Match the columns on the first import and reuse that setup with the next order file.",
+      "opendock": "Email a purchase order list in Opendock’s template. The system checks incoming bookings against that list."
+    },
+    "steps": [
+      [
+        "Choose Purchase orders.",
+        "Open Bulk Uploads, choose the purchase-order option and select your CSV file."
+      ],
+      [
+        "Map the columns.",
+        "Choose Use Mapping Flow and match your column headings to the purchase-order fields."
+      ],
+      [
+        "Check the rows.",
+        "Use the preview to check the file, then submit it. The mapping is available for the next upload."
+      ]
+    ],
+    "proof": "imports",
+    "caption": "The upload menu and column mapping option for purchase orders.",
+    "url": "https://docs.datadocks.com/locations/current/advanced/bulk-uploads/"
+  },
+  {
+    "group": "challenge",
+    "key": "busy-slots",
+    "label": "Everyone wants the same time",
+    "heading": "Spread bookings across the shift.",
+    "intro": "The first two hours fill up and the afternoon crew waits for work. Give the next carrier a choice of times when your team has room.",
+    "comparison": {
+      "topic": "Spreading bookings across the shift",
+      "datadocks": "Steer carriers toward quieter hours by offering the slots with the most room. The choices update as bookings come in.",
+      "opendock": "Carriers choose from open times. Martin S., a supply chain leader, reported that the most aggressive carriers could claim the next available slots."
+    },
+    "steps": [
+      [
+        "Start with the working day.",
+        "Set how many appointments your team can handle in each slot."
+      ],
+      [
+        "Offer the quietest times.",
+        "With Top Capacity turned on, the portal offers the times with the most openings. As carriers book, those choices change."
+      ],
+      [
+        "Allow for regular commitments.",
+        "If a particular customer needs the full choice of available times, add them to the priority company list."
+      ]
+    ],
+    "proof": "busy-slots",
+    "caption": "In this example, two times share the most openings. The carrier can book either one.",
+    "url": "https://docs.datadocks.com/locations/current/advanced/location-settings/#schedule-optimization"
+  },
+  {
+    "group": "challenge",
+    "key": "walk-ins",
+    "label": "Trucks arriving without a booking",
+    "heading": "Keep walk-ins visible after the shift.",
+    "intro": "A driver turns up with freight and no appointment. If you work the truck in, keep a record that it arrived unbooked. You can take that record into the next carrier meeting.",
+    "comparison": {
+      "topic": "Following up on repeat walk-ins",
+      "datadocks": "Open a carrier’s walk-in count to see the individual loads and dates. You have the visits in front of you when you call.",
+      "opendock": "Gate staff can book a walk-in. Reports count unlinked arrivals under the carrier name the driver entered."
+    },
+    "steps": [
+      [
+        "Record the arrival.",
+        "Open an appointment in the calendar and select Unscheduled Arrival. Enter the carrier and load details."
+      ],
+      [
+        "Review the carrier.",
+        "In the scorecard, choose the carrier and dates you want to discuss. Unscheduled arrivals have their own column."
+      ],
+      [
+        "Check the visits.",
+        "Open the count to see the appointments behind it. Your team can follow up on a particular delivery."
+      ]
+    ],
+    "proof": "walk-ins",
+    "caption": "The demo scorecard keeps scheduled appointments and unscheduled arrivals in separate columns.",
+    "url": "https://docs.datadocks.com/locations/current/reports/scorecard-reports/"
+  },
+  {
+    "group": "challenge",
+    "key": "arrivals",
+    "label": "Carriers arriving late",
+    "heading": "Which trucks arrived after their slot?",
+    "intro": "Pull the booked and actual arrival times together for a carrier. See which appointments ran late before you discuss a recurring problem.",
+    "comparison": {
+      "topic": "Finding where a delay started",
+      "datadocks": "See when each truck was due, when it arrived and when work started. You can tell where the wait began.",
+      "opendock": "Compare early, on-time and late arrivals by carrier. The reporting dashboard also shows average wait time at the dock."
+    },
+    "steps": [
+      [
+        "Choose the carrier and dates.",
+        "Filter the Appointment Durations Report to the period you want to discuss. It includes completed appointments."
+      ],
+      [
+        "Compare the two times.",
+        "Read the scheduled and arrival times on the same row. In the example, the 7:00 am booking arrived at 8:35 am."
+      ],
+      [
+        "Check other visits.",
+        "Use the other rows to see whether the same thing happened again. Compare visits across the period to spot a recurring delay."
+      ]
+    ],
+    "proof": "arrivals",
+    "caption": "Two completed appointments in the DataDocks guide. The demonstration rows have no carrier assigned.",
+    "url": "https://docs.datadocks.com/locations/current/reports/appointment-durations/"
+  },
+  {
+    "group": "challenge",
+    "key": "adoption",
+    "label": "Carriers still call to book",
+    "heading": "Get routine bookings off the phone.",
+    "intro": "The portal is open, but dispatchers still ring receiving for a time. When the next call comes in, help the dispatcher book the slot they need and find it again.",
+    "comparison": {
+      "topic": "Getting bookings off the phone",
+      "datadocks": "At Bellingham Food Bank, Alex Weathersby says staff no longer have to schedule appointments by text, email or phone.",
+      "opendock": "Kimone A., an operations supervisor, says carriers still contact her team when they have trouble rescheduling online."
+    },
+    "steps": [
+      [
+        "Check access.",
+        "Give the dispatcher your facility’s booking link. If they need an account, they can request access from that page."
+      ],
+      [
+        "Walk through one booking.",
+        "Once they have access, have them choose an available time. Show them where the confirmed appointment appears under My Upcoming Appointments."
+      ],
+      [
+        "See whether routine bookings move online.",
+        "Compare staff-entered and portal bookings over the following weeks. Ask receiving about the calls that still come in."
+      ]
+    ],
+    "proof": "adoption",
+    "caption": "In the dashboard, booking source tells you who entered the appointment. Calls to confirm an existing booking are a separate question.",
+    "url": "https://docs.datadocks.com/locations/current/carrier-portal/"
+  }
+]

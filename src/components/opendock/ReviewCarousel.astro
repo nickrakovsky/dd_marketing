@@ -1,0 +1,43 @@
+---
+import ReviewCard from './ReviewCard.astro';
+import GalleryRedditReview from './GalleryRedditReview.astro';
+import OutageSummaryCard from './OutageSummaryCard.astro';
+import reviews from './review-quotes.json';
+import { smallPhonePages, phonePages, widePhonePages } from './gallery-phone';
+import { tabletPages, desktopPages } from './gallery-mosaics';
+import './review-mosaic.css';
+import './gallery-phone.css';
+import './gallery-mosaics.css';
+
+const reviewsById = new Map(reviews.map(card => [card.id, card]));
+const allIds = new Set([...reviewsById.keys(), 'reddit-kyach', 'report-outages']);
+for (const pages of [smallPhonePages, phonePages, widePhonePages, tabletPages, desktopPages]) {
+  const keys = pages.flatMap(page => page.keys);
+  if (keys.length !== allIds.size || new Set(keys).size !== allIds.size || keys.some(id => !allIds.has(id))) {
+    throw new Error('Each gallery layout must include every review and report exactly once.');
+  }
+}
+const cards = desktopPages.flatMap(page => page.keys);
+---
+<section id="opendock-reviews" class="review-mosaic" aria-labelledby="gallery-heading" aria-roledescription="carousel">
+  <h3 id="gallery-heading" class="review-mosaic__heading"><span>Opendock</span> reviews and reports</h3>
+  <div class="review-mosaic__controls" hidden>
+    <p class="review-mosaic__status" data-review-status aria-live="polite" aria-atomic="true"></p>
+    <div role="group" aria-label="Gallery pages" aria-keyshortcuts="ArrowLeft ArrowRight Home End">
+      <button type="button" data-review-previous aria-controls="review-list" aria-label="Previous gallery cards">Previous</button>
+      <button type="button" data-review-next aria-controls="review-list" aria-label="Next gallery cards">Next</button>
+    </div>
+  </div>
+  <div id="review-list" class="review-mosaic__grid" data-review-grid role="group" aria-label="Reviews and a data summary">
+    {cards.map((id, index) => (
+      <div class="review-mosaic__item" data-review-item data-evidence-key={id} role="group" aria-label={`${id === 'report-outages' ? 'Data summary' : 'Review excerpt'}, card ${index + 1} of ${cards.length}`}>
+        {id === 'report-outages' ? <OutageSummaryCard /> : id === 'reddit-kyach' ? <GalleryRedditReview /> : <ReviewCard card={reviewsById.get(id)!} />}
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  import { initReviewGallery } from './gallery-compositions';
+  const gallery = document.getElementById('opendock-reviews');
+  if (gallery) initReviewGallery(gallery);
+</script>

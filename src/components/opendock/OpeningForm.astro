@@ -1,0 +1,147 @@
+---
+import { openingComparisons, formatWeeklyAdminHours } from './comparison-data';
+---
+<div class="opening-journey" data-opening-journey>
+  <div class="journey-js">
+    <p class="journey-heading" data-journey-intro>Find the differences that matter at your dock.</p>
+    <p class="journey-step-status" role="status" aria-live="polite" aria-atomic="true">Step <span data-current-step>1</span> of 3: <span data-step-name>Your scheduling time</span></p>
+    <div class="journey-stage" data-step="1">
+      <div class="toy-controls">
+        <div><label for="daily-loads"><span>Appointments a day</span><output id="load-output">30</output></label><input id="daily-loads" type="range" min="5" max="200" step="5" value="30" aria-describedby="load-output" /></div>
+        <div><label for="daily-minutes"><span>Admin minutes<br />per appointment</span><output id="minute-output">10</output></label><input id="daily-minutes" type="range" min="1" max="15" value="10" aria-describedby="minute-output" /></div>
+      </div>
+      <div class="time-result" aria-live="polite"><strong><span data-hours>25</span> <span data-hours-unit>hours</span></strong><span>of scheduling admin<br />a week</span></div>
+      <p class="toy-assumption">Based on a five-day week.</p>
+      <div class="journey-actions"><button class="journey-continue" type="button" data-next="2">Continue</button></div>
+    </div>
+    <div class="journey-stage" data-step="2" hidden>
+      <fieldset class="priority-options"><legend>What would make the biggest difference?</legend>
+        {openingComparisons.map(choice => <label><input type="radio" name="opening-priority" value={choice.key} /><span>{choice.label}</span></label>)}
+      </fieldset>
+      <div class="journey-actions"><button class="journey-back" type="button" data-back="1">Back</button><button class="journey-continue" type="button" data-next="3" disabled>Continue</button></div>
+    </div>
+    <div class="journey-stage" data-step="3" hidden>
+      <div class="journey-recap"><p data-priority-recap>{openingComparisons[0].copy(formatWeeklyAdminHours(25).phrase)}</p></div>
+      <form class="opening-form" data-lead-capture data-cta-id="opendock-calculator" data-cta-placement="inline">
+        <label class="form-sr-only" for="opening-email">Your work email</label>
+        <div class="opening-form-fields"><input type="email" name="email" id="opening-email" placeholder="Enter your email" autocomplete="email" pattern=".+@.+[.].+" aria-describedby="opening-capture-status" required /><button type="submit">Book a Demo</button></div>
+        <p class="opening-disclosure">Monthly supply chain insights by email. Unsubscribe anytime. <a href="/privacy-policy">Privacy policy</a>.</p>
+        <p id="opening-capture-status" data-capture-status class="capture-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="journey-actions"><button class="journey-back" type="button" data-back="2">Back</button></div>
+    </div>
+  </div>
+  <noscript><style>.journey-js{display:none!important}</style><p>See how DataDocks could work for your operation. <a href="mailto:info@datadocks.com?subject=DataDocks%20demo">Email us to arrange a demo.</a></p></noscript>
+</div>
+<script>
+  import { openingComparisons, formatWeeklyAdminHours } from './comparison-data';
+  const journey = document.querySelector<HTMLElement>('[data-opening-journey]');
+  if (journey) {
+    const loads = journey.querySelector<HTMLInputElement>('#daily-loads')!;
+    const minutes = journey.querySelector<HTMLInputElement>('#daily-minutes')!;
+    const priorities = [...journey.querySelectorAll<HTMLInputElement>('input[name="opening-priority"]')];
+    const panels = journey.querySelectorAll<HTMLElement>('[data-step]');
+    const stepButtons = journey.querySelectorAll<HTMLButtonElement>('[data-next], [data-back]');
+    const priorityContinue = journey.querySelector<HTMLButtonElement>('[data-next="3"]')!;
+    const intro = journey.querySelector<HTMLElement>('[data-journey-intro]')!;
+    const form = journey.querySelector<HTMLFormElement>('.opening-form')!;
+    const stepNames = ['Your scheduling time', 'Your priority', 'Your next step'];
+    const update = () => {
+      journey.querySelector('#load-output')!.textContent = loads.value;
+      journey.querySelector('#minute-output')!.textContent = minutes.value;
+      const weeklyHours = Number(loads.value) * Number(minutes.value) * 5 / 60;
+      const estimate = formatWeeklyAdminHours(weeklyHours);
+      journey.querySelector('[data-hours]')!.textContent = estimate.hours;
+      journey.querySelector('[data-hours-unit]')!.textContent = estimate.unit;
+      const priority = priorities.find(input => input.checked)?.value;
+      priorityContinue.disabled = !priority;
+      const comparison = openingComparisons.find(choice => choice.key === priority);
+      if (comparison) {
+        journey.querySelector('[data-priority-recap]')!.textContent = comparison.copy(estimate.phrase);
+      }
+    };
+    const showStep = (step: number) => {
+      if (step === 3 && !priorities.some(input => input.checked)) return;
+      panels.forEach(panel => { panel.hidden = Number(panel.dataset.step) !== step; });
+      intro.hidden = step !== 1;
+      journey.querySelector('[data-current-step]')!.textContent = String(step);
+      journey.querySelector('[data-step-name]')!.textContent = stepNames[step - 1];
+      update();
+      const focusTarget = step === 1 ? loads : step === 2 ? (priorities.find(input => input.checked) || priorities[0]) : journey.querySelector<HTMLInputElement>('#opening-email');
+      focusTarget?.focus({ preventScroll: true });
+    };
+    const trigger = document.querySelector<HTMLAnchorElement>('[data-calculator-trigger]');
+    const dialog = document.querySelector<HTMLDialogElement>('#demo-capture-dialog, [data-demo-dialog]');
+    const status = form.querySelector<HTMLElement>('[data-capture-status]')!;
+    form.addEventListener('submit', event => {
+      const priority = priorities.find(input => input.checked)?.value;
+      if (!priority) {
+        event.preventDefault();
+        event.stopPropagation();
+        showStep(2);
+        return;
+      }
+      const liveOrigin = location.origin === 'https://datadocks.com' || location.origin === 'https://www.datadocks.com';
+      if (import.meta.env.DEV || !liveOrigin) {
+        event.preventDefault();
+        event.stopPropagation();
+        status.textContent = 'Preview submission complete.';
+        return;
+      }
+      form.dataset.leadMetadata = JSON.stringify({
+        comparison: {
+          appointmentsPerDay: loads.valueAsNumber,
+          adminMinutesPerAppointment: minutes.valueAsNumber,
+          priority,
+        },
+      });
+    });
+    const title = dialog?.querySelector<HTMLElement>('h2');
+    const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-close-demo], [data-demo-close]');
+    const home = journey.parentElement;
+    if (trigger && dialog && title && closeButton && home) {
+      const demoTitle = title.textContent;
+      const closeLabel = closeButton.getAttribute('aria-label');
+      trigger.addEventListener('click', event => {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        if (typeof dialog.showModal !== 'function') return;
+        event.preventDefault();
+        home.style.minHeight = home.getBoundingClientRect().height + 'px';
+        dialog.dataset.calculator = 'true';
+        form.dataset.ctaPlacement = 'dialog';
+        title.textContent = 'Your weekly scheduling time';
+        closeButton.setAttribute('aria-label','Close calculator');
+        dialog.append(journey);
+        dialog.showModal();
+        showStep(1);
+      });
+      dialog.addEventListener('close', () => {
+        if (!dialog.hasAttribute('data-calculator')) return;
+        home.append(journey);
+        home.style.removeProperty('min-height');
+        delete dialog.dataset.calculator;
+        form.dataset.ctaPlacement = 'inline';
+        title.textContent = demoTitle;
+        if (closeLabel) closeButton.setAttribute('aria-label',closeLabel);
+        if (trigger.getClientRects().length) trigger.focus({preventScroll:true});
+      });
+    }
+    [loads, minutes].forEach(input => input.addEventListener('input', update));
+    priorities.forEach(input => input.addEventListener('change', update));
+    stepButtons.forEach(button => button.addEventListener('click', () => showStep(Number(button.dataset.next || button.dataset.back))));
+    update();
+  }
+</script>
+<style is:global>
+  :is(#demo-capture-dialog, #site-demo-dialog)[data-calculator]{width:min(620px,calc(100% - 40px))}
+  :is(#demo-capture-dialog, #site-demo-dialog)[data-calculator]>[data-demo-facility],:is(#demo-capture-dialog, #site-demo-dialog)[data-calculator]>p,:is(#demo-capture-dialog, #site-demo-dialog)[data-calculator]>form,:is(#demo-capture-dialog, #site-demo-dialog)[data-calculator] [data-journey-intro]{display:none}
+  :is(#demo-capture-dialog, #site-demo-dialog)[data-calculator] > h2{max-width:calc(100% - 24px);text-align:left;text-wrap:balance;font:500 clamp(29px,3vw,36px)/1.1 'DD-Recoleta',Georgia,serif}
+  :is(#demo-capture-dialog, #site-demo-dialog)[data-calculator] .opening-journey{margin-top:20px;min-height:0;padding-top:22px}
+</style>
+<style>
+.journey-heading{font:600 14px/1.45 Inter,Arial,sans-serif;margin:0 0 18px!important}.form-sr-only,.journey-step-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.opening-disclosure{font:12px/1.5 Inter,Arial,sans-serif;margin:12px 0 0!important;color:#574b3d}.opening-disclosure a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.opening-journey{margin-top:28px;padding-top:18px;border-top:1px solid #cdbda8;min-height:300px}.journey-progress{font:600 13px/1.5 Inter,Arial,sans-serif;margin:0 0 18px!important}.journey-stage[hidden]{display:none}.toy-controls{display:grid;grid-template-columns:1fr 1fr;gap:28px}.toy-controls label{display:flex;justify-content:space-between;gap:12px;min-height:40px;font-size:13px;line-height:1.35;align-items:center}.toy-controls label>span{max-width:135px}.toy-controls output{font-size:23px;font-weight:700}.toy-controls input{display:block;width:100%;accent-color:#000;margin:9px 0 15px;cursor:pointer;height:20px}.time-result{display:flex;align-items:center;gap:16px}.time-result strong{font:800 44px/1 Bruta,Impact,sans-serif;white-space:nowrap}.time-result>span{font-size:13px;line-height:1.35}.toy-assumption{font-size:11px;line-height:1.45;margin-top:8px!important;color:#574b3d}.journey-actions{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:19px}.journey-actions>.journey-continue:only-child{margin-left:auto}.journey-continue,.opening-form button{min-height:50px;background:#FE5000;color:#fff;padding:9px 23px;font:400 24px/1.3 'DD-Recoleta',Georgia,serif;letter-spacing:.025em;text-shadow:0 1px 2px #0006;white-space:nowrap;border:0;border-radius:0;cursor:pointer}.journey-continue:hover,.opening-form button:hover{background:#000;text-shadow:none}.journey-continue:disabled{background:#796d5f;cursor:default;text-shadow:none}.journey-back{background:none;border:0;border-bottom:1px solid #000;color:#000;padding:5px 0;font:14px/1.4 Inter,Arial,sans-serif;cursor:pointer}.journey-back:hover{color:#9b3000;border-color:currentColor}.priority-options{padding:0;border:0;margin:0}.priority-options legend{font:500 15px/1.45 Inter,Arial,sans-serif;margin:0 0 11px}.priority-options label{display:flex;align-items:center;gap:12px;min-height:43px;padding-block:8px;border-bottom:1px solid #d7cbb9;font:14px/1.45 Inter,Arial,sans-serif;cursor:pointer}.priority-options input{appearance:none;width:19px;height:19px;flex:0 0 19px;position:relative;margin:0;border:1.5px solid #000;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}.priority-options input:checked{border-color:#FD4F00}.priority-options input:checked:after{content:"";width:9px;height:9px;border-radius:50%;background:#FD4F00}.priority-options label:hover input{border-color:#FD4F00}.priority-options label:has(input:checked){font-weight:650}.journey-recap{font:15px/1.55 Inter,Arial,sans-serif}.journey-recap .recap-estimate{font-size:13px;margin-bottom:12px!important}.opening-form{margin-top:22px}.opening-form label:not(.form-sr-only){display:block;font-size:14px;font-weight:500;line-height:1.4;margin-bottom:10px}.opening-form-fields{display:flex;align-items:stretch}.opening-form input{min-width:0;width:100%;height:54px;background:#EFE2D2;color:#000;padding:12px 16px;font:18px 'DD-Recoleta',Georgia,serif;border:1px solid #cdbda8;border-right:0;border-radius:0}.opening-form button{flex-shrink:0;min-height:54px;padding-inline:18px}.opening-form button:disabled{opacity:.75;cursor:wait}.opening-form input::placeholder{color:#65533d;opacity:1}.opening-journey :is(input,button,a):focus-visible{outline:2px solid #000;outline-offset:3px}.capture-status{font-size:13px;margin-top:8px!important;color:#000}.capture-status:empty{display:none}
+@media(max-width:1100px){.toy-controls{gap:20px}.time-result strong{font-size:40px}.opening-form input{font-size:16px;padding-inline:12px}.opening-form button{padding-inline:14px}}
+@media(max-width:760px){.opening-journey{margin-top:24px;padding-top:17px;min-height:310px}.toy-controls{gap:20px}.toy-controls label{font-size:12px;gap:8px}.toy-controls output{font-size:22px}.time-result strong{font-size:40px}.opening-form label:not(.form-sr-only){font-size:13px}.opening-form button{padding-inline:14px}.journey-progress{margin-bottom:16px!important}.priority-options label{font-size:13px}.journey-recap{font-size:14px}.journey-actions{margin-top:20px}}
+@media(max-width:360px){.opening-form-fields{flex-direction:column}.opening-form input{border-right:1px solid #cdbda8}.toy-controls{gap:16px}.toy-controls label{font-size:11px}.time-result strong{font-size:35px}.time-result>span{font-size:12px}.opening-journey{min-height:330px}}
+</style>

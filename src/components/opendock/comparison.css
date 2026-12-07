@@ -1,0 +1,105 @@
+.concept{--orange:#FD4F00;--opendock:#52D1A2;--paper:#FFF5E1;--beige:#EFE2D2;--ink:#000;background:var(--paper);color:#000;font:16px/1.55 Inter,Arial,sans-serif;min-height:100vh}
+  .concept *{box-sizing:border-box}
+  .concept :is(h1,h2,h3,p,figure,blockquote){margin:0}
+  .concept [data-nav] .blog-nav-cta{color:#fff}
+  .concept a{color:inherit;text-underline-offset:5px}
+  .concept :is(a,button,select,input,summary,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+  .concept .c-wrap{width:min(1280px,calc(100% - 96px));margin-inline:auto}
+  .concept .c-display{font:800 clamp(44px,5.7vw,80px)/.98 Bruta,Impact,sans-serif;text-transform:uppercase;letter-spacing:0}
+  .concept .c-serif{font:400 clamp(28px,3vw,42px)/1.15 'DD-Recoleta',Georgia,serif}
+  #comparison-content .case-rating-source{font-size:13px;line-height:1.45}
+  .concept .consideration-articles p,.concept .reason-copy p,.concept .story-heading p{text-wrap:pretty}
+  @media(max-width:420px){
+    :is(#workload-calculator,[data-opening-journey]) .toy-controls label{align-items:flex-start;flex-direction:column;justify-content:flex-end;gap:3px;font-size:14px;line-height:1.25}
+    :is(#workload-calculator,[data-opening-journey]) .toy-controls label>span{font-size:14px;line-height:1.25;min-height:2.5em;max-width:none}
+    :is(#workload-calculator,[data-opening-journey]) .toy-controls input{margin-top:3px}
+    :is(#workload-calculator,[data-opening-journey]) .toy-assumption{font-size:12px}
+  }
+  @media(max-width:600px){
+    .concept .c-wrap{width:calc(100% - 40px)}
+    .concept .c-display{font-size:clamp(40px,11vw,58px)}
+  }
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../../assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.concept {
+  --editorial-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+
+/* Use Plex for editorial transitions and noninteractive workflow group headings. */
+.concept #comparison-content .editorial-signpost {
+  font: 400 13px/1.5 var(--editorial-mono);
+  font-synthesis: none;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .concept .glance-v13 h2 > .editorial-signpost {
+    display: block;
+    margin: 6px 0 0;
+  }
+}
+@media (max-width: 550px) {
+  .concept .glance-v13 h2 > .editorial-signpost { margin: 0; }
+}
+@media (max-width: 430px) {
+  .concept .roi-answer { container-type: inline-size; }
+  .concept #nick-question.editorial-signpost {
+    font-size: min(.8125rem, 3.7cqi);
+    letter-spacing: .01em;
+  }
+}
+
+.concept .consideration-articles article:has(.report-link)>div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  column-gap: 18px;
+}
+.concept .consideration-articles article:has(.report-link) p { flex-basis: 100%; }
+.concept #comparison-content .consideration-articles .report-link { margin-left: 0; }
+
+@media (max-width: 359px) {
+  /* Keep the longer challenge names easy to scan on the narrowest phones. */
+  .concept #explore #ex-challenge>div {
+    grid-template-columns: 1fr;
+  }
+  .concept #explore #ex-challenge button {
+    padding-block: 6px;
+    min-height: 44px;
+  }
+}
+
+/* The shared closing form sets an important white outline. Limit its override
+   to comparison form controls with ordinary contrast settings. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .concept :is(.opening-journey, #demo-capture-dialog, #cta-bento-form) input[type="email"]:focus {
+    --focus-underline: #695849;
+    outline: none !important;
+    box-shadow: inset 0 -2px var(--focus-underline);
+  }
+
+  .concept :is(.opening-journey, #demo-capture-dialog, #cta-bento-form) :is(button, input[type="radio"], input[type="range"]):focus-visible {
+    outline: 2px solid #55483c !important;
+    outline-offset: 1px;
+  }
+
+  .concept #cta-bento-form :is(input, button) {
+    transition-property: background-color, color;
+  }
+}
+
+/* At this width the shared field animates its left padding from 20px to 24px
+   on hover or focus. Keep the caret and placeholder at their resting position. */
+@media (min-width: 640px) and (max-width: 767px) and (forced-colors: none) and (prefers-contrast: no-preference) {
+  .concept #cta-bento-form input {
+    padding-inline-start: 1.25rem;
+  }
+}

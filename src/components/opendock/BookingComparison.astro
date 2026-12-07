@@ -1,0 +1,58 @@
+---
+import hero from '@/assets/opendock/booking-comparison.webp';
+---
+
+<figure class="booking-comparison" aria-label="Opendock and DataDocks booking comparison">
+  <img
+    src={hero.src}
+    width={hero.width}
+    height={hero.height}
+    alt="Booking comparison: Opendock rejects a selected appointment; DataDocks offers load-matched times. A full text description follows."
+    aria-details="booking-comparison-details"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <figcaption class="booking-description" id="booking-comparison-details">
+      <div class="booking-description__content">
+        <h2>Booking comparison: full text</h2>
+        <p>The image shows two overlapping booking screens for load PO-10482, with a note beside each screen.</p>
+
+        <h3>Opendock: selected appointment</h3>
+        <p>The upper screen is titled “Book appointment · Opendock” and shows schedule.opendock.com, with the heading “Book Appointment”.</p>
+        <dl>
+          <div><dt>Selected appointment</dt><dd>Monday, November 22 at 8:00 AM</dd></div>
+          <div><dt>Reference number</dt><dd>PO-10482</dd></div>
+          <div><dt>Warehouse</dt><dd>cedar-falls-ia</dd></div>
+        </dl>
+        <p><strong>Warehouse Rule Failed</strong><br />The selected facility cannot receive this load at this time.</p>
+        <p>A “Date and time” back control appears below the message.</p>
+        <p><strong>Note beside the screen:</strong> “Rejected after selection. No suitable alternative offered.”</p>
+
+        <h3>DataDocks: available appointment times</h3>
+        <p>The lower screen is titled “DataDocks — Booking Portal”, with “New appointment” and “Select a time”.</p>
+        <dl>
+          <div><dt>Load</dt><dd>PO-10482, 24 pallets</dd></div>
+          <div><dt>Time to unload</dt><dd>90 minutes</dd></div>
+          <div><dt>Week shown</dt><dd>November 22–28, 2027, with previous and next week controls</dd></div>
+        </dl>
+        <table>
+          <caption>Times available for PO-10482: the three days shown</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">Mon<br />Nov 22</th><th scope="col">Tue<br />Nov 23</th><th scope="col">Wed<br />Nov 24</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">8:00 AM</th><td>Unavailable</td><td>Available</td><td>Available</td></tr>
+            <tr><th scope="row">8:30 AM</th><td>Unavailable</td><td><strong>Selected</strong></td><td>Available</td></tr>
+            <tr><th scope="row">9:00 AM</th><td>Unavailable</td><td>Unavailable</td><td>Available</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Selected time:</strong> Tuesday, November 23, 8:30–10:00 AM. The screen states “Capacity clear until 10:00 AM” and “90 min available”.</p>
+        <p><strong>Note beside the screen:</strong> “Times matched to this load’s details. More appointments open automatically as the schedule fills evenly.”</p>
+      </div>
+  </figcaption>
+</figure>
+
+<style>
+  .booking-comparison { margin: 0; min-width: 0; width: 100%; align-self: center; }
+  .booking-comparison img { display: block; width: 100%; height: auto; }
+  /* Keep the complete structured alternative in the accessibility tree, outside the visual flow. */
+  .booking-description { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%); }
+</style>

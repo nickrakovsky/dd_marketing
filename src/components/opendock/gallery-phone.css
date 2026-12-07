@@ -1,0 +1,85 @@
+@media (max-width: 700px) {
+  #opendock-reviews {
+    --gallery-source-size: clamp(27px, 5.3vw, 30px);
+  }
+  #opendock-reviews .review-card__source img {
+    width: var(--gallery-source-size);
+    height: var(--gallery-source-size);
+  }
+  #opendock-reviews .review-card--reddit .review-card__source img {
+    width: clamp(78px, 15vw, 86px);
+    height: auto;
+  }
+  #opendock-reviews .review-card__meta--workplace:has(+ .review-card__meta + .review-card__meta) {
+    display: block;
+  }
+  #opendock-reviews .review-card__meta--workplace:has(+ .review-card__meta + .review-card__meta) + .review-card__meta::before {
+    content: none;
+  }
+  #opendock-reviews .review-card {
+    padding: clamp(12px, 2.4vw, 16px) clamp(13px, 3.3vw, 21px);
+  }
+  #opendock-reviews [data-review-item] .review-card__body,
+  #opendock-reviews .outage-summary__statement {
+    margin-top: 8px;
+    font: 450 clamp(16px, 2.8vw, 18px)/1.4 Inter, Arial, sans-serif;
+    letter-spacing: -.014em;
+  }
+  #opendock-reviews .review-card__body p + p {
+    margin-top: .5em;
+  }
+  #opendock-reviews .review-score {
+    margin-top: 7px;
+    gap: 9px;
+  }
+  #opendock-reviews .review-score__value {
+    font-size: 28px;
+  }
+  #opendock-reviews .review-score__stars svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  #opendock-reviews :is(
+    [data-evidence-key="g2-jennifer"],
+    [data-evidence-key="g2-dawn"],
+    [data-evidence-key="g2-karen"],
+    [data-evidence-key="capterra-amanda-notes"],
+    [data-evidence-key="capterra-tanisha"],
+    [data-evidence-key="capterra-martin"]
+  ) .review-card__body {
+    font-size: 17px;
+  }
+  #opendock-reviews [data-evidence-key="capterra-sandy-approval"] .review-card__body {
+    font-size: 19px;
+    line-height: 1.33;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 700px) {
+  #opendock-reviews .review-card:has(.review-score) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content var(--gallery-source-size);
+    column-gap: 12px;
+    align-content: center;
+  }
+  #opendock-reviews .review-card:has(.review-score) .review-card__header {
+    grid-area: 1 / 1 / 2 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+  }
+  #opendock-reviews .review-card:has(.review-score) .review-card__source {
+    grid-column: 3;
+  }
+  #opendock-reviews .review-score {
+    grid-area: 1 / 2;
+    align-self: start;
+    margin: 0;
+  }
+  #opendock-reviews .review-card__body {
+    grid-column: 1 / -1;
+  }
+}

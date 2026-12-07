@@ -1,0 +1,58 @@
+<section id="customer-logos" class="trusted-teams" aria-label="Some of the operations teams using DataDocks">
+ <div class="trusted-teams__inner c-wrap">
+  <p>DataDocks customers.</p>
+  <div class="customer-logos">
+    <img src="/images/Group-1.svg" alt="HelloFresh" class="logo-hellofresh" width="120" height="50" loading="lazy" />
+    <img src="/images/Toyota_Logo.svg" alt="Toyota" class="logo-toyota" width="90" height="50" loading="lazy" />
+    <img src="/images/Layer_1-2.svg" alt="LG" class="logo-lg" width="95" height="50" loading="lazy" />
+    <img src="/images/Pepsi_2023.svg" alt="Pepsi" class="logo-pepsi" width="50" height="50" loading="lazy" />
+  </div>
+ </div>
+</section>
+<style>
+  .trusted-teams { background:var(--beige); }
+  .trusted-teams__inner { display:grid; grid-template-columns:170px 1fr; align-items:center; gap:36px; padding-block:30px 36px; }
+  .trusted-teams__inner > p { font:400 23px/1.2 'DD-Recoleta',Georgia,serif; }
+  .customer-logos {
+    --logo-scale:1;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:center;
+    justify-items:center;
+    max-width:790px;
+    width:100%;
+    margin-left:auto;
+  }
+  /* Match sqrt(ink height * sqrt(contrast-weighted area)) to 39 CSS px. */
+  .logo-hellofresh { --logo-width:105.6px; }
+  .logo-toyota { --logo-width:67.9px; }
+  .logo-lg { --logo-width:88.6px; }
+  /* Give the small lettering inside Pepsi's disc a modest optical correction. */
+  .logo-pepsi { --logo-width:50px; }
+  .customer-logos img { display:block; width:calc(var(--logo-width) * var(--logo-scale)); max-width:100%; height:auto; filter:brightness(0); }
+  @media(max-width:900px) {
+    .trusted-teams__inner { grid-template-columns:1fr; text-align:center; gap:22px; padding-block:30px; }
+    .customer-logos { margin-inline:auto; max-width:650px; }
+  }
+  @media(max-width:550px) {
+    .trusted-teams__inner { padding-block:28px 26px; gap:14px; }
+    .trusted-teams__inner > p { font-size:22px; }
+    .customer-logos {
+      --logo-scale:1.12;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-areas:"fresh toyota" "pepsi lg";
+      grid-auto-rows:clamp(72px,19vw,84px);
+      row-gap:8px;
+      max-width:320px;
+    }
+    .logo-hellofresh{grid-area:fresh}
+    .logo-toyota{grid-area:toyota}
+    .logo-pepsi{grid-area:pepsi}
+    .logo-lg{grid-area:lg}
+    /* Each correction travels with its mark when the grid is rearranged. */
+    .logo-hellofresh{transform:translateX(4px)}
+    .logo-toyota{transform:translateY(-1px)}
+    .logo-lg{transform:translateX(-1px)}
+
+  }
+</style>

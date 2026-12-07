@@ -1,0 +1,125 @@
+/* Scale the quote from the gallery width. The reviewer, date and source keep
+   the same secondary hierarchy across the collection. */
+@media (min-width: 701px) {
+  #opendock-reviews .review-card {
+    padding: clamp(17px, 1.8cqw, 25px);
+  }
+  #opendock-reviews .review-card__meta {
+    display: inline;
+  }
+  #opendock-reviews .review-card__meta--workplace {
+    display: block;
+  }
+  #opendock-reviews .review-card__meta:not(.review-card__meta--workplace) + .review-card__meta::before {
+    content: ' · ';
+    white-space: pre;
+  }
+  #opendock-reviews [data-review-item] .review-card__body,
+  #opendock-reviews .outage-summary__statement {
+    margin-top: 15px;
+    font: 450 var(--mosaic-quote-size, clamp(17px, 2.2cqw, 24px))/1.38 Inter, Arial, sans-serif;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+  }
+  #opendock-reviews [data-evidence-key="g2-jennifer"] {
+    --mosaic-quote-size: clamp(21px, 2.75cqw, 35px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-sandy-approval"] {
+    --mosaic-quote-size: clamp(22px, 3.2cqw, 40px);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  #opendock-reviews .review-card__header { gap: 8px; }
+  #opendock-reviews .review-card__person { gap: 7px; }
+  #opendock-reviews .review-card__source img { width: 25px; height: 25px; }
+  #opendock-reviews .review-card__initials { width: 25px; height: 25px; font-size: 10px; }
+  #opendock-reviews [data-evidence-key="capterra-kimone"],
+  #opendock-reviews [data-evidence-key="g2-heather"] {
+    --mosaic-quote-size: clamp(19px, 2.5cqw, 25px);
+  }
+  #opendock-reviews [data-evidence-key="g2-brian"] {
+    --mosaic-quote-size: clamp(19px, 2.3cqw, 24px);
+  }
+  #opendock-reviews [data-evidence-key="g2-dawn"] {
+    --mosaic-quote-size: clamp(17px, 2.7cqw, 28px);
+  }
+  #opendock-reviews [data-evidence-key="report-outages"] {
+    --mosaic-quote-size: clamp(19px, 2.4cqw, 25px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-martin"] {
+    --mosaic-quote-size: clamp(18px, 2.2cqw, 24px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-marc"] {
+    --mosaic-quote-size: clamp(18px, 2.4cqw, 26px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-tabitha"] {
+    --mosaic-quote-size: clamp(20px, 2.55cqw, 29px);
+  }
+  #opendock-reviews [data-evidence-key="g2-christopher"] .review-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+  #opendock-reviews [data-evidence-key="g2-christopher"] .review-card__body {
+    margin-top: 0;
+    --mosaic-quote-size: clamp(22px, 2.9cqw, 30px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-micki"] {
+    --mosaic-quote-size: clamp(17px, 2.05cqw, 21px);
+  }
+}
+
+@media (min-width: 1101px) {
+  #opendock-reviews [data-evidence-key="g2-jennifer"] {
+    --mosaic-quote-size: clamp(22px, 2.4cqw, 31px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-sandy-approval"] {
+    --mosaic-quote-size: clamp(22px, 2.4cqw, 36px);
+  }
+  #opendock-reviews [data-evidence-key="g2-brian"] {
+    --mosaic-quote-size: clamp(23px, 2.1cqw, 31px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-kimone"] {
+    --mosaic-quote-size: clamp(20px, 2.05cqw, 27px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-koustav"] {
+    --mosaic-quote-size: clamp(21px, 1.9cqw, 26px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-shri"] {
+    --mosaic-quote-size: clamp(19px, 1.85cqw, 24px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-tanisha"] {
+    --mosaic-quote-size: clamp(22px, 2.1cqw, 28px);
+  }
+  #opendock-reviews [data-evidence-key="g2-heather"] {
+    --mosaic-quote-size: clamp(24px, 2.4cqw, 31px);
+  }
+  #opendock-reviews [data-evidence-key="g2-dawn"] {
+    --mosaic-quote-size: clamp(22px, 2.2cqw, 29px);
+  }
+  #opendock-reviews [data-evidence-key="report-outages"] {
+    --mosaic-quote-size: clamp(23px, 2.2cqw, 31px);
+  }
+
+  #opendock-reviews [data-evidence-key="capterra-greg"],
+  #opendock-reviews [data-evidence-key="capterra-karl"],
+  #opendock-reviews [data-evidence-key="g2-christopher"],
+  #opendock-reviews [data-evidence-key="reddit-kyach"] {
+    --mosaic-quote-size: clamp(24px, 2.4cqw, 32px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-patrick"] {
+    --mosaic-quote-size: clamp(24px, 2.65cqw, 33px);
+  }
+  #opendock-reviews [data-evidence-key="g2-catherine"],
+  #opendock-reviews [data-evidence-key="capterra-tabitha"] {
+    --mosaic-quote-size: clamp(22px, 2.28cqw, 31px);
+  }
+  #opendock-reviews [data-evidence-key="capterra-martin"] {
+    --mosaic-quote-size: clamp(22px, 2.15cqw, 30px);
+  }
+  #opendock-reviews [data-evidence-key="g2-karen"] {
+    --mosaic-quote-size: clamp(22px, 2.2cqw, 29px);
+  }
+}

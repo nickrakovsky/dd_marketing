@@ -1,0 +1,46 @@
+---
+import ReasonCards from './ReasonCards.astro';
+import Explorer from './Explorer.astro';
+import ClaraTestimonial from './ClaraTestimonial.astro';
+import RatingGraphic from './RatingGraphic.astro';
+import SupportComparison from './SupportComparison.astro';
+---
+<div class="case-board">
+  <section class="case-opening" aria-labelledby="case-rating-title">
+    <div class="c-wrap">
+      <div class="case-opening-copy">
+        <h2 class="c-display" id="case-rating-title">CUSTOMER SERVICE.<br />RATED 5 OUT OF 5.</h2>
+        <p>When the dock is busy, usability and support matter. DataDocks earns higher customer ratings for both.</p>
+      </div>
+    </div>
+    <div class="case-scoreboard" role="group" aria-label="Capterra category scores for DataDocks and Opendock, out of five">
+      <div class="c-wrap">
+        <RatingGraphic />
+        <p class="case-rating-source"><a href="https://www.capterra.com/p/179266/DataDocks/alternatives/" target="_blank" rel="noopener noreferrer">Capterra customer ratings</a>, checked November 2, 2026.</p>
+      </div>
+    </div>
+  </section>
+  <SupportComparison />
+  <ReasonCards />
+  <ClaraTestimonial />
+  <Explorer />
+</div>
+<style>
+  .case-board { background:var(--paper); color:var(--ink); }
+  .case-opening { background:#000; color:var(--paper); padding-top:72px; }
+  .case-opening-copy { padding-bottom:36px; }
+  .case-opening-copy h2 { font-size:clamp(64px,6vw,76px); line-height:.98; }
+  .case-opening-copy p { font-size:20px; line-height:1.55; max-width:650px; margin-top:20px; }
+  .case-scoreboard { background:#000; color:var(--paper); padding:52px 0 30px; }
+  .case-rating-source { font-size:12px; line-height:1.5; margin-top:10px!important; color:#cfc7b9; }
+  .case-rating-source a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
+  .case-board :is(a,summary):focus-visible { outline:3px solid currentColor; outline-offset:5px; }
+  @media(max-width:1150px) { .case-opening-copy h2 { font-size:68px; } }
+  @media(max-width:600px) {
+    .case-opening { padding-top:42px; }
+    .case-opening-copy { padding-bottom:18px; }
+    .case-opening-copy h2 { font-size:clamp(37px,10.7vw,46px); }
+    .case-opening-copy p { font-size:17px; line-height:1.6; margin-top:18px; }
+    .case-scoreboard { padding:32px 0 25px; }
+  }
+</style>

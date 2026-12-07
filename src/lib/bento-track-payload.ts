@@ -1,5 +1,6 @@
 import { BENTO_ACTION_KINDS, buildProfileFields } from './bento-profile-fields';
 import type { BentoWebsiteEvent } from './bento-profile-fields';
+import { comparisonFields } from './opendock-demo-fields';
 
 /** The public proxy accepts only the events emitted by our website. */
 export const BENTO_WEBSITE_EVENTS = new Set(Object.keys(BENTO_ACTION_KINDS));
@@ -195,6 +196,18 @@ export function buildBentoEvent(body: unknown, receivedAt = new Date()) {
   )) throw new BentoInputError('Invalid occurredAt');
 
   const channel = Object.keys(current).length ? currentChannel(current) : undefined;
+  let calculatorFields;
+  if (source?.replace(/\/$/, '') === '/datadocks-vs-opendock' && context.cta_id === 'opendock-calculator'
+      && BENTO_ACTION_KINDS[event as BentoWebsiteEvent] === 'demo_request') {
+    const answers = optionalRecord(metadataInput.comparison, 'metadata.comparison');
+    calculatorFields = comparisonFields(answers);
+    if (!calculatorFields) throw new BentoInputError('Invalid scheduling calculator answers');
+    metadata.comparison = {
+      appointmentsPerDay: calculatorFields.appointments_per_day,
+      adminMinutesPerAppointment: calculatorFields.minutes_per_appointment,
+      priority: answers.priority,
+    };
+  }
   const receivedAtIso = receivedAt.toISOString();
   const profileFields = buildProfileFields({
     email, event: event as BentoWebsiteEvent, source, ctaId: context.cta_id,
@@ -210,6 +223,7 @@ export function buildBentoEvent(body: unknown, receivedAt = new Date()) {
     visitor_id: visitorUuid,
     fields: compact({
       ...profileFields,
+      ...calculatorFields,
       source,
       utm_source: first.utm_source,
       utm_medium: first.utm_medium,

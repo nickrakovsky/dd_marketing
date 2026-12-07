@@ -1,0 +1,166 @@
+---
+import handset from '@/assets/solutionsscreenshots/visibility/appscreenshot-full.webp';
+import DeskAppointment from './DeskAppointment.astro';
+import phoneFrame from '@/assets/phoneframe.webp';
+import mobileScreen from '@/assets/solutionsscreenshots/visibility/appscreenshot-screen.webp';
+import calendar from '@/assets/solutionsscreenshots/capacity/scheduleview.webp';
+import monitorTemplate from '@/assets/opendock/monitor.webp';
+import browserChrome from '@/assets/opendock/browser-chrome.webp';
+import wallpaper from '@/assets/opendock/desktop-wallpaper.webp';
+import taskbar from '@/assets/opendock/desktop-taskbar.webp';
+const browser = {x:84,y:80,width:1504,chromeHeight:1504*70/1640,contentHeight:1504*885/1900};
+---
+<div id="device-assembly">
+<figure class="device-scene" aria-label="DataDocks at the desk and on the dock floor">
+  <div class="desktop-object" data-full-monitor>
+    <svg class="monitor-template" viewBox="0 0 637 360" aria-hidden="true">
+      <defs>
+        <!-- Trace the photographed outline so the bezel and the foot keep smooth edges at large sizes. -->
+        <clipPath id="desk-monitor-profile"><path d="M111.9 14.1 Q111.9 11.3 115.1 10.6 L120.6 9.4 Q122 9 124.4 9.4 L509.8 35.1 Q513.3 35.2 513.7 39.4 L521.9 268.9 Q522.6 269.2 522.5 270.8 L522.4 278.6 Q522.3 280 520.8 280 L325.2 283.4 L313.7 317.3 Q310.6 328 317.7 336.7 L413.8 343.4 Q415.8 343.6 414.2 345.5 L295.6 350.5 Q292.1 350.6 288.3 350.3 L203.7 344.5 Q193.7 343.8 194 325.4 Q194 323.2 194.9 320.6 L205.7 285.2 L120 286.4 Q117.8 286.5 117.6 283.3 Z" /></clipPath>
+        <!-- One opening measured on the 637 × 360 photograph. The slight roll at the
+             top-right belongs to the glass edge; the photographed housing stays visible around it. -->
+        <clipPath id="desk-display-aperture" clipPathUnits="objectBoundingBox">
+          <path transform={`scale(${1/637} ${1/360})`} d="M124 12.7 L510.5 38.4 Q511.9 38.5 512 40.2 L519.25 268.8 L128.1 274.1 L123.2 13.5 Q123.2 12.7 124 12.7 Z" />
+        </clipPath>
+        <filter id="desk-hardware-detail" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation=".65" result="soft-hardware" />
+          <feComposite in="SourceGraphic" in2="soft-hardware" operator="arithmetic" k2="1.65" k3="-.65" />
+        </filter>
+      </defs>
+      <g clip-path="url(#desk-monitor-profile)"><image href={monitorTemplate.src} width="637" height="360" filter="url(#desk-hardware-detail)" /></g>
+    </svg>
+    <div class="monitor-aperture">
+      <div class="monitor-screen" data-full-monitor-screen>
+        <!-- One orthogonal 1672 × 941 desktop, composed before its single perspective transform. -->
+        <svg class="desktop-plane" viewBox="0 0 1672 941" role="img" aria-label="A restored browser on a Windows desktop, showing the complete DataDocks daily calendar across eight docks, with appointment details and load statuses.">
+          <defs>
+            <clipPath id="desk-browser-window"><rect x={browser.x} y={browser.y} width={browser.width} height={browser.chromeHeight+browser.contentHeight} rx="5" /></clipPath>
+            <filter id="desk-browser-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="window-blur" />
+              <feOffset in="window-blur" dy="10" result="window-offset" />
+              <feComponentTransfer in="window-offset" result="window-shadow"><feFuncA type="linear" slope=".24" /></feComponentTransfer>
+              <feMerge><feMergeNode in="window-shadow" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <image href={wallpaper.src} width="1672" height="941" />
+          <image href={taskbar.src} x="0" y="879" width="1672" height="62" aria-hidden="true" />
+          <rect class="browser-window-shadow" x={browser.x} y={browser.y} width={browser.width} height={browser.chromeHeight+browser.contentHeight} rx="5" fill="#fff" filter="url(#desk-browser-shadow)" aria-hidden="true" />
+          <g clip-path="url(#desk-browser-window)">
+            <rect x={browser.x} y={browser.y} width={browser.width} height={browser.chromeHeight+browser.contentHeight} fill="#fff" />
+            <image href={browserChrome.src} x={browser.x} y={browser.y} width={browser.width} height={browser.chromeHeight} aria-hidden="true" />
+            <image class="calendar-interface" href={calendar.src} x={browser.x} y={browser.y+browser.chromeHeight} width={browser.width} height={browser.contentHeight} preserveAspectRatio="xMidYMid meet" />
+          </g>
+          <rect class="browser-window-edge" x={browser.x} y={browser.y} width={browser.width} height={browser.chromeHeight+browser.contentHeight} rx="5" fill="none" stroke="#48443e" stroke-opacity=".22" stroke-width="1.2" aria-hidden="true" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="phone-object">
+    <div class="phone-edge"></div>
+    <img class="phone-screen" src={mobileScreen.src} width={mobileScreen.width} height={mobileScreen.height} alt="DataDocks mobile app with load tags, appointment details and status updates." />
+    <img class="phone-hardware" src={phoneFrame.src} width={phoneFrame.width} height={phoneFrame.height} alt="" />
+  </div>
+</figure>
+<div class="narrow-tools">
+  <fieldset class="screen-picker">
+    <legend class="visually-hidden">Choose a product view</legend>
+    <input id="split-phone-choice" class="visually-hidden" type="radio" name="device-view" value="phone" checked aria-controls="split-phone-view" />
+    <label for="split-phone-choice">On the dock floor</label>
+    <input id="split-desk-choice" class="visually-hidden" type="radio" name="device-view" value="desk" aria-controls="split-desk-view" />
+    <label for="split-desk-choice">At the scheduling desk</label>
+  </fieldset>
+  <div class="screen-views">
+    <div id="split-phone-view" class="phone-view">
+      <div class="screen-art">
+        <img class="whole-handset" src={handset.src} width={handset.width} height={handset.height}
+          alt="The full Chicago Warehouse appointment list on the dock-floor phone." loading="lazy" />
+        <span class="load-detail">
+          <span class="load-appointment">3:30 PM <span>1h 45m</span></span>
+          <strong>Metro Distribution Ltd</strong>
+          <span class="load-tags"><span>Electronics</span><span>Fragile</span></span>
+          <span class="load-status"><i aria-hidden="true"></i>Completed</span>
+        </span>
+      </div>
+    </div>
+    <div id="split-desk-view" class="desk-view">
+      <DeskAppointment />
+    </div>
+  </div>
+</div>
+</div>
+<script>
+  // Map a 460 × 258.88756 plane to the photographed inner bezel corners:
+  // (123,12), (512,37), (520,270), (127,275) in the 637 × 360 source.
+  // Only the complete desktop plane is transformed; its layers stay orthogonal.
+  for (const monitor of document.querySelectorAll<HTMLElement>('[data-full-monitor]')) {
+    const screen = monitor.querySelector<HTMLElement>('[data-full-monitor-screen]');
+    if (!screen) continue;
+    const fit = () => {
+      const scale = monitor.getBoundingClientRect().width / 637;
+      if (!scale) return;
+      screen.style.setProperty('--screen-perspective-x', String(.00027930614373848785 / scale));
+      screen.style.setProperty('--screen-perspective-y', String(-.000049417217386702523 / scale));
+    };
+    fit();
+    new ResizeObserver(fit).observe(monitor);
+  }
+</script>
+<style>
+  .device-scene { position: relative; aspect-ratio: 1.5; margin: 26px auto 0 !important; max-width: 1050px; perspective: 1400px; }
+  .desktop-object { position: absolute; left: -13%; top: 0; width: 120%; background: var(--beige); isolation: isolate; }
+  .monitor-template { display: block; width: 100%; height: auto; }
+  .monitor-aperture { position:absolute; inset:0; clip-path:url(#desk-display-aperture); mix-blend-mode:multiply; }
+  .monitor-screen { position:absolute; left:19.3092621664%; top:3.3333333333%; width:72.2135007849%; height:71.9132110579%; overflow:hidden; transform-origin:0 0; transform:matrix3d(.9543022638273152,.061330479680418722,0,var(--screen-perspective-x,.00027930614373848785),.015253054227990507,1.0028883154903754,0,var(--screen-perspective-y,-.000049417217386702523),0,0,1,0,0,0,0,1); }
+  .desktop-plane{display:block;width:100%;height:100%;max-width:none}
+  .phone-object { position: absolute; right: 13%; bottom: 8%; width: 24%; aspect-ratio: 215/456; transform: rotateY(-28deg) rotateZ(10deg) rotateX(6deg); transform-style: preserve-3d; filter: drop-shadow(18px 22px 15px #0004); }
+  .phone-edge { position: absolute; inset: .2% -4.5% .05% 5%; border-radius: 13% / 6.3%; transform: translateZ(-12px); background: linear-gradient(102deg,#333437 0%,#222326 74%,#383a3c 92%,#222325 100%); box-shadow: inset -1px 0 2px #a4a29b70, inset -3px 0 4px #1213137a; }
+  .phone-screen { position: absolute; top: 2.9%; left: 4.4%; width: 91%; height: 94%; border-radius: 15px; object-fit: fill; background: white; }
+  .phone-hardware { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .narrow-tools {display:none}
+  @media (max-width: 760px) {
+    .device-scene { width: 100%; margin-top: 22px !important; max-width: 520px; }
+    .phone-screen { border-radius: 8px; }
+    .phone-object { filter: drop-shadow(9px 11px 7px #0004); }
+  }
+  @media(max-width:600px){
+    .device-scene{display:none}
+    .narrow-tools{display:block;color:#241f19}
+    .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .screen-picker {
+      display:grid;grid-template-columns:auto auto;align-items:end;justify-content:center;gap:clamp(12px,5vw,28px);
+      max-width:100%;border:0;padding:0;margin:0 auto 18px;
+    }
+    .screen-picker label {
+      cursor:pointer;display:grid;align-content:center;min-height:44px;border-bottom:2px solid transparent;
+      padding:3px 0;font:550 clamp(12px,3.4vw,15px)/1.3 Inter,Arial,sans-serif;color:#62594e;
+    }
+    .screen-picker input:checked+label {color:#1b1713;border-color:#e55319}
+    .screen-picker input:focus-visible+label{outline:2px solid #9f420e;outline-offset:4px}
+    .screen-views {--art-height:clamp(351px,103vw,428px);position:relative;width:min(100%,395px);min-height:var(--art-height);display:grid;align-items:center;margin-inline:auto}
+    .phone-view,.desk-view {grid-area:1/1;min-width:0}
+    .screen-art {position:relative;height:var(--art-height)}
+    .desk-view {visibility:hidden}
+    .narrow-tools:has(#split-desk-choice:checked) .desk-view {visibility:visible}
+    .narrow-tools:has(#split-desk-choice:checked) .phone-view {visibility:hidden}
+    .screen-art {color:#27221b}
+    .whole-handset {
+      position:absolute;right:6%;top:0;height:100%;width:auto;max-width:64%;
+      border-radius:8.4% / 4%;box-shadow:2px 7px 13px #49372126;
+    }
+    .load-detail {
+      position:absolute;left:0;z-index:1;box-shadow:0 3px 8px #35291a1a,0 12px 21px #35291a14;
+      border:1px solid #cfc2ae;border-radius:7px;overflow:hidden;background:#fff;
+    }
+    .load-detail {width:83%;bottom:13%;display:grid;justify-items:start;padding:12px 15px 11px 16px;color:#24221f}
+    .load-detail::before {content:"";position:absolute;left:0;inset-block:0;width:4px;background:#419669}
+    .load-appointment {display:flex;align-items:center;gap:8px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#61594d}
+    .load-appointment>span {padding-inline-start:8px;border-inline-start:1px solid #cfc2ae;line-height:1.05}
+    .load-detail>strong {font:620 clamp(16px,4.7vw,20px)/1.25 Inter,Arial,sans-serif;margin:3px 0 7px}
+    .load-tags {display:flex;gap:5px}
+    .load-tags>span {font:500 12px/1.3 Inter,Arial,sans-serif;background:#dcefe3;color:#274b37;padding:2px 7px;border-radius:5px}
+    .load-tags>span+span {background:#f5dce4;color:#62384b}
+    .load-status {font:550 12px/1.35 Inter,Arial,sans-serif;display:flex;align-items:center;gap:6px;margin-top:11px}
+    .load-status i {width:8px;height:8px;border-radius:2px;background:#38865f}
+
+  }
+</style>
