@@ -42,6 +42,9 @@ if (!feature) {
 }
 
 const bento = feature.data.bentoContent;
+// Only the reviewed yard FAQs are public. Other feature entries still contain
+// draft placeholder answers and must not be exposed in HTML or structured data.
+const publicFaqs = feature.slug === 'yard-management' ? feature.data.faq ?? [] : [];
 
 // Mermaid diagrams are PRE-RENDERED to static SVG at build time by
 // `npm run diagrams` (scripts/render-feature-diagrams.mjs) and inlined here.
@@ -109,7 +112,7 @@ const youtubeId = feature.data.videoUrl?.match(/(?:youtu\.be\/|v=|embed\/)([A-Za
 <Layout
   title={`${feature.data.title} | DataDocks`}
   description={feature.data.description}
-  schemaData={{ article: {
+  schemaData={{ faq: publicFaqs.length ? publicFaqs : undefined, article: {
     headline: feature.data.title,
     datePublished: feature.data.pubDate,
     section: 'Features',
@@ -337,14 +340,16 @@ const youtubeId = feature.data.videoUrl?.match(/(?:youtu\.be\/|v=|embed\/)([A-Za
       </div>
     )}
 
-    {/* FAQ Block - Commented out because we do not have content for this section yet and the SolidJS Accordion doesn't work/mount properly on this page type yet */}
-    {/*
-    {feature.data.faq && feature.data.faq.length > 0 && (
-      <div class="max-w-4xl mx-auto px-6 lg:px-8 mb-8">
-         <FAQAccordion faqs={feature.data.faq} client:only="solid" />
-      </div>
+    {publicFaqs.length > 0 && (
+      <section class="max-w-4xl mx-auto px-6 lg:px-8 mb-12" aria-labelledby="yard-faq-title">
+        <h2 id="yard-faq-title" class="font-bruta text-3xl text-black mb-6">Yard management: setup and everyday use</h2>
+        {publicFaqs.map(faq => <details class="border-b border-[#9c806d] py-4">
+          <summary class="cursor-pointer font-semibold text-lg text-[#5f483a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">{faq.question}</summary>
+          <p class="mt-3 text-[#5f483a] leading-relaxed">{faq.answer}</p>
+        </details>)}
+        <p class="mt-6 text-[#5f483a]">Compare <a class="underline" href="/posts/best-yard-management-options">yard management systems</a> or explore <a class="underline" href="/datadocks-features/capacity-limits">dock capacity management</a> before discussing your rollout.</p>
+      </section>
     )}
-    */}
 
 
   </main>
