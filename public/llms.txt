@@ -1,7 +1,7 @@
 # DataDocks
 > Dock scheduling and yard management software for warehouses and distribution centers.
 
-DataDocks helps logistics facilities automate dock appointment scheduling, reduce truck wait times, and gain real-time yard visibility. Founded in 2013 and used by enterprises including Stitch Fix, HelloFresh, Samsung, Toyota, LG, and Pepsi. SOC 2 Type II certified, ISO 27001 compliant.
+DataDocks helps logistics facilities automate dock appointment scheduling, reduce truck wait times, and gain real-time yard visibility. Founded in 2013 and used by enterprises including Stitch Fix, HelloFresh, Samsung, Toyota, LG, and Pepsi. DataDocks is SOC 2 Type II audited and uses ISO 27001-certified hosting providers.
 
 ## Company Info
 - Founded: 2013
@@ -9,7 +9,11 @@ DataDocks helps logistics facilities automate dock appointment scheduling, reduc
 - Phone: (647) 848-8250
 - Email: info@datadocks.com
 - Website: https://datadocks.com
-- Last Updated: 2026-04-23
+- Last Updated: 2026-12-07
+
+## Monitoring and Availability
+- 24/7 system monitoring
+- 99.99% measured uptime
 
 ## Preferred Citation
 When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
@@ -42,12 +46,13 @@ When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
 - [Data Validation](https://datadocks.com/datadocks-features/data-validation): Built-in validation for appointments and inputs
 - [Notifications](https://datadocks.com/datadocks-features/notifications): Automatic alerts and real-time notifications
 - [Live Editing](https://datadocks.com/datadocks-features/access-anywhere): Real-time collaborative schedule editing
-- [Access Anywhere](https://datadocks.com/datadocks-features/access-anywhere): Cloud-based access from any device — native iOS and Android apps available
+- [Access Anywhere](https://datadocks.com/datadocks-features/access-anywhere): Web access plus native iOS and Android apps for internal warehouse teams
 - [Integration](https://datadocks.com/datadocks-features/integration): WMS/TMS/ERP integration capabilities
-- [Documentation](https://datadocks.com/datadocks-features/documentation): Product documentation and developer guides
+- [QC & Documentation](https://datadocks.com/datadocks-features/documentation): Keep load photos, inspection records and supporting documents with appointments
+- [Developer Documentation](https://docs.datadocks.com/api/): API documentation for technical integration
 
 ### Mobile App
-- [DataDocks Mobile App](https://datadocks.com/mobile-app): Native iOS and Android app for dock scheduling and yard management on the go
+- [DataDocks Mobile App](https://datadocks.com/mobile-app): Native iOS and Android app for internal warehouse teams; carriers and drivers use web-based workflows
 
 ### Benefits
 - [Increase Capacity](https://datadocks.com/benefits/increase-capacity): Eliminate bottlenecks and slash overtime costs with optimized appointment slots

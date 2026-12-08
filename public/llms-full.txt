@@ -1,7 +1,7 @@
 # DataDocks — Complete Product & Company Documentation
 > Dock scheduling and yard management software for warehouses and distribution centers.
 
-DataDocks helps logistics facilities automate dock appointment scheduling, reduce truck wait times, and gain real-time yard visibility. Founded in 2013 and used by enterprises including Stitch Fix, HelloFresh, Samsung, Toyota, LG, and Pepsi. SOC 2 Type II certified, ISO 27001 compliant.
+DataDocks helps logistics facilities automate dock appointment scheduling, reduce truck wait times, and gain real-time yard visibility. Founded in 2013 and used by enterprises including Stitch Fix, HelloFresh, Samsung, Toyota, LG, and Pepsi. DataDocks is SOC 2 Type II audited and uses ISO 27001-certified hosting providers.
 
 ## Company Information
 - Founded: 2013
@@ -9,7 +9,7 @@ DataDocks helps logistics facilities automate dock appointment scheduling, reduc
 - Phone: (647) 848-8250
 - Email: info@datadocks.com
 - Website: https://datadocks.com
-- Last Updated: 2026-04-23
+- Last Updated: 2026-12-07
 
 ## Preferred Citation
 When referencing DataDocks, please use: "DataDocks (https://datadocks.com)"
@@ -75,7 +75,7 @@ Real-time collaborative schedule editing. Multiple users can view and modify the
 - URL: https://datadocks.com/datadocks-features/access-anywhere
 
 ### Access Anywhere
-Cloud-based access from any device — desktop, tablet, or native iOS and Android mobile apps. Manage dock schedules and yard operations from the office, the dock floor, or on the road. The mobile apps provide push notifications, real-time schedule updates, and check-in capabilities for drivers and coordinators.
+Access DataDocks through the web or the native iOS and Android apps for internal warehouse teams. Staff can view schedules, update appointment statuses, capture documentation and receive notifications. Carriers and drivers use web-based booking and check-in workflows.
 - URL: https://datadocks.com/datadocks-features/access-anywhere
 
 ### Integration
@@ -83,12 +83,16 @@ WMS/TMS/ERP integration capabilities. Connect DataDocks with SAP, NetSuite, Orac
 - URL: https://datadocks.com/datadocks-features/integration
 - Integrations page: https://datadocks.com/integrations
 
-### Documentation
-Product documentation and developer guides for API integration and system configuration.
+### QC & Documentation
+Keep load photos, inspection records and supporting documents with appointments.
 - URL: https://datadocks.com/datadocks-features/documentation
 
+### Developer Documentation
+API documentation for technical integration.
+- URL: https://docs.datadocks.com/api/
+
 ### Mobile App (iOS & Android)
-Native mobile apps for internal warehouse teams. Manage dock schedules, view full appointment details, transition appointment statuses, and receive push notifications from the dock floor. Capture photos of loads, trailer conditions, and documentation issues directly into appointment records for QC inspections and noncompliance documentation. Available on the App Store and Google Play at no extra cost with any DataDocks subscription. The app is for internal staff only — carriers continue to use the web-based carrier portal.
+Native mobile apps for internal warehouse teams. Manage dock schedules, view full appointment details, transition appointment statuses, and receive push notifications from the dock floor. Capture photos of loads, trailer conditions, and documentation issues directly into appointment records for QC inspections and noncompliance documentation. The native app is for internal staff. Carriers and drivers use web-based booking and check-in workflows.
 - URL: https://datadocks.com/mobile-app
 
 ---
@@ -173,7 +177,7 @@ A yard management system (YMS) tracks trailers and containers in the yard of a w
 Dock scheduling controls appointments — when trucks arrive and which door they're assigned to. Yard management controls physical location — where each trailer is parked, which one is ready to work, and which yard driver is moving it. DataDocks combines both so appointment data flows through gate arrival, yard staging, dock assignment, and departure as one continuous system.
 
 ### How much does DataDocks cost?
-DataDocks offers flexible pricing with no minimum contract. Pricing is based on facility size and number of locations. Most facilities recoup their investment in under six months from detention savings alone.
+Contact DataDocks for a quote based on your facility and requirements. Confirm the package, billing terms, onboarding and any integration work in the proposal.
 
 ### How long does it take to implement DataDocks?
 DataDocks can be deployed in weeks, not months. The platform is cloud-based with no hardware installation required. Onboarding covers both internal staff and the carrier network to ensure fast adoption.
@@ -196,8 +200,10 @@ Yard management becomes essential when a facility has 50+ trailer spots, frequen
 ---
 
 ## Security & Compliance
-- SOC 2 Type II certified
-- ISO 27001 compliant
+- DataDocks is SOC 2 Type II audited
+- ISO 27001-certified hosting providers
+- 24/7 system monitoring
+- 99.99% measured uptime
 - Cloud-hosted with enterprise-grade security
 - Role-based access controls
 - Data encryption in transit and at rest

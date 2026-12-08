@@ -134,7 +134,7 @@ const BadgeList = ({ mode, content, images }: { mode: "carousel" | "desktop"; co
         </div>
       </a>
 
-      {/* 4. SUPPORT */}
+      {/* 4. SYSTEM MONITORING */}
       <div className={`${cardContainerClass} bg-card border border-border/50 gap-3`}>
         <div
           className={`rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary ${isDesktop ? "h-10 w-10" : "h-9 w-9"}`}
@@ -160,8 +160,8 @@ const BadgeList = ({ mode, content, images }: { mode: "carousel" | "desktop"; co
         className={`${cardContainerClass} bg-gradient-to-br from-[#007DF1] to-[#0052cc] border border-blue-400/30 overflow-hidden !px-0`}
       >
         <div className={`flex items-center justify-between w-full h-full ${isDesktop ? "px-2 xl:px-4" : "px-3"}`}>
-          {/* ISO */}
-          <div className="flex items-center gap-1 z-10 flex-shrink-0">
+          {/* Hosting-provider certification */}
+          <div className="flex items-center gap-1 z-10 flex-shrink-0" title="Hosting providers hold ISO 27001 certification">
             <Globe className={`text-blue-100 ${isDesktop ? "w-3.5 h-3.5" : "w-3.5 h-3.5"}`} strokeWidth={2.5} />
             <div className="flex flex-col leading-none">
               <span className="font-extrabold text-white text-[10px]">{content.securityBadges.iso}</span>
