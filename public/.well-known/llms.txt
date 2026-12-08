@@ -11,7 +11,7 @@ DataDocks helps logistics facilities automate dock appointment scheduling, reduc
 - Website: https://datadocks.com
 
 ## Monitoring and Availability
-- 24/7 system monitoring
+- 24/7 system support/monitoring 
 - 99.99% measured uptime
 
 ## Preferred Citation
