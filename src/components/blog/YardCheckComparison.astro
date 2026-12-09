@@ -1,0 +1,230 @@
+---
+type Row = 'A' | 'B';
+const group = 'yard-route-' + crypto.randomUUID();
+const rows = { A: ['A1', 'A2', 'A3'], B: ['B1', 'B2'] };
+const trailers = [
+  { id: '214', from: 'A1', to: 'A1', at: 0 },
+  { id: '307', from: 'A2', to: 'B1', at: 542 },
+  { id: '582', from: 'B2', to: 'A3', at: 546 },
+];
+const clock = (minutes: number) => [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, '0')).join(':');
+
+function observe(first: Row, start: number) {
+  const times = { A: clock(start + (first === 'A' ? 0 : 10)), B: clock(start + (first === 'B' ? 0 : 10)) };
+  const spots: Record<string, string> = {};
+  const sightings: string[] = [];
+  for (const row of ['A', 'B'] as const) {
+    const visit = start + (row === first ? 0 : 10);
+    for (const trailer of trailers) {
+      const spot = visit < trailer.at ? trailer.from : trailer.to;
+      if (spot.startsWith(row)) {
+        spots[spot] = trailer.id;
+        sightings.push(trailer.id);
+      }
+    }
+  }
+  const seen = new Set(sightings);
+  const twice = trailers.find(t => sightings.filter(id => id === t.id).length > 1);
+  const missed = trailers.find(t => !seen.has(t.id));
+  const explanation: string[] = [];
+  if (twice) explanation.push(twice.id + ' was seen in ' + twice.from + ' and again in ' + twice.to + '.');
+  if (missed) explanation.push('The walk missed ' + missed.id + '. It moved into ' + missed.to + ' after you checked that row.');
+  if (twice && !missed) explanation.push('All three trailer numbers are accounted for.');
+  if (!twice && !missed) explanation.push(start + 10 < 542
+    ? 'You saw each trailer once. Later, 307 and 582 change rows, so both of those locations will need updating.'
+    : 'Both moves finished before you started. You saw all three trailers once each.');
+  return { start: clock(start), times, spots, repeat: twice?.id, sightings: sightings.length, distinct: seen.size, meaning: explanation.join(' ') };
+}
+
+const walks: Record<string, ReturnType<typeof observe>> = {};
+for (const first of ['A', 'B'] as const) {
+  for (let start = 530; start <= 550; start += 5) walks[first + start] = observe(first, start);
+}
+const initial = walks.A540;
+---
+
+<figure class="dd-figure yw-figure not-prose" id="yard-walk">
+  <figcaption class="dd-figure-title">Walk the yard while trailers move</figcaption>
+  <p class="yw-intro">Three trailers stay in these two rows. You check the rows ten minutes apart.</p>
+  <yard-check-walk data-walks={JSON.stringify(walks)}>
+    <ul class="yw-moves" aria-label="Trailer moves">
+      {trailers.filter(t => t.at).map(t => (
+        <li><time>{clock(t.at)}</time><span>Trailer {t.id} moves from {t.from} to {t.to}</span></li>
+      ))}
+    </ul>
+
+    <div class="yw-controls" data-controls hidden>
+      <fieldset class="yw-order">
+        <legend>Check first</legend>
+        <div class="yw-switch">
+          {(['A', 'B'] as const).map(row => (
+            <label>
+              <input type="radio" name={group} value={row} data-first checked={row === 'A'} />
+              <span>Row {row}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="yw-start">
+        <span class="yw-start-label">Start time <span data-start-label>{initial.start}</span></span>
+        <input type="range" min="530" max="550" step="5" value="540" aria-label="Start time" aria-valuetext={initial.start} data-start />
+        <span class="yw-limits" aria-hidden="true"><span>08:50</span><span>09:10</span></span>
+      </label>
+    </div>
+
+    <div class="yw-yard" aria-label="Rows as seen at each visit">
+      {(['A', 'B'] as const).map(row => (
+        <section class="yw-row" data-row={row} aria-label={'Row ' + row}>
+          <div class="yw-row-head">
+            <h4>Row {row}</h4>
+            <span>Checked at <time data-checked-at>{initial.times[row]}</time></span>
+          </div>
+          <div class="yw-spots">
+            {rows[row].map(spot => {
+              const id = initial.spots[spot] || '';
+              return (
+                <div class="yw-spot" data-slot={spot} data-trailer={id} role="img"
+                  aria-label={spot + (id ? ', trailer ' + id : ', vacant')}>
+                  <div class="yw-parking" aria-hidden="true">
+                    <div class="yw-trailer" data-shape hidden={!id} data-repeat={!!id && id === initial.repeat ? '' : undefined}>
+                      <svg viewBox="0 0 52 84" focusable="false" aria-hidden="true">
+                        <g class="yw-wheels">
+                          <rect x="2" y="53" width="5" height="9" rx="1" /><rect x="45" y="53" width="5" height="9" rx="1" />
+                          <rect x="2" y="65" width="5" height="9" rx="1" /><rect x="45" y="65" width="5" height="9" rx="1" />
+                        </g>
+                        <path class="yw-roof" d="M6 9Q6 4 11 4H41Q46 4 46 9V78H6Z" />
+                        <path class="yw-ribs" d="M10 13H42M10 18H42M10 23H42M10 58H42M10 63H42M10 68H42" />
+                        <path class="yw-door" d="M6 75H46M26 75V79M9 80H43" />
+                      </svg>
+                      <span class="yw-id" data-number>{id}</span>
+                    </div>
+                    <span class="yw-empty" data-vacant hidden={!!id}>Vacant</span>
+                  </div>
+                  <span class="yw-spot-name" aria-hidden="true">{spot}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="yw-outcome" aria-live="polite" aria-atomic="true">
+      <p class="yw-counts"><strong data-sightings>{initial.sightings}</strong> sightings <span aria-hidden="true">/</span> <strong data-distinct>{initial.distinct}</strong> of 3 trailers seen</p>
+      <p class="yw-meaning" data-meaning>{initial.meaning}</p>
+    </div>
+  </yard-check-walk>
+</figure>
+
+<script>
+  type Walk = {
+    start: string;
+    times: Record<string, string>;
+    spots: Record<string, string>;
+    repeat?: string;
+    sightings: number;
+    distinct: number;
+    meaning: string;
+  };
+
+  class YardCheckWalk extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      const walks: Record<string, Walk> = JSON.parse(this.dataset.walks!);
+      const start = this.querySelector<HTMLInputElement>('[data-start]')!;
+      const firstRows = Array.from(this.querySelectorAll<HTMLInputElement>('[data-first]'));
+      const yardRows = this.querySelectorAll<HTMLElement>('[data-row]');
+      const spots = this.querySelectorAll<HTMLElement>('[data-slot]');
+      const update = () => {
+        const first = firstRows.find(input => input.checked)!.value;
+        const walk = walks[first + start.value];
+        start.setAttribute('aria-valuetext', walk.start);
+        this.querySelector('[data-start-label]')!.textContent = walk.start;
+        for (const row of yardRows) {
+          row.querySelector('[data-checked-at]')!.textContent = walk.times[row.dataset.row!];
+        }
+        for (const bay of spots) {
+          const spot = bay.dataset.slot!;
+          const trailer = walk.spots[spot] || '';
+          bay.dataset.trailer = trailer;
+          bay.setAttribute('aria-label', spot + (trailer ? ', trailer ' + trailer : ', vacant'));
+          const shape = bay.querySelector<HTMLElement>('[data-shape]')!;
+          shape.hidden = !trailer;
+          shape.toggleAttribute('data-repeat', !!trailer && trailer === walk.repeat);
+          bay.querySelector('[data-number]')!.textContent = trailer;
+          bay.querySelector<HTMLElement>('[data-vacant]')!.hidden = !!trailer;
+        }
+        this.querySelector('[data-sightings]')!.textContent = String(walk.sightings);
+        this.querySelector('[data-distinct]')!.textContent = String(walk.distinct);
+        this.querySelector('[data-meaning]')!.textContent = walk.meaning;
+      };
+      this.addEventListener('input', update);
+      update();
+      this.querySelector<HTMLElement>('[data-controls]')!.hidden = false;
+      this.dataset.ready = 'true';
+    }
+  }
+  if (!customElements.get('yard-check-walk')) customElements.define('yard-check-walk', YardCheckWalk);
+</script>
+
+<style>
+  .yw-figure { font: 400 1rem/1.5 var(--dd-figure-font); container-type: inline-size; scroll-margin-top: 6rem; }
+  .yw-figure figcaption { margin: 0; color: var(--dd-figure-ink); text-align: left; }
+  .yw-figure :is(p, h4, ul, li, fieldset, legend) { margin: 0; padding: 0; }
+  .yw-figure [hidden] { display: none !important; }
+  .yw-figure yard-check-walk { display: block; }
+  .yw-figure .yw-intro { margin: .35rem 0 .7rem; }
+  .yw-moves { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .yw-moves li { display: flex; gap: .55rem; align-items: baseline; font-size: .9375rem; }
+  .yw-moves time, .yw-row-head time, .yw-start-label [data-start-label] { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .yw-controls { display: grid; grid-template-columns: auto minmax(0, 17rem); align-items: start; gap: .55rem 2rem; margin: 1.15rem 0 .8rem; }
+  .yw-order { border: 0; min-width: 0; }
+  .yw-order legend, .yw-start-label { font-size: .9375rem; font-weight: 600; }
+  .yw-switch { display: flex; width: fit-content; margin-top: .4rem; border: 1px solid var(--dd-figure-line); border-radius: .4rem; overflow: hidden; }
+  .yw-switch label { position: relative; }
+  .yw-switch label + label { border-left: 1px solid var(--dd-figure-line); }
+  .yw-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .yw-switch label span { display: grid; place-items: center; padding: .35rem .85rem; min-height: 44px; cursor: pointer; font-size: .9375rem; font-weight: 600; }
+  .yw-switch input:checked + span { background: var(--dd-figure-selected-surface); color: var(--dd-figure-selected-ink); }
+  .yw-switch input:focus-visible + span { outline: 2px solid currentColor; outline-offset: -5px; }
+  .yw-start { display: block; }
+  .yw-start-label, .yw-limits { display: flex; justify-content: space-between; gap: .5rem; }
+  .yw-start input { display: block; width: 100%; margin: 0; height: 32px; accent-color: var(--dd-figure-ink); cursor: pointer; }
+  .yw-start input:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 1px; }
+  .yw-limits { font-size: .875rem; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--dd-figure-muted); }
+  .yw-yard { display: grid; grid-template-columns: 3fr 2fr; gap: .75rem; margin: .85rem 0; }
+  .yw-row { min-width: 0; border: 1px solid var(--dd-figure-line); border-radius: .45rem; padding: .6rem .65rem .5rem; background: var(--dd-figure-surface); }
+  .yw-row-head { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 0 .45rem; margin-bottom: .45rem; }
+  .yw-row-head h4 { font: 650 1rem/1.35 var(--dd-figure-font); color: var(--dd-figure-ink); }
+  .yw-row-head > span { font-size: .875rem; color: var(--dd-figure-muted); }
+  .yw-row-head time { color: var(--dd-figure-ink); }
+  .yw-spots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; }
+  .yw-spot { text-align: center; min-width: 0; }
+  .yw-parking { height: 83px; display: grid; place-items: center; border: 1px solid var(--dd-figure-line); border-bottom: 0; border-radius: .12rem .12rem 0 0; }
+  .yw-trailer { display: grid; width: 43px; height: 74px; }
+  .yw-trailer > * { grid-area: 1 / 1; }
+  .yw-trailer svg { width: 100%; height: 100%; }
+  .yw-wheels { fill: var(--dd-figure-ink); }
+  .yw-roof { fill: var(--dd-figure-paper); stroke: var(--dd-figure-ink); stroke-width: 1.6; }
+  .yw-ribs { fill: none; stroke: var(--dd-figure-line); stroke-width: 1.2; }
+  .yw-door { fill: none; stroke: var(--dd-figure-ink); stroke-width: 1.4; }
+  .yw-trailer[data-repeat] .yw-roof { stroke-width: 2.4; }
+  .yw-trailer[data-repeat] .yw-ribs { stroke: var(--dd-figure-accent); }
+  .yw-id { align-self: center; justify-self: center; color: var(--dd-figure-ink); font: 700 .9375rem/1 var(--dd-figure-font); font-variant-numeric: tabular-nums; }
+  .yw-empty, .yw-spot-name { font: 500 .875rem/1.3 var(--dd-figure-font); color: var(--dd-figure-muted); }
+  .yw-spot-name { display: block; margin-top: .15rem; }
+  .yw-outcome { padding: .1rem 0 .1rem .75rem; border-left: 3px solid var(--dd-figure-accent); }
+  .yw-counts { font-weight: 550; }
+  .yw-counts strong { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .yw-counts > span { color: var(--dd-figure-muted); }
+  .yw-outcome .yw-meaning { margin-top: .15rem; }
+  @container (max-width: 28rem) {
+    .yw-yard { grid-template-columns: 1fr; gap: .45rem; }
+    .yw-row { padding: .4rem .55rem .35rem; }
+    .yw-controls { grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: .6rem; }
+    .yw-switch label span { padding-inline: .5rem; }
+  }
+  @container (max-width: 16.5rem) {
+    .yw-controls { grid-template-columns: 1fr; }
+  }
+</style>

@@ -33,7 +33,10 @@ const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 await access(originalWorker).catch(() => {
   throw new Error(`No production Worker at ${originalWorker}. Run npm run build first.`);
 });
-assert.equal(slots.length, 60, 'The unloading article uses the reserved December 10 slot');
+assert.equal(slots.length, 61, 'The yard check article occupies the December 11 slot');
+assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 60))),
+  'aa29c385f1d9339183eee8cdd5f02477992ec55c9df3ce2ac228dc6e8a637add',
+  'Appending the yard check article must preserve the first 60 schedule records');
 assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 59))),
   '80e556871a8513885ac3164f4a1693468402b8cdeb0bffe2ffeda82381328764',
   'Appending the unloading article must preserve the existing 59 schedule records');
@@ -72,7 +75,7 @@ assert.deepEqual(slots.slice(26, 27).map(slot => [slot.slot, slot.slug, new Date
   'The approved missing-stock article must use the next weekday slot at the existing publication time');
 assert.equal(manifest.timezone, 'UTC-08:00');
 assert.equal(manifest.localPublicationTime, '06:30:00');
-assert.equal(Date.parse(manifest.previewAsOf), Date.parse('2026-12-11T00:00:00Z'));
+assert.equal(Date.parse(manifest.previewAsOf), Date.parse('2026-12-12T00:00:00Z'));
 assert.deepEqual(manifest.rotation, ['A', 'B', 'C'], 'The historical rotation must retain its original meanings');
 const queueBatch = [
   ['early-arrival-patterns', '2026-10-27', 'A', 'training-session'],
@@ -127,11 +130,12 @@ const mixedQueue = [
   ['shipping-during-a-wms-outage', '2026-12-08', 'C', 'nick-audio'],
   ['driver-calls-yard-trips', '2026-12-09', 'A', 'training-session'],
   ['judging-unload-times', '2026-12-10', 'C', 'nick-audio'],
+  ['trailer-location-and-loading-status', '2026-12-11', 'B', 'youtube-video'],
 ];
 assert.deepEqual(slots.slice(49).map(slot => [slot.slot, slot.slug, slot.pubDate, slot.rotationGroup, slot.provenance]),
   mixedQueue.map(([slug, date, rotationGroup, provenance], index) =>
     [50 + index, slug, `${date}T14:30:00.000Z`, rotationGroup, provenance]),
-  'Publish the shared queue on consecutive weekdays through December 10 at the regular cutoff');
+  'Publish the shared queue on consecutive weekdays through December 11 at the regular cutoff');
 assert.ok(!slots.some(slot => slot.slug === 'warehouse-setup-checklist'), 'The evergreen checklist must not occupy a daily slot');
 assert.equal(manifest.queueRotation.effectiveFromSlot, 28);
 assert.deepEqual(manifest.queueRotation.activePattern, ['A', 'B']);
@@ -393,7 +397,7 @@ export default {
   assert.equal(revision.textContent.trim(), new Date(article.dateModified).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }));
   const guideSitemap = await request('/sitemap-posts.xml', Date.parse(article.dateModified));
   assert.ok(guideSitemap.text.includes(`<loc>${guideURL}</loc><lastmod>${article.dateModified}</lastmod>`));
-  const articleOnlyStyles = /\.(?:t2-applet|a[1-7]-figure|delivery-cost|outage-handoff|forklift-downtime-impact|uc-figure)\b/;
+  const articleOnlyStyles = /\.(?:t2-applet|a[1-7]-figure|delivery-cost|outage-handoff|forklift-downtime-impact|uc-figure|yw-figure)\b/;
   const sheets = new Set([...yardPage.querySelectorAll('link[rel="stylesheet"], link[as="style"]')]
     .map(link => link.getAttribute('href')).filter(href => href?.startsWith('/_astro/')));
   for (const style of yardPage.querySelectorAll('style')) assert.doesNotMatch(style.textContent, articleOnlyStyles);

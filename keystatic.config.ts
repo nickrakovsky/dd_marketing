@@ -63,6 +63,10 @@ const mdxComponents = {
         label: 'LTL unloading timeline',
         schema: {},
     }),
+    YardCheckComparison: block({
+        label: 'Yard check walkthrough',
+        schema: {},
+    }),
     ForkliftDowntimeImpact: block({
         label: 'Forklift downtime and loading capacity',
         schema: {},

@@ -9,7 +9,7 @@
     "B",
     "C"
   ],
-  "previewAsOf": "2026-12-11T00:00:00Z",
+  "previewAsOf": "2026-12-12T00:00:00Z",
   "notes": [
     "Series drafts have no byline; attributed to DataDocks Team because they quote Nick in third person.",
     "Source files left unchanged. All ten standalone bodies and citation URLs preserved; series export artifacts normalized into lists/tables.",
@@ -28,7 +28,8 @@
     "On November 25, the user approved the forklift-maintenance YouTube companion and requested a shared PR for the daily posts queue. Slot 50 uses November 26 at 14:30 UTC. Slots 1–49, the accepted prose, title, URL and interaction are preserved. The article, illustration and required icon assets live in production folders; the existing publication gate controls release after merge and deployment.",
     "The original schedule for Nick’s November 24 recording placed the two articles one week apart. The revised dates are in slots 52 and 58.",
     "November 25 schedule revision for PR #302. Slots 50–59 fill every weekday from November 26 through December 9 at 14:30 UTC. Nick’s just-in-time delivery article runs November 30, the forklift video December 3, and Nick’s WMS outage article December 8. Thursday, December 10 is reserved for Nick’s third article in a subsequent PR.",
-    "On November 27, Nick’s article about judging unload times took its reserved slot 60 on Thursday, December 10 at 14:30 UTC."
+    "On November 27, Nick’s article about judging unload times took its reserved slot 60 on Thursday, December 10 at 14:30 UTC.",
+    "The yard management video companion takes slot 61 on Friday, December 11 at 14:30 UTC."
   ],
   "slots": [
     {
@@ -1089,6 +1090,25 @@
       "sourceBodySha256": "824b26cf5050a0104ed9b40b2e5a36b03e90208c39d541b7c63048c650debd99",
       "contentPath": "src/content/posts/judging-unload-times.mdx",
       "cardImage": "../../assets/blog-images/dwell-journey-unloading.webp"
+    },
+    {
+      "slot": 61,
+      "date": "2026-12-11",
+      "weekday": "Friday",
+      "group": "C",
+      "groupLabel": "DataDocks Team",
+      "sequenceInGroup": 29,
+      "rotationGroup": "B",
+      "provenance": "youtube-video",
+      "author": "DataDocks Team",
+      "title": "What a trailer count can miss during a yard check",
+      "slug": "trailer-location-and-loading-status",
+      "pubDate": "2026-12-11T14:30:00.000Z",
+      "sourcePath": "internal/blog-staging/post-46-trailer-location-and-status/trailer-location-and-loading-status.mdx",
+      "sourceSha256": "b1e43747376dda746409080ce964dbf701e800adf533ebaeb1969af122e83faf",
+      "sourceBodySha256": "8dcfec361059441b35c4adb734820927552c3ff15c1569c3dca45d0553e23f64",
+      "contentPath": "src/content/posts/trailer-location-and-loading-status.mdx",
+      "cardImage": "../../assets/blog-images/yard-management-process-flow-cover.webp"
     }
   ],
   "queueRotation": {

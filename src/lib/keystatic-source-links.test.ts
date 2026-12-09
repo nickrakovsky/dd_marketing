@@ -152,6 +152,7 @@ describe('scheduled blog articles in the Keystatic editor', () => {
     { slug: 'test-one-warehouse-process-change', components: ['lite-youtube', 'InspectionPointTrial', 'DemoCapture'], videoId: '7okrt6nLq6c', sources: 0 },
     { slug: 'give-warehouse-supervisors-clear-deadlines', components: ['lite-youtube', 'SupervisorWorkPlan', 'DemoCapture'], videoId: 'HX9y_PrCpfQ', sources: 0 },
     { slug: 'forklift-breakdowns-beyond-repair-bill', components: ['lite-youtube', 'ForkliftDowntimeImpact', 'DemoCapture'], videoId: 'jZMQN9JKVfA', sources: 0 },
+    { slug: 'trailer-location-and-loading-status', components: ['lite-youtube', 'YardCheckComparison', 'DemoCapture'], videoId: 'n0jXoX7w_DM', sources: 1 },
     { slug: 'truck-freight-in-house', components: ['FreightCoverage'], sources: 0 },
     { slug: 'agency-staffing-retention', components: ['AgencyContinuity'], sources: 0 },
     { slug: 'costs-arrive-with-the-load', components: ['IncomingLoadLoss'], sources: 0 },

@@ -25,6 +25,7 @@ must stay outside production imports and output.
 | 58 | Tue 2026-12-08 | C | [What can your warehouse ship while the WMS is down?](../../src/content/posts/shipping-during-a-wms-outage.mdx) |
 | 59 | Wed 2026-12-09 | A | [Reclaiming receiving time from repeat driver calls and yard trips](../../src/content/posts/driver-calls-yard-trips.mdx) |
 | 60 | Thu 2026-12-10 | C | [Before you judge an unloading crew’s pace, watch how the freight comes off](../../src/content/posts/judging-unload-times.mdx) |
+| 61 | Fri 2026-12-11 | B | [What a trailer count can miss during a yard check](../../src/content/posts/trailer-location-and-loading-status.mdx) |
 
 Read the [schedule](../../docs/daily-blog-schedule.json) before assigning a new date. The staging preview reads the scheduled production articles and components. Merge and deployment install this queue.
 

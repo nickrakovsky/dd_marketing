@@ -5,15 +5,15 @@ This supersedes the earlier preparation-only handover. The user subsequently aut
 
 ## Status
 
-The schedule contains 60 articles through December 10, 2026. Nick Rakovsky’s just-in-time delivery article, the forklift video and Nick’s WMS outage article each follow a pair of 3PL posts, in that order. Nick’s article on judging unload times follows the seventh 3PL post and takes the reserved December 10 slot. The warehouse setup checklist remains evergreen outside the daily queue.
+The schedule contains 61 articles through December 11, 2026. Nick Rakovsky’s just-in-time delivery article, the forklift video and Nick’s WMS outage article each follow a pair of 3PL posts, in that order. Nick’s article on judging unload times follows the seventh 3PL post and takes the reserved December 10 slot. The warehouse setup checklist remains evergreen outside the daily queue.
 
-[PR #302](https://github.com/nickrakovsky/dd_marketing/pull/302) added slots 50–59. Merge and deployment install slot 60. The existing publication gate releases each article at its scheduled time. Preview controls remain local-only.
+[PR #302](https://github.com/nickrakovsky/dd_marketing/pull/302) added slots 50–59. [PR #303](https://github.com/nickrakovsky/dd_marketing/pull/303) added slot 60. The yard check video companion follows on December 11. The existing publication gate releases each article at its scheduled time. Preview controls remain local-only.
 
 The original 15-post rollout was extended with Nick Rakovsky’s food fulfilment article for October 9, then overtime on October 12 and food-and-beverage posts 2–10 through October 23. The approved missing-stock video companion remains scheduled for Monday, October 26 at 14:30 UTC, before the new batch begins on October 27. The redesigned homepage is `/`; the resource hub is `/posts`.
 
 ## Publication schedule
 
-Weekdays at **06:30 fixed PST (UTC−08:00), or 14:30 UTC**, from September 17 through December 10, 2026. This follows the user's literal “PST” instruction; it does not switch to daylight-adjusted Pacific time.
+Weekdays at **06:30 fixed PST (UTC−08:00), or 14:30 UTC**, from September 17 through December 11, 2026. This follows the user's literal “PST” instruction; it does not switch to daylight-adjusted Pacific time.
 
 The original 15-post rotation is A → B → C, repeated five times. Slot 16 continues with a sixth Nick Rakovsky post; slots 17–26 add the approved overtime and food-and-beverage batch:
 
@@ -94,6 +94,7 @@ Slots 28–38 alternate A/B. The independently researched warehouse setup checkl
 | 58 | Tue 2026-12-08 | C | What can your warehouse ship while the WMS is down? |
 | 59 | Wed 2026-12-09 | A | Reclaiming receiving time from repeat driver calls and yard trips |
 | 60 | Thu 2026-12-10 | C | Before you judge an unloading crew’s pace, watch how the freight comes off |
+| 61 | Fri 2026-12-11 | B | What a trailer count can miss during a yard check |
 
 The five Nick audio articles in slots 39–43 were approved on November 2. The November 16 extension in slots 44–48 follows the user’s explicit order: finish the old queue, publish the warehouse-process YouTube companion, then D1–D4. Earlier dates and the future source-rotation policy are unchanged.
 
@@ -129,7 +130,7 @@ Views after all 49 daily articles have been published:
 
 The homepage highlight selects the most recently updated eligible article from the hub’s curated evergreen list (falling back to publication date when no update date exists). Daily posts populate the five-item feed and cannot replace this highlight.
 
-Both previews reuse the canonical page components with a scoped cutoff of `2026-12-11T00:00:00Z` from the schedule manifest. They preserve the articles' actual dates and are labeled as previews. Preview routes exist only in development, carry `noindex`, and are absent from the production build and sitemap. Query parameters cannot override publication dates on ordinary pages.
+Both previews reuse the canonical page components with a scoped cutoff of `2026-12-12T00:00:00Z` from the schedule manifest. They preserve the articles' actual dates and are labeled as previews. Preview routes exist only in development, carry `noindex`, and are absent from the production build and sitemap. Query parameters cannot override publication dates on ordinary pages.
 
 The previews show the two requested overview pages. Article links retain their canonical URLs: unpublished article detail pages remain unavailable until due. No future-content override is exposed on production routes.
 
