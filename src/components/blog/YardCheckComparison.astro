@@ -152,7 +152,7 @@ const initial = walks.A540;
           shape.hidden = !trailer;
           shape.toggleAttribute('data-repeat', !!trailer && trailer === walk.repeat);
           bay.querySelector('[data-number]')!.textContent = trailer;
-          bay.querySelector<HTMLElement>('[data-vacant]')!.hidden = !!trailer;
+          bay.querySelector('[data-vacant]')!.toggleAttribute('hidden', Boolean(trailer));
         }
         this.querySelector('[data-sightings]')!.textContent = String(walk.sightings);
         this.querySelector('[data-distinct]')!.textContent = String(walk.distinct);
@@ -160,14 +160,14 @@ const initial = walks.A540;
       };
       this.addEventListener('input', update);
       update();
-      this.querySelector<HTMLElement>('[data-controls]')!.hidden = false;
+      this.querySelector('[data-controls]')!.removeAttribute('hidden');
       this.dataset.ready = 'true';
     }
   }
   if (!customElements.get('yard-check-walk')) customElements.define('yard-check-walk', YardCheckWalk);
 </script>
 
-<style>
+<style is:inline>
   .yw-figure { font: 400 1rem/1.5 var(--dd-figure-font); container-type: inline-size; scroll-margin-top: 6rem; }
   .yw-figure figcaption { margin: 0; color: var(--dd-figure-ink); text-align: left; }
   .yw-figure :is(p, h4, ul, li, fieldset, legend) { margin: 0; padding: 0; }
