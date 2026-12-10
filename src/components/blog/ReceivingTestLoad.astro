@@ -1,0 +1,127 @@
+---
+const loads = [
+  { name: 'One case of the wrong flavor', apricot: 5, plum: 7, crushed: 0 },
+  { name: 'One case missing', apricot: 5, plum: 6, crushed: 0 },
+  { name: 'One crushed plum case', apricot: 6, plum: 6, crushed: 1 },
+  { name: 'Wrong flavor and a crushed case', apricot: 5, plum: 7, crushed: 1 },
+];
+
+function readLoad(load: typeof loads[number], byFlavor: boolean, inspect: boolean) {
+  const expectedPerFlavor = 6;
+  const total = load.apricot + load.plum;
+  const findings = [];
+  const missed = [];
+
+  if (total !== expectedPerFlavor * 2) findings.push('The load is one case short.');
+  if (load.apricot !== expectedPerFlavor) {
+    if (byFlavor) {
+      findings.push(load.plum > expectedPerFlavor
+        ? 'Apricot is one short and plum is one over.'
+        : 'The missing case is apricot.');
+    } else if (total === expectedPerFlavor * 2) {
+      missed.push('One plum case could go into stock as apricot.');
+    } else {
+      missed.push('The count leaves open which flavor is short.');
+    }
+  }
+  if (load.crushed) {
+    if (inspect) findings.push('One plum case has visible damage.');
+    else missed.push('The crushed plum case could go to putaway.');
+  }
+  return {
+    heading: findings.length ? 'Flagged at receiving' : 'The receipt passes these checks',
+    detail: [...findings, ...missed].join(' '),
+  };
+}
+
+const results = loads.map((load) =>
+  [0, 1, 2, 3].map((mask) => readLoad(load, Boolean(mask & 1), Boolean(mask & 2)))
+);
+const initial = results[0][0];
+---
+
+<receiving-test-load class="dd-figure not-prose" data-results={JSON.stringify(results)} aria-labelledby="receiving-test-title" role="group">
+  <h3 class="dd-figure-title" id="receiving-test-title">What will your receiving check catch?</h3>
+  <p>The packing slip always lists six cases of apricot jam and six of plum. Change what the supplier sends and what the receiver checks.</p>
+  <label class="load-label">
+    Test delivery
+    <select data-scenario>
+      {loads.map((load, index) => <option value={index}>{load.name}</option>)}
+    </select>
+  </label>
+  {loads.map((load, index) => (
+    <div class="delivery" data-load hidden={index !== 0}>
+      <div class="delivery-head"><strong>On the dock</strong><span>{load.apricot + load.plum} cases</span></div>
+      {[
+        { name: 'Apricot', count: load.apricot, crushed: 0 },
+        { name: 'Plum', count: load.plum, crushed: load.crushed },
+      ].map((item) => (
+        <div class="item-row">
+          <div class="item-name"><span>{item.name}</span><b>{item.count}</b></div>
+          <div class="cartons" aria-hidden="true">
+            {Array.from({ length: item.count }, (_, i) => <span class:list={['carton', { damaged: i < item.crushed }]}></span>)}
+          </div>
+        </div>
+      ))}
+      {load.crushed > 0 && <span class="damage-key"><i class="carton damaged" aria-hidden="true"></i>Crushed case</span>}
+    </div>
+  ))}
+  <fieldset>
+    <legend>Checks at the door</legend>
+    <p>The receiver always counts the total cases.</p>
+    <label><input type="checkbox" data-flavor />Match counts by flavor</label>
+    <label><input type="checkbox" data-condition />Inspect cases for visible damage</label>
+  </fieldset>
+  <div class="receipt-result" aria-live="polite" aria-atomic="true">
+    <strong data-heading>{initial.heading}</strong>
+    <p data-detail>{initial.detail}</p>
+  </div>
+</receiving-test-load>
+
+<script>
+  class ReceivingTestLoad extends HTMLElement {
+    connectedCallback() {
+      const load = this.querySelector<HTMLSelectElement>('[data-scenario]')!;
+      const flavor = this.querySelector<HTMLInputElement>('[data-flavor]')!;
+      const condition = this.querySelector<HTMLInputElement>('[data-condition]')!;
+      const panels = this.querySelectorAll<HTMLElement>('[data-load]');
+      const heading = this.querySelector<HTMLElement>('[data-heading]')!;
+      const detail = this.querySelector<HTMLElement>('[data-detail]')!;
+      const results: { heading: string; detail: string }[][] = JSON.parse(this.dataset.results!);
+      this.onchange = () => {
+        const index = Number(load.value);
+        panels.forEach((panel, i) => { panel.hidden = i !== index; });
+        const result = results[index][Number(flavor.checked) + 2 * Number(condition.checked)];
+        heading.textContent = result.heading;
+        detail.textContent = result.detail;
+      };
+    }
+  }
+  if (!customElements.get('receiving-test-load')) customElements.define('receiving-test-load', ReceivingTestLoad);
+</script>
+
+<style>
+  receiving-test-load { display: block; font-family: var(--dd-figure-font); }
+  receiving-test-load [hidden] { display: none; }
+  h3, p { margin: 0; }
+  p { font: 400 1rem/1.55 var(--dd-figure-font); }
+  h3 + p { margin-top: .5rem; }
+  .load-label { display: grid; gap: .35rem; margin-top: 1.15rem; font-size: .95rem; font-weight: 650; }
+  select { width: 100%; padding: .6rem; font: 400 1rem/1.35 var(--dd-figure-font); color: var(--dd-figure-ink); background: var(--dd-figure-paper); border: 1px solid var(--dd-figure-muted); border-radius: .35rem; }
+  :is(input, select):focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
+  .delivery { padding: .9rem 1rem; margin: .85rem 0 1.15rem; border-radius: .5rem; background: var(--dd-figure-surface); }
+  .delivery-head, .item-name { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
+  .delivery-head { padding-bottom: .45rem; border-bottom: 1px solid var(--dd-figure-line); }
+  .item-row { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .9rem; margin-top: .7rem; }
+  .cartons { display: flex; gap: .25rem; flex-wrap: wrap; }
+  .carton { display: inline-block; width: clamp(.85rem, 3vw, 1.5rem); height: 1.1rem; border: 1px solid var(--dd-figure-muted); border-top-width: 3px; border-radius: 2px; background: var(--dd-figure-paper); box-sizing: border-box; }
+  .damaged { background: repeating-linear-gradient(45deg, var(--dd-figure-paper) 0 3px, var(--dd-figure-muted) 3px 4px); }
+  .damage-key { display: flex; align-items: center; gap: .4rem; margin-top: .75rem; font-size: .875rem; }
+  .damage-key .carton { width: 1rem; height: .8rem; }
+  fieldset { display: grid; gap: .35rem; min-width: 0; padding: 0; margin: 0; border: 0; }
+  legend { padding: 0; font-weight: 650; }
+  fieldset label { display: flex; align-items: center; gap: .6rem; min-height: 2.25rem; width: fit-content; font-size: 1rem; cursor: pointer; }
+  input { width: 1.2rem; height: 1.2rem; flex: none; accent-color: var(--dd-figure-ink); }
+  .receipt-result { margin-top: .9rem; padding: .85rem 1rem; border-inline-start: .25rem solid var(--dd-figure-accent); background: var(--dd-figure-surface); }
+  .receipt-result p { margin-top: .2rem; }
+</style>

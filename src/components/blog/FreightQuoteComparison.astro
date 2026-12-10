@@ -1,0 +1,103 @@
+<figure class="dd-figure not-prose freight-quote" data-freight-quote aria-label="Compare freight quotes across ten loads">
+  <h3 class="dd-figure-title">What would you save across ten loads?</h3>
+  <p class="fq-intro">Try a rate difference for one lane. Then change how often the lower quote would mean extra work.</p>
+
+  <div class="fq-line">
+    <label for="fq-rate">Lower rate per load</label>
+    <strong data-rate-value>$100</strong>
+    <input id="fq-rate" type="range" min="0" max="200" step="5" value="100" aria-valuetext="100 dollars per load" />
+    <p>Ten loads at that rate save <b data-quote-saving>$1,000</b> on freight.</p>
+  </div>
+  <div class="fq-line">
+    <label for="fq-handling">Pickups needing extra handling</label>
+    <strong data-handling-value>6 of 10</strong>
+    <input id="fq-handling" type="range" min="0" max="10" value="6" aria-valuetext="6 of 10 pickups" />
+    <p>Assume two operators at $30 an hour spend an extra 30 minutes each. At Nick’s 3× estimate, that uses <b data-handling-cost>$540</b> of crew time.</p>
+  </div>
+  <div class="fq-line">
+    <label for="fq-invoices">Invoices needing a query</label>
+    <strong data-invoices-value>3 of 10</strong>
+    <input id="fq-invoices" type="range" min="0" max="10" value="3" aria-valuetext="3 of 10 invoices" />
+    <p>Assume an accounting clerk at $40 an hour spends 30 minutes per query. At the same 3× estimate, that uses <b data-invoice-cost>$180</b> of accounting time.</p>
+  </div>
+  <p class="fq-result" aria-live="polite" aria-atomic="true" data-balance><strong>$280</strong> of the freight saving remains after allowing for the extra work.</p>
+</figure>
+
+<script>
+  const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-freight-quote]')) {
+    const rate = figure.querySelector<HTMLInputElement>('#fq-rate')!;
+    const handling = figure.querySelector<HTMLInputElement>('#fq-handling')!;
+    const invoices = figure.querySelector<HTMLInputElement>('#fq-invoices')!;
+    const balance = figure.querySelector<HTMLElement>('[data-balance]')!;
+    const updateQuote = () => {
+      const loadCount = 10;
+      const timeMultiplier = 3;
+      const saving = rate.valueAsNumber * loadCount;
+      const handlingCost = handling.valueAsNumber * 2 * 0.5 * 30 * timeMultiplier;
+      const invoiceCost = invoices.valueAsNumber * 0.5 * 40 * timeMultiplier;
+      const remaining = saving - handlingCost - invoiceCost;
+      figure.querySelector('[data-rate-value]')!.textContent = currency.format(rate.valueAsNumber);
+      figure.querySelector('[data-handling-value]')!.textContent = `${handling.value} of ${loadCount}`;
+      figure.querySelector('[data-invoices-value]')!.textContent = `${invoices.value} of ${loadCount}`;
+      rate.setAttribute('aria-valuetext', `${rate.value} dollars per load`);
+      handling.setAttribute('aria-valuetext', `${handling.value} of ${loadCount} pickups`);
+      invoices.setAttribute('aria-valuetext', `${invoices.value} of ${loadCount} invoices`);
+      figure.querySelector('[data-quote-saving]')!.textContent = currency.format(saving);
+      figure.querySelector('[data-handling-cost]')!.textContent = currency.format(handlingCost);
+      figure.querySelector('[data-invoice-cost]')!.textContent = currency.format(invoiceCost);
+
+      const amount = document.createElement('strong');
+      amount.textContent = currency.format(Math.abs(remaining));
+      if (remaining > 0) {
+        balance.replaceChildren(amount, ' of the freight saving remains after allowing for the extra work.');
+      } else if (remaining < 0) {
+        balance.replaceChildren('The extra work is worth ', amount, ' more than the freight saving.');
+      } else {
+        balance.textContent = saving === 0
+          ? 'The freight rate and the estimated work are the same under both quotes.'
+          : 'The estimated value of the extra work uses up the entire freight saving.';
+      }
+    };
+
+    figure.addEventListener('input', updateQuote);
+    updateQuote();
+  }
+</script>
+
+<style>
+  .freight-quote { font-family: var(--dd-figure-font); }
+  .freight-quote h3, .freight-quote p { margin: 0; }
+  .freight-quote .fq-intro { margin: .5rem 0 1.25rem; }
+  .freight-quote p { font-size: 1rem; line-height: 1.5; }
+  .fq-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .15rem 1rem;
+    padding: .8rem 0;
+    border-top: 1px solid var(--dd-figure-line);
+    font-variant-numeric: tabular-nums;
+  }
+  .fq-line label, .fq-line > strong { font-size: 1rem; font-weight: 650; }
+  .fq-line input, .fq-line p { grid-column: 1 / -1; }
+  .fq-line p { color: var(--dd-figure-muted); }
+  .fq-line input {
+    width: 100%;
+    min-width: 0;
+    height: 1.875rem;
+    margin: 0;
+    accent-color: var(--dd-figure-ink);
+    cursor: pointer;
+  }
+  .fq-line input:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 2px; }
+  .freight-quote .fq-result {
+    margin-top: .5rem;
+    padding: 1rem;
+    border-inline-start: .25rem solid var(--dd-figure-accent);
+    background: var(--dd-figure-surface);
+    font-size: 1.125rem;
+  }
+  .fq-result strong { font-variant-numeric: tabular-nums; }
+</style>
