@@ -33,7 +33,13 @@ const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 await access(originalWorker).catch(() => {
   throw new Error(`No production Worker at ${originalWorker}. Run npm run build first.`);
 });
-assert.equal(slots.length, 60, 'The unloading article uses the reserved December 10 slot');
+assert.equal(slots.length, 66, 'The six YouTube companions extend the daily queue through December 18');
+assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 61))),
+  'ee421a55be15f8412ea333ddd6e6f51e6d7a563ed9e8d1e40bf44f9fd09cbef5',
+  'Appending the five companions must preserve the first 61 schedule records');
+assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 60))),
+  'aa29c385f1d9339183eee8cdd5f02477992ec55c9df3ce2ac228dc6e8a637add',
+  'Appending the yard check article must preserve the first 60 schedule records');
 assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 59))),
   '80e556871a8513885ac3164f4a1693468402b8cdeb0bffe2ffeda82381328764',
   'Appending the unloading article must preserve the existing 59 schedule records');
@@ -72,7 +78,7 @@ assert.deepEqual(slots.slice(26, 27).map(slot => [slot.slot, slot.slug, new Date
   'The approved missing-stock article must use the next weekday slot at the existing publication time');
 assert.equal(manifest.timezone, 'UTC-08:00');
 assert.equal(manifest.localPublicationTime, '06:30:00');
-assert.equal(Date.parse(manifest.previewAsOf), Date.parse('2026-12-11T00:00:00Z'));
+assert.equal(Date.parse(manifest.previewAsOf), Date.parse('2026-12-19T00:00:00Z'));
 assert.deepEqual(manifest.rotation, ['A', 'B', 'C'], 'The historical rotation must retain its original meanings');
 const queueBatch = [
   ['early-arrival-patterns', '2026-10-27', 'A', 'training-session'],
@@ -127,11 +133,17 @@ const mixedQueue = [
   ['shipping-during-a-wms-outage', '2026-12-08', 'C', 'nick-audio'],
   ['driver-calls-yard-trips', '2026-12-09', 'A', 'training-session'],
   ['judging-unload-times', '2026-12-10', 'C', 'nick-audio'],
+  ['trailer-location-and-loading-status', '2026-12-11', 'B', 'youtube-video'],
+  ['warehouse-pick-targets', '2026-12-14', 'B', 'youtube-video'],
+  ['truck-turnaround-pay-review', '2026-12-15', 'B', 'youtube-video'],
+  ['compare-freight-quotes', '2026-12-16', 'B', 'youtube-video'],
+  ['test-receiving-accuracy', '2026-12-17', 'B', 'youtube-video'],
+  ['testing-dock-appointments', '2026-12-18', 'B', 'youtube-video'],
 ];
 assert.deepEqual(slots.slice(49).map(slot => [slot.slot, slot.slug, slot.pubDate, slot.rotationGroup, slot.provenance]),
   mixedQueue.map(([slug, date, rotationGroup, provenance], index) =>
     [50 + index, slug, `${date}T14:30:00.000Z`, rotationGroup, provenance]),
-  'Publish the shared queue on consecutive weekdays through December 10 at the regular cutoff');
+  'Publish the shared queue on consecutive weekdays through December 18 at the regular cutoff');
 assert.ok(!slots.some(slot => slot.slug === 'warehouse-setup-checklist'), 'The evergreen checklist must not occupy a daily slot');
 assert.equal(manifest.queueRotation.effectiveFromSlot, 28);
 assert.deepEqual(manifest.queueRotation.activePattern, ['A', 'B']);
@@ -195,7 +207,7 @@ for (const slot of [...slots.slice(27), evergreenChecklist]) {
     assert.ok(renderer.includes(`import ${name} from `) && renderer.includes(`\n  ${name},`),
       `${label}: ${name} must be imported and registered in the article renderer`);
     assert.match(cms, new RegExp(`\\b${name}:\\s*block\\(`), `${label}: ${name} must be editable in Keystatic`);
-    const marker = component.match(/<(figure|nav)\b[^>]*class="([^"]+)"/);
+    const marker = component.match(/<(figure|nav|[a-z][a-z\d]*(?:-[a-z\d]+)+)\b[^>]*class="([^"]+)"/);
     assert.ok(marker, `${label}: ${name} must expose its illustration or article navigation markup`);
     markers.push({ tag: marker[1], classes: marker[2] });
   }
@@ -393,7 +405,7 @@ export default {
   assert.equal(revision.textContent.trim(), new Date(article.dateModified).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }));
   const guideSitemap = await request('/sitemap-posts.xml', Date.parse(article.dateModified));
   assert.ok(guideSitemap.text.includes(`<loc>${guideURL}</loc><lastmod>${article.dateModified}</lastmod>`));
-  const articleOnlyStyles = /\.(?:t2-applet|a[1-7]-figure|delivery-cost|outage-handoff|forklift-downtime-impact|uc-figure)\b/;
+  const articleOnlyStyles = /\.(?:t2-applet|a[1-7]-figure|delivery-cost|outage-handoff|forklift-downtime-impact|uc-figure|yw-figure)\b/;
   const sheets = new Set([...yardPage.querySelectorAll('link[rel="stylesheet"], link[as="style"]')]
     .map(link => link.getAttribute('href')).filter(href => href?.startsWith('/_astro/')));
   for (const style of yardPage.querySelectorAll('style')) assert.doesNotMatch(style.textContent, articleOnlyStyles);

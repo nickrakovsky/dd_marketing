@@ -1,0 +1,107 @@
+---
+const pickers = [
+  { name: 'Alex', lines: 48, checking: 12, status: '7 below target' },
+  { name: 'Sam', lines: 60, checking: 0, status: 'Meets target' },
+];
+---
+
+<pick-target-comparison>
+  <figure class="dd-figure not-prose">
+    <figcaption class="dd-figure-title">Two pickers, one carton recheck</figcaption>
+    <p class="setup">Assume Alex and Sam each pick one new order line per minute, with plenty of orders available. Each has a target of 55 new lines in one hour. Rechecking staged cartons earns no new lines. They can split the check without losing time to a handoff.</p>
+
+    <form>
+      <fieldset>
+        <legend>Who rechecks the staged cartons?</legend>
+        <div class="choices">
+          {[['alex', 'Alex'], ['both', 'Split evenly'], ['sam', 'Sam']].map(([value, name]) =>
+            <label><input type="radio" name="check-assignment" value={value} checked={value === 'alex'} /><span>{name}</span></label>
+          )}
+        </div>
+      </fieldset>
+      <label class="effort">Time for one person to complete the recheck
+        <select data-effort>
+          {[6, 12, 18].map(minutes => <option value={minutes} selected={minutes === 12}>{minutes} minutes</option>)}
+        </select>
+      </label>
+    </form>
+
+    <div class="results" aria-live="polite" aria-atomic="true">
+      {pickers.map(person => (
+        <div class="picker" data-picker={person.name.toLowerCase()}>
+          <div class="row-title"><strong>{person.name}</strong><span><b data-lines>{person.lines} new lines</b><span data-status>{person.status}</span></span></div>
+          <div class="hour" aria-hidden="true"><span class="picked" style={`width: ${person.lines / 60 * 100}%`}></span></div>
+          <div class="minutes"><span data-picking>{person.lines} min picking</span><span data-checking>{person.checking} min rechecking</span></div>
+        </div>
+      ))}
+      <p class="crew"><strong>Crew result</strong><span><b data-total>108 new lines.</b> Carton recheck complete.</span></p>
+    </div>
+  </figure>
+</pick-target-comparison>
+
+<style>
+  pick-target-comparison { display: block; }
+  .dd-figure, .dd-figure :where(label, legend, input, select, p, strong, b, span) { font-family: var(--dd-figure-font); }
+  figcaption { margin: 0; color: var(--dd-figure-ink); text-align: left; }
+  .setup { margin: .55rem 0 1.05rem; font-size: 1rem; line-height: 1.5; }
+  form { display: grid; gap: .8rem; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend, .effort { font-size: .9375rem; font-weight: 600; }
+  legend { padding: 0; }
+  .choices { margin-top: .35rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .choices label { position: relative; }
+  .choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .choices span, select { font-size: .9375rem; color: var(--dd-figure-ink); border: 1px solid var(--dd-figure-muted); border-radius: .35rem; background: var(--dd-figure-paper); }
+  .choices span { display: block; padding: .55rem .85rem; cursor: pointer; }
+  .choices input:checked + span { background: var(--dd-figure-selected-surface); color: var(--dd-figure-selected-ink); font-weight: 650; }
+  .choices input:focus-visible + span, select:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
+  .effort { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .7rem; }
+  select { padding: .45rem; }
+  .results { margin-top: 1.3rem; }
+  .picker + .picker { margin-top: .8rem; }
+  .row-title, .row-title > span, .minutes { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .65rem; }
+  .row-title, .minutes { justify-content: space-between; }
+  .row-title { font-size: 1rem; }
+  .row-title > span { justify-content: flex-end; }
+  [data-status], .minutes { font-size: .875rem; color: var(--dd-figure-muted); }
+  .hour { margin: .25rem 0; overflow: hidden; height: .8rem; border-radius: .15rem; background: repeating-linear-gradient(130deg,var(--dd-figure-surface) 0 3px,var(--dd-figure-muted) 3px 4px); }
+  .picked { display: block; height: 100%; background: var(--dd-figure-ink); }
+  .crew { margin: 1rem 0 0; padding: .65rem .85rem; border-inline-start: .22rem solid var(--dd-figure-accent); background: var(--dd-figure-surface); font-size: 1rem; }
+  .crew strong { display: block; margin-bottom: .15rem; }
+</style>
+
+<script>
+  class PickTargetComparison extends HTMLElement {
+    connectedCallback() {
+      const effort = this.querySelector<HTMLSelectElement>('[data-effort]')!;
+      const pickers = this.querySelectorAll<HTMLElement>('[data-picker]');
+      const total = this.querySelector<HTMLElement>('[data-total]')!;
+      const update = () => {
+        const who = this.querySelector<HTMLInputElement>('input:checked')!.value;
+        const minutes = Number(effort.value);
+        let totalLines = 0;
+        for (const picker of pickers) {
+          const lineCount = picker.querySelector<HTMLElement>('[data-lines]')!;
+          const targetStatus = picker.querySelector<HTMLElement>('[data-status]')!;
+          const pickingTime = picker.querySelector<HTMLElement>('[data-picking]')!;
+          const checkingTime = picker.querySelector<HTMLElement>('[data-checking]')!;
+          const pickingBar = picker.querySelector<HTMLElement>('.picked')!;
+          let checking = 0;
+          if (who === 'both') checking = minutes / 2;
+          else if (who === picker.dataset.picker) checking = minutes;
+          const lines = 60 - checking;
+          totalLines += lines;
+          lineCount.textContent = `${lines} new lines`;
+          targetStatus.textContent = lines < 55 ? `${55 - lines} below target` : 'Meets target';
+          pickingTime.textContent = `${lines} min picking`;
+          checkingTime.textContent = `${checking} min rechecking`;
+          pickingBar.style.width = `${lines / 60 * 100}%`;
+        }
+        total.textContent = `${totalLines} new lines.`;
+      };
+      this.oninput = update;
+      update();
+    }
+  }
+  if (!customElements.get('pick-target-comparison')) customElements.define('pick-target-comparison', PickTargetComparison);
+</script>

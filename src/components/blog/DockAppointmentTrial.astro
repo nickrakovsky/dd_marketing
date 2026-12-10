@@ -1,0 +1,137 @@
+---
+const plans = [
+  { key: 'first-come', name: 'First come, first served', arrivals: [0, 10, 20], waits: [0, 30, 50] },
+  { key: 'booked', name: 'Booked appointments', arrivals: [0, 30, 60], waits: [0, 10, 10] },
+];
+const clock = (minutes: number) => `${String(8 + Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+---
+<dock-appointment-trial>
+  <figure class="dd-figure not-prose">
+    <figcaption class="dd-figure-title">Three trucks, one receiving bay</figcaption>
+    <p>Unloading starts as soon as the bay is free and the truck has arrived. The second and third trucks each take 30 minutes to unload. Drivers leave as soon as unloading ends.</p>
+    <div class="trial-controls">
+      <label>Time between bookings
+        <select data-spacing>
+          <option value="20">20 minutes</option>
+          <option value="30" selected>30 minutes</option>
+          <option value="45">45 minutes</option>
+        </select>
+      </label>
+      <label>First truck’s unload
+        <select data-first-unload>
+          <option value="20">20 minutes</option>
+          <option value="40" selected>40 minutes</option>
+          <option value="60">60 minutes</option>
+        </select>
+      </label>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="wait-key"></i>Waiting for the bay</span>
+      <span><i class="unload-key"></i>Unloading</span>
+    </div>
+    <div class="plans">
+      {plans.map(plan => (
+        <section data-plan={plan.key}>
+          <h3>{plan.name}</h3>
+          <p class="result" aria-live="polite" aria-atomic="true">
+            <strong><span data-total>{plan.waits.reduce((sum, value) => sum + value, 0)}</span> min</strong> total wait
+            <span class="departure">Last truck leaves <b data-finish>09:40</b></span>
+          </p>
+          <ol>
+            {plan.arrivals.map((arrival, index) => (
+              <li data-row>
+                <div class="row-text">
+                  <span>Truck {index + 1} at <b data-arrival>{clock(arrival)}</b></span>
+                  <span data-wait>{plan.waits[index]} min wait</span>
+                </div>
+                <svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1={arrival} x2={arrival + plan.waits[index]} y1="4" y2="4" class="wait-bar" />
+                  <rect x={arrival + plan.waits[index]} y="0" width={index === 0 ? 40 : 30} height="8" class="unload-bar" />
+                </svg>
+              </li>
+            ))}
+          </ol>
+          <div class="axis" aria-hidden="true"><span>08:00</span><span>09:00</span><span>10:00</span></div>
+        </section>
+      ))}
+    </div>
+    <p class="note">Wait runs from arrival to the start of unloading. A detention charge depends on the carrier’s terms.</p>
+  </figure>
+</dock-appointment-trial>
+
+<script>
+  class DockAppointmentTrial extends HTMLElement {
+    connectedCallback() {
+      const interval = this.querySelector<HTMLSelectElement>('[data-spacing]')!;
+      const unload = this.querySelector<HTMLSelectElement>('[data-first-unload]')!;
+      const formatTime = (minutes: number) => {
+        const hour = String(8 + Math.floor(minutes / 60)).padStart(2, '0');
+        return `${hour}:${String(minutes % 60).padStart(2, '0')}`;
+      };
+      const update = () => {
+        for (const plan of this.querySelectorAll<HTMLElement>('[data-plan]')) {
+          const spacing = plan.dataset.plan === 'booked' ? Number(interval.value) : 10;
+          let previousFinish = 0;
+          let totalWait = 0;
+          plan.querySelectorAll('[data-row]').forEach((row, i) => {
+            const arrival = i * spacing;
+            const start = Math.max(arrival, previousFinish);
+            const duration = i === 0 ? Number(unload.value) : 30;
+            const wait = start - arrival;
+            row.querySelector('[data-arrival]')!.textContent = formatTime(arrival);
+            row.querySelector('[data-wait]')!.textContent = `${wait} min wait`;
+            const waiting = row.querySelector('line')!;
+            waiting.setAttribute('x1', String(arrival));
+            waiting.setAttribute('x2', String(start));
+            const unloading = row.querySelector('rect')!;
+            unloading.setAttribute('x', String(start));
+            unloading.setAttribute('width', String(duration));
+            previousFinish = start + duration;
+            totalWait += wait;
+          });
+          plan.querySelector('[data-total]')!.textContent = String(totalWait);
+          plan.querySelector('[data-finish]')!.textContent = formatTime(previousFinish);
+        }
+      };
+      this.onchange = update;
+      update();
+    }
+  }
+  if (!customElements.get('dock-appointment-trial')) {
+    customElements.define('dock-appointment-trial', DockAppointmentTrial);
+  }
+</script>
+
+<style>
+  dock-appointment-trial { display: block; }
+  .dd-figure { font-family: var(--dd-figure-font); }
+  p { margin: .55rem 0 0; font-size: 1rem; line-height: 1.5; }
+  .trial-controls, .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+  .trial-controls { margin-top: 1.15rem; }
+  label { display: flex; flex-direction: column; justify-content: space-between; gap: .45rem; font-size: .9375rem; font-weight: 600; }
+  select { min-width: 0; padding: .5rem; border: 1px solid var(--dd-figure-line); border-radius: .25rem; font: 500 1rem/1.35 var(--dd-figure-font); color: var(--dd-figure-ink); background: var(--dd-figure-paper); }
+  select:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
+  .legend, .legend span, .row-text, .axis { display: flex; align-items: center; }
+  .legend { flex-wrap: wrap; gap: .25rem 1rem; margin: 1.15rem 0 .65rem; font-size: .875rem; }
+  .legend span { gap: .4rem; }
+  .legend i { width: 1.5rem; }
+  .wait-key { border-top: 3px dashed var(--dd-figure-ink); }
+  .unload-key { height: .5rem; background: var(--dd-figure-ink); }
+  section { min-width: 0; padding: .8rem; border: 1px solid var(--dd-figure-line); border-top: 3px solid var(--dd-figure-accent); border-radius: .25rem; }
+  section h3 { margin: 0; font: 650 1rem/1.35 var(--dd-figure-font); }
+  .result { margin: .45rem 0 .85rem; font-variant-numeric: tabular-nums; }
+  .result strong { font-size: 1.4rem; }
+  .departure { display: block; font-size: .9375rem; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li + li { margin-top: .6rem; }
+  .row-text, .axis { justify-content: space-between; gap: .45rem; font-variant-numeric: tabular-nums; font-size: .875rem; }
+  .row-text { flex-wrap: wrap; }
+  svg { display: block; width: 100%; height: .5rem; margin-top: .15rem; background: var(--dd-figure-surface); }
+  .wait-bar { stroke: var(--dd-figure-ink); stroke-width: 3px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+  .unload-bar { fill: var(--dd-figure-ink); }
+  .axis, .note { color: var(--dd-figure-muted); }
+  .axis { margin-top: .4rem; }
+  .note { margin-top: .85rem; }
+  @media (max-width: 45rem) { .plans { grid-template-columns: 1fr; } }
+  @media (max-width: 30rem) { .trial-controls { grid-template-columns: 1fr; } }
+</style>

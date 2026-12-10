@@ -63,6 +63,30 @@ const mdxComponents = {
         label: 'LTL unloading timeline',
         schema: {},
     }),
+    YardCheckComparison: block({
+        label: 'Yard check walkthrough',
+        schema: {},
+    }),
+    PickTargetComparison: block({
+        label: 'Pick targets and shared checking work',
+        schema: {},
+    }),
+    TurnaroundReviewComparison: block({
+        label: 'Truck turnaround time for a pay review',
+        schema: {},
+    }),
+    FreightQuoteComparison: block({
+        label: 'Freight quotes and handling work',
+        schema: {},
+    }),
+    ReceivingTestLoad: block({
+        label: 'Receiving checks on a test delivery',
+        schema: {},
+    }),
+    DockAppointmentTrial: block({
+        label: 'Dock appointment trial comparison',
+        schema: {},
+    }),
     ForkliftDowntimeImpact: block({
         label: 'Forklift downtime and loading capacity',
         schema: {},

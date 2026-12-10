@@ -12,6 +12,8 @@ must stay outside production imports and output.
 
 [PR #302](https://github.com/nickrakovsky/dd_marketing/pull/302) added slots 50–59 at **14:30 UTC** on weekdays. Nick Rakovsky’s just-in-time delivery article (C) follows the first pair of training posts (A), the forklift video (B) follows the second pair, and Nick’s WMS outage article (C) follows the third. Nick’s article on judging unload times takes the reserved Thursday, December 10 slot at 14:30 UTC.
 
+[PR #315](https://github.com/nickrakovsky/dd_marketing/pull/315) adds the six YouTube companions in slots 61–66, from December 11 through December 18 at the same release time. Their publication payloads and components live in the production folders.
+
 | Schedule slot | Date | Source | Article |
 |---|---|---|---|
 | 50 | Thu 2026-11-26 | A | [Reporting carrier no-shows before they become client disputes](../../src/content/posts/3pl-carrier-no-shows.mdx) |
@@ -25,6 +27,12 @@ must stay outside production imports and output.
 | 58 | Tue 2026-12-08 | C | [What can your warehouse ship while the WMS is down?](../../src/content/posts/shipping-during-a-wms-outage.mdx) |
 | 59 | Wed 2026-12-09 | A | [Reclaiming receiving time from repeat driver calls and yard trips](../../src/content/posts/driver-calls-yard-trips.mdx) |
 | 60 | Thu 2026-12-10 | C | [Before you judge an unloading crew’s pace, watch how the freight comes off](../../src/content/posts/judging-unload-times.mdx) |
+| 61 | Fri 2026-12-11 | B | [What a trailer count can miss during a yard check](../../src/content/posts/trailer-location-and-loading-status.mdx) |
+| 62 | Mon 2026-12-14 | B | [Why your most reliable picker can miss their hourly target](../../src/content/posts/warehouse-pick-targets.mdx) |
+| 63 | Tue 2026-12-15 | B | [Can you take credit for faster truck turnaround at your pay review?](../../src/content/posts/truck-turnaround-pay-review.mdx) |
+| 64 | Wed 2026-12-16 | B | [When is a lower freight quote worth the extra work?](../../src/content/posts/compare-freight-quotes.mdx) |
+| 65 | Thu 2026-12-17 | B | [How to test what slips through warehouse receiving](../../src/content/posts/test-receiving-accuracy.mdx) |
+| 66 | Fri 2026-12-18 | B | [How to test dock appointments when leadership expects detention charges](../../src/content/posts/testing-dock-appointments.mdx) |
 
 Read the [schedule](../../docs/daily-blog-schedule.json) before assigning a new date. The staging preview reads the scheduled production articles and components. Merge and deployment install this queue.
 

@@ -1,0 +1,91 @@
+<turnaround-review>
+  <figure class="dd-figure not-prose">
+    <figcaption class="dd-figure-title">What brought the average down?</figcaption>
+    <p>Assume 40 truck visits each month. Last month, each shift handled 20. Early visits averaged 60 minutes and late visits averaged 120.</p>
+
+    <div class="controls">
+      <label>
+        <span>Late-shift visits this month</span>
+        <input type="range" min="0" max="40" step="1" value="10" data-visits />
+        <span class="setting" data-count>10 late · 30 early</span>
+      </label>
+      <label>
+        <span>Average late-shift visit this month</span>
+        <input type="range" min="60" max="150" step="5" value="120" data-duration />
+        <span class="setting" data-minutes>120 minutes</span>
+      </label>
+    </div>
+    <p class="assumption">Early-shift visits still average 60 minutes.</p>
+
+    <div class="result" aria-live="polite" aria-atomic="true">
+      <div class="comparison">
+        <div><span>Last month</span><strong>90 min</strong></div>
+        <div><span>This month</span><strong data-average>75 min</strong></div>
+      </div>
+      <p data-reading>The shorter facility average comes entirely from moving visits to the early shift. The time a truck spends on either shift is unchanged.</p>
+    </div>
+  </figure>
+</turnaround-review>
+
+<script>
+  class TurnaroundReview extends HTMLElement {
+    connectedCallback() {
+      const visits = this.querySelector<HTMLInputElement>('[data-visits]')!;
+      const duration = this.querySelector<HTMLInputElement>('[data-duration]')!;
+      const count = this.querySelector<HTMLElement>('[data-count]')!;
+      const minutes = this.querySelector<HTMLElement>('[data-minutes]')!;
+      const average = this.querySelector<HTMLElement>('[data-average]')!;
+      const reading = this.querySelector<HTMLElement>('[data-reading]')!;
+      const format = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+      const update = () => {
+        const late = visits.valueAsNumber;
+        const early = 40 - late;
+        const lateTime = duration.valueAsNumber;
+        const observed = (early * 60 + late * lateTime) / 40;
+        const atLastMonthsSplit = (60 + lateTime) / 2;
+        count.textContent = `${late} late · ${early} early`;
+        minutes.textContent = `${lateTime} minutes`;
+        visits.setAttribute('aria-valuetext', count.textContent);
+        duration.setAttribute('aria-valuetext', minutes.textContent);
+        duration.disabled = late === 0;
+        average.textContent = `${format.format(observed)} min`;
+        if (late === 0) {
+          minutes.textContent = 'No late-shift visits';
+          reading.textContent = 'Every truck visited on the early shift. This month gives you no late-shift visits to compare.';
+        } else if (lateTime === 120) {
+          reading.textContent = late === 20
+            ? 'The booking split and visit times match last month. The facility average stays at 90 minutes.'
+            : `The ${late < 20 ? 'shorter' : 'longer'} facility average comes entirely from moving visits to the ${late < 20 ? 'early' : 'late'} shift. The time a truck spends on either shift is unchanged.`;
+        } else if (late === 20) {
+          reading.textContent = `The booking split matches last month. The entire change comes from late-shift visits running ${Math.abs(120 - lateTime)} minutes ${lateTime < 120 ? 'shorter' : 'longer'}.`;
+        } else {
+          reading.textContent = `Late-shift visits ran ${Math.abs(120 - lateTime)} minutes ${lateTime < 120 ? 'shorter' : 'longer'}. With last month’s booking split, the facility average would be ${format.format(atLastMonthsSplit)} minutes.`;
+        }
+      };
+      this.oninput = update;
+      update();
+    }
+  }
+  if (!customElements.get('turnaround-review')) {
+    customElements.define('turnaround-review', TurnaroundReview);
+  }
+</script>
+
+<style>
+  turnaround-review { display: block; }
+  .dd-figure { font-family: var(--dd-figure-font); }
+  .dd-figure p { margin: .65rem 0 0; font-size: 1rem; line-height: 1.55; }
+  .controls, .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .controls { margin-top: 1.3rem; }
+  label { display: flex; flex-direction: column; gap: .45rem; font-size: .9375rem; font-weight: 600; }
+  input { width: 100%; margin: auto 0 0; height: 1.75rem; accent-color: var(--dd-figure-ink); cursor: pointer; }
+  input:disabled { opacity: .5; cursor: default; }
+  input:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
+  .setting { font-variant-numeric: tabular-nums; }
+  .assumption { color: var(--dd-figure-muted); }
+  .result { margin-top: 1.2rem; padding: 1rem; background: var(--dd-figure-surface); border-inline-start: .25rem solid var(--dd-figure-accent); }
+  .comparison span, .comparison strong { display: block; line-height: 1.25; }
+  .comparison span { font-size: .875rem; }
+  .comparison strong { margin-top: .2rem; font-variant-numeric: tabular-nums; font-size: clamp(1.3rem, 3vw, 1.75rem); }
+  @media (max-width: 35rem) { .controls { grid-template-columns: 1fr; gap: 1rem; } }
+</style>
