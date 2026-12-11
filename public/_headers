@@ -20,14 +20,6 @@
 # Publication-sensitive routes /, /posts, /posts/*, /videos/* and
 # /sitemap-posts.xml use Worker middleware headers, not this static policy.
 
-# Keep the agreement crawlable so bots can read noindex.
-/dd_terms
-  X-Robots-Tag: noindex
-/dd_terms/
-  X-Robots-Tag: noindex
-/dd_terms.html
-  X-Robots-Tag: noindex
-
 # Keep the interview guide downloadable and crawlable so bots can read noindex.
 /files/Acing-Your-Logistics-Coordinator-Interview.pdf
   X-Robots-Tag: noindex

@@ -5,7 +5,9 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import terms from '../data/dd-terms.md?raw';
 
-export const prerender = true;
+export const prerender = false;
+
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
 
 const agreementHtml = await marked.parse(terms);
 ---
