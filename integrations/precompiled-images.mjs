@@ -30,7 +30,7 @@ export default function precompiledImages() {
     hooks: {
       'astro:config:setup': ({ command, updateConfig }) => {
         if (command === 'build') {
-          updateConfig({ image: { endpoint: { entrypoint: '@astrojs/cloudflare/image-endpoint' } } });
+          updateConfig({ image: { endpoint: { entrypoint: './src/lib/images/disabled-endpoint.ts' } } });
         }
       },
       'astro:config:done': ({ config }) => {

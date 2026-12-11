@@ -10,6 +10,22 @@ type CspProbeWindow = Window & {
 };
 
 test.describe('Enforced inline event policy', () => {
+  test('production renders precompiled images and leaves the image endpoint disabled', async ({ request }) => {
+    const image = '/brand-assets/logo-orange.svg';
+    expect((await request.get(image)).status()).toBe(200);
+    const response = await request.get(`/_image?href=${encodeURIComponent(image)}`, { maxRedirects: 0 });
+    expect(response.status()).toBe(404);
+    expect(response.headers()['cache-control']).toBe('no-store');
+
+    for (const pathname of ['/', ARTICLE]) {
+      const page = await request.get(pathname);
+      expect(page.status(), pathname).toBe(200);
+      const html = await page.text();
+      expect(html, pathname).not.toMatch(/(?:src|srcset)="[^"]*\/_image\?/);
+      expect(html, pathname).toMatch(/src="\/_astro\/[^"]+\.webp"/);
+    }
+  });
+
   test('static and Worker HTML share the enforced policy and security headers', async ({ request }) => {
     for (const pathname of REPRESENTATIVE_ROUTES) {
       const response = await request.get(pathname);
