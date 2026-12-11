@@ -16,7 +16,5 @@ updates:
         versions: [">=13.0.0"]
       - dependency-name: "@astrojs/react"
         versions: [">=5.0.0"]
-      - dependency-name: "@astrojs/solid-js"
-        versions: [">=6.0.0"]
       - dependency-name: "@astrojs/mdx"
         versions: [">=5.0.0"]
