@@ -49,10 +49,13 @@ export interface CarriersGalleryData {
 export interface CredibilityContent {
   g2Rating: string;
   g2Link: string;
+  g2ReviewCount: number;
+  reviewsCheckedAt: string;
   uptimePercentage: string;
   uptimeLabel: string;
   capterraLink: string;
   capterraRating: string;
+  capterraReviewCount: number;
   supportHours: string;
   supportLabel: string;
   securityBadges: {

@@ -25,12 +25,17 @@ export const defaultContent: PageContent = {
     gridImages: [digi1, digi2, digi3, digi4, digi5, digi6]
   },
   credibility: {
-    g2Rating: "4.9/5 on G2",
+    // Provider-specific snapshots, verified against the linked profiles.
+    // Recheck ratings and counts together when updating this date.
+    g2Rating: "4.6/5 on G2",
     g2Link: "https://www.g2.com/products/datadocks/reviews",
+    g2ReviewCount: 7,
+    reviewsCheckedAt: "December 7, 2026",
     uptimePercentage: "99.99%",
     uptimeLabel: "Measured uptime",
     capterraLink: "https://www.capterra.com/p/179266/DataDocks/",
-    capterraRating: "4.9",
+    capterraRating: "5.0",
+    capterraReviewCount: 22,
     supportHours: "24/7",
     supportLabel: "Monitoring",
     securityBadges: { iso: "HOSTING", isoSubtext: "ISO 27001", gdpr: "GDPR", soc2: "SOC 2", soc2Subtext: "TYPE II", },

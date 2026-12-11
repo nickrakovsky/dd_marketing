@@ -172,7 +172,8 @@ const graph: any[] = [
   },
 ];
 
-// 4. SoftwareApplication — homepage only (Google requires visible reviews on the page)
+// 4. SoftwareApplication — homepage only. Keep provider reviews separate;
+// testimonials do not establish an aggregate product rating or review count.
 if (pathname === '/') {
   graph.push({
     "@type": "SoftwareApplication",
@@ -182,13 +183,6 @@ if (pathname === '/') {
     "applicationSubCategory": "Dock Scheduling and Yard Management Software",
     "operatingSystem": "Web, iOS, Android",
     "description": "Dock scheduling and yard management software for logistics facilities. Automate dock appointments, reduce detention charges, and increase warehouse capacity.",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": 4.9,
-      "reviewCount": 50,
-      "bestRating": 5,
-      "worstRating": 1
-    },
     "featureList": [
       "Self-service carrier portal",
       "Real-time yard visibility",
