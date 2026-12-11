@@ -11,8 +11,11 @@ type CspProbeWindow = Window & {
 
 test.describe('Enforced inline event policy', () => {
   test('production renders precompiled images and leaves the image endpoint disabled', async ({ request }) => {
-    const response = await request.get('/_image?href=/_astro/example.webp', { maxRedirects: 0 });
+    const image = '/brand-assets/logo-orange.svg';
+    expect((await request.get(image)).status()).toBe(200);
+    const response = await request.get(`/_image?href=${encodeURIComponent(image)}`, { maxRedirects: 0 });
     expect(response.status()).toBe(404);
+    expect(response.headers()['cache-control']).toBe('no-store');
 
     for (const pathname of ['/', ARTICLE]) {
       const page = await request.get(pathname);
