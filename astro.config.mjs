@@ -75,7 +75,6 @@ export default defineConfig({
     '/posts/yt-:id': '/videos/yt-:id',
     '/datadocks-features/live-editing': '/datadocks-features/access-anywhere',
     '/posts/crucial-components-to-successful-yard-management': '/posts/yard-management-process-flow',
-    '/posts/how-shippers-and-receivers-are-eliminating-detention-and-demurrage-fees': '/posts/truck-detention-accessorial-fees',
   },
 
   integrations: [
