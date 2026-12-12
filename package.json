@@ -10,7 +10,7 @@
     "sync:youtube": "node sync-youtube.mjs",
     "test:youtube-sync": "node --test scripts/sync-youtube.test.mjs",
     "start": "astro dev",
-    "build": "astro build && node -e \"import('fs').then(m => m.copyFileSync('dist/client/sitemap-index.xml', 'dist/client/sitemap.xml'))\"",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "diagrams": "node scripts/render-feature-diagrams.mjs",

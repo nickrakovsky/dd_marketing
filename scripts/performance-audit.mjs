@@ -33,17 +33,18 @@ async function responds(url) {
 async function localServer(url) {
   const origin = new URL(url);
   if (!['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname) || await responds(url)) return;
-  // The Pages adapter does not implement `astro preview`. Exercise its actual
-  // production Worker instead, using the same Wrangler entrypoint as publication tests.
-  const server = spawn(process.execPath, [path.join(root, 'node_modules/wrangler/bin/wrangler.js'),
-    'pages', 'dev', path.join(root, 'dist'), '--ip', origin.hostname,
-    '--port', origin.port || '4321', '--kv', 'SESSION', '--log-level', 'warn'], {
+  // Use the Cloudflare adapter's production preview, which runs inside workerd.
+  const astro = path.join(root, 'node_modules/astro/bin/astro.mjs');
+  const server = spawn(process.execPath, [astro,
+    'preview', '--host', origin.hostname, '--port', origin.port || '4321'], {
     cwd: root, stdio: 'inherit', detached: process.platform !== 'win32',
     env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
   });
   let startupError;
   server.on('error', error => { startupError = error; });
   const stop = () => {
+    // Astro's preview command writes a project-local record for its daemon.
+    spawnSync(process.execPath, [astro, 'preview', 'stop'], { cwd: root, stdio: 'ignore' });
     if (!server.pid) return;
     try {
       if (process.platform === 'win32') server.kill('SIGTERM');
@@ -54,7 +55,7 @@ async function localServer(url) {
     const deadline = Date.now() + 60_000;
     while (Date.now() < deadline) {
       if (startupError) throw startupError;
-      if (server.exitCode !== null) throw new Error(`Wrangler exited with ${server.exitCode}`);
+      if (server.exitCode) throw new Error(`Astro preview exited with ${server.exitCode}`);
       if (await responds(url)) return stop;
       await delay(250);
     }

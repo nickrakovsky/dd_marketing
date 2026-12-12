@@ -21,7 +21,7 @@ import { readingTimeModules } from './integrations/reading-time.mjs';
 import internalWorkspace from './integrations/internal-workspace.mjs';
 import publicationBoundary from './integrations/publication-boundary.mjs';
 import verifiedVendorAssets from './integrations/verified-vendor-assets.mjs';
-import { isInternalPath, internalPrefixes } from './src/lib/internal-paths.mjs';
+import { isInternalPath } from './src/lib/internal-paths.mjs';
 import { legacyGuideRedirects } from './src/lib/legacy-guide-redirects.mjs';
 import { isCampaignLandingPath } from './src/lib/campaign-pages.mjs';
 import { assertCampaignSources, assertCampaignOutput } from './scripts/campaign-isolation.mjs';
@@ -41,7 +41,6 @@ export default defineConfig({
   // Local previews are reviewed by the editor; omit the automatic dev audits.
   devToolbar: { enabled: false },
   output: 'server',
-  legacy: { collectionsBackwardsCompat: true },
   adapter: cloudflare({
     imageService: 'custom',
     prerenderEnvironment: 'node',
@@ -59,12 +58,20 @@ export default defineConfig({
   },
   vite: {
     css: { postcss: { plugins: [tailwind(), autoprefixer()] } },
-    plugins: [readingTimeModules()],
+    plugins: [
+      readingTimeModules(),
+      {
+        name: 'datadocks-node-prerender-entry',
+        configEnvironment(name) {
+          // Astro delegates entry selection when an integration supplies a prerenderer.
+          if (name === 'prerender') return { build: { rolldownOptions: { input: 'astro/entrypoints/prerender' } } };
+        },
+      },
+    ],
     // The deployed Worker needs React's edge renderer; local development runs in Node.
     resolve: { alias: process.env.NODE_ENV === 'production'
       ? [{ find: /^react-dom\/server$/, replacement: 'react-dom/server.edge' }] : [] },
     build: {
-      cssCodeSplit: false,
       assetsInlineLimit: scriptAssetInlineLimit,
     },
     optimizeDeps: {
@@ -96,29 +103,6 @@ export default defineConfig({
           }
         },
         'astro:build:done': async ({ dir }) => {
-          // Cloudflare _routes.json has a 100-entry limit.
-          // Collapse static sections only. Runtime publication routes must reach the Worker.
-          const routesPath = fileURLToPath(new URL('_routes.json', dir));
-          if (fs.existsSync(routesPath)) {
-            const routes = JSON.parse(fs.readFileSync(routesPath, 'utf-8'));
-            const wildcardPrefixes = ['/news/', '/integrations/', '/datadocks-features/', '/benefits/'];
-            routes.exclude = routes.exclude.filter(rule => {
-              if (rule === '/*.html' || isInternalPath(rule) || rule.startsWith('/posts/') || rule.startsWith('/videos/')) return false;
-              return !wildcardPrefixes.some(prefix => rule.startsWith(prefix));
-            });
-            wildcardPrefixes.forEach(prefix => {
-              const wildcard = prefix + '*';
-              if (!routes.exclude.includes(wildcard)) {
-                routes.exclude.push(wildcard);
-              }
-            });
-            // A directory wildcard does not cover the hub's slashless URL.
-            for (const route of ['/', '/posts', '/posts/*', '/videos/*', '/sitemap-posts.xml', ...internalPrefixes.map(prefix => prefix + '*'), '/brand-assets/*']) {
-              if (!routes.include.includes(route)) routes.include.push(route);
-            }
-            fs.writeFileSync(routesPath, JSON.stringify(routes, null, 2));
-          }
-
           // ---------------------------------------------------------------
           // Critical-CSS inlining for EVERY prerendered page.
           //
@@ -150,6 +134,7 @@ export default defineConfig({
           //      their own <style>. Hoisting those into a merged <head> block
           //      detaches diagram CSS from its SVG and mangles the diagrams.
           const distDir = fileURLToPath(dir);
+          const workerDirectory = fileURLToPath(new URL('../bundle/', dir));
           const beasties = new Beasties({
             path: distDir,          // resolve /_astro/*.css from the build root
             publicPath: '/',
@@ -182,7 +167,7 @@ export default defineConfig({
           assertCampaignOutput(distDir);
           // Include the private render samples before their normal cleanup so
           // future publication states share the reviewed script allowlist.
-          prepareScriptPolicy(distDir);
+          prepareScriptPolicy(distDir, workerDirectory);
           let processed = 0;
           let alreadyAsync = 0;
           let missingRealFaces = 0;
@@ -215,7 +200,7 @@ export default defineConfig({
             }
           }
           console.log(`[critical-css] inlined critical CSS for ${processed}/${htmlFiles.length} pages (${alreadyAsync} had no blocking stylesheet)`);
-          finishPublicationStyles(distDir, publicationStyles, homepageStylesheet);
+          finishPublicationStyles(distDir, publicationStyles, homepageStylesheet, workerDirectory);
           if (missingRealFaces > 0) {
             throw new Error(`[critical-css] ${missingRealFaces} page(s) lost their real @font-face url() — check the Layout.astro font block and reduceInlineStyles`);
           }
@@ -275,7 +260,10 @@ export default defineConfig({
       hooks: {
         // Sitemap generators have finished; the earlier check also covered
         // runtime/future HTML samples before they were removed.
-        'astro:build:done': ({ dir }) => assertCampaignOutput(fileURLToPath(dir)),
+        'astro:build:done': ({ dir }) => {
+          fs.copyFileSync(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir));
+          assertCampaignOutput(fileURLToPath(dir));
+        },
       },
     },
     publicationBoundary()],

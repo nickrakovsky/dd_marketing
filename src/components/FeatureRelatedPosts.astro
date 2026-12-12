@@ -44,7 +44,7 @@ if (relatedPosts.length === 0) {
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
     {relatedPosts.map((post: any) => {
-      const href = `/posts/${post.slug}`;
+      const href = `/posts/${post.id}`;
       const isVideo = post.data.postType?.discriminant === 'video' || post.data.postType?.discriminant === 'short';
       const youtubeId = post.data.postType.discriminant !== 'article' ? post.data.postType.value?.youtubeId : undefined;
       

@@ -4,7 +4,7 @@ import Navigation from '../../components/Navigation.astro';
 import DemoCaptureForm from '../../components/demo/DemoCaptureForm.astro';
 import type { DemoEnvironment } from '../../lib/server/demo-runtime';
 export const prerender = false;
-const env = (Astro.locals as { runtime?: { env?: DemoEnvironment } }).runtime?.env;
+const env = Astro.locals.cloudflareEnv as DemoEnvironment | undefined;
 // This is an intentional, short-lived live verification surface, not an internal preview.
 if (env?.DEMO_VERIFICATION_PAGE_ENABLED !== 'true') return new Response('Not found', { status: 404 });
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');

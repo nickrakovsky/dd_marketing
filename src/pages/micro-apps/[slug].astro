@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 export const prerender = true;
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -12,13 +13,13 @@ import MDXImage from '../../components/MDXImage.astro';
 export async function getStaticPaths() {
     const apps = await getCollection('micro-app');
     return apps.map(app => ({
-        params: { slug: app.slug },
+        params: { slug: app.id },
         props: { app },
     }));
 }
 
 const { app } = Astro.props;
-const { Content } = await app.render();
+const { Content } = await render(app);
 
 const components = {
     SmartLink: SmartLink,
@@ -60,7 +61,7 @@ if (!(globalThis as any).mdxImageCounts) {
                 {/* The island lives here rather than in the MDX body: a `client:*`
                     directive only works on a component the MDX file imports itself,
                     and Keystatic's editor cannot parse ESM imports inside MDX. */}
-                {app.slug === 'ltl-freight-class-calculator' && <LTLCalculator client:load />}
+                {app.id === 'ltl-freight-class-calculator' && <LTLCalculator client:load />}
                 <Content components={components} />
             </article>
         </div>

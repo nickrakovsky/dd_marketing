@@ -49,7 +49,7 @@ const author = getAuthor(frontmatter.author);
 let relatedFeatureEntry = null;
 if (frontmatter.relatedFeature) {
   if (typeof frontmatter.relatedFeature === 'object' && 'id' in frontmatter.relatedFeature) {
-    relatedFeatureEntry = await getEntry(frontmatter.relatedFeature);
+    relatedFeatureEntry = await getEntry('features', frontmatter.relatedFeature.id);
   } else if (typeof frontmatter.relatedFeature === 'string') {
     relatedFeatureEntry = await getEntry('features', frontmatter.relatedFeature);
   }
@@ -58,7 +58,7 @@ if (frontmatter.relatedFeature) {
 const relatedFeatureEntries = [];
 if (frontmatter.relatedFeatures?.length) {
   for (const ref of frontmatter.relatedFeatures) {
-    const entry = typeof ref === 'object' && 'id' in ref ? await getEntry(ref) : await getEntry('features', ref);
+    const entry = typeof ref === 'object' && 'id' in ref ? await getEntry('features', ref.id) : await getEntry('features', ref);
     if (entry) relatedFeatureEntries.push(entry);
   }
 } else if (relatedFeatureEntry) {
@@ -388,11 +388,11 @@ if (priorityImgMatch) {
           id="smartlink-fallback-data" 
           class="hidden" 
           data-features={JSON.stringify(relatedFeatureEntries.map(e => ({
-            id: e.slug,
+            id: e.id,
             title: e.data.title,
             description: e.data.description,
             icon: e.data.icon ? e.data.icon.replace(new RegExp('/([0-9a-fA-F]{24})_'), '/') : '',
-            url: `/datadocks-features/${e.slug}`
+            url: `/datadocks-features/${e.id}`
           })))}
           data-benefits={JSON.stringify(relatedBenefits)}
         ></div>
@@ -433,7 +433,7 @@ if (priorityImgMatch) {
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           {relatedPosts.map((item: any) => {
             const isVideo = item.collection === 'videos' || (item.data.postType?.discriminant === 'video' || item.data.postType?.discriminant === 'short');
-            const href = item.collection === 'videos' ? `/videos/${item.slug}` : `/posts/${item.slug}`;
+            const href = item.collection === 'videos' ? `/videos/${item.id}` : `/posts/${item.id}`;
             
             return (
               <a href={href} class="group flex flex-col bg-white dark:bg-[var(--blog-surface)] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-[#E5D3B3] dark:border-[var(--blog-rule)] hover:-translate-y-1">

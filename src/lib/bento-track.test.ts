@@ -26,7 +26,7 @@ async function send(body: unknown, options: { headers?: HeadersInit; runtimeEnv?
   });
   return await POST({
     request,
-    locals: options.runtimeEnv === null ? {} : { runtime: { env: options.runtimeEnv ?? env } },
+    locals: options.runtimeEnv === null ? {} : { cloudflareEnv: options.runtimeEnv ?? env },
   } as Parameters<typeof POST>[0]);
 }
 

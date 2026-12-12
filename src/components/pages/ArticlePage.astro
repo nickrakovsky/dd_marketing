@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import { getCachedCollection as getCollection } from '../../lib/cached-content';
 import { getPostReadTime } from '../../lib/post-reading-time';
 import type { CollectionEntry } from 'astro:content';
@@ -200,11 +201,11 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const hasYardSelector = entry.slug === 'best-yard-management-options';
-const hasCareerDiagram = entry.slug === 'logistics-coordinator-career-path';
+const hasYardSelector = entry.id === 'best-yard-management-options';
+const hasCareerDiagram = entry.id === 'logistics-coordinator-career-path';
 const asOf = Astro.locals.publicationDate ?? new Date();
-const { Content, headings: mdxHeadings } = await entry.render();
-const headings = entry.slug === 'warehouse-audit-checklist' ? warehouseAuditHeadings : mdxHeadings;
+const { Content, headings: mdxHeadings } = await render(entry);
+const headings = entry.id === 'warehouse-audit-checklist' ? warehouseAuditHeadings : mdxHeadings;
 
 const postType = entry.data.postType?.discriminant || 'article';
 const isVideo = postType === 'video' || postType === 'short';
@@ -220,13 +221,13 @@ const videos = await getCollection('videos');
 const allPosts = filterPublished([...posts, ...videos], asOf);
 
 const categoryPosts = allPosts
-  .filter((p: any) => p.slug !== entry.slug && p.data.category === entry.data.category)
+  .filter((p: any) => p.id !== entry.id && p.data.category === entry.data.category)
   .sort((a: any, b: any) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
 
 let relatedPosts = categoryPosts.slice(0, 3);
 if (relatedPosts.length < 3) {
   const otherPosts = allPosts
-    .filter((p: any) => p.slug !== entry.slug && !relatedPosts.some((rp: any) => rp.slug === p.slug))
+    .filter((p: any) => p.id !== entry.id && !relatedPosts.some((rp: any) => rp.id === p.id))
     .sort((a: any, b: any) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf())
     .slice(0, 3 - relatedPosts.length);
   relatedPosts = [...relatedPosts, ...otherPosts];
@@ -305,7 +306,7 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
               const videoId = post.data.postType.value.youtubeId;
               return (
                 <a 
-                  href={`${import.meta.env.BASE_URL}/${post.collection === 'videos' ? 'videos' : 'posts'}/${post.slug}${post.collection === 'videos' ? '?autoplay=1' : ''}`.replace('//', '/')}
+                  href={`${import.meta.env.BASE_URL}/${post.collection === 'videos' ? 'videos' : 'posts'}/${post.id}${post.collection === 'videos' ? '?autoplay=1' : ''}`.replace('//', '/')}
                   class="group relative flex flex-col rounded-2xl overflow-hidden shadow-sm transition-all duration-300 hover:shadow-xl border-2 border-white/20 hover:border-white w-full"
                 >
                 <div class="flex items-start gap-4 p-2 transition-colors">
@@ -333,7 +334,7 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
             : videoLabel;
           return (
             <a 
-              href={`${import.meta.env.BASE_URL}/${post.collection === 'videos' ? 'videos' : 'posts'}/${post.slug}`.replace('//', '/')} 
+              href={`${import.meta.env.BASE_URL}/${post.collection === 'videos' ? 'videos' : 'posts'}/${post.id}`.replace('//', '/')}
               class="group block w-full border-b border-white/10 last:border-0 pb-4 mb-4"
             >
               <div class="flex items-start gap-4 p-2 transition-colors">

@@ -19,7 +19,7 @@ export const EVERGREEN_RESOURCE_SLUGS: ReadonlySet<string> = new Set([
 ]);
 
 interface EvergreenPost {
-  slug: string;
+  id: string;
   data: {
     pubDate: Date;
     updatedDate?: Date;
@@ -34,7 +34,7 @@ export function getFeaturedEvergreenPost<T extends EvergreenPost>(
   asOf: Date = new Date(),
 ): T | undefined {
   return posts
-    .filter(post => EVERGREEN_RESOURCE_SLUGS.has(post.slug)
+    .filter(post => EVERGREEN_RESOURCE_SLUGS.has(post.id)
       && isPublished(post.data.pubDate, asOf)
       && post.data.priority !== 'Hidden'
       && post.data.cardImage
@@ -42,5 +42,5 @@ export function getFeaturedEvergreenPost<T extends EvergreenPost>(
     .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).getTime()
       - (a.data.updatedDate ?? a.data.pubDate).getTime()
       || b.data.pubDate.getTime() - a.data.pubDate.getTime()
-      || a.slug.localeCompare(b.slug))[0];
+      || a.id.localeCompare(b.id))[0];
 }
