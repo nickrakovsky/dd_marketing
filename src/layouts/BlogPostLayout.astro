@@ -905,7 +905,8 @@ if (priorityImgMatch) {
   };
 
   document.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('[data-close-smart-link]')) {
+    if (event.target instanceof Element && event.target.closest('[data-close-smart-link]')
+      && !event.target.closest('#sl-mobile-actions')) {
       window.closeSmartLinkUI();
     }
   });
@@ -1105,6 +1106,8 @@ if (priorityImgMatch) {
         slSnip.className = 'text-gray-700 dark:text-[var(--blog-ink)] font-serif text-base leading-relaxed mb-6';
         slSnip.innerHTML = trigger.dataset.smartlinkSnippet || '';
         slActions.innerHTML = getActionLinksHTML(type, href, bibRef, true);
+        // Close the sheet from the link itself and let the native anchor jump run.
+        slActions.querySelector('[data-close-smart-link]')?.addEventListener('click', () => window.closeSmartLinkUI());
       } else {
         slTitle.className = 'text-2xl font-bruta uppercase text-[#fd4f00] dark:text-[var(--blog-link)] mb-3';
         slTitle.textContent = trigger.dataset.smartlinkTitle || 'Reference';
