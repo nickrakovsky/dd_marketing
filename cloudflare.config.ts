@@ -1,3 +1,5 @@
+import { internalPrefixes } from './src/lib/internal-paths.mjs';
+
 export default {
   worker: {
     name: 'dd-marketing-astro7-preview',
@@ -7,7 +9,11 @@ export default {
     workersDev: false,
     previewUrls: false,
     assets: {
-      runWorkerFirst: ['/', '/posts', '/posts/*', '/videos/*', '/api/*', '/demo/*', '/sitemap-posts.xml', '/_image', '/_build/*', '/internal/*', '/preview/*', '/brand-assets/*'],
+      runWorkerFirst: [
+        '/', '/posts', '/posts/*', '/videos/*', '/api/*', '/demo/*', '/sitemap-posts.xml', '/_image',
+        ...internalPrefixes.map(prefix => `${prefix}*`),
+        '/brand-assets*',
+      ],
     },
   },
 };
