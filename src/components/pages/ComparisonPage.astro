@@ -79,28 +79,28 @@ const description = "Compare dock scheduling methods side by side — from sprea
           {/* The Best Dock Scheduling Software For Most Operations */}
           <div class="mb-10">
             <h2 class="text-lg md:text-xl font-bold text-[#5f483a] leading-relaxed mb-4 font-recoleta">
-              The Best Dock Scheduling Software For Most Operations:
+              Build Your Shortlist Around the Work Your Team Needs to Do:
             </h2>
             <ul class="space-y-3 text-[15px] md:text-base text-[#5f483a] font-recoleta leading-relaxed">
               <li class="flex items-start">
                 <span class="font-bold mr-2 shrink-0" style="color: #fd4f00;">•</span>
-                <span><strong class="text-black font-semibold">DataDocks:</strong> Best for holding carriers accountable. The most advanced scheduling rules and capacity limits.</span>
+                <span><strong class="text-black font-semibold">Different loads and appointment lengths:</strong> Ask each vendor to show how load details change the available times, doors and capacity. <a class="underline" href="/datadocks-features/custom-rules">Explore DataDocks scheduling rules.</a></span>
               </li>
               <li class="flex items-start">
                 <span class="font-bold mr-2 shrink-0" style="color: #84FB9E;">•</span>
-                <span><strong class="text-black font-semibold">LoadingCalendar:</strong> Best for small facilities with no gate or yard operations.</span>
+                <span><strong class="text-black font-semibold">Carrier self-service:</strong> Walk through booking, rescheduling and an exception from the carrier’s point of view. Check what your team still needs to handle.</span>
               </li>
               <li class="flex items-start">
                 <span class="font-bold mr-2 shrink-0" style="color: #0763F9;">•</span>
-                <span><strong class="text-black font-semibold">Arrivy:</strong> Best for field service businesses that need to schedule off-site operations.</span>
+                <span><strong class="text-black font-semibold">Dock and yard coordination:</strong> Follow a trailer from arrival to a staging spot and then to a dock. Check who records each status and move. <a class="underline" href="/datadocks-features/yard-management">See the DataDocks yard workflow.</a></span>
               </li>
               <li class="flex items-start">
                 <span class="font-bold mr-2 shrink-0" style="color: #164C56;">•</span>
-                <span><strong class="text-black font-semibold">C3 Reservations:</strong> Best for IT-led operations with traditional governance structures.</span>
+                <span><strong class="text-black font-semibold">Multiple facilities:</strong> Compare local scheduling rules, user permissions, shared reporting and the work needed to roll out another site.</span>
               </li>
               <li class="flex items-start">
                 <span class="font-bold mr-2 shrink-0" style="color: #99E41C;">•</span>
-                <span><strong class="text-black font-semibold">Goramp:</strong> Best for highly predictable operations where gate management is the bottleneck.</span>
+                <span><strong class="text-black font-semibold">Implementation and total cost:</strong> Confirm the subscription, onboarding, integrations and ongoing support needed for your workflow. <a class="underline" href="/integrations">Review DataDocks integration options.</a></span>
               </li>
             </ul>
           </div>
@@ -249,7 +249,7 @@ const description = "Compare dock scheduling methods side by side — from sprea
           <div class="rounded-xl bg-[#ffdba5]/25 border border-[#ffdba5] px-5 py-4 flex items-start gap-3">
             <span class="shrink-0 mt-0.5 text-xl" aria-hidden="true">⚠️</span>
             <p class="text-[15px] md:text-base text-[#5f483a] leading-relaxed">
-              <strong class="text-black">A common misconception</strong> is that the dock scheduling modules of the more premium WMS and TMS software are as full-featured as dedicated dock scheduling and yard management software. <strong class="text-black">This is not the case</strong>, as you can see from the comparison below.
+              <strong class="text-black">Already using a WMS or TMS?</strong> Include its scheduling module in your evaluation. Ask it to demonstrate the same capacity rules, carrier booking and exception workflows as a dedicated product, then compare the setup and integration work involved.
             </p>
           </div>
 
@@ -260,6 +260,12 @@ const description = "Compare dock scheduling methods side by side — from sprea
     {/* ═══ 1b. COMPARISON TABLE (Up to three systems) ══════════════════ */}
     <section class="py-20 bg-white border-y border-[#ece6de]" id="comparison-table" style="content-visibility: auto; contain-intrinsic-size: auto 800px;">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <aside class="rounded-xl border border-[#ece6de] bg-[#faf8f5] p-5 sm:p-6 mb-8" aria-labelledby="comparison-methodology-title">
+          <h2 id="comparison-methodology-title" class="font-bold text-xl text-black mb-3">How to use this comparison</h2>
+          <p class="text-[#5f483a] leading-relaxed">DataDocks publishes this guide and is one of the products included. The matrix and requirements explorer reflect our editorial assessment, rather than independent product testing. Use them to prepare a shortlist, then confirm current capabilities, package limits and integration requirements with each vendor.</p>
+          <p class="text-[#5f483a] leading-relaxed mt-3">Bring the same examples to each demo: a load that needs a longer appointment, a booking requiring approval, a late arrival and a trailer waiting for a dock. Ask who performs each step, what happens automatically and which services cost extra.</p>
+          <p class="text-[#5f483a] leading-relaxed mt-3"><a class="underline" href="/datadocks-vs-opendock">Compare DataDocks and Opendock</a> or <a class="underline" href="/posts/best-yard-management-options">review yard management systems</a> for your next evaluation step.</p>
+        </aside>
         <div class="text-center mb-10">
           {/* H2 moved into ComparisonTable component */}
         </div>
@@ -294,13 +300,13 @@ const description = "Compare dock scheduling methods side by side — from sprea
                         <td colspan={5} class="p-3 font-bold text-[#5f483a] font-recoleta">{group.label}</td>
                       </tr>
                       {group.features.map((feature) => {
-                        const dd = datadocksFeatures?.[feature.id]?.text || "Not available";
+                        const dd = datadocksFeatures?.[feature.id]?.text || "Not documented here; confirm with DataDocks";
                         return (
                           <tr class="border-b border-[#ece6de] text-neutral-800 lg:text-[#5f483a] hover:bg-white">
                             <th scope="row" class="p-3 font-medium border-r border-[#ece6de]">{feature.label}</th>
                             <td class="p-3 font-semibold border-r border-[#ece6de] lg:text-[#fd4f00]">{dd}</td>
                             {comparisonCompetitors.slice(0, 3).map((comp) => {
-                              const val = comp.features?.[feature.id]?.text || "Not available";
+                              const val = comp.features?.[feature.id]?.text || "Not documented here; confirm with vendor";
                               return <td class="p-3 border-r border-[#ece6de] last:border-0">{val}</td>;
                             })}
                           </tr>

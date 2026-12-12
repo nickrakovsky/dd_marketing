@@ -1,27 +1,27 @@
 ---
-description: 'Track trailer locations on a digital yard map and send electronic jockey orders to keep yard and dock flow in sync.'
+description: 'Connect dock appointments, trailer locations and electronic jockey orders in one shared yard management workflow. Coordinate arrivals, staging and moves to the dock.'
 pubDate: '2026-02-23T16:10:17.000Z'
 icon: /images/features/vision.svg
 videoUrl: 'https://youtu.be/iSLzwQ3ZJFg'
 faq:
   - question: Do I need GPS tags or RFID to use yard management?
-    answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+    answer: 'No. Start with a digital yard map and location updates recorded by your team. The map shows those recorded locations, rather than continuous GPS tracking. Automated gate or location requirements can be scoped during setup.'
   - question: Can drivers check themselves in without downloading an app?
-    answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+    answer: 'Yes. Drivers use web-based check-in, with arrival instructions and required information configured for your facility. The native iOS and Android app is for your internal team.'
   - question: How does the yard map handle facilities with multiple lots or overflow areas?
-    answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
-  - question: Can I see yard status from my phone?
-    answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+    answer: 'Configure the parking spots, staging areas and dock doors your team uses, including overflow areas. Record arrivals and moves in the shared yard map so coordinators can see where trailers have been placed.'
+  - question: How do staff and drivers use mobile access?
+    answer: 'Internal warehouse teams use the native iOS and Android app for mobile access. Carriers and drivers use web-based booking and check-in. During setup, we help you choose the right interface for each role and task.'
   - question: How does yard management connect to dock scheduling?
-    answer: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
+    answer: 'Connect the planned arrival and load details with arrival, staging and dock status. Your team records yard activity and sends electronic jockey orders when a trailer needs to move, keeping the appointment and yard workflow together.'
 keyMetric:
   value: N/A
   label: Metric placeholder
 bentoContent:
-  implementation: 'Start by mapping your yard in DataDocks; define your parking spots, staging lanes, and dock doors. This takes 30–60 minutes for a typical facility. Once the map is set, your team can start logging trailer positions using drag-and-drop. You don''t need hardware or GPS tags to begin; manual tracking on a digital yard map is already a massive upgrade from clipboard-based systems. As you grow, you can layer in driver self-check-in and automated yard moves.'
-  differentiation: 'Standalone YMS platforms are expensive, complex, and often require dedicated yard jockeys with handheld devices. DataDocks builds yard management directly into the dock scheduling workflow; so when a trailer arrives and checks in, it automatically appears on your yard map. No duplicate entry, no separate system. The drag-and-drop interface lets anyone move a trailer on the map in seconds. Driver self-check-in via mobile means drivers update their own position, reducing the need for yard personnel to physically track every move.'
-  businessImpact: 'The average facility loses 15–30 minutes per trailer in yard search time; someone physically walking or driving the yard to find where a trailer is parked. With 20+ trailers on-site, that''s hours per day. Digital yard visibility eliminates search time entirely. It also reduces detention: if you know exactly where every trailer is and how long it''s been sitting, you can prioritise moves and avoid letting detention clocks run. Facilities using DataDocks yard management report 20–40% reductions in average yard dwell time.'
-  vision: 'Yard management is the missing link between dock scheduling and supply chain visibility. Most facilities have decent visibility inside the warehouse (WMS) and decent visibility on the road (TMS), but the yard is a black hole. DataDocks closes that gap. With yard visibility, you can answer questions that were previously unanswerable: "How many trailers are waiting right now? How long has the oldest one been sitting? Which ones are ready for dock-in?" This data feeds labour planning, carrier negotiations, and facility design decisions.'
+  implementation: 'Map your parking spots, staging lanes and dock doors, then set up how your team records arrivals and moves. We help define responsibilities, driver check-in and any integrations needed for your facility. Rollout effort depends on your layout and workflows.'
+  differentiation: 'Booking and yard coordination work together in DataDocks. Start with the load details collected during booking, record where the trailer is waiting and send an electronic jockey order when it needs to move. Coordinators can follow the load from its planned appointment through the yard to the dock.'
+  businessImpact: 'Give coordinators a shared record of where trailers are waiting and which moves need attention. Use yard dwell and detention reports to investigate delays, then compare time spent finding trailers, waiting and completing moves against your own baseline.'
+  vision: 'See what is expected, what is waiting and what needs to move next. Use the appointment schedule and yard records together to plan the next move and identify recurring delays.'
   dataViz:
     type: mermaid
     content: |-
@@ -52,7 +52,7 @@ bentoContent:
          - Reassign trailers to spots or docks instantly
          - 'Yard jockeys, supervisors'
        - - Driver self-check-in
-         - Drivers report arrival and parking location via mobile
+         - Collect arrival information through a configured web workflow
          - 'Drivers, gate staff'
        - - Trailer dwell tracking
          - Automatic timer on every trailer from arrival to departure
@@ -60,8 +60,8 @@ bentoContent:
        - - Yard move requests
          - Request and track trailer moves between spots and docks
          - 'Dock supervisors, yard team'
-  tableContext: A congested yard acts as a choke point for the entire warehouse. True yard visibility means knowing exactly what is sitting in every spot and orchestrating moves efficiently.
-  visionSegue: 'Full yard visibility is the prerequisite for an autonomous yard, where moves are orchestrated without human intervention.'
+  tableContext: Keep trailer locations, arrival details and move requests in a shared yard record so your team can coordinate the next move.
+  visionSegue: 'Start with a reliable shared yard record, then evaluate which check-in and move-coordination steps to automate.'
   layoutConfig:
     implementationColSpan: 8
     implementationOrder: 1
@@ -72,5 +72,5 @@ bentoContent:
     differentiationOrder: 3
     businessImpactColSpan: 12
     businessImpactOrder: 4
-title: Yard Visibility & Jockey Orders
+title: 'Yard Management: Visibility & Jockey Orders'
 ---

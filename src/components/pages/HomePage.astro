@@ -71,13 +71,13 @@ const videoId = 'VpQigBObIlI';
 const stages = [
   {
     number: '01', when: 'A SCHEDULE THAT FITS YOUR OPERATION', title: 'You set the rules.',
-    copy: 'Carriers book their own appointments within your capacity limits and booking rules. Collect the load details your team needs during booking, so they can prepare before the truck reaches the gate.',
+    copy: 'Let carriers book within rules that fit the load. Allow more time for a floor-loaded trailer than a palletized load, control available doors and capacity, and collect the details your team needs before arrival.',
     links: [{ label: 'Carrier self-scheduling', href: '/datadocks-features/carrier-portal' }, { label: 'Dock capacity management', href: '/datadocks-features/capacity-limits' }, { label: 'Automated scheduling rules', href: '/datadocks-features/custom-rules' }, { label: 'Appointment validation', href: '/datadocks-features/data-validation' }],
     icon: CalendarCheck2,
   },
   {
     number: '02', when: 'YOUR TEAM STAYS ONE STEP AHEAD', title: 'Keep sight of every load.',
-    copy: 'See what has arrived, what is loading and where trailers are waiting. Coordinate yard moves, track dock progress and keep your team and carriers up to date as plans change.',
+    copy: 'Keep arrivals, dock progress and recorded trailer locations in one place. Coordinate yard moves when a door is not ready, and notify your team and carriers when plans change.',
     links: [{ label: 'Yard visibility & jockey orders', href: '/datadocks-features/yard-management' }, { label: 'Live dock dashboard', href: '/datadocks-features/dock-dashboard' }, { label: 'Alerts & notifications', href: '/datadocks-features/notifications' }, { label: 'Mobile companion app', href: '/datadocks-features/access-anywhere' }],
     icon: Truck,
   },
@@ -120,6 +120,8 @@ const faqs = [
   { question: 'Can carriers book their own appointments?', answer: 'Yes. Carriers book through your portal within the capacity limits and scheduling rules you set. Required fields help your team get the load details it needs before arrival.' },
   { question: 'How will people know when plans change?', answer: 'Automated notifications keep carriers and your team informed when appointments change. The shared schedule and live dock dashboard show the current status of the work.' },
   { question: 'Can our team use it away from a desk?', answer: 'The mobile app gives your team access to schedules, status updates and documentation from the dock floor and yard.' },
+  { question: 'What is dock scheduling software?', answer: 'Dock scheduling software manages appointments for trucks loading or unloading at a facility. DataDocks lets carriers book within your facility’s scheduling rules and capacity limits, collects load details before arrival and gives your team a shared view of the work.' },
+  { question: 'What will we see in a DataDocks demo?', answer: 'See how your loads move from carrier booking to arrival and dock or yard updates. We will work through a normal booking and an exception, such as a late truck or a load requiring approval, then discuss setup and integrations.' },
 ];
 ---
 
@@ -267,7 +269,7 @@ const faqs = [
       <section class="getting-started wrap section-space" aria-labelledby="getting-started-title">
         <div class="section-heading"><div><p class="eyebrow">SETUP, TRAINING AND ONGOING SUPPORT</p><h2 id="getting-started-title">A TEAM THAT HELPS<br />YOU <span class="heading-accent">MAKE IT WORK.</span></h2></div><p>From your first booking rules to the unexpected loads, we work with your people to get the details right.</p></div>
         <div class="faq-grid">{[faqs[0], faqs[2]].map(faq => <article><h3>{faq.question}</h3><p>{faq.answer}</p>{faq.question === 'Can it work the way our facility works?' && <a class="small-link" href="/datadocks-features/custom-rules">Explore booking rules <span aria-hidden="true"><svg class="direction-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></span></a>}{faq.question === 'Will it connect to our existing systems?' && <a class="small-link" href="/integrations">Explore integrations <span aria-hidden="true"><svg class="direction-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></span></a>}</article>)}</div>
-        <div class="faq-followups">{[[faqs[1], faqs[4], faqs[5]], [faqs[3], faqs[6], faqs[7]]].map(column => <div class="faq-column">{column.map(faq => <details class="faq-answer"><summary><h3>{faq.question}</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>{faq.answer}</p></details>)}</div>)}</div>
+        <div class="faq-followups">{[[faqs[8], faqs[1], faqs[4], faqs[5]], [faqs[9], faqs[3], faqs[6], faqs[7]]].map(column => <div class="faq-column">{column.map(faq => <details class="faq-answer"><summary><h3>{faq.question}</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>{faq.answer}</p></details>)}</div>)}</div>
         {/* Replace this booking destination with /enterprise once that page is ready. */}
         <section class="enterprise-bridge" aria-label="Multiple facilities"><div><span class="eyebrow">ACROSS YOUR LOCATIONS</span><h3>Coordinating more than one facility?</h3><p>Talk through shared visibility, local rules and a rollout across your sites.</p></div><a class="text-link" href="#book-demo">Discuss a multi-site rollout <span aria-hidden="true"><svg class="direction-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></span></a></section>
         <p class="security-note"><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 2 7 3v6c0 5-7 9-7 9s-7-4-7-9V5z" /><path d="m6 10 3 3 5-6" /></svg>SOC 2 compliant. Built to keep your operational data secure.</p>
