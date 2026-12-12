@@ -10,7 +10,7 @@
     "sync:youtube": "node sync-youtube.mjs",
     "test:youtube-sync": "node --test scripts/sync-youtube.test.mjs",
     "start": "astro dev",
-    "build": "astro build && node -e \"import('fs').then(m => m.copyFileSync('dist/sitemap-index.xml', 'dist/sitemap.xml'))\"",
+    "build": "astro build && node -e \"import('fs').then(m => m.copyFileSync('dist/client/sitemap-index.xml', 'dist/client/sitemap.xml'))\"",
     "preview": "astro preview",
     "astro": "astro",
     "diagrams": "node scripts/render-feature-diagrams.mjs",
@@ -39,14 +39,13 @@
     "check:staging": "node scripts/check-staging.mjs"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.8",
-    "@astrojs/cloudflare": "^12.6.13",
-    "@astrojs/mdx": "^4.3.13",
-    "@astrojs/partytown": "^2.1.7",
-    "@astrojs/react": "^4.4.2",
-    "@astrojs/sitemap": "^3.7.0",
+    "@astrojs/check": "0.9.12",
+    "@astrojs/cloudflare": "15.0.0",
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/partytown": "2.1.9",
+    "@astrojs/react": "7.1.10",
+    "@astrojs/sitemap": "3.7.8",
     "@astrojs/solid-js": "7.1.2",
-    "@astrojs/tailwind": "^5.1.5",
     "@bentonow/bento-node-sdk": "^0.2.1",
     "@keystatic/astro": "^5.0.6",
     "@keystatic/core": "^0.5.50",
@@ -81,7 +80,7 @@
     "@types/marked": "^5.0.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "astro": "^5.18.2",
+    "astro": "7.5.1",
     "beasties": "^0.4.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -108,7 +107,7 @@
     "wrangler": "^4.155.0"
   },
   "devDependencies": {
-    "@astrojs/markdown-remark": "^6.3.11",
+    "@astrojs/markdown-remark": "7.4.0",
     "@axe-core/playwright": "^4.11.3",
     "@mdx-js/mdx": "^3.1.1",
     "@playwright/test": "^1.59.1",
@@ -137,7 +136,8 @@
     "remark-gfm": "^4.0.1",
     "rollup-plugin-visualizer": "^7.0.1",
     "vitest": "^4.1.12",
-    "wait-on": "^9.0.5"
+    "wait-on": "^9.0.5",
+    "autoprefixer": "^10.4.20"
   },
   "overrides": {
     "astro": {

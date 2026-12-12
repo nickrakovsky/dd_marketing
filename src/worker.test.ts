@@ -1,15 +1,13 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SSRManifest } from 'astro';
-import { createExports } from './worker';
+import worker from './worker';
 import { CAMPAIGN_ROBOTS } from './lib/campaign-pages.mjs';
 
 const adapterFetch = vi.hoisted(() => vi.fn());
-vi.mock('@astrojs/cloudflare/entrypoints/server.js', () => ({
-  createExports: () => ({ default: { fetch: adapterFetch } }),
+vi.mock('@astrojs/cloudflare/handler', () => ({
+  handle: adapterFetch,
 }));
 
-const worker = createExports({} as SSRManifest).default;
 type WorkerArgs = Parameters<typeof worker.fetch>;
 
 function request(path: string, method = 'GET') {

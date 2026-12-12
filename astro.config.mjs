@@ -1,5 +1,6 @@
+import tailwind from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import solid from '@astrojs/solid-js';
@@ -25,6 +26,9 @@ import { legacyGuideRedirects } from './src/lib/legacy-guide-redirects.mjs';
 import { isCampaignLandingPath } from './src/lib/campaign-pages.mjs';
 import { assertCampaignSources, assertCampaignOutput } from './scripts/campaign-isolation.mjs';
 
+// The existing Pages project must never publish a Workers build.
+if (process.env.CF_PAGES === "1") throw new Error("Workers migration preview only. Use the isolated Workers build.");
+
 const analyticsWorkers = partytown({ config: { forward: BENTO_PARTYTOWN_FORWARD } });
 const configureAnalyticsWorkers = analyticsWorkers.hooks['astro:config:setup'];
 analyticsWorkers.hooks['astro:config:setup'] = (context) => {
@@ -37,9 +41,11 @@ export default defineConfig({
   // Local previews are reviewed by the editor; omit the automatic dev audits.
   devToolbar: { enabled: false },
   output: 'server',
+  legacy: { collectionsBackwardsCompat: true },
   adapter: cloudflare({
     imageService: 'custom',
-    workerEntryPoint: { path: 'src/worker.ts' },
+    prerenderEnvironment: 'node',
+    remoteBindings: false,
   }),
 
   image: { service: { entrypoint: './src/lib/images/service.ts' } },
@@ -52,6 +58,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   vite: {
+    css: { postcss: { plugins: [tailwind(), autoprefixer()] } },
     plugins: [readingTimeModules()],
     // The deployed Worker needs React's edge renderer; local development runs in Node.
     resolve: { alias: process.env.NODE_ENV === 'production'
@@ -217,7 +224,6 @@ export default defineConfig({
     },
     verifiedVendorAssets(),
     analyticsWorkers,
-    tailwind(),
     react({
       include: ['**/components/ui/**', '**/micro-apps/LTL*', '**/components/FAQ*', '**/components/CTA*', '**/components/Contact*', '**/components/Integrations*', '**/components/Nav*', '**/benefits/**', '**/home/Testimonials*', '**/hooks/**', '**/lib/utils*'],
     }),
