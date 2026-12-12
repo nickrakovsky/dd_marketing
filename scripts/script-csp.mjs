@@ -45,7 +45,7 @@ export function buildScriptPolicy(hashes) {
 }
 
 /** Hash reviewed build artifacts, never arbitrary request-time response HTML. */
-export function prepareScriptPolicy(buildRoot) {
+export function prepareScriptPolicy(buildRoot, workerDirectory = path.join(buildRoot, '_worker.js')) {
   const htmlFiles = filesIn(buildRoot).filter(file => file.endsWith('.html'));
   const hashes = htmlFiles.flatMap(file => inlineScriptHashes(fs.readFileSync(file, 'utf8')));
   const policy = buildScriptPolicy(hashes);
@@ -80,7 +80,7 @@ export function prepareScriptPolicy(buildRoot) {
   }
 
   let replacements = 0;
-  for (const file of filesIn(path.join(buildRoot, '_worker.js')).filter(file => /\.[cm]?js$/.test(file))) {
+  for (const file of filesIn(workerDirectory).filter(file => /\.[cm]?js$/.test(file))) {
     const source = fs.readFileSync(file, 'utf8');
     const updated = source.replace(new RegExp(`(["'])${MARKER}\\1`, 'g'), () => {
       replacements++;

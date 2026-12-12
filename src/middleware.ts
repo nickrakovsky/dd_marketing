@@ -6,6 +6,10 @@ import { CAMPAIGN_ROBOTS, isNoindexAdsUrl, usesCurrentHomepage } from './lib/cam
 export const onRequest = defineMiddleware(async (context, next) => {
   // All availability checks within a response use the same instant.
   context.locals.publicationDate = new Date();
+  if (!context.isPrerendered && (context.url.pathname.startsWith('/api/') || context.url.pathname.startsWith('/demo/'))) {
+    const { env } = await import('cloudflare:workers');
+    context.locals.cloudflareEnv = env as Record<string, unknown>;
+  }
   let response = await next();
   const pathname = context.url.pathname.replace(/\/$/, '') || '/';
   const isCampaignPage = isNoindexAdsUrl(context.url);

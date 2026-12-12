@@ -9,8 +9,8 @@ export const prerender = false;
 const { slug } = Astro.params;
 // Preserve the lowercase aliases previously emitted by getStaticPaths.
 const entries = await getCollection('videos');
-const entry = entries.find(item => item.slug === slug)
-  ?? entries.find(item => item.slug.toLowerCase() === slug);
+const entry = entries.find(item => item.id === slug)
+  ?? entries.find(item => item.id.toLowerCase() === slug);
 const published = entry && isPublished(entry.data.pubDate, Astro.locals.publicationDate);
 if (!published) {
   Astro.response.status = 404;

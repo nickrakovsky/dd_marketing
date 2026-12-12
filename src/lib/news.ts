@@ -52,9 +52,9 @@ export function newsEventDate(data: CollectionEntry<'news'>['data']): string | u
 export function toNewsItem(entry: CollectionEntry<'news'>): NewsItem {
   const { data } = entry;
   const eventDate = newsEventDate(data);
-  const href = data.destination === 'internal' ? `/news/${entry.slug}` : data.sourceUrl!;
+  const href = data.destination === 'internal' ? `/news/${entry.id}` : data.sourceUrl!;
   return {
-    slug: entry.slug,
+    slug: entry.id,
     title: data.title,
     summary: data.summary,
     kind: data.kind,

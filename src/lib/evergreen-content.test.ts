@@ -3,7 +3,7 @@ import { getFeaturedEvergreenPost } from './evergreen-content';
 
 const asOf = new Date('2026-10-08T00:00:00Z');
 const article = (slug: string, pubDate: string, updatedDate?: string) => ({
-  slug,
+  id: slug,
   data: {
     pubDate: new Date(pubDate),
     updatedDate: updatedDate ? new Date(updatedDate) : undefined,

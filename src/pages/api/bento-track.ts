@@ -62,7 +62,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }, inputError ? error.status : 400);
   }
 
-  const cfEnv = (locals as { runtime?: { env?: Record<string, unknown> } }).runtime?.env;
+  const cfEnv = locals.cloudflareEnv;
   const siteUuid = cfEnv?.PUBLIC_BENTO_SITE_UUID ?? import.meta.env.PUBLIC_BENTO_SITE_UUID;
   const pubKey = cfEnv?.BENTO_PUBLISHABLE_KEY ?? import.meta.env.BENTO_PUBLISHABLE_KEY;
   const secretKey = cfEnv?.BENTO_SECRET_KEY ?? import.meta.env.BENTO_SECRET_KEY;

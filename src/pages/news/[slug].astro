@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 export const prerender = true;
 
 import type { CollectionEntry } from 'astro:content';
@@ -13,19 +14,19 @@ import LinkIcon from '../../components/LinkIcon.astro';
 export async function getStaticPaths() {
   return (await getNewsEntries())
     .filter(entry => entry.data.destination === 'internal')
-    .map(entry => ({ params: { slug: entry.slug }, props: { entry } }));
+    .map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 interface Props { entry: CollectionEntry<'news'> }
 const { entry } = Astro.props;
 const { data } = entry;
 const item = toNewsItem(entry);
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const sources = [...(data.sourceUrl ? [{ label: data.sourceName, url: data.sourceUrl }] : []), ...data.sources]
   .filter((source, index, list) => list.findIndex(other => other.url === source.url) === index);
 const publishedDate = data.publishedAt.toISOString().slice(0, 10);
 const related = (await getNewsEntries())
-  .filter(other => other.slug !== entry.slug)
+  .filter(other => other.id !== entry.id)
   .sort((a, b) => Number(b.data.kind === data.kind) - Number(a.data.kind === data.kind))
   .slice(0, 2).map(toNewsItem);
 ---
