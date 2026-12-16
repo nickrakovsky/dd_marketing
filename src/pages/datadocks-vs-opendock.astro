@@ -13,12 +13,14 @@ import recoletaMedium from '../assets/fonts/_backups/Recoleta-Medium.woff2';
 import '../components/opendock/comparison.css';
 
 const title = 'DataDocks vs Opendock: Dock Scheduling Software Comparison';
+// The redesigned comparison launched on December 7, 2026 (PR #308).
+const updatedDate = new Date('2026-12-07T11:15:22Z');
 ---
 <Layout
   {title}
   description="Compare DataDocks and Opendock for dock scheduling. Explore booking rules, carrier experience, reporting, customer support and time to ROI."
   preloadRecoleta
-  schemaData={{ article: { headline: title, section: 'Comparisons' }, faq: buyingQuestions }}
+  schemaData={{ article: { headline: title, section: 'Comparisons', dateModified: updatedDate }, faq: buyingQuestions }}
 >
   <Fragment slot="head">
     <style is:inline set:html={`@font-face{font-family:Inter;src:url('${inter}') format('woff2');font-weight:100 900;font-display:swap;}@font-face{font-family:'DD-Recoleta';src:url('${recoletaMedium}') format('woff2');font-weight:500;font-style:normal;font-display:swap;}`} />
@@ -27,7 +29,7 @@ const title = 'DataDocks vs Opendock: Dock Scheduling Software Comparison';
   </Fragment>
   <div class="concept">
     <main id="comparison-content">
-      <Opening />
+      <Opening {updatedDate} />
       <Feedback />
       <Case />
       <Partnership />
