@@ -1,7 +1,7 @@
 import { filterPublished } from './content-status';
 
 type SitemapPost = {
-  slug: string;
+  id: string;
   data: {
     pubDate: Date | string;
     updatedDate?: Date | string;
@@ -25,7 +25,7 @@ export function renderPostSitemap(
   asOf: Date,
 ): string {
   const urls = filterPublished(posts, asOf).map(post => {
-    const url = new URL(`/posts/${post.slug}`, site).href;
+    const url = new URL(`/posts/${post.id}`, site).href;
     // An invalid or future update must not claim that a page has already changed.
     const dates = [post.data.pubDate, post.data.updatedDate]
       .filter((value): value is Date | string => value != null)

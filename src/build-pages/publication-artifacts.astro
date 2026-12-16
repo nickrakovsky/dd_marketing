@@ -25,8 +25,8 @@ export async function getStaticPaths() {
     { params: { path: 'home' }, props: { kind: 'home', asOf } },
     { params: { path: 'comparison' }, props: { kind: 'comparison', asOf } },
     { params: { path: 'hub' }, props: { kind: 'hub', asOf } },
-    ...posts.map(entry => ({ params: { path: `posts/${entry.slug}` }, props: { kind: 'post', entry, asOf } })),
-    ...videos.map(entry => ({ params: { path: `videos/${entry.slug}` }, props: { kind: 'video', entry, asOf } })),
+    ...posts.map(entry => ({ params: { path: `posts/${entry.id}` }, props: { kind: 'post', entry, asOf } })),
+    ...videos.map(entry => ({ params: { path: `videos/${entry.id}` }, props: { kind: 'video', entry, asOf } })),
   ];
 }
 
@@ -46,14 +46,17 @@ if (kind === 'home') {
   // The resource archive uses intrinsic-size images. Its membership changes at
   // publication cutoffs; it must not rely on internal wireframes to incidentally
   // compile variants for resources absent from the final-cutoff hub sample.
-  await Promise.all(resources.filter(resource => resource.data.cardImage).map(resource =>
-    getImage({ src: resource.data.cardImage! })
-  ));
+  await Promise.all(resources.filter(resource => resource.data.cardImage).map(async resource => {
+    // Astro 7 registers the intrinsic transform when its lazy src is read.
+    const image = await getImage({ src: resource.data.cardImage! });
+    if (!image.src) throw new Error(`Missing sampled archive image for ${resource.id}`);
+  }));
   // A future-dated curated evergreen can change the homepage highlight. Its
   // responsive variants must exist even when another guide wins the final sample.
-  await Promise.all(posts.filter(post => EVERGREEN_RESOURCE_SLUGS.has(post.slug) && post.data.cardImage).map(post =>
-    getImage({ src: post.data.cardImage!, width: 720, widths: [480, 720, 1080] })
-  ));
+  await Promise.all(posts.filter(post => EVERGREEN_RESOURCE_SLUGS.has(post.id) && post.data.cardImage).map(async post => {
+    const image = await getImage({ src: post.data.cardImage!, width: 720, widths: [480, 720, 1080] });
+    if (!image.src) throw new Error(`Missing sampled homepage image for ${post.id}`);
+  }));
 }
 ---
 

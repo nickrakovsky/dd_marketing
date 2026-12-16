@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import { getCachedCollection as getCollection } from '../../lib/cached-content';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -17,7 +18,7 @@ interface Props {
 
 const { entry } = Astro.props;
 const asOf = Astro.locals.publicationDate ?? new Date();
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const postType = entry.data.postType?.discriminant || 'video';
 const youtubeId = entry.data.postType?.value && 'youtubeId' in entry.data.postType.value ? entry.data.postType.value.youtubeId : undefined;
@@ -33,7 +34,7 @@ const allVideos = filterPublished(await getCollection('videos'), asOf);
 const allPosts = filterPublished(await getCollection('posts'), asOf);
 
 const relatedVideos = allVideos
-  .filter((v: CollectionEntry<'videos'>) => v.slug !== entry.slug && v.data.category === entry.data.category)
+  .filter((v: CollectionEntry<'videos'>) => v.id !== entry.id && v.data.category === entry.data.category)
   .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
 
 const relatedPosts = allPosts
@@ -137,7 +138,7 @@ Astro.locals.mdxImageCount = 0;
           
           {sidebarItems.map((item: any) => {
             const isVideo = item.collection === 'videos' || (item.data.postType?.discriminant === 'video' || item.data.postType?.discriminant === 'short');
-            const href = item.collection === 'videos' ? `/videos/${item.slug}` : `/posts/${item.slug}`;
+            const href = item.collection === 'videos' ? `/videos/${item.id}` : `/posts/${item.id}`;
             
             return (
               <a 

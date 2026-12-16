@@ -242,7 +242,7 @@ const faqs = [
                     <AuthorAvatar name={author} />
                     <span class="feed-attribution"><span class="feed-author">{author}</span><span aria-hidden="true">·</span><time datetime={post.data.pubDate.toISOString()}>{postDate.format(post.data.pubDate)}</time></span>
                   </header>
-                  <a class="feed-link" href={`/${post.collection}/${post.slug}${post.collection === 'videos' ? '?autoplay=1' : ''}`}>
+                  <a class="feed-link" href={`/${post.collection}/${post.id}${post.collection === 'videos' ? '?autoplay=1' : ''}`}>
                     <h4>{post.data.title}</h4>
                     <span class="feed-details">
                       {post.data.category && <><span class="feed-topic"><TopicIcon size={14} strokeWidth={1.5} aria-hidden="true" /><span>{post.data.category}</span></span><span aria-hidden="true">·</span></>}
@@ -251,7 +251,7 @@ const faqs = [
                   </a>
                 </article>
               </li>})}</ol>
-              {featuredPost && <a class="featured-post" href={"/posts/" + featuredPost.slug}>
+              {featuredPost && <a class="featured-post" href={"/posts/" + featuredPost.id}>
                 <div class="reading-image">{featuredPost.data.cardImage && <Image src={featuredPost.data.cardImage} alt={featuredPost.data.cardAlt || featuredPost.data.title} widths={[480, 720, 1080]} sizes="(max-width: 640px) calc(100vw - 40px), 600px" width={720} loading="lazy" />}</div>
                 <div class="featured-copy">
                   <h4>{featuredPost.data.title}</h4>

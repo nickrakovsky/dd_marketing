@@ -92,7 +92,7 @@ async function getEntryCaseInsensitive(collection: any, idToFind: string): Promi
   if (!idToFind) return null;
   const { getCachedCollection: getCollection } = await import('../lib/cached-content');
   const allEntries = await getCollection(collection);
-  return allEntries.find((e: any) => e.slug.toLowerCase() === idToFind.toLowerCase());
+  return allEntries.find((e: any) => e.id.toLowerCase() === idToFind.toLowerCase());
 }
 if (type === 'glossary' && id) {
   const entry = await getEntryCaseInsensitive('glossary', id);
@@ -112,7 +112,7 @@ if (type === 'glossary' && id) {
   } else if (entry) {
     title = title || entry.data.title;
     snippet = snippet || entry.data.description;
-    href = `/posts/${entry.slug}`;
+    href = `/posts/${entry.id}`;
   }
 } else if (type === 'video' && id) {
   const entry = await getEntryCaseInsensitive('videos', id);
@@ -121,7 +121,7 @@ if (type === 'glossary' && id) {
   } else if (entry) {
     title = title || entry.data.title;
     snippet = snippet || entry.data.description;
-    href = `/videos/${entry.slug}`;
+    href = `/videos/${entry.id}`;
     youtubeId = entry.data.postType?.value?.youtubeId || '';
     if (entry.data.postType?.discriminant === 'video') {
       type = 'video-widescreen' as any;
@@ -132,7 +132,7 @@ if (type === 'glossary' && id) {
   if (entry) {
     title = title || entry.data.title;
     snippet = snippet || entry.data.description;
-    href = `/datadocks-features/${entry.slug}`;
+    href = `/datadocks-features/${entry.id}`;
     if (entry.data.icon) {
       iconStr = entry.data.icon.replace(/\/([0-9a-fA-F]{24})_/, '/');
     }

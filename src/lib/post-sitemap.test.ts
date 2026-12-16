@@ -4,9 +4,9 @@ import { renderPostSitemap } from './post-sitemap';
 const site = new URL('https://datadocks.com');
 const publication = new Date('2026-09-22T06:30:00-08:00');
 const posts = [
-  { slug: 'published', data: { pubDate: new Date('2026-09-17T14:30:00Z') } },
-  { slug: 'scheduled', data: { pubDate: publication } },
-  { slug: 'invalid', data: { pubDate: 'not-a-date' } },
+  { id: 'published', data: { pubDate: new Date('2026-09-17T14:30:00Z') } },
+  { id: 'scheduled', data: { pubDate: publication } },
+  { id: 'invalid', data: { pubDate: 'not-a-date' } },
 ];
 
 describe('runtime post sitemap', () => {
@@ -24,10 +24,10 @@ describe('runtime post sitemap', () => {
 
   it('uses a valid past update date without inventing future modifications', () => {
     const candidates = [
-      { slug: 'updated', data: { pubDate: '2026-01-01', updatedDate: '2026-02-01' } },
-      { slug: 'future-update', data: { pubDate: '2026-01-01', updatedDate: '2027-01-01' } },
-      { slug: 'invalid-update', data: { pubDate: '2026-01-01', updatedDate: 'invalid' } },
-      { slug: 'earlier-update', data: { pubDate: '2026-01-01', updatedDate: '2025-01-01' } },
+      { id: 'updated', data: { pubDate: '2026-01-01', updatedDate: '2026-02-01' } },
+      { id: 'future-update', data: { pubDate: '2026-01-01', updatedDate: '2027-01-01' } },
+      { id: 'invalid-update', data: { pubDate: '2026-01-01', updatedDate: 'invalid' } },
+      { id: 'earlier-update', data: { pubDate: '2026-01-01', updatedDate: '2025-01-01' } },
     ];
     const xml = renderPostSitemap(candidates, site, publication);
     expect(xml).toContain('/updated</loc><lastmod>2026-02-01T00:00:00.000Z</lastmod>');
@@ -38,8 +38,8 @@ describe('runtime post sitemap', () => {
 
   it('escapes XML and never includes a second host supplied by a slug', () => {
     const xml = renderPostSitemap([
-      { slug: 'a&b', data: { pubDate: '2026-01-01' } },
-      { slug: '//other.example', data: { pubDate: '2026-01-01' } },
+      { id: 'a&b', data: { pubDate: '2026-01-01' } },
+      { id: '//other.example', data: { pubDate: '2026-01-01' } },
     ], site, publication);
     expect(xml).toContain('<loc>https://datadocks.com/posts/a&amp;b</loc>');
     expect(xml).toContain('<loc>https://datadocks.com/posts///other.example</loc>');

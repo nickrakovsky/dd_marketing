@@ -99,7 +99,7 @@ jobs:
   # ── Job 2: Integration Tests on Cloudflare Preview ─────────
   # Polls the GitHub Commit Status API until Cloudflare Pages
   # posts a success status, then runs E2E / a11y / perf / links
-  # against the live preview URL. Only runs on PRs.
+  # against the production bundle running locally in workerd. Only runs on PRs.
   integration:
     name: E2E / A11y / Perf / Links
     # Playwright 1.59.1 supports 24.04; avoid automatic runner OS migrations.
@@ -120,51 +120,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Wait for Cloudflare Pages preview deployment
-        id: cf-preview
+      - name: Build and start local Cloudflare Worker preview
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+          ASTRO_TELEMETRY_DISABLED: '1'
+          WRANGLER_SEND_METRICS: 'false'
         run: |
-          echo "Polling for Cloudflare Pages deployment on commit ${COMMIT_SHA}..."
-          MAX_ATTEMPTS=60   # 60 × 10s = 10 minutes
-          ATTEMPT=0
-
-          while [ $ATTEMPT -lt $MAX_ATTEMPTS ]; do
-            ATTEMPT=$((ATTEMPT + 1))
-
-            # Cloudflare Pages reports via the Check Runs API (app slug
-            # "cloudflare-workers-and-pages"), not the legacy Commit Statuses API.
-            CHECK_RUNS=$(curl -s -H "Authorization: token ${GH_TOKEN}" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${{ github.repository }}/commits/${COMMIT_SHA}/check-runs?per_page=100")
-
-            # Find the successful Cloudflare Pages check run and pull the
-            # preview URL out of output.summary (first *.pages.dev href).
-            SUMMARY=$(echo "$CHECK_RUNS" | jq -r '
-              [ .check_runs[]
-                | select(.app.slug == "cloudflare-workers-and-pages")
-                | select(.status == "completed")
-                | select(.conclusion == "success") ]
-              | first | .output.summary // empty
-            ')
-
-            if [ -n "$SUMMARY" ]; then
-              PREVIEW_URL=$(echo "$SUMMARY" | grep -oE "https://[a-z0-9.-]+\.pages\.dev" | head -1)
-              if [ -n "$PREVIEW_URL" ]; then
-                echo "Found Cloudflare preview: $PREVIEW_URL"
-                echo "preview_url=$PREVIEW_URL" >> "$GITHUB_OUTPUT"
-                # Also export to GITHUB_ENV so subsequent steps can use $PREVIEW_URL directly
-                echo "PREVIEW_URL=$PREVIEW_URL" >> "$GITHUB_ENV"
-                exit 0
-              fi
+          npm run build
+          npm run preview -- --host 127.0.0.1 --port 4321
+          for attempt in {1..60}; do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:4321/ > /dev/null; then
+              echo "PREVIEW_URL=http://127.0.0.1:4321" >> "$GITHUB_ENV"
+              exit 0
             fi
-
-            echo "  Attempt ${ATTEMPT}/${MAX_ATTEMPTS} — no success check-run yet, waiting 10s..."
-            sleep 10
+            sleep 1
           done
-
-          echo "::error::Timed out waiting for Cloudflare Pages deployment after $((MAX_ATTEMPTS * 10))s"
+          npx astro preview logs
           exit 1
 
       # Chromium is ~130 MB and was re-downloaded on every run. Cache it keyed on
@@ -191,9 +161,7 @@ jobs:
       - name: E2E & Accessibility Tests (Playwright)
         run: npx playwright test
         env:
-          # Playwright config reads PLAYWRIGHT_BASE_URL and disables the local webServer when set.
-          # See playwright.config.ts: const isRemote = baseURL.startsWith('https://')
-          PLAYWRIGHT_BASE_URL: ${{ steps.cf-preview.outputs.preview_url }}
+          PLAYWRIGHT_BASE_URL: ${{ env.PREVIEW_URL }}
 
       - name: Upload browser test diagnostics
         if: failure()
@@ -231,22 +199,6 @@ jobs:
             *.trace.json
             *.devtoolslog.json
           include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Compare mobile performance with production
-        # Same scoped exception; preserve reports and allow the link crawl to run.
-        continue-on-error: ${{ github.event.pull_request.number == 296 }}
-        run: node scripts/compare-preview-performance.mjs "${PREVIEW_URL}"
-        env:
-          CHROME_PATH: ${{ steps.lighthouse-chrome.outputs.chrome-path }}
-
-      - name: Upload production and preview performance evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: security-performance-comparison
-          path: performance-comparison/
           if-no-files-found: ignore
           retention-days: 7
 

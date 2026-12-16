@@ -22,7 +22,7 @@ const priorityPosts = allPosts
   .filter(p => 
     p.data.priority === 'High' && 
     p.data.cardImage && 
-    p.slug !== latestShort?.slug
+    p.id !== latestShort?.id
   )
   .sort((a, b) => {
     const dateA = a.data.updatedDate || a.data.pubDate;
@@ -40,7 +40,7 @@ displayPosts = [...displayPosts, ...priorityPosts.slice(0, 3 - displayPosts.leng
 // 5. Final fallback if we still don't have 3 (just recent posts with images)
 if (displayPosts.length < 3) {
   const fallbacks = allPosts
-    .filter(p => p.data.cardImage && !displayPosts.some(dp => dp.slug === p.slug))
+    .filter(p => p.data.cardImage && !displayPosts.some(dp => dp.id === p.id))
     .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
   displayPosts = [...displayPosts, ...fallbacks.slice(0, 3 - displayPosts.length)];
 }
@@ -91,7 +91,7 @@ if (displayPosts.length < 3) {
     {/* Post grid */}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
       {displayPosts.map((post) => {
-        const postUrl = `/posts/${post.slug}`;
+        const postUrl = `/posts/${post.id}`;
         return (
           <a
             href={postUrl}

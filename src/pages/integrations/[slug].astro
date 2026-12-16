@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 export const prerender = true;
 
 import { getCollection } from 'astro:content';
@@ -12,7 +13,7 @@ import { CALENDLY_BOOKING_URL } from '../../lib/calendly-config.mjs';
 export async function getStaticPaths() {
   const integrations = await getCollection('integrations');
   return integrations.map((int: CollectionEntry<'integrations'>) => ({
-    params: { slug: int.slug },
+    params: { slug: int.id },
     props: { integration: int },
   }));
 }
@@ -27,7 +28,7 @@ const { slug } = Astro.params;
 let integration: CollectionEntry<'integrations'> | undefined = propIntegration;
 if (!integration) {
   const integrations = await getCollection('integrations');
-  integration = integrations.find((i: CollectionEntry<'integrations'>) => i.slug === slug);
+  integration = integrations.find((i: CollectionEntry<'integrations'>) => i.id === slug);
 }
 
 if (!integration) {
@@ -35,7 +36,7 @@ if (!integration) {
   return Astro.redirect('/404');
 }
 
-const { Content } = await integration.render();
+const { Content } = await render(integration);
 ---
 
 <Layout

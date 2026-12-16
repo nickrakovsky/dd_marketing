@@ -106,7 +106,7 @@ export async function getKnowledgeHubData() {
   // 1. Check for /comparison page existence
   const comparisonPageExists = 
     Object.keys(import.meta.glob('/src/pages/comparison{,/index}.astro')).length > 0 ||
-    allPosts.some(p => p.slug === 'comparison');
+    allPosts.some(p => p.id === 'comparison');
 
   // Build the list of evergreen guide definitions
   const guideCandidates: GuideItem[] = [];
@@ -139,13 +139,13 @@ export async function getKnowledgeHubData() {
 
   // Add the base evergreen post entries
   for (const slug of BASE_EVERGREEN_SLUGS) {
-    const post = allPosts.find(p => p.slug === slug);
+    const post = allPosts.find(p => p.id === slug);
     if (post) {
       guideCandidates.push({
-        slug: post.slug,
+        slug: post.id,
         title: post.data.title,
         description: post.data.description || 'In-depth guide covering key warehouse workflows and dock management strategies.',
-        url: `/posts/${post.slug}`,
+        url: `/posts/${post.id}`,
         displayDate: formatDateString(post.data.updatedDate || post.data.pubDate, 'Updated'),
         author: post.data.author || 'Joe Fitzpatrick',
         cardImage: post.data.cardImage,
@@ -165,7 +165,7 @@ export async function getKnowledgeHubData() {
 
   // Add posts
   for (const post of allPosts) {
-    if (evergreenSlugSet.has(post.slug)) continue;
+    if (evergreenSlugSet.has(post.id)) continue;
 
     let pType: 'article' | 'video' | 'short' = 'article';
     let yId: string | undefined = undefined;
@@ -189,11 +189,11 @@ export async function getKnowledgeHubData() {
       : getPostReadTime(post);
 
     liveFeedItems.push({
-      id: `post-${post.slug}`,
-      slug: post.slug,
+      id: `post-${post.id}`,
+      slug: post.id,
       title: post.data.title,
       description: post.data.description || 'Read practical operational takeaways and warehouse strategies.',
-      url: `/posts/${post.slug}`,
+      url: `/posts/${post.id}`,
       displayDate: formatDateString(post.data.pubDate), // No 'Published' prefix
       author,
       cardImage: post.data.cardImage,
@@ -208,7 +208,7 @@ export async function getKnowledgeHubData() {
 
   // Add standalone video collection entries
   for (const video of allVideos) {
-    if (evergreenSlugSet.has(video.slug)) continue;
+    if (evergreenSlugSet.has(video.id)) continue;
 
     const pType: 'article' | 'video' | 'short' = 
       video.data.postType?.discriminant === 'short' ? 'short' : 'video';
@@ -223,11 +223,11 @@ export async function getKnowledgeHubData() {
     const readTime = formatVideoDuration(rawDur, pType === 'short');
 
     liveFeedItems.push({
-      id: `video-${video.slug}`,
-      slug: video.slug,
+      id: `video-${video.id}`,
+      slug: video.id,
       title: video.data.title,
       description: video.data.description || 'Watch practical video breakdown on warehouse operations.',
-      url: `/videos/${video.slug}`,
+      url: `/videos/${video.id}`,
       displayDate: formatDateString(video.data.pubDate), // No 'Published' prefix
       author: 'Nick Rakovsky, CEO', // Videos authored by Nick Rakovsky, CEO
       cardImage: video.data.cardImage,
@@ -246,10 +246,10 @@ export async function getKnowledgeHubData() {
   // 3. Load Features
   const features = await getCollection('features');
   const featureList = features.map(f => ({
-    slug: f.slug,
+    slug: f.id,
     title: f.data.title,
     description: f.data.description || 'Learn how DataDocks streamlines dock and yard workflows.',
-    url: `/datadocks-features/${f.slug}`,
+    url: `/datadocks-features/${f.id}`,
     icon: f.data.icon
   }));
 
@@ -376,7 +376,7 @@ export async function getModularHubData(asOf: Date = new Date()) {
       };
     }
 
-    const post = allPosts.find(p => p.slug === slug);
+    const post = allPosts.find(p => p.id === slug);
     if (!post) {
       return {
         slug,
@@ -399,10 +399,10 @@ export async function getModularHubData(asOf: Date = new Date()) {
     }
 
     return {
-      slug: post.slug,
+      slug: post.id,
       title: post.data.title,
       description,
-      url: `/posts/${post.slug}`,
+      url: `/posts/${post.id}`,
       displayDate: formatDateString(post.data.updatedDate || post.data.pubDate, 'Updated'),
       author: post.data.author || 'Joe Fitzpatrick',
       cardImage: post.data.cardImage,
@@ -457,22 +457,22 @@ export async function getModularHubData(asOf: Date = new Date()) {
     findPost('what-is-dock-scheduling'),
     findPost('warehouse-receiving-process'),
     findPost('what-is-a-supply-chain-center-of-excellence'),
-    ...(allPosts.some(post => post.slug === 'warehouse-setup-checklist')
+    ...(allPosts.some(post => post.id === 'warehouse-setup-checklist')
       ? [findPost('warehouse-setup-checklist')] : []),
   ];
 
   // Non-evergreen posts
   const nonEvergreenPosts = allPosts
-    .filter(p => !EVERGREEN_RESOURCE_SLUGS.has(p.slug))
+    .filter(p => !EVERGREEN_RESOURCE_SLUGS.has(p.id))
     .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
 
   // 5 most recent posts for split section left side
   const latest5Posts: LiveFeedItem[] = nonEvergreenPosts.slice(0, 5).map(post => ({
-    id: `latest-${post.slug}`,
-    slug: post.slug,
+    id: `latest-${post.id}`,
+    slug: post.id,
     title: post.data.title,
     description: post.data.description || '',
-    url: `/posts/${post.slug}`,
+    url: `/posts/${post.id}`,
     displayDate: formatDateString(post.data.pubDate),
     author: post.data.author || 'DataDocks',
     cardImage: post.data.cardImage,
@@ -499,12 +499,12 @@ export async function getModularHubData(asOf: Date = new Date()) {
         .trim();
 
       return {
-        id: `short-${v.slug}`,
-        slug: v.slug,
+        id: `short-${v.id}`,
+        slug: v.id,
         title: cleanTitle,
         rawTitle,
         description: v.data.description || '',
-        url: `/videos/${v.slug}`,
+        url: `/videos/${v.id}`,
         displayDate: formatDateString(v.data.pubDate),
         author: 'Nick Rakovsky, CEO',
         cardImage: v.data.cardImage,
@@ -527,9 +527,9 @@ export async function getModularHubData(asOf: Date = new Date()) {
 
       // Clean, complete operational description ending with a period and no ellipsis
       let cleanDesc = v.data.description || '';
-      if (v.slug.includes('carrier-email') || v.data.title.includes('Stop Letting Carrier Emails')) {
+      if (v.id.includes('carrier-email') || v.data.title.includes('Stop Letting Carrier Emails')) {
         cleanDesc = 'When dock scheduling runs through email, a single change causes hours of back-and-forth, missing paperwork, and expensive detention fees. In this walkthrough, Nick explains why email scheduling fails at scale and how automated self-service booking keeps your dock on schedule.';
-      } else if (v.slug.includes('dock-congestion') || v.data.title.includes('4 Ways to Cut Dock Congestion')) {
+      } else if (v.id.includes('dock-congestion') || v.data.title.includes('4 Ways to Cut Dock Congestion')) {
         cleanDesc = 'Dock congestion usually looks like a capacity shortage when the real problem is how arrival slots are scheduled across the doors you already have. Nick shares four practical adjustments to balance truck flow, eliminate yard gridlock, and move more freight without adding shifts.';
       } else {
         cleanDesc = cleanDesc
@@ -541,11 +541,11 @@ export async function getModularHubData(asOf: Date = new Date()) {
       }
 
       return {
-        id: `video-${v.slug}`,
-        slug: v.slug,
+        id: `video-${v.id}`,
+        slug: v.id,
         title: v.data.title,
         description: cleanDesc,
-        url: `/videos/${v.slug}`,
+        url: `/videos/${v.id}`,
         displayDate: formatDateString(v.data.pubDate),
         author: 'Nick Rakovsky, CEO',
         cardImage: v.data.cardImage,
@@ -563,11 +563,11 @@ export async function getModularHubData(asOf: Date = new Date()) {
 
   // Older resources: remaining posts + remaining longform videos + shorts
   const remainingPosts: LiveFeedItem[] = nonEvergreenPosts.slice(5).map(post => ({
-    id: `archive-${post.slug}`,
-    slug: post.slug,
+    id: `archive-${post.id}`,
+    slug: post.id,
     title: post.data.title,
     description: post.data.description || '',
-    url: `/posts/${post.slug}`,
+    url: `/posts/${post.id}`,
     displayDate: formatDateString(post.data.pubDate),
     author: post.data.author || 'DataDocks',
     cardImage: post.data.cardImage,

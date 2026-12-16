@@ -98,6 +98,7 @@ temp-import/
 /codex-path-repair/
 /docs/analytics-crm-project.md
 /.wrangler/
+/.cloudflare/
 /node_modules
 /playwright-report/
 /test-results/

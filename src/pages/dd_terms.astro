@@ -26,7 +26,7 @@ const agreementHtml = await marked.parse(terms);
       </h1>
       <p class="mt-4">This copy is for reference. You accept the agreement in the DataDocks app.</p>
 
-      <article class="prose mt-10 max-w-none break-words text-black prose-headings:font-recoleta">
+      <article class="terms-agreement prose mt-10 max-w-none break-words text-black prose-headings:font-recoleta">
         <Fragment set:html={agreementHtml} />
       </article>
     </div>
@@ -34,3 +34,13 @@ const agreementHtml = await marked.parse(terms);
 
   <Footer />
 </Layout>
+
+<style>
+  /* Retain the agreement typography after splitting the shared CSS bundle. */
+  .terms-agreement :global(h2) {
+    @apply text-3xl mt-12 mb-6 text-black;
+  }
+  .terms-agreement :global(p) {
+    @apply mb-6 leading-relaxed;
+  }
+</style>

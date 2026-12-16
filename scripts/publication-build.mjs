@@ -26,7 +26,7 @@ export function collectPublicationStyles(file, buildRoot, before, after, output)
   output[pathname.toLowerCase()] = styles(after).filter(css => !originalStyles.has(css)).join('\n');
 }
 
-export function finishPublicationStyles(buildRoot, criticalByPath, homepageStylesheet) {
+export function finishPublicationStyles(buildRoot, criticalByPath, homepageStylesheet, workerDirectory = path.join(buildRoot, '_worker.js')) {
   if (!criticalByPath['/'] || !criticalByPath['/posts']) {
     throw new Error('Missing publication critical CSS: build-only samples must be rendered and processed.');
   }
@@ -61,7 +61,7 @@ export function finishPublicationStyles(buildRoot, criticalByPath, homepageStyle
       }
     }
   };
-  visit(path.join(buildRoot, '_worker.js'));
+  visit(workerDirectory);
   if (!injected) throw new Error('Publication critical CSS placeholder was not found in the Worker.');
   fs.rmSync(path.join(buildRoot, '_build'), { recursive: true, force: true });
   console.log(`[publication] preserved critical CSS for ${Object.keys(criticalByPath).length} routes; removed build-only HTML`);

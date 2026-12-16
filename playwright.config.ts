@@ -8,7 +8,7 @@ import { defineConfig, devices } from '@playwright/test';
  *               (targets the Cloudflare preview — no local server needed)
  */
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:4321';
-const isRemote = baseURL.startsWith('https://');
+const useExistingServer = Boolean(process.env.PLAYWRIGHT_BASE_URL);
 
 export default defineConfig({
   testDir: './tests',
@@ -30,8 +30,8 @@ export default defineConfig({
     },
   ],
 
-  // Only start a local server when not targeting a remote URL
-  ...(isRemote
+  // An explicit URL points to a preview that has already been started.
+  ...(useExistingServer
     ? {}
     : {
         webServer: {

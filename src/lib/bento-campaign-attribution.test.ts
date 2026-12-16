@@ -50,12 +50,10 @@ describe.each(['/outbound-dock-management', '/inbound-dock-management'])('Bento 
           }),
         }),
         locals: {
-          runtime: {
-            env: {
-              PUBLIC_BENTO_SITE_UUID: 'fixture-site',
-              BENTO_PUBLISHABLE_KEY: 'fixture-publishable',
-              BENTO_SECRET_KEY: 'fixture-secret',
-            },
+          cloudflareEnv: {
+            PUBLIC_BENTO_SITE_UUID: 'fixture-site',
+            BENTO_PUBLISHABLE_KEY: 'fixture-publishable',
+            BENTO_SECRET_KEY: 'fixture-secret',
           },
         },
       } as unknown as Parameters<typeof POST>[0];

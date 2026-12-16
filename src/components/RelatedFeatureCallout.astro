@@ -25,7 +25,7 @@ const { title, description, icon } = feature.data;
 // Clean up the icon path if it contains a Keystatic hash prefix (e.g. /images/features/63d76..._name.svg)
 const cleanIcon = icon ? icon.replace(/\/([0-9a-fA-F]{24})_/, '/') : '';
 
-const featureUrl = `/datadocks-features/${feature.slug}`;
+const featureUrl = `/datadocks-features/${feature.id}`;
 ---
 
 {isSidebar ? (

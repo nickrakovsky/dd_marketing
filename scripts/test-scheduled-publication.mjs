@@ -22,8 +22,8 @@ import { JSDOM } from 'jsdom';
 import { CAMPAIGN_PATHS, CAMPAIGN_ROBOTS } from '../src/lib/campaign-pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const dist = resolve(root, process.env.PUBLICATION_TEST_DIST || 'dist');
-const originalWorker = join(dist, '_worker.js', 'index.js');
+const dist = resolve(root, process.env.PUBLICATION_TEST_DIST || '.cloudflare/output/v1/workers/default');
+const originalWorker = join(dist, 'bundle', 'entry.mjs');
 const manifest = JSON.parse(await readFile(join(root, 'docs/daily-blog-schedule.json'), 'utf8'));
 const slots = [...manifest.slots].sort((a, b) => Date.parse(a.pubDate) - Date.parse(b.pubDate));
 const clockHeader = `x-publication-test-${randomBytes(12).toString('hex')}`;
@@ -307,11 +307,25 @@ function assertBoundedCache(response, label) {
 try {
   const copiedDist = join(scratch, 'dist');
   await cp(dist, copiedDist, { recursive: true });
-  await cp(join(root, 'wrangler.toml'), join(scratch, 'wrangler.toml'));
-  const copiedEntry = join(copiedDist, '_worker.js', 'index.js');
-  await rename(copiedEntry, join(copiedDist, '_worker.js', 'publication-test-original.js'));
+  const workerConfig = JSON.parse(await readFile(join(copiedDist, 'worker.config.json'), 'utf8'));
+  const localConfig = join(scratch, 'wrangler.json');
+  await writeFile(localConfig, JSON.stringify({
+    name: workerConfig.name,
+    main: './dist/bundle/entry.mjs',
+    compatibility_date: workerConfig.compatibilityDate,
+    compatibility_flags: workerConfig.compatibilityFlags,
+    kv_namespaces: [{ binding: 'SESSION', id: '00000000000000000000000000000000' }],
+    assets: {
+      directory: './dist/assets',
+      binding: 'ASSETS',
+      run_worker_first: workerConfig.assets.runWorkerFirst,
+      html_handling: workerConfig.assets.htmlHandling,
+    },
+  }));
+  const copiedEntry = join(copiedDist, 'bundle', 'entry.mjs');
+  await rename(copiedEntry, join(copiedDist, 'bundle', 'publication-test-original.mjs'));
   await writeFile(copiedEntry, `// TEST HARNESS ONLY. This file exists solely in an OS temporary directory.
-import worker from './publication-test-original.js';
+import worker from './publication-test-original.mjs';
 const RealDate = globalThis.Date;
 let requestTime;
 globalThis.Date = class extends RealDate {
@@ -345,8 +359,8 @@ export default {
   const origin = `http://127.0.0.1:${port}`;
   const wrangler = join(root, 'node_modules', 'wrangler', 'bin', 'wrangler.js');
   await access(wrangler);
-  server = spawn(process.execPath, [wrangler, 'pages', 'dev', copiedDist,
-    '--port', String(port), '--ip', '127.0.0.1', '--kv', 'SESSION',
+  server = spawn(process.execPath, [wrangler, 'dev', '--local', '--config', localConfig,
+    '--port', String(port), '--ip', '127.0.0.1',
     '--persist-to', join(scratch, 'wrangler-state'), '--log-level', 'warn'], {
     cwd: scratch,
     env: { ...process.env, CI: 'true', WRANGLER_SEND_METRICS: 'false', WRANGLER_LOG_PATH: join(scratch, 'wrangler.log') },

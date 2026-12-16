@@ -30,28 +30,34 @@ export default function precompiledImages() {
     hooks: {
       'astro:config:setup': ({ command, updateConfig }) => {
         if (command === 'build') {
-          updateConfig({ image: { endpoint: { entrypoint: './src/lib/images/disabled-endpoint.ts' } } });
+          // These transforms are limited to checked-in images. The deployed endpoint remains disabled.
+          updateConfig({ image: { dangerouslyProcessSVG: true, endpoint: { entrypoint: './src/lib/images/disabled-endpoint.ts' } } });
         }
       },
-      'astro:config:done': ({ config }) => {
-        serverDirectory = fileURLToPath(config.build.server);
-      },
-      'astro:build:start': () => variants.clear(),
-      'astro:build:ssr': () => {
-        const assets = globalThis.astroAsset;
-        const addStaticImage = assets?.addStaticImage;
-        if (typeof addStaticImage !== 'function') {
-          throw new Error('[precompiled-images] Astro did not expose its build-time image registration hook.');
-        }
-        assets.addStaticImage = (options, propertiesToHash, originalFilePath) => {
-          const url = addStaticImage(options, propertiesToHash, originalFilePath);
-          const key = imageTransformKey(options);
-          if (variants.has(key) && variants.get(key) !== url) {
-            throw new Error(`[precompiled-images] Conflicting optimized URLs for ${key}`);
-          }
-          variants.set(key, url);
-          return url;
-        };
+      'astro:build:start': ({ setPrerenderer }) => {
+        variants.clear();
+        setPrerenderer((prerenderer, { outputDirectories }) => {
+          serverDirectory = fileURLToPath(outputDirectories.server);
+          const collect = (result) => {
+            for (const image of result.metadata?.staticImages ?? []) {
+              const key = imageTransformKey(image.transform);
+              const url = encodeURI(image.finalPath);
+              if (variants.has(key) && variants.get(key) !== url) {
+                throw new Error(`[precompiled-images] Conflicting optimized URLs for ${key}`);
+              }
+              variants.set(key, url);
+            }
+            return result;
+          };
+          return {
+            name: prerenderer.name,
+            setup: prerenderer.setup?.bind(prerenderer),
+            teardown: prerenderer.teardown?.bind(prerenderer),
+            transformImage: prerenderer.transformImage?.bind(prerenderer),
+            async getStaticPaths() { return collect(await prerenderer.getStaticPaths()); },
+            async render(...args) { return collect(await prerenderer.render(...args)); },
+          };
+        });
       },
       'astro:build:done': async ({ dir, logger }) => {
         if (variants.size === 0) {
