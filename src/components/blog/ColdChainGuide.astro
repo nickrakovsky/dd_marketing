@@ -1,0 +1,343 @@
+---
+import GuideShortcuts from './GuideShortcuts.astro';
+import './receiving-guides.css';
+import inspection from '../../assets/blog-images/receiving-inspection.webp';
+import { groups, sources, requirements } from './cold-chain-requirements';
+
+interface Props {
+  section?: 'navigation' | 'inspection' | 'handoff' | 'requirements' | 'checklist' | 'release' | 'alarm' | 'trace' | 'sources';
+}
+
+const { section = 'navigation' } = Astro.props;
+---
+
+<div class="cold-chain-guide">
+  {section === 'navigation' && (
+    <GuideShortcuts title="Cold chain guide shortcuts" links={[
+      { href: '#which-cold-chain-requirements-apply-to-this-load', label: 'Shipment rules', description: 'Find your load type', icon: 'guide' },
+      { href: '#receiving-download', label: 'Dock forms', description: 'Checklist and exception record', icon: 'download' },
+      { href: '#cc-example-heading', label: 'Temperature exception', description: 'See a completed record', icon: 'document' },
+    ]} />
+  )}
+  {section === 'inspection' && (
+    <figure class="cc-hero not-prose">
+      <img src={inspection.src} alt="A receiver checks a handheld data logger beside a wrapped pallet at the open door of a refrigerated trailer." width="1440" height="810" loading="eager" fetchpriority="high" decoding="async" />
+      <figcaption>At receipt, match the logger to the shipment before recording its reading.</figcaption>
+    </figure>
+  )}
+  {section === 'handoff' && (
+    <figure class="cc-handoff not-prose dd-figure" aria-labelledby="cc-handoff-title">
+      <figcaption id="cc-handoff-title" class="dd-figure-title">One pallet, from gate to cold room</figcaption>
+      <div class="cc-handoff-inner">
+        <ol class="cc-handoff-events" aria-label="Example receiving timeline">
+          <li><time datetime="08:00">08:00</time><span>Truck checks in</span></li>
+          <li><time datetime="08:24">08:24</time><span>Trailer doors open</span></li>
+          <li><time datetime="08:28">08:28</time><span>Pallet moves onto the dock</span></li>
+          <li><time datetime="08:32">08:32</time><span>Pallet enters the cold room</span></li>
+        </ol>
+        <dl class="cc-handoff-totals">
+          <div><dt>From check-in to storage</dt><dd>32 <span>min</span></dd></div>
+          <div><dt>From trailer to cold room</dt><dd>4 <span>min</span></dd></div>
+        </dl>
+        <p class="cc-handoff-note">In this example, the pallet crossed an unconditioned dock. The four minutes record its transfer. To assess a possible excursion, compare the reading required for this load with its written limit.</p>
+      </div>
+    </figure>
+  )}
+  {section === 'requirements' && (
+    <div class="cc-look not-prose">
+      <div class="cc-look-controls" hidden>
+        <fieldset><legend class="sr-only">What are you receiving?</legend>
+          <div class="cc-look-segment">
+            <label><input type="radio" name="cc-look-category" value="food" checked /><span>Food &amp; beverages<small>Food safety rules and plans</small></span></label>
+            <label><input type="radio" name="cc-look-category" value="health" /><span>Pharma &amp; healthcare<small>Distribution and clinical protocols</small></span></label>
+            <label><input type="radio" name="cc-look-category" value="goods" /><span>Other goods<small>Product specifications</small></span></label>
+          </div>
+        </fieldset>
+        <div class="cc-look-fields">
+          <dl class="cc-look-field" id="cc-look-food-doc">
+            <dt>Have ready</dt>
+            <dd>Shipment limits and site receiving plan</dd>
+          </dl>
+          <div class="cc-look-field" hidden>
+            <label for="cc-look-health">Product</label>
+            <select id="cc-look-health" data-category="health">
+              <option value="medicine">Medicines</option>
+              <option value="vaccine">Vaccines</option>
+              <option value="blood" data-document="Blood supplier’s packing slip">Blood components</option>
+              <option value="lab" data-document="Kit manufacturer’s instructions">Diagnostic kits</option>
+              <option value="specimen" data-document="Lab acceptance criteria">Lab specimens</option>
+            </select>
+          </div>
+          <div class="cc-look-field" hidden>
+            <label for="cc-look-goods">Product</label>
+            <select id="cc-look-goods" data-category="goods">
+              <option value="general" data-document="Order and product data sheet">General guidance</option>
+              <option value="flowers" data-document="Grower’s storage instructions">Cut flowers</option>
+              <option value="adhesive" data-document="Supplier’s indicator guide">Frozen adhesives</option>
+              <option value="composite" data-document="Roll’s time out of storage">Composite materials</option>
+            </select>
+          </div>
+          <div class="cc-look-field">
+            <label for="cc-look-region">Receiving location</label>
+            <select id="cc-look-region">
+              <option value="us">United States</option>
+              <option value="ca">Canada</option>
+              <option value="uk">United Kingdom</option>
+              <option value="eu">European Union</option>
+              <option value="au">Australia</option>
+              <option value="other">Other or cross-border</option>
+            </select>
+          </div>
+          <dl class="cc-look-field" id="cc-look-product-doc" hidden>
+            <dt>Have ready</dt>
+            <dd></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="cc-look-results">
+        {requirements.map(({ id, product, region, summary, title, guidance, links }) => (
+          <details class="cc-look-result" data-product={product} data-region={region} id={id} open={id === 'food-requirements'}>
+            <summary>{summary}</summary>
+            <div class="cc-look-extract">
+              <h3>{title}</h3>
+              <p>{guidance}</p>
+              <div class="cc-look-links">
+                {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+      <p class="sr-only" aria-live="polite" aria-atomic="true" id="cc-look-status"></p>
+    </div>
+  )}
+  {section === 'checklist' && (
+    <dl class="cc-stages not-prose">
+      <div><dt>Before arrival</dt><dd>The scheduler matches the lot to its instructions, confirms the door and cold storage space, and names the contact for a hold.</dd></div>
+      <div><dt>At the door</dt><dd>The receiver matches the trailer and lot, records the device, reading, units and time, and notes any required product check. Flag a missing trip record.</dd></div>
+      <div><dt>At handoff</dt><dd>Record where the lot went and who took it. If it’s on hold, put the same hold ID on the receiving sheet and the exception record.</dd></div>
+    </dl>
+  )}
+  {section === 'release' && (
+    <aside id="food-release" class="cc-evidence not-prose" aria-labelledby="cc-release-title">
+      <span class="cc-evidence-source">FDA rule for U.S. food transport</span>
+      <h3 id="cc-release-title">Who can release food on hold?</h3>
+      <p>If a possible failure may have made covered food unsafe, the rule says it “shall not be sold or otherwise distributed” unless a qualified individual determines that it remained safe.</p>
+      <p>On the hold record, give the reviewer’s name, decision and time so the next shift knows whether it can move the lot.</p>
+      <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-O/section-1.908#p-1.908(a)(6)">Read the release rule in 21 CFR § 1.908(a)(6)</a>
+    </aside>
+  )}
+  {section === 'alarm' && (
+    <div class="cc-example not-prose" aria-labelledby="cc-example-heading">
+      <h3 id="cc-example-heading">A rear-door logger alarm</h3>
+      <p>In this worked example, a fictional delivery has 12 cases in lot L-27, received at door 4 under appointment CC-104. Specification S-17 gives a <strong>cargo-air range of 1–4 °C</strong> for this load.</p>
+      <ol class="cc-events">
+        <li><time datetime="08:10">08:10</time><div><strong>Receiver checks the reading</strong><p>Logger T-18 at the rear door recorded 6.1 °C for 14 minutes. The file contains air readings only.</p></div></li>
+        <li><time datetime="08:16">08:16</time><div><strong>Receiver opens hold H-07</strong><p>All 12 cases go into designated refrigerated storage. The receiver saves the logger file and notifies the carrier and quality lead.</p></div></li>
+        <li><time datetime="09:05">09:05</time><div><strong>Quality lead authorizes disposal</strong><p>The quality lead documents that the available evidence cannot establish safe handling for this lot and signs the decision.</p></div></li>
+        <li><time datetime="10:20">10:20</time><div><strong>Receiver closes the hold</strong><p>The receiver records disposal of all 12 cases and attaches the disposition receipt to H-07.</p></div></li>
+      </ol>
+    </div>
+  )}
+  {section === 'trace' && (
+    <div class="cc-trace">
+      <h3>Can the next shift trace this lot?</h3>
+      <p>Nick Rakovsky suggests giving quality control one lot from a damaged or mislabeled delivery and timing the trace back to its source. If the trail stops at a supplier, ask the supplier to demonstrate the missing step with that lot.</p>
+      <a href="/posts/ingredient-traceability">Try Nick’s timed lot-tracing exercise</a>
+    </div>
+  )}
+  {section === 'sources' && (
+    <div class="cc-bib">
+      {groups.map(({name, sections}) => (
+        <details class="cc-bib-group">
+          <summary>{name}</summary>
+          {sections.map(({heading, ids}) => (
+            <>
+              {heading && <h3>{heading}</h3>}
+              <ul class="not-prose">
+                {ids.map(id => (
+                  <li id={'ref-' + id}>
+                    <a href={sources[id].href}>{sources[id].title}</a>
+                    <span>{sources[id].note}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </details>
+      ))}
+    </div>
+  )}
+</div>
+
+<script>
+  import { initColdChainSelector } from './cold-chain-selector';
+
+  const selector = document.querySelector<HTMLElement>('.cold-chain-guide .cc-look');
+  if (selector) initColdChainSelector(selector);
+</script>
+
+<style is:global>
+  #content .cold-chain-guide .cc-stages { margin: 1.15em 0; }
+  #content .cold-chain-guide .cc-stages > div { display: grid; grid-template-columns: 6.9em minmax(0,1fr); gap: .3em .85em; padding: .8em 0; border-bottom: 1px solid var(--guide-line); }
+  #content .cold-chain-guide .cc-stages dt, #content .cold-chain-guide .cc-events strong { color: var(--guide-ink); font: 680 .93em/1.45 var(--guide-sans); }
+  #content .cold-chain-guide .cc-stages dd { margin: 0; color: var(--guide-body); font: 400 1em/1.5 var(--guide-serif); }
+  @container (max-width: 28rem) {
+    #content .cold-chain-guide .cc-stages > div { grid-template-columns: 1fr; }
+  }
+  #content .cold-chain-guide .cc-example { margin: 1.6em 0; }
+  #content .cold-chain-guide .cc-example h3 { margin: 0 0 .5em; color: var(--guide-ink); font: 600 1.32em/1.2 var(--guide-serif); }
+  #content .cold-chain-guide .cc-example > p { margin: 0 0 1em; }
+  #content .cold-chain-guide .cc-events { margin: 0; padding: 0; list-style: none; }
+  #content .cold-chain-guide .cc-events li { display: grid; grid-template-columns: 3.2em minmax(0,1fr); gap: .65em; padding: .75em 0; margin: 0; border-top: 1px solid var(--guide-line); color: var(--guide-body); }
+  #content .cold-chain-guide .cc-events time { color: var(--guide-muted); font: 650 .85em/1.65 var(--guide-sans); font-variant-numeric: tabular-nums; }
+  #content .cold-chain-guide .cc-events p { margin: .15em 0 0; font: 400 1em/1.48 var(--guide-serif); }
+  #content .cold-chain-guide .cc-handoff {
+    --handoff-rule: var(--blog-rule, #dfcfb4);
+    --handoff-ink: var(--blog-ink, #181818);
+    --handoff-text: var(--blog-muted, #414a55);
+    --handoff-surface: var(--blog-surface, #fffaf1);
+    --handoff-accent: var(--blog-orange, #fd4f00);
+    container-type: inline-size;
+    margin: 1.65em 0;
+    padding: clamp(1rem, 3.2vw, 1.7rem);
+    background: var(--handoff-surface);
+    border: 1px solid var(--handoff-rule);
+    border-radius: .65rem;
+    color: var(--handoff-ink);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.45;
+  }
+  #content .cold-chain-guide .cc-handoff figcaption {
+    margin: 0 0 1.1em;
+    color: var(--handoff-ink);
+    font: 700 1.28em/1.2 'DD-Recoleta','Recoleta-Fallback',Georgia,serif;
+  }
+  #content .cold-chain-guide .cc-handoff-events {
+    display: grid;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #content .cold-chain-guide .cc-handoff-events li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.4em 1fr;
+    align-items: baseline;
+    column-gap: .35em;
+    margin: 0;
+    padding: 0 0 1em 1.25em;
+    font-size: .88em;
+    line-height: 1.35;
+    color: var(--handoff-ink);
+  }
+  #content .cold-chain-guide .cc-handoff-events li:last-child { padding-bottom: 0; }
+  #content .cold-chain-guide .cc-handoff-events li::before, #content .cold-chain-guide .cc-handoff-events li::after {
+    content: '';
+    position: absolute;
+    display: block;
+  }
+  #content .cold-chain-guide .cc-handoff-events li::before {
+    top: .55em;
+    bottom: -.55em;
+    left: .24em;
+    border-inline-start: 2px solid var(--handoff-rule);
+  }
+  #content .cold-chain-guide .cc-handoff-events li:last-child::before { display: none; }
+  #content .cold-chain-guide .cc-handoff-events li::after {
+    top: .42em;
+    left: 0;
+    width: .62em;
+    height: .62em;
+    border-radius: 50%;
+    background: var(--handoff-accent);
+  }
+  #content .cold-chain-guide .cc-handoff-events time { font-weight: 720; font-variant-numeric: tabular-nums; }
+  #content .cold-chain-guide .cc-handoff-totals {
+    display: grid;
+    gap: .8em;
+    margin: 1.3em 0 .75em;
+    padding-top: 1em;
+    border-top: 1px solid var(--handoff-rule);
+  }
+  #content .cold-chain-guide .cc-handoff-totals div { display: flex; align-items: baseline; gap: .65em; }
+  #content .cold-chain-guide .cc-handoff-totals dt { margin: 0; font-size: .82em; font-weight: 500; color: var(--handoff-text); }
+  #content .cold-chain-guide .cc-handoff-totals dd {
+    order: -1;
+    min-width: 3em;
+    margin: 0;
+    color: var(--handoff-ink);
+    font: 700 1.42em/1.1 'DD-Recoleta','Recoleta-Fallback',Georgia,serif;
+    white-space: nowrap;
+  }
+  #content .cold-chain-guide .cc-handoff-totals dd span { font-size: .67em; }
+  #content .cold-chain-guide .cc-handoff .cc-handoff-note { margin: 0; color: var(--handoff-text); font: inherit; font-size: .83em; line-height: 1.5; }
+  @container (min-width: 31em) {
+    #content .cold-chain-guide .cc-handoff-events { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    #content .cold-chain-guide .cc-handoff-events li { display: block; padding: 1.15em .65em 0 0; }
+    #content .cold-chain-guide .cc-handoff-events li::before { top: .27em; left: 0; right: 0; bottom: auto; border: 0; border-top: 2px solid var(--handoff-rule); }
+    #content .cold-chain-guide .cc-handoff-events li::after { top: .04em; }
+    #content .cold-chain-guide .cc-handoff-events time { display: block; margin-bottom: .2em; }
+    #content .cold-chain-guide .cc-handoff-totals { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+
+  #content .cold-chain-guide .cc-look { margin: 1.05em 0; border: 1px solid var(--guide-line); border-radius: .45rem; background: var(--guide-paper); color: var(--guide-ink); container-type: inline-size; }
+  #content .cold-chain-guide .cc-look [hidden] { display: none !important; }
+  #content .cold-chain-guide .cc-look-controls { display: grid; gap: .7rem; padding: .8rem 1rem; border-bottom: 1px solid var(--guide-line); background: var(--guide-wash); border-radius: .4rem .4rem 0 0; font-family: var(--guide-sans); }
+  #content .cold-chain-guide .cc-look-controls fieldset, #content .cold-chain-guide .cc-look-controls legend { margin: 0; padding: 0; border: none; min-width: 0; }
+  #content .cold-chain-guide .cc-look-segment { display: grid; grid-template-columns: 1fr 1.17fr 1fr; gap: 2px; padding: 3px; border: 1px solid var(--guide-line); border-radius: .4rem; background: var(--guide-paper); }
+  #content .cold-chain-guide .cc-look-segment label { display: flex; position: relative; margin: 0; min-width: 0; cursor: pointer; }
+  #content .cold-chain-guide .cc-look-segment input { position: absolute; width: 1px; height: 1px; inset: 50% auto auto 50%; opacity: 0; }
+  #content .cold-chain-guide .cc-look-segment span { display: grid; width: 100%; align-content: center; min-height: 44px; text-align: center; border-radius: .25rem; padding: .56em .32em; color: var(--guide-ink); font: 670 .86em/1.25 var(--guide-sans); text-wrap: balance; }
+  #content .cold-chain-guide .cc-look-segment small { margin-top: .24rem; font: 450 .84em/1.28 var(--guide-sans); color: var(--guide-muted); }
+  #content .cold-chain-guide .cc-look-segment label:hover span { background: var(--guide-wash); }
+  #content .cold-chain-guide .cc-look-segment input:checked + span { background: var(--guide-action); color: var(--guide-action-ink); }
+  #content .cold-chain-guide .cc-look-segment input:checked + span small { color: inherit; }
+  #content .cold-chain-guide .cc-look-segment input:focus-visible + span, #content .cold-chain-guide .cc-look select:focus-visible, #content .cold-chain-guide .cc-bib summary:focus-visible { outline: 2px solid var(--guide-ink); outline-offset: 3px; }
+  #content .cold-chain-guide .cc-look-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; }
+  #content .cold-chain-guide .cc-look-field { display: grid; grid-template-rows: auto 1fr; min-width: 0; gap: .35rem; }
+  #content .cold-chain-guide .cc-look-field :is(label,dt) { color: var(--guide-muted); font: 650 .78em/1.32 var(--guide-sans); }
+  #content .cold-chain-guide .cc-look select { width: 100%; min-width: 0; min-height: max(44px, 2.7em); margin: 0; padding: .3em .55em; border: 1px solid var(--blog-control,#8d8171); border-radius: .35rem; appearance: auto; color: var(--guide-ink); background: var(--guide-paper); font: 500 max(1rem,.86em)/1.35 var(--guide-sans); }
+  #content .cold-chain-guide .cc-look-field :is(dt,dd), #content .cold-chain-guide dl.cc-look-field { margin: 0; }
+  #content .cold-chain-guide .cc-look-field dd { display: flex; align-items: center; min-height: max(44px, 2.7em); color: var(--guide-body); font: 500 max(1rem,.86em)/1.32 var(--guide-sans); }
+  #content .cold-chain-guide .cc-look { scroll-margin-block-start: 5.25rem; }
+  #content .cold-chain-guide .cc-look-result > summary { margin: 0 1.05rem; }
+  #content .cold-chain-guide .cc-look-result + .cc-look-result { border-top: 1px solid var(--guide-line); }
+  /* Size the result area to the current answer. */
+  #content .cold-chain-guide .cc-look[data-interactive] .cc-look-results { display: grid; grid-template-columns: minmax(0, 1fr); border-inline-start: 3px solid var(--guide-accent); }
+  #content .cold-chain-guide .cc-look[data-interactive] .cc-look-result { grid-area: 1 / 1; min-width: 0; border-top: 0; }
+  #content .cold-chain-guide .cc-look[data-interactive] .cc-look-result > summary { display: none; }
+  #content .cold-chain-guide .cc-look-extract { padding: .95rem 1.05rem .65rem; }
+  #content .cold-chain-guide .cc-look-extract h3 { margin: 0; color: var(--guide-ink); font: 650 1.13em/1.23 var(--guide-serif); }
+  #content .cold-chain-guide .cc-look-extract p { margin: .4em 0 .5em; color: var(--guide-body); font: 400 .96em/1.48 var(--guide-serif); }
+  #content .cold-chain-guide .cc-look-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em 1.4em; }
+  @container (max-width: 33rem) {
+    #content .cold-chain-guide .cc-look-controls { padding: .65rem; }
+    #content .cold-chain-guide .cc-look-segment { grid-template-columns: 1fr 1.14fr .8fr; }
+    #content .cold-chain-guide .cc-look-segment span { font-size: clamp(.82rem, 3.9cqi, .9em); padding: .45em .12em; }
+    #content .cold-chain-guide .cc-look-segment small { display: none; }
+    #content .cold-chain-guide .cc-look-extract { padding: .85rem .85rem .55rem; }
+  }
+  @container (max-width: 30rem) {
+    #content .cold-chain-guide .cc-look-fields { grid-template-columns: minmax(0, 1fr); }
+  }
+  @container (max-width: 18rem) {
+    #content .cold-chain-guide .cc-look-segment { grid-template-columns: 1fr; }
+    #content .cold-chain-guide .cc-look-segment span { padding-inline: .5rem; text-align: left; }
+  }
+  @media print {
+    #content .cold-chain-guide .cc-look, #content .cold-chain-guide .cc-look-extract { background: transparent; color: black; }
+    #content .cold-chain-guide .cc-look { container-type: normal; break-inside: avoid; }
+    #content .cold-chain-guide .cc-look-controls { display: none !important; }
+    #content .cold-chain-guide .cc-look[data-interactive] .cc-look-results { border: 0; }
+    #content .cold-chain-guide .cc-look[data-interactive] .cc-look-result[open]:not([hidden]) > summary { display: block; margin: .6em .8em 0; padding: 0; }
+    #content .cold-chain-guide :is(.cc-look-result,.cc-bib-group) > summary::after { display:none; }
+    #content .cold-chain-guide .cc-look-extract { border: 0; }
+  }
+
+  #content .cold-chain-guide .cc-stages {container-type:inline-size}
+  @media print {
+    #content .cold-chain-guide .cc-handoff { container-type: normal; }
+    #content .cold-chain-guide :is(figure, .cc-events li, .cc-stages > div) { break-inside: avoid; }
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+import styles from './unloading.css?inline';
+import FigureStyle from './FigureStyle.astro';
+import { Image } from 'astro:assets';
+import unloading from '../../../assets/blog-images/lumper-unloading-detail.webp';
+
+interface Props { section: 'unloading' | 'pallets' | 'receipt' }
+const { section = 'unloading' } = Astro.props;
+---
+<FigureStyle name="unloading" css={styles} />
+
+{section === 'unloading' && (
+  <>
+    <figure class="dd-unload not-prose"><Image src={unloading} alt="Mixed cartons beside two sorted pallets and a pallet jack at a receiving dock." widths={[480, 800, 1200]} sizes="(max-width: 760px) 96vw, 760px" /><figcaption>Breaking down a mixed pallet and sorting the cases by product takes extra time. Check whether the quoted fee includes that work.</figcaption></figure>
+  </>
+)}
+
+{section === 'pallets' && (
+  <>
+    <figure class="ps-count not-prose">
+      <svg class="ps-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+        <g id="ps-deck" stroke="#282520" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M3 73 38 60 91 70 56 85Z" fill="#e1bd8c" />
+          <path d="M3 73 56 85V97L3 85Z" fill="#d2a06c" />
+          <path d="M56 85 91 70V82L56 97Z" fill="#987348" />
+          <path d="M10 80 25 83M32 85 48 89M63 88 71 85M77 82 85 79" fill="none" stroke-width="5" />
+        </g><g id="ps-plain" stroke="#282520" stroke-width="2.25" stroke-linejoin="round">
+              <path fill="#ecd1a8" d="M8 41 55 51V81L8 71Z" />
+              <path fill="#bd9467" d="M55 51 86 39V69L55 81Z" />
+              <path fill="#fff6df" d="M8 41 39 29 86 39 55 51Z" />
+              <path stroke="none" fill="#fff5da" d="M27 45 58 33 67 35 36 47V56L27 54Z" />
+              <path d="M8 41 55 51 86 39M70 45V75M24 35 70 45" fill="none" />
+              <path d="M14 56 26 59V67L14 64Z" fill="#fff8e4" stroke="none" />
+            </g><g id="ps-orange" stroke="#282520" stroke-width="2.25" stroke-linejoin="round">
+              <path fill="#ff692b" d="M8 41 55 51V81L8 71Z" />
+              <path fill="#ce4820" d="M55 51 86 39V69L55 81Z" />
+              <path fill="#ffb478" d="M8 41 39 29 86 39 55 51Z" />
+              <path stroke="none" fill="#fff5da" d="M27 45 58 33 67 35 36 47V56L27 54Z" />
+              <path d="M8 41 55 51 86 39M70 45V75M24 35 70 45" fill="none" />
+              <path d="M14 56 26 59V67L14 64Z" fill="#fff8e4" stroke="none" />
+            </g><g id="ps-blue" stroke="#282520" stroke-width="2.25" stroke-linejoin="round">
+              <path fill="#7da0b4" d="M8 41 55 51V81L8 71Z" />
+              <path fill="#526b7e" d="M55 51 86 39V69L55 81Z" />
+              <path fill="#b7d1dc" d="M8 41 39 29 86 39 55 51Z" />
+              <path stroke="none" fill="#fff5da" d="M27 45 58 33 67 35 36 47V56L27 54Z" />
+              <path d="M8 41 55 51 86 39M70 45V75M24 35 70 45" fill="none" />
+              <path d="M14 56 26 59V67L14 64Z" fill="#fff8e4" stroke="none" />
+            </g><g id="ps-intact"><use href="#ps-deck" /><use href="#ps-plain" /><use href="#ps-plain" y="-30" /></g><g id="ps-mixed"><use href="#ps-deck" /><use href="#ps-blue" /><use href="#ps-orange" y="-30" /></g><g id="ps-a"><use href="#ps-deck" /><use href="#ps-orange" /></g><g id="ps-b"><use href="#ps-deck" /><use href="#ps-blue" /></g></defs></svg>
+      <figcaption id="ps-question">Which count belongs on the unloading line?</figcaption>
+      <div class="ps-cargo" role="group" aria-labelledby="ps-question">
+        <div class="ps-bay">
+          <div class="ps-top"><svg viewBox="0 0 612 151" aria-hidden="true" focusable="false"><use href="#ps-intact" x="2" y="28" /><use href="#ps-intact" x="105" y="28" /><use href="#ps-intact" x="208" y="28" /><use href="#ps-intact" x="311" y="28" /><use href="#ps-intact" x="414" y="28" /><use href="#ps-intact" x="517" y="28" /></svg><span>6 intact</span></div>
+          <div class="ps-bottom"><svg viewBox="0 0 612 151" aria-hidden="true" focusable="false"><use href="#ps-mixed" x="2" y="28" /><use href="#ps-mixed" x="105" y="28" /><use href="#ps-mixed" x="208" y="28" /><use href="#ps-mixed" x="311" y="28" /><use href="#ps-mixed" x="414" y="28" /><use href="#ps-mixed" x="517" y="28" /></svg><span>6 mixed</span></div>
+          <button type="button" aria-pressed="true" aria-controls="ps-fee" data-ps-units="12" disabled>12 inbound</button>
+        </div>
+        <div class="ps-bay">
+          <div class="ps-top"><svg viewBox="0 0 612 151" aria-hidden="true" focusable="false"><use href="#ps-intact" x="2" y="28" /><use href="#ps-intact" x="105" y="28" /><use href="#ps-intact" x="208" y="28" /><use href="#ps-intact" x="311" y="28" /><use href="#ps-intact" x="414" y="28" /><use href="#ps-intact" x="517" y="28" /></svg><span>6 intact</span></div>
+          <div class="ps-bottom"><svg viewBox="0 0 612 151" aria-hidden="true" focusable="false"><use href="#ps-a" x="2" y="-23" /><use href="#ps-a" x="105" y="-23" /><use href="#ps-a" x="208" y="-23" /><use href="#ps-a" x="311" y="-23" /><use href="#ps-a" x="414" y="-23" /><use href="#ps-a" x="517" y="-23" /><use href="#ps-b" x="2" y="51" /><use href="#ps-b" x="105" y="51" /><use href="#ps-b" x="208" y="51" /><use href="#ps-b" x="311" y="51" /><use href="#ps-b" x="414" y="51" /><use href="#ps-b" x="517" y="51" /></svg><span>12 sorted</span></div>
+          <button type="button" aria-pressed="false" aria-controls="ps-fee" data-ps-units="18" disabled>18 finished</button>
+        </div>
+      </div>
+      <div id="ps-fee" role="status" aria-atomic="true">
+        <div class="ps-row"><span>12 × $10 = $120</span><strong>Matches the quote</strong></div>
+        <p>The crew unloaded 12 pallets and built six more on the dock. Charging for 18 would add $60 to the unloading fee.</p>
+      </div>
+    </figure>
+
+  </>
+)}
+
+{section === 'receipt' && (
+    <aside class="ps-receipt not-prose" aria-labelledby="sample-paid-lumper-receipt">
+  <h4 id="sample-paid-lumper-receipt">Sample lumper invoice</h4>
+  <div class="ps-slip">
+    <div class="ps-id"><strong>Example Unloading Co.</strong><span>Invoice LU-271</span></div>
+    <div class="ps-meta"><span>Load C-204</span><span>BOL 4807</span><span>June 16, 2026</span></div>
+    <dl>
+      <div><dt>Unload <span>12 inbound pallets × $10</span></dt><dd>$120</dd></div>
+      <div><dt>Sort and rebuild <span>6 mixed pallets × $8</span></dt><dd>$48</dd></div>
+      <div class="ps-total"><dt>Amount due</dt><dd>$168</dd></div>
+    </dl>
+    <div class="ps-proof"><span>Bill to North Distribution Center</span></div>
+    <div class="ps-delivered">The crew handed over <strong>18&nbsp;pallets</strong>.</div>
+    <details>
+      <summary>Delivery and billing details</summary>
+      <p>North Distribution Center, Columbus, Ohio, door 14<br>June 16, 2026, from 8:10 to 9:05 a.m.</p>
+      <p>Example Freight<br>Bill of lading (BOL) 4807, carrier load C-204</p>
+      <p>Example Unloading Co.<br>billing@example.com</p>
+    </details>
+  </div>
+  <p>Example rates for one delivery.</p>
+</aside>
+)}
+
+<script src="./unloading.js"></script>

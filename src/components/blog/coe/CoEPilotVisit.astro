@@ -1,0 +1,130 @@
+---
+import CoEAsset from './CoEAsset.astro';
+const events = [
+  { label: 'Gate check-in', minute: 420 },
+  { label: 'Dock arrival', minute: 440 },
+  { label: 'Gate exit', minute: 490 }
+];
+const elapsed = events[2].minute - events[0].minute;
+const yard = events[1].minute - events[0].minute;
+const clock = (minute: number) => Math.floor(minute / 60) + ':' + String(minute % 60).padStart(2,'0');
+---
+<CoEAsset id="asset-10">
+  <figure class="pilot-visit" style={'--yard-share:' + (100 * yard / elapsed) + '%'}>
+    <figcaption class="dd-figure-title">Did the truck leave within an hour?</figcaption>
+    <ol class="visit-events">
+      {events.map(({label,minute},i)=><li>
+        <svg viewBox="0 0 124 78" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {i===0 && <g>
+            <path d="M10 69H114"/>
+            <path d="M17 25h45v44H17z" class="beige"/>
+            <path d="M13 18h53v8H13z" class="orange"/>
+            <path d="M22 31h35v18H22z" class="paper"/>
+            <path d="M40 31v18M15 49h49M27 44l7-7m12 6 6-6" stroke-width="1.5"/>
+            <path d="M23 18V10h7v8" class="beige"/>
+            <g transform="rotate(-51 77 51)">
+              <rect x="76" y="48" width="51" height="6" rx="1" class="paper"/>
+              <path d="M87 49l3 4m8-4 3 4m8-4 3 4m8-4 3 4" stroke="var(--signal)" stroke-width="4" stroke-linecap="butt"/>
+            </g>
+            <rect x="70" y="44" width="14" height="25" rx="3" class="orange"/>
+            <circle cx="77" cy="51" r="3" class="paper"/>
+            <path d="M96 69v-8l3-10h4l3 10v8z" class="orange"/>
+            <path d="M97 60h8" stroke="var(--paper)" stroke-width="3"/>
+            <path d="M93 68h16"/>
+          </g>}
+          {i===1 && <g>
+            <path d="M8 69h108"/>
+            <path d="M16 21 62 8l46 13v48H16z" class="beige"/>
+            <path d="m11 21 51-15 51 15" stroke-width="4"/>
+            <path d="M31 69V29h62v40" class="paper"/>
+            <path d="M31 37h62M31 45h62M31 53h62M31 61h62" stroke-width="1.3" opacity=".57"/>
+            <rect x="53" y="17" width="18" height="6" rx="1" class="orange"/>
+            <path d="M24 69V55m75 14V55" stroke-width="4"/>
+            <path d="M42 64V48h20v16m0 0V48h20v16" class="orange"/>
+            <path d="M52 48v5m20-5v5" stroke="var(--paper)" stroke-width="3"/>
+            <path d="M39 64h46v5H39z" class="paper"/>
+          </g>}
+          {i===2 && <g>
+            <path d="M8 69h109"/>
+            <rect x="20" y="22" width="62" height="33" rx="2" class="paper"/>
+            <path d="M25 29v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17" stroke-width="1.1" opacity=".36"/>
+            <path d="M22 51h9m11 0h9m11 0h9" stroke="var(--signal)" stroke-width="2.5"/>
+            <path d="M22 55h88v6H22z" fill="currentColor"/>
+            <path d="M86 29h14q3 0 4 3l8 13v14H86z" class="orange"/>
+            <path d="M91 34h9l6 10H91zM107 53h5m-21-5h4" class="paper"/>
+            <rect x="107" y="57" width="8" height="5" rx="1" class="beige"/>
+            {[31,45,75,99].map(x=><g><circle cx={x} cy="62" r="6.3" class="paper"/><circle cx={x} cy="62" r="2" fill="currentColor"/></g>)}
+          </g>}
+        </svg>
+        <time datetime={clock(minute).padStart(5,'0')}>{clock(minute)} am</time>
+        <span>{label}</span>
+      </li>)}
+    </ol>
+    <dl class="visit-rules">
+      {['From check-in','From the dock'].map((basis,i)=><div>
+        <dt>{basis}</dt>
+        <dd><span class="visit-line" aria-hidden="true"></span>{elapsed - i*yard} min</dd>
+      </div>)}
+    </dl>
+    <p>The pilot measures time from check-in to exit. This truck missed the target by <b>{elapsed-60}&nbsp;minutes</b>. Starting at the dock would hide the {yard} minutes it spent in the yard.</p>
+  </figure>
+</CoEAsset>
+
+<style>
+  .pilot-visit {
+    --signal:#fd4f00;
+    --tint:#efe2d2;
+    container-type:inline-size;
+    margin:0;
+    padding:clamp(16px,4%,30px);
+    border:1px solid var(--soft);
+    border-radius:.65rem;
+    color:var(--ink);
+    background:var(--paper);
+    font:500 1rem/1.44 Inter,sans-serif;
+    font-variant-numeric:tabular-nums;
+  }
+  :global(.dark) .pilot-visit {--signal:#ff8752;--tint:#493b2c}
+  .pilot-visit .dd-figure-title {
+    font:700 clamp(1.24rem,4.2cqi,1.56rem)/1.18 var(--cold-serif,Recoleta,Georgia,serif);
+    letter-spacing:-.02em;
+    color:inherit;
+    text-align:center;
+    text-wrap:balance;
+    margin:0;
+  }
+  .visit-events {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.15rem 0 1.45rem;padding:0;list-style:none}
+  .visit-events li {position:relative;text-align:center;padding:0;margin:0;font:inherit;}
+  .visit-events li + li::before {
+    content:"";position:absolute;left:0;top:min(8.5cqi,2.4rem);width:10cqi;transform:translateX(-50%);
+    border-top:2px dashed var(--line);
+  }
+  .visit-events li + li::after {
+    content:"";position:absolute;left:5cqi;top:min(8.5cqi,2.4rem);width:8px;height:8px;
+    transform:translate(-80%,-40%) rotate(45deg);border-right:2px solid var(--ink);border-top:2px solid var(--ink);
+  }
+  .visit-events svg {display:block;width:min(73%,8rem);margin:0 auto .45rem;}
+  .visit-events .paper {fill:var(--paper)}
+  .visit-events .orange {fill:var(--signal)}
+  .visit-events .beige {fill:var(--tint)}
+  .visit-events time {display:block;font-weight:720;font-size:clamp(.94rem,3.5cqi,1.18rem);line-height:1.3;letter-spacing:-.025em}
+  .visit-events span {display:block;color:var(--muted);font-size:clamp(.8rem,2.7cqi,.92rem);line-height:1.3;margin-top:.18rem;text-wrap:balance}
+  .visit-rules {display:grid;gap:.8rem;margin:0;padding:1.1rem 0;border-block:1px solid var(--soft)}
+  .visit-rules div {display:grid;align-items:center;grid-template-columns:8rem 1fr;gap:1rem}
+  .visit-rules dt,.visit-rules dd {margin:0;font:650 .92rem/1.36 Inter,sans-serif;}
+  .visit-rules dd {display:grid;align-items:center;grid-template-columns:1fr 4rem;text-align:right;gap:1rem;}
+  .visit-line {display:block;height:.86rem;background:linear-gradient(to right,transparent var(--yard-share),var(--ink) var(--yard-share));border-radius:3px;overflow:hidden}
+  .visit-rules div:first-child .visit-line::before {content:"";display:block;width:var(--yard-share);height:100%;background:repeating-linear-gradient(-55deg,var(--signal) 0 4px,var(--paper) 4px 6px);}
+  .pilot-visit p {font:450 .94rem/1.48 Inter,sans-serif;margin:1.05rem 0 0;color:inherit;text-wrap:pretty;}
+  @container (max-width:455px) {
+    .visit-events {margin:1rem -.5rem 1.1rem}
+    .visit-rules div {display:block}
+    .visit-rules dd {margin-top:-1.25rem;grid-template-columns:1fr;gap:.4rem}
+    .visit-rules .visit-line {grid-row:2}
+    .visit-rules dt,.visit-rules dd {font-size:.875rem}
+    .visit-events li + li::before {width:6cqi}
+    .visit-events li + li::after {left:3cqi}
+    .visit-events time {font-size:clamp(.81rem,4.5cqi,1rem)}
+    .visit-events span {font-size:.8rem}
+  }
+</style>

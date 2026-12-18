@@ -1,0 +1,209 @@
+---
+import HardwareSymbols from './HardwareSymbols.astro';
+import { comparePickRoute } from './warehouse-optimization';
+
+const bayX = (bay: number) => 182 + bay * 112;
+const items = [
+  { label: 'Tape measures', icon: 'measure', bay: 1, reason: 'The picker turns back at the closer screw shelf, two aisles earlier.' },
+  { label: 'Drill bits', icon: 'bit', bay: 3, reason: 'The drill bits are one aisle past the closer shelf. The picker skips only the last aisle.' },
+  { label: 'Work gloves', icon: 'gloves', bay: 4, reason: 'The gloves are beside the original shelf. The picker still walks the full route.' },
+].map(item => ({ ...item, ...comparePickRoute(item.bay) }));
+const feet = (value: number) => value.toLocaleString('en-US') + ' ft';
+---
+<figure class="pick-route not-prose" id="pick-route-map">
+  <figcaption>How much walking does the move save?</figcaption>
+  <fieldset disabled>
+    <legend>What else is on the pick list?</legend>
+    <div class="items">
+      {items.map((item, index) => (
+        <label>
+          <input type="radio" name="other-pick" value={index} checked={index === 0}/>
+          <svg class="product" aria-hidden="true" viewBox="0 0 64 64"><use href={'#route-' + item.icon}/></svg>
+          {item.label}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <svg class="map" viewBox="0 0 740 411" role="img" aria-labelledby="pick-map-title pick-map-desc">
+    <title id="pick-map-title">Pick routes for two locations of the same wood screws</title>
+    <desc id="pick-map-desc">From packing, walk 300 feet along the racks and turn right. The closer shelf is 150 feet along the cross aisle, the original shelf 300 feet. Return along the same path from the last required pick.</desc>
+    <defs>
+      <HardwareSymbols prefix="route" />
+      <g id="pick-rack" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round">
+        <!-- Rack seen from the aisle end. The bays recede to the right. -->
+        <path d="M0 0H55L80 -53H25Z" fill="var(--shadow)" stroke="none" transform="translate(7 5)"/>
+        <path d="M0 0V-45H55V0Z" fill="var(--case)"/>
+        <path d="M55 0V-45L80 -98V-53Z" fill="var(--side)"/>
+        <path d="M0 -45 25 -98H80L55 -45Z" fill="var(--paper)"/>
+        <path d="M2 -45 27 -98M53 -45 78 -98M27.5 -45 52.5 -98M8 -62.67H63M16 -80.34H71" stroke-width="1.1" fill="none"/>
+        <path d="M0 -24H55L80 -77M55 -20H0M55 -20 80 -73M0 -4H55L80 -57" stroke-width="2.3" fill="none"/>
+        <path d="M4 -44V-24M30 -44V-24M51 -44V-24M4 -20V-4M23 -20V-4M51 -20V-4M63.3 -17.7V-62.7M71.7 -35.3V-80.3" fill="none"/>
+        <path d="M17 -44v7M40 -44v7M13 -19v5M36 -19v5" stroke-width="4" opacity=".55"/>
+        <path d="M7 -29H15M43 -9H48" stroke-width="2.5"/>
+      </g>
+    </defs>
+
+    <path d="M12 376 147 89H731L596 376Z" fill="var(--floor)"/>
+    <g stroke="var(--lines)" stroke-width="1" fill="none">
+      {Array.from({ length: 11 }, (_, i) => <path d={`M${12 + i*56} 376l135 -287`} />)}
+      {Array.from({ length: 8 }, (_, i) => <path d={`M${12 + i*16.875} ${376 - i*35.875}h584`} />)}
+    </g>
+    {[1, 2, 3, 4].map(bay => (
+      <g>
+        {[0, 1, 2].map(n => (
+          <use href="#pick-rack" x={bayX(bay) - 53 - n*29} y={244+n*62}/>
+        ))}
+      </g>
+    ))}
+
+    <!-- The order changes the end of one out-and-back route, never its return path. -->
+    <path d="M85 336 182 130H406" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+    <g stroke="currentColor" stroke-width="4" fill="var(--blog-canvas,#fff8e9)">
+      <circle cx="128" cy="245" r="7"/><circle cx="159" cy="179" r="7"/>
+    </g>
+    {items.map((item, index) => (
+      <g data-route={index} style={index === 0 ? undefined : 'display:none'}>
+        {item.lastBay > 2 && <path d={`M406 130H${bayX(item.lastBay)}`} stroke="currentColor" stroke-width="8"/>}
+        {item.lastBay < 4 && <path d={`M${bayX(item.lastBay)} 130H630`} stroke="#fe5000" stroke-width="8" stroke-dasharray="14 9"/>}
+        <g transform={`translate(${bayX(item.bay)} 130)`}>
+          <path d="M0 0v48" stroke="currentColor" stroke-width="3"/>
+          <rect x="-36" y="29" width="72" height="72" fill="var(--paper)" stroke="var(--line)" stroke-width="4"/>
+          <rect x="-35" y="94" width="70" height="6" fill="#fe5000"/>
+          <use href={'#route-' + item.icon} class="product" x="-29" y="32" width="58" height="58"/>
+        </g>
+        <circle cx={bayX(item.bay)} cy="130" r="9" stroke="currentColor" stroke-width="4" fill="var(--blog-canvas,#fff8e9)"/>
+      </g>
+    ))}
+    {[{ x: 406, name: 'Closer shelf' }, { x: 630, name: 'Original shelf' }].map(slot => (
+      <g transform={`translate(${slot.x} 0)`}>
+        <text y="29" text-anchor="middle" fill="currentColor">{slot.name}</text>
+        <path d="M0 80v50" stroke="currentColor" stroke-width="3"/>
+        <circle cy="79" r="34" fill="var(--paper)" stroke="var(--line)" stroke-width="4"/>
+        <use href="#route-screws" x="-27" y="52" width="54" height="54" class="product"/>
+        <circle cy="130" r="9" fill="#fe5000" stroke="var(--line)" stroke-width="4"/>
+      </g>
+    ))}
+    <!-- Packing bench, outbound carton and label printer. -->
+    <g transform="translate(20 337)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round">
+      <path d="M8 16V41H14V16M99 16V41H105V16M117 0V25H123V0" fill="var(--paper)"/>
+      <path d="M0 14H113L127 -15H14Z" fill="var(--paper)"/>
+      <path d="M0 14V20H113L127 -9V-15L113 14Z" fill="var(--side)"/>
+      <path d="M15 7V-24H58V7Z" fill="var(--case)"/>
+      <path d="M58 7 68 -14V-45L58 -24Z" fill="var(--side)"/>
+      <path d="M15 -24 25 -45H68L58 -24Z" fill="var(--paper)"/>
+      <path d="M32 -13V-24L42 -45H51L41 -24V-13Z" stroke-width="1" fill="#fe5000"/>
+      <path d="M20 2h13m-13-5h8"/>
+      <path d="M76 6V-10L83 -24H111V-7L104 6Z" fill="var(--side)"/>
+      <path d="M76 -10H104V6H76Z" fill="var(--paper)"/>
+      <path d="M82 -4H98L93 6H77Z" fill="var(--paper)"/>
+    </g>
+    <text x="85" y="404" text-anchor="middle" fill="currentColor">Packing</text>
+  </svg>
+
+  <div class="key" aria-hidden="true">
+    <span>Route after move</span>
+    <span class="skipped">Walk avoided</span>
+  </div>
+  <div role="status" aria-atomic="true">
+    {items.map((item, index) => (
+      <div data-result={index} hidden={index !== 0}>
+        <div class="totals">
+          <div>Original trip<strong>{feet(item.original)}</strong></div>
+          <div>New trip<strong>{feet(item.closer)}</strong></div>
+          <div>Less walking<strong>{item.saved} min</strong></div>
+        </div>
+        <p>{item.reason} With the extra refill, that’s <b>{item.addedLabor} {item.addedLabor === 1 ? 'minute' : 'minutes'} more labor.</b></p>
+      </div>
+    ))}
+  </div>
+</figure>
+
+<script>
+  function initializePickRoute() {
+    const figure = document.getElementById('pick-route-map');
+    const choices = figure?.querySelector('fieldset');
+    if (!figure || !choices?.disabled) return;
+    const routes = figure.querySelectorAll<SVGGElement>('[data-route]');
+    const results = figure.querySelectorAll<HTMLElement>('[data-result]');
+    const update = () => {
+      const current = choices.querySelector<HTMLInputElement>('input:checked')!.value;
+      routes.forEach(route => { route.style.display = route.dataset.route === current ? '' : 'none'; });
+      results.forEach(result => { result.hidden = result.dataset.result !== current; });
+    };
+    choices.addEventListener('change', update);
+    choices.disabled = false;
+    update();
+  }
+  initializePickRoute();
+  document.addEventListener('astro:page-load', initializePickRoute);
+</script>
+
+<style>
+  .pick-route {
+    --line: #18120e;
+    --floor: var(--blog-surface, #f8edd9);
+    --paper: #fff8e9;
+    --case: #f0d7b4;
+    --side: #c99966;
+    --shadow: #dfc7a6;
+    --lines: #ead9bc;
+    container-type: inline-size;
+    color: var(--blog-ink, #000);
+    margin: 1.75rem 0 2rem;
+    font: 400 1rem/1.35 Inter, Arial, sans-serif;
+    break-inside: avoid;
+  }
+  :global(html.dark) .pick-route {
+    --lines: #3a3530;
+    --shadow: #141414;
+    --case: #cdac81;
+    --paper: #f6e5cb;
+    --side: #96734f;
+  }
+  .map { display: block; width: 100%; margin-top: 1.25rem; }
+  text { font-size: 28px; font-weight: 650; }
+  figcaption, strong { display: block; font: 600 1.45rem/1.2 'DD-Recoleta', Georgia, serif; }
+  fieldset { margin: 1rem 0 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; font-weight: 550; }
+  .items, .totals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .items { border: 1px solid currentColor; margin-top: .5rem; }
+  label {
+    display: flex; justify-content: center; align-items: center; gap: .55rem;
+    cursor: pointer; position: relative; font-weight: 650; padding: .5rem .3rem;
+    line-height: 1.18; min-height: 3.25rem; text-align: center;
+  }
+  .product {
+    fill: var(--paper); stroke: var(--line); stroke-width: 2.7;
+    stroke-linejoin: round; stroke-linecap: round; color: var(--line);
+  }
+  label svg { width: 2.1rem; height: 2.1rem; flex-shrink: 0; }
+  label + label { border-left: 1px solid var(--blog-ink,#000); }
+  input { margin: 0; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  label:has(:checked) { background: var(--blog-ink,#000); color: var(--blog-canvas,#fff8e9); }
+  label:has(:checked) svg { stroke: var(--paper); fill: var(--line); }
+  :global(html.dark) label svg { stroke: var(--paper); fill: var(--line); }
+  :global(html.dark) label:has(:checked) svg { stroke: var(--line); fill: var(--paper); }
+  label:has(input:focus-visible) { outline: 3px solid #fe5000; outline-offset: -3px; z-index: 1; }
+  @media (hover:hover) { label:hover { box-shadow: inset 0 -4px #fe5000; } }
+  .key { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin: .75rem 0 1.2rem; font-size: .9rem; }
+  .key span { display: flex; align-items: center; gap: .4rem; }
+  .key span::before { content: ''; width: 2rem; height: 5px; background: currentColor; }
+  .key .skipped::before { background: repeating-linear-gradient(to right,#fe5000 0 7px, transparent 7px 12px); }
+  .totals { border-block: 1px solid currentColor; }
+  .totals > div { padding: .65rem .25rem; text-align: center; }
+  .totals > div + div { border-left: 1px solid currentColor; }
+  .totals > div:last-child { background: var(--floor); }
+  strong { margin-top: .15rem; }
+  p { margin: 1rem 0 0; line-height: 1.5; }
+  @container (max-width: 34rem) {
+    label { flex-direction: column; font-size: .875rem; gap: .35rem; padding: .6rem .25rem; }
+    .key { gap: .65rem; font-size: .825rem; }
+    .key span::before { width: 1.4rem; }
+    .totals { font-size: .875rem; }
+    strong { font-size: 1.2rem; }
+  }
+  @media (forced-colors: active) {
+    label:has(:checked) { outline: 3px solid Highlight; outline-offset: -4px; }
+    .map { forced-color-adjust: none; }
+  }
+</style>

@@ -155,6 +155,387 @@ const mdxComponents = {
         label: 'Dwell Time Journey',
         schema: {},
     }),
+    PickRouteMap: block({
+        label: 'Warehouse pick route map',
+        schema: {},
+    }),
+    SlottingTrial: block({
+        label: 'Slotting and replenishment time',
+        schema: {},
+    }),
+    BatchPickingExample: block({
+        label: 'Batch picking comparison',
+        schema: {},
+    }),
+    PutawayTiming: block({
+        label: 'Putaway staffing timeline',
+        schema: {},
+    }),
+    OptimizationChecklist: block({
+        label: 'Warehouse optimization shift worksheet',
+        schema: {},
+    }),
+    WarehouseTwinSchedule: block({
+        label: 'Digital twin dock schedule',
+        schema: {},
+    }),
+    WarehouseTwinReplay: block({
+        label: 'Digital twin shift replay',
+        schema: {},
+    }),
+    WarehouseAuditFigure: block({
+        label: 'Warehouse Audit Figure',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Slotting", value: 'slotting' },
+                    { label: "Discrepancies", value: 'discrepancies' },
+                    { label: "Counts", value: 'counts' },
+                    { label: "Drift", value: 'drift' },
+                    { label: "Staging", value: 'staging' },
+                ],
+                defaultValue: 'slotting',
+            }),
+        },
+    }),
+    ManagementFigure: block({
+        label: 'Management Figure',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Storage", value: 'storage' },
+                    { label: "Wait", value: 'wait' },
+                ],
+                defaultValue: 'storage',
+            }),
+        },
+    }),
+    TeamIncentives: block({
+        label: 'Team Incentives',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Guide", value: 'guide' },
+                    { label: "Board", value: 'board' },
+                    { label: "Bonus", value: 'bonus' },
+                    { label: "Training", value: 'training' },
+                ],
+                defaultValue: 'guide',
+            }),
+        },
+    }),
+    UnloadingFigure: block({
+        label: 'Unloading Figure',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Unloading", value: 'unloading' },
+                    { label: "Pallets", value: 'pallets' },
+                    { label: "Receipt", value: 'receipt' },
+                ],
+                defaultValue: 'unloading',
+            }),
+        },
+    }),
+    CarrierScorecard: block({
+        label: 'Carrier Scorecard',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Calculator", value: 'calculator' },
+                    { label: "Booking", value: 'booking' },
+                    { label: "Overlap", value: 'overlap' },
+                    { label: "Savings", value: 'savings' },
+                    { label: "Dispatch", value: 'dispatch' },
+                ],
+                defaultValue: 'calculator',
+            }),
+        },
+    }),
+    DockCongestion: block({
+        label: 'Dock Congestion',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Arrivals", value: 'arrivals' },
+                    { label: "Transfer", value: 'transfer' },
+                    { label: "Visit", value: 'visit' },
+                ],
+                defaultValue: 'arrivals',
+            }),
+        },
+    }),
+    DropTrailerFigure: block({
+        label: 'Drop Trailer Figure',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Tractor", value: 'tractor' },
+                    { label: "Pool", value: 'pool' },
+                    { label: "Moves", value: 'moves' },
+                    { label: "Shuttle", value: 'shuttle' },
+                    { label: "Bookings", value: 'bookings' },
+                    { label: "Duration", value: 'duration' },
+                ],
+                defaultValue: 'tractor',
+            }),
+        },
+    }),
+    DetentionFigure: block({
+        label: 'Detention Figure',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Clock", value: 'clock' },
+                    { label: "Records", value: 'records' },
+                    { label: "Geofence", value: 'geofence' },
+                    { label: "Invoice", value: 'invoice' },
+                ],
+                defaultValue: 'clock',
+            }),
+        },
+    }),
+    DirectorFigure: block({
+        label: 'Director Figure',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Discount", value: 'discount' },
+                    { label: "Trial", value: 'trial' },
+                    { label: "Decisions", value: 'decisions' },
+                    { label: "Delays", value: 'delays' },
+                ],
+                defaultValue: 'discount',
+            }),
+        },
+    }),
+    RecruitingFigure: block({
+        label: 'Recruiting Figure',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Training", value: 'training' },
+                    { label: "Overtime", value: 'overtime' },
+                    { label: "Advert", value: 'advert' },
+                    { label: "Plan", value: 'plan' },
+                    { label: "Interview", value: 'interview' },
+                ],
+                defaultValue: 'training',
+            }),
+        },
+    }),
+    NearshoringFigure: block({
+        label: 'Nearshoring Figure',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Imports", value: 'imports' },
+                    { label: "Route", value: 'route' },
+                    { label: "Crossing", value: 'crossing' },
+                    { label: "Investment", value: 'investment' },
+                ],
+                defaultValue: 'imports',
+            }),
+        },
+    }),
+    ColdChainGuide: block({
+        label: 'Cold Chain Guide',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Navigation", value: 'navigation' },
+                    { label: "Inspection", value: 'inspection' },
+                    { label: "Handoff", value: 'handoff' },
+                    { label: "Requirements", value: 'requirements' },
+                    { label: "Checklist", value: 'checklist' },
+                    { label: "Release", value: 'release' },
+                    { label: "Alarm", value: 'alarm' },
+                    { label: "Trace", value: 'trace' },
+                    { label: "Sources", value: 'sources' },
+                ],
+                defaultValue: 'navigation',
+            }),
+        },
+    }),
+    CoordinatorGuide: block({
+        label: 'Coordinator Guide',
+        schema: {
+            section: fields.select({
+                label: 'Section',
+                options: [
+                    { label: "Navigation", value: 'navigation' },
+                    { label: "Paths", value: 'paths' },
+                    { label: "Shift", value: 'shift' },
+                    { label: "Scope", value: 'scope' },
+                    { label: "Training", value: 'training' },
+                    { label: "Handoff", value: 'handoff' },
+                    { label: "Pay", value: 'pay' },
+                    { label: "Comparison", value: 'comparison' },
+                    { label: "Postings", value: 'postings' },
+                    { label: "Offer", value: 'offer' },
+                    { label: "International", value: 'international' },
+                    { label: "Resume", value: 'resume' },
+                    { label: "Interview", value: 'interview' },
+                    { label: "Sources", value: 'sources' },
+                ],
+                defaultValue: 'navigation',
+            }),
+        },
+    }),
+    ArticleResource: block({
+        label: 'Article Resource',
+        schema: {
+            id: fields.select({
+                label: 'Placement',
+                options: [
+                    { label: "Receiving download", value: 'receiving-download' },
+                    { label: "Receiving download end", value: 'receiving-download-end' },
+                    { label: "Interview guide", value: 'interview-guide' },
+                    { label: "Interview guide end", value: 'interview-guide-end' },
+                    { label: "Warehouse audit sheet", value: 'warehouse-audit-sheet' },
+                    { label: "Manager readiness sheet", value: 'manager-readiness-sheet' },
+                    { label: "Incentive pilot sheet", value: 'incentive-pilot-sheet' },
+                    { label: "Scorecard 1", value: 'scorecard-1' },
+                    { label: "Scorecard 2", value: 'scorecard-2' },
+                    { label: "Scorecard 3", value: 'scorecard-3' },
+                    { label: "Dock shift log sheet", value: 'dock-shift-log-sheet' },
+                    { label: "Center charter sheet", value: 'center-charter-sheet' },
+                    { label: "Coverage sheet", value: 'coverage-sheet' },
+                    { label: "Director case sheet", value: 'director-case-sheet' },
+                ],
+                defaultValue: 'receiving-download',
+            }),
+        },
+    }),
+    ArticleVideo: block({
+        label: 'Article Video',
+        schema: {
+            id: fields.select({
+                label: 'Clip',
+                options: [
+                    { label: "Which door can take the refrigerated load?", value: 'E4DGu3dwsxY' },
+                    { label: "Stop Letting Carrier Emails Run Your Dock", value: 'y9ZJO3Jzs8w' },
+                    { label: "Investigating inventory shrinkage", value: '_Tzt10Q2yTA' },
+                    { label: "Your first weeks as warehouse manager", value: 'xlcMFa_qXJU' },
+                    { label: "The power of a shout-out", value: 'cpCqE5AVCaY' },
+                    { label: "Four hidden warehouse management mistakes", value: 'e_Shxlc-F_0' },
+                    { label: "Drop Trailers vs Live Unload: Which Is Better?", value: 'JQuf6WAYM4o' },
+                    { label: "How to Avoid Detention Time & Demurrage Before Fees Pile Up", value: 'zuzG9GArpic' },
+                ],
+                defaultValue: 'E4DGu3dwsxY',
+            }),
+        },
+    }),
+    DwellCalculator: block({
+        label: 'Dwell Calculator',
+        schema: {},
+    }),
+    DwellBookings: block({
+        label: 'Dwell Bookings',
+        schema: {},
+    }),
+    DwellRecovery: block({
+        label: 'Dwell Recovery',
+        schema: {},
+    }),
+    DwellReductions: block({
+        label: 'Dwell Reductions',
+        schema: {},
+    }),
+    DwellClocks: block({
+        label: 'Dwell Clocks',
+        schema: {},
+    }),
+    StockCalculator: block({
+        label: 'Stock Calculator',
+        schema: {},
+    }),
+    UnloadCost: block({
+        label: 'Unload Cost',
+        schema: {},
+    }),
+    DropCalculator: block({
+        label: 'Drop Calculator',
+        schema: {},
+    }),
+    DetentionCalculator: block({
+        label: 'Detention Calculator',
+        schema: {},
+    }),
+    CoEPilotVisit: block({
+        label: 'CoE warehouse pilot visit',
+        schema: {},
+    }),
+    AuditChecklist: block({
+        label: 'Audit Checklist',
+        schema: {},
+    }),
+    ArticleExample: wrapper({
+        label: 'Article Example',
+        schema: {},
+    }),
+    DockDelayCosts: block({
+        label: 'Dock delay costs',
+        schema: {},
+    }),
+    SharedDoorTimeline: block({
+        label: 'Shared door timeline',
+        schema: {},
+    }),
+    WarehouseTwinSignals: block({
+        label: 'Dock sensor and staging scan',
+        schema: {},
+    }),
+    SetupChecklistDownload: block({
+        label: 'Warehouse setup checklist signup',
+        schema: {},
+    }),
+    ReceivingSteps: block({
+        label: 'Seven steps of warehouse receiving',
+        schema: {},
+    }),
+    StoreOrderAllocation: block({
+        label: 'Store order allocation',
+        schema: {},
+    }),
+    DepartureCutoff: block({
+        label: 'Plan a departure time',
+        schema: {},
+    }),
+    ReceivingArticleNavigation: block({
+        label: 'Receiving guide navigation',
+        schema: {},
+    }),
+    ReceivingRelatedReading: block({
+        label: 'Receiving related article or video',
+        schema: {
+            kind: fields.select({
+                label: 'Resource',
+                options: [{ label: 'Article', value: 'article' }, { label: 'Video', value: 'video' }],
+                defaultValue: 'article',
+            }),
+        },
+    }),
+    ReceivingDecisionFlow: block({
+        label: 'Receiving decision flow',
+        schema: {},
+    }),
+    ReceivingKit: block({
+        label: 'Printable receiving SOP and CSV templates',
+        schema: {},
+    }),
     ReceivingDamageRecord: block({
         label: 'Receiving Damage Record',
         schema: {},
@@ -428,6 +809,12 @@ const mdxComponents = {
     }),
     // Raw HTML elements used directly in MDX bodies still need declaring,
     // otherwise the editor treats them as unknown components.
+    span: block({
+        label: 'Section link target',
+        schema: {
+            id: fields.text({ label: 'Existing section ID' }),
+        },
+    }),
     'lite-youtube': block({
         label: 'YouTube Embed (lite)',
         schema: {

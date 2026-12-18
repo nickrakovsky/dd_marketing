@@ -1,0 +1,118 @@
+---
+import './warehouse-range.css';
+import { compareSlots } from './warehouse-optimization';
+const initial = compareSlots(12, 3);
+---
+<figure class="trial not-prose" id="slotting-trial">
+  <figcaption>Does the closer shelf save labor?</figcaption>
+  <fieldset disabled>
+    <legend>Boxes of wood screws on the closer shelf</legend>
+    <div class="choices">
+      {[6, 8, 12, 24].map(capacity => (
+        <label><input type="radio" name="shelf-capacity" value={capacity} checked={capacity === 12} />{capacity}</label>
+      ))}
+    </div>
+    <label class="duration">
+      <span>Time per refill <strong data-duration aria-hidden="true">3 min</strong></span>
+      <input class="warehouse-range" style="--progress:45.45%" type="range" min="0.5" max="6" step="0.5" value="3" aria-valuetext="3 minutes" />
+    </label>
+  </fieldset>
+  <div class="key" aria-hidden="true"><span>Walking</span><span>Refilling</span></div>
+  {[
+    { label: 'Original shelf', travel: 8, total: initial.current, trips: 1 },
+    { label: 'Closer shelf', travel: 6, total: initial.trial, trips: initial.refills },
+  ].map(row => (
+    <div class="row">
+      <p>{row.label}<b data-total>{row.total} min</b></p>
+      <div class="track" style={`--walk:${row.travel / initial.scale * 100}%; --work:${row.total / initial.scale * 100}%`} aria-hidden="true">
+        <div></div>
+      </div>
+      <div class="detail">{row.travel} min walking + <span data-refill>{row.trips * 3} min for {row.trips} {row.trips === 1 ? 'refill' : 'refills'}</span></div>
+    </div>
+  ))}
+  <div class="verdict" role="status" aria-atomic="true">
+    <strong>{initial.outcome}</strong>
+    <span>The shorter walk saves 2 minutes. The extra refill takes 3 minutes.</span>
+  </div>
+</figure>
+
+<script>
+  import { compareSlots } from './warehouse-optimization';
+
+  function initializeSlotting() {
+    const figure = document.getElementById('slotting-trial');
+    const form = figure?.querySelector('fieldset');
+    if (!figure || !form?.disabled) return;
+
+    const duration = form.querySelector<HTMLInputElement>('[type="range"]')!;
+    const rows = figure.querySelectorAll<HTMLElement>('.row');
+    const minutes = (n: number) => n + (n === 1 ? ' minute' : ' minutes');
+    const update = () => {
+      const capacity = Number(form.querySelector<HTMLInputElement>(':checked')!.value);
+      const time = duration.valueAsNumber;
+      const { current, trial, refills, outcome, scale } = compareSlots(capacity, time);
+      duration.style.setProperty('--progress', (time - Number(duration.min)) / (Number(duration.max) - Number(duration.min)) * 100 + '%');
+      duration.setAttribute('aria-valuetext', minutes(time));
+      form.querySelector('[data-duration]')!.textContent = time + ' min';
+      rows.forEach((row, i) => {
+        const trips = i ? refills : 1;
+        const total = i ? trial : current;
+        row.querySelector('[data-total]')!.textContent = total + ' min';
+        row.querySelector('[data-refill]')!.textContent = trips * time + ' min for ' + trips + (trips === 1 ? ' refill' : ' refills');
+        const track = row.querySelector<HTMLElement>('.track')!;
+        track.style.setProperty('--walk', (i ? 6 : 8) / scale * 100 + '%');
+        track.style.setProperty('--work', total / scale * 100 + '%');
+      });
+      const extra = refills - 1;
+      figure.querySelector('.verdict strong')!.textContent = outcome;
+      figure.querySelector('.verdict span')!.textContent = extra === 0
+        ? 'Both shelves take one refill. The shorter walk saves the full 2 minutes.'
+        : 'The shorter walk saves 2 minutes. ' + (extra === 1 ? 'The extra refill takes ' : extra + ' extra refills take ') + minutes(extra * time) + '.';
+    };
+    form.addEventListener('input', update);
+    form.disabled = false;
+    update();
+  }
+  initializeSlotting();
+  document.addEventListener('astro:page-load', initializeSlotting);
+</script>
+
+<style>
+  .trial {
+    --refill: repeating-linear-gradient(-45deg, #fe5000 0 5px, var(--blog-canvas,#fff8e9) 5px 8px);
+    margin: 1.8rem 0;
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    break-inside: avoid;
+  }
+  figcaption, .verdict strong { display: block; font: 600 1.5rem/1.2 'DD-Recoleta', Georgia, serif; }
+  fieldset { margin: 1rem 0 0; border: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  .choices { margin: .45rem 0 1rem; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid currentColor; }
+  .choices label { display: grid; place-items: center; position: relative; font-weight: 700; min-height: 44px; cursor: pointer; }
+  .choices label + label { border-inline-start: 1px solid var(--blog-ink,#000); }
+  .choices input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+  .choices label:has(:checked) { background: var(--blog-ink,#000); color: var(--blog-canvas,#fff8e9); }
+  .choices label:has(:focus-visible) { outline: 3px solid #fe5000; outline-offset: 3px; z-index: 1; }
+  .duration { display: block; }
+  .duration span, p { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; margin: 0; }
+  .key { display: flex; gap: 1.5rem; font-size: .9rem; }
+  .key span { display: flex; align-items: center; gap: .35rem; }
+  .key span::before { content: ''; width: 1.05rem; height: 1.05rem; background: currentColor; }
+  .key span + span::before { background: var(--refill); }
+  .row { margin-top: 1rem; }
+  .row p { font-weight: 650; }
+  .track { margin: .3rem 0; height: 1.4rem; display: flex; background: var(--blog-surface,#efe2d2); }
+  .track::before { content: ''; width: var(--walk); background: currentColor; }
+  .track div { width: calc(var(--work) - var(--walk)); background: var(--refill); }
+  .detail { font-size: .925rem; }
+  .verdict { background: var(--blog-surface,#efe2d2); margin-top: 1.25rem; padding: 1rem; }
+  .verdict strong { margin-bottom: .2rem; }
+  @media (prefers-reduced-motion: no-preference) { .track::before, .track div { transition: width 150ms ease-out; } }
+  @media (forced-colors: active) {
+    .choices label:has(:checked) { outline: 3px solid Highlight; outline-offset: -4px; }
+    .track::before, .key span::before { background: CanvasText; forced-color-adjust: none; }
+    .track div, .key span + span::before { background: Highlight; forced-color-adjust: none; }
+  }
+</style>

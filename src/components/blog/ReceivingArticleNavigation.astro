@@ -1,0 +1,32 @@
+---
+const sections = [
+  { href: '#the-7-steps-of-the-warehouse-receiving-process', label: 'Follow the seven steps' },
+  { href: '#warehouse-receiving-sop-and-flowchart', label: 'Handle discrepancies' },
+  { href: '#warehouse-receiving-process-checklist', label: 'Check the receipt' },
+  { href: '#warehouse-receiving-kit', label: 'Printable SOP & CSV templates' },
+];
+---
+
+<nav class="receiving-nav not-prose" aria-label="Receiving guide sections">
+  <ul>
+    {sections.map(section => (
+      <li><a href={section.href}>{section.label}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .receiving-nav { margin: 1.5rem 0 2.25rem; container-type: inline-size; color: var(--blog-ink, #000); }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: 0; padding: 0; list-style: none; }
+  li { margin: 0; padding: 0; }
+  a {
+    display: flex; align-items: center; min-height: 48px; height: 100%; padding: .65rem 1rem;
+    border: 1px solid currentColor;
+    background: var(--blog-canvas, #fff8ee); color: inherit;
+    font: 700 1.25rem/1.25 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; text-decoration: none;
+  }
+  a:is(:hover, :focus-visible, :active) { background: #fe5000; color: #fff; border-color: #fe5000; }
+  a:focus-visible { outline: 2px solid var(--blog-ink, #000); outline-offset: 3px; }
+  @container (max-width: 470px) { ul { grid-template-columns: 1fr; } }
+  @media print { .receiving-nav { display: none; } }
+</style>

@@ -1,0 +1,80 @@
+---
+import { articleVideos } from './article-videos';
+import { ytThumb } from '../../../lib/yt-thumb';
+
+interface Props { id: keyof typeof articleVideos }
+const { id } = Astro.props;
+const { title, note, label, short, start } = articleVideos[id];
+const url = short ? `https://www.youtube.com/shorts/${id}` :
+  `https://www.youtube.com/watch?v=${id}${start ? '&t=' + start + 's' : ''}`;
+---
+<figure class="not-prose article-clip" data-portrait={short || undefined} aria-labelledby={`watch-${id}`}>
+  <div class="clip-layout">
+    <div class="clip-media">
+      <a class="clip-poster" href={url} data-clip={id} data-start={start} aria-label={`${label} — ${title}`}>
+        <img src={short ? `https://i.ytimg.com/vi/${id}/oar2.jpg` : ytThumb(id, 'hq')}
+          referrerpolicy="no-referrer" alt="" width={short ? 360 : 480} height={short ? 640 : 360}
+          loading="lazy" decoding="async" />
+        <span class="clip-play">{label}</span>
+      </a>
+    </div>
+    <figcaption>
+      <strong id={`watch-${id}`}>{title}</strong>
+      <p>{note}</p>
+      <a href={url} class="clip-source">Watch on YouTube</a>
+    </figcaption>
+  </div>
+</figure>
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.clip-poster[data-clip]')) {
+    const image = link.querySelector('img');
+    image?.addEventListener('error', () => { image.hidden = true; });
+    if (image?.complete && !image.naturalWidth) image.hidden = true;
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.title = link.closest('figure')!.querySelector('strong')!.textContent!;
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.clip}?autoplay=1&playsinline=1&start=${link.dataset.start}`;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture';
+      player.allowFullscreen = true;
+      link.replaceWith(player);
+      player.focus({ preventScroll: true });
+    });
+  }
+</script>
+<style>
+  .article-clip { container-type:inline-size; margin:2em 0; }
+  .clip-layout {
+    display:grid; grid-template-columns:42% minmax(0,1fr); align-items:center;
+    padding:clamp(1rem,3cqi,1.6rem); gap:clamp(1rem,3.8cqi,1.8rem);
+    background:var(--cold-wash); border:1px solid var(--cold-line); border-radius:.65rem;
+  }
+  .clip-poster { display:block; background:#171717; overflow:hidden; border-radius:.24rem; text-decoration:none; }
+  .clip-poster img, .clip-media :global(iframe) { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; margin:0; border:0; }
+  .clip-poster img[hidden] { display:none; }
+  .clip-play {
+    display:flex; gap:.55rem; justify-content:center; align-items:center; min-height:44px;
+    color:#fff8e9; padding:.6rem .35rem; font:700 1rem/1.3 var(--cold-sans);
+  }
+  .clip-play::before { content:""; border-block:.42em solid transparent; border-left:.68em solid var(--cold-accent); }
+  .clip-poster:is(:hover,:focus-visible) .clip-play { text-decoration:underline 2px var(--cold-accent); text-underline-offset:.23em; }
+  .clip-poster:focus-visible { outline:2px solid var(--cold-ink); outline-offset:3px; }
+  .article-clip strong { display:block; font:700 clamp(1.2rem,3.7cqi,1.65rem)/1.16 var(--cold-serif); color:var(--cold-ink); text-wrap:pretty; }
+  .article-clip p { font:400 1em/1.44 var(--cold-serif); color:var(--cold-body); margin:.65em 0 0; }
+  .clip-source { display:none; color:var(--cold-muted); font:550 .82em/1.35 var(--cold-sans); text-decoration:underline; text-underline-offset:.2em; }
+  .clip-layout:has(iframe) .clip-source { display:inline-block; margin-top:.7rem; }
+  .article-clip:not([data-portrait]) .clip-layout:has(iframe) { grid-template-columns:1fr; }
+  [data-portrait] .clip-layout { grid-template-columns:clamp(8.7rem,25%,10.5rem) minmax(0,1fr); }
+  [data-portrait] .clip-layout:has(iframe) { grid-template-columns:min(42%,17rem,38vh) minmax(0,1fr); }
+  [data-portrait] :global(iframe), [data-portrait] img { aspect-ratio:9/16; }
+  [data-portrait] strong { font-size:clamp(1.38em,4.7cqi,1.82em); line-height:1.09; letter-spacing:-.032em; text-wrap:balance; }
+  [data-portrait] strong::before { content:""; display:block; width:2.1em; height:4px; background:var(--cold-accent); margin-bottom:.49em; }
+  @container (max-width:32rem) {
+    .article-clip .clip-layout, [data-portrait] .clip-layout:has(iframe) { grid-template-columns:1fr; gap:1rem; }
+    [data-portrait] .clip-media { width:min(11.5rem,100%); margin:auto; }
+    [data-portrait] .clip-media:has(iframe) { width:min(100%,36vh,16.5rem); }
+    [data-portrait] strong::before { display:none; }
+  }
+  @media print { .clip-source { display:block; } .clip-media { display:none; } .clip-layout { display:block; } }
+</style>

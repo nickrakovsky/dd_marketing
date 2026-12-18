@@ -1,0 +1,61 @@
+/* Shared by every article. The five illustrated scorecard trucks use their own handles. */
+@media screen {
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag) {
+  --grip-left:calc((100% - 26px) * var(--fraction,0));
+  --grip-right:calc(var(--grip-left) + 26px);
+  --grip-color:var(--cold-action);
+  --mark-color:var(--cold-action-ink);
+  --grip:repeating-linear-gradient(90deg, var(--mark-color) 0 1px, transparent 1px 4px) center / 9px 10px no-repeat, var(--grip-color);
+  --rail:color-mix(in srgb,var(--cold-ink) 23%,transparent);
+  appearance:none;box-sizing:border-box;display:block;width:100%;height:44px;
+  padding:0;margin:0;border:0;border-radius:0;box-shadow:none;
+  background:linear-gradient(to right,var(--cold-ink) var(--grip-left),var(--rail) var(--grip-left)) center / 100% 4px no-repeat;
+  touch-action:pan-y;cursor:grab;
+}
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag)::-webkit-slider-runnable-track{height:20px;border:0;background:transparent}
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag)::-moz-range-track{height:20px;border:0;background:transparent}
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag)::-moz-range-progress{background:transparent}
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag)::-webkit-slider-thumb {
+  appearance:none;box-sizing:border-box;width:26px;height:20px;margin-top:0;
+  background:var(--grip);border:0;border-radius:2px;box-shadow:var(--grip-focus,none);
+}
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag)::-moz-range-thumb {
+  appearance:none;box-sizing:border-box;width:26px;height:20px;
+  background:var(--grip);border:0;border-radius:2px;box-shadow:var(--grip-focus,none);
+}
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag):is(:active,:hover,:focus-visible){
+  --grip-color:var(--cold-accent);--mark-color:#000;
+}
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag):focus-visible{--grip-focus:inset 0 0 0 2px var(--cold-ink);outline:0}
+#content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag):active{cursor:grabbing}
+}
+
+/* The 4px rail has 4px of mouse tolerance per side. Only the handle gets its full height.
+   Touch keeps the entire 44px input. The scorecard's rail runs just below its trucks. */
+@media screen and (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  #content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range] {
+    --rail-y:22px;
+    --rail-top:calc(var(--rail-y) - 6px);
+    --rail-bottom:calc(var(--rail-y) + 6px);
+    --grip-top:12px;
+    --grip-bottom:32px;
+    clip-path:polygon(0 var(--rail-top),var(--grip-left) var(--rail-top),
+      var(--grip-left) var(--grip-top),var(--grip-right) var(--grip-top),
+      var(--grip-right) var(--rail-top),100% var(--rail-top),
+      100% var(--rail-bottom),var(--grip-right) var(--rail-bottom),
+      var(--grip-right) var(--grip-bottom),var(--grip-left) var(--grip-bottom),
+      var(--grip-left) var(--rail-bottom),0 var(--rail-bottom));
+  }
+  #content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range].sc-drag {
+    --rail-y:35.5px;
+    --grip-left:calc((100% - var(--cab)) * var(--fraction,0));
+    --grip-right:calc(var(--grip-left) + var(--cab));
+    --grip-top:9px;
+    --grip-bottom:var(--rail-bottom);
+  }
+  #content .sc-drag:focus-visible + .sc-road {outline:2px solid var(--cold-ink);outline-offset:2px}
+}
+@media (forced-colors:active){
+  #content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag) {appearance:auto!important;background:none!important}
+  #content :is(.dd-calc,.st-cost,.ss-range,.sc-route) input[type=range]:not(.sc-drag):focus-visible{outline:2px solid Highlight}
+}

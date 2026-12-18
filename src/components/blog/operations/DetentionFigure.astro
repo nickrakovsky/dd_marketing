@@ -1,0 +1,178 @@
+---
+import styles from './detention.css?inline';
+import FigureStyle from './FigureStyle.astro';
+
+interface Props { section: 'clock' | 'records' | 'geofence' | 'invoice' }
+const { section = 'clock' } = Astro.props;
+---
+<FigureStyle name="detention" css={styles} />
+
+{section === 'clock' && (
+  <>
+    <figure class="not-prose dtf dtf-clock" aria-labelledby="dtf-clock">
+        <figcaption id="dtf-clock">Two trucks with a 9 a.m. appointment</figcaption>
+            <p>Under this agreement, the later of the two times starts the clock. Both bookings still qualify.</p>
+            <div class="dtf-split"><div class="dtf-dial">
+            <b>Early check-in</b>
+            <div class="dtf-face"><svg viewBox="0 0 180 180" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="90" cy="90" r="77" class="dtf-paper" stroke="none" />
+            <circle cx="90" cy="90" r="77" stroke-width="8" opacity=".16" />
+            <path d="M90.00 22.00L90.00 33.00" stroke-width="2.2" opacity="1" /><path d="M97.11 22.37L96.69 26.35" stroke-width="1" opacity="0.44" /><path d="M104.14 23.49L103.31 27.40" stroke-width="1" opacity="0.44" /><path d="M111.01 25.33L109.78 29.13" stroke-width="1" opacity="0.44" /><path d="M117.66 27.88L116.03 31.53" stroke-width="1" opacity="0.44" /><path d="M124.00 31.11L118.50 40.64" stroke-width="2.2" opacity="1" /><path d="M129.97 34.99L127.62 38.22" stroke-width="1" opacity="0.44" /><path d="M135.50 39.47L132.82 42.44" stroke-width="1" opacity="0.44" /><path d="M140.53 44.50L137.56 47.18" stroke-width="1" opacity="0.44" /><path d="M145.01 50.03L141.78 52.38" stroke-width="1" opacity="0.44" /><path d="M148.89 56.00L139.36 61.50" stroke-width="2.2" opacity="1" /><path d="M152.12 62.34L148.47 63.97" stroke-width="1" opacity="0.44" /><path d="M154.67 68.99L150.87 70.22" stroke-width="1" opacity="0.44" /><path d="M156.51 75.86L152.60 76.69" stroke-width="1" opacity="0.44" /><path d="M157.63 82.89L153.65 83.31" stroke-width="1" opacity="0.44" /><path d="M158.00 90.00L147.00 90.00" stroke-width="2.2" opacity="1" /><path d="M157.63 97.11L153.65 96.69" stroke-width="1" opacity="0.44" /><path d="M156.51 104.14L152.60 103.31" stroke-width="1" opacity="0.44" /><path d="M154.67 111.01L150.87 109.78" stroke-width="1" opacity="0.44" /><path d="M152.12 117.66L148.47 116.03" stroke-width="1" opacity="0.44" /><path d="M148.89 124.00L139.36 118.50" stroke-width="2.2" opacity="1" /><path d="M145.01 129.97L141.78 127.62" stroke-width="1" opacity="0.44" /><path d="M140.53 135.50L137.56 132.82" stroke-width="1" opacity="0.44" /><path d="M135.50 140.53L132.82 137.56" stroke-width="1" opacity="0.44" /><path d="M129.97 145.01L127.62 141.78" stroke-width="1" opacity="0.44" /><path d="M124.00 148.89L118.50 139.36" stroke-width="2.2" opacity="1" /><path d="M117.66 152.12L116.03 148.47" stroke-width="1" opacity="0.44" /><path d="M111.01 154.67L109.78 150.87" stroke-width="1" opacity="0.44" /><path d="M104.14 156.51L103.31 152.60" stroke-width="1" opacity="0.44" /><path d="M97.11 157.63L96.69 153.65" stroke-width="1" opacity="0.44" /><path d="M90.00 158.00L90.00 147.00" stroke-width="2.2" opacity="1" /><path d="M82.89 157.63L83.31 153.65" stroke-width="1" opacity="0.44" /><path d="M75.86 156.51L76.69 152.60" stroke-width="1" opacity="0.44" /><path d="M68.99 154.67L70.22 150.87" stroke-width="1" opacity="0.44" /><path d="M62.34 152.12L63.97 148.47" stroke-width="1" opacity="0.44" /><path d="M56.00 148.89L61.50 139.36" stroke-width="2.2" opacity="1" /><path d="M50.03 145.01L52.38 141.78" stroke-width="1" opacity="0.44" /><path d="M44.50 140.53L47.18 137.56" stroke-width="1" opacity="0.44" /><path d="M39.47 135.50L42.44 132.82" stroke-width="1" opacity="0.44" /><path d="M34.99 129.97L38.22 127.62" stroke-width="1" opacity="0.44" /><path d="M31.11 124.00L40.64 118.50" stroke-width="2.2" opacity="1" /><path d="M27.88 117.66L31.53 116.03" stroke-width="1" opacity="0.44" /><path d="M25.33 111.01L29.13 109.78" stroke-width="1" opacity="0.44" /><path d="M23.49 104.14L27.40 103.31" stroke-width="1" opacity="0.44" /><path d="M22.37 97.11L26.35 96.69" stroke-width="1" opacity="0.44" /><path d="M22.00 90.00L33.00 90.00" stroke-width="2.2" opacity="1" /><path d="M22.37 82.89L26.35 83.31" stroke-width="1" opacity="0.44" /><path d="M23.49 75.86L27.40 76.69" stroke-width="1" opacity="0.44" /><path d="M25.33 68.99L29.13 70.22" stroke-width="1" opacity="0.44" /><path d="M27.88 62.34L31.53 63.97" stroke-width="1" opacity="0.44" /><path d="M31.11 56.00L40.64 61.50" stroke-width="2.2" opacity="1" /><path d="M34.99 50.03L38.22 52.38" stroke-width="1" opacity="0.44" /><path d="M39.47 44.50L42.44 47.18" stroke-width="1" opacity="0.44" /><path d="M44.50 39.47L47.18 42.44" stroke-width="1" opacity="0.44" /><path d="M50.03 34.99L52.38 38.22" stroke-width="1" opacity="0.44" /><path d="M56.00 31.11L61.50 40.64" stroke-width="2.2" opacity="1" /><path d="M62.34 27.88L63.97 31.53" stroke-width="1" opacity="0.44" /><path d="M68.99 25.33L70.22 29.13" stroke-width="1" opacity="0.44" /><path d="M75.86 23.49L76.69 27.40" stroke-width="1" opacity="0.44" /><path d="M82.89 22.37L83.31 26.35" stroke-width="1" opacity="0.44" />
+            <path d="M13.00 90.00A77 77 0 0 1 51.50 23.32" class="dtf-line" stroke-width="9" />
+            <path d="M13.00 90.00L43.00 90.00M51.50 23.32L66.50 49.30" stroke-width="2.5" />
+            <g transform="translate(13.00 90.00)"><circle r="5.3" fill="currentColor" /></g>
+            <g transform="translate(51.50 23.32)"><circle r="5.3" class="dtf-paper" stroke-width="2.7" /></g></svg><span>Free time<strong>2 hours</strong></span></div>
+            <dl><div><dt><svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4" /></svg> Appointment</dt><dd>9:00</dd></div>
+            <div><dt><svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h12v12H2zM14 9h5l3 4v4h-8zM17 9v4h5" />
+            <circle cx="6" cy="18" r="2" class="dtf-paper" /><circle cx="18" cy="18" r="2" class="dtf-paper" /></svg> At the gate</dt><dd>8:30</dd></div>
+            <div><dt>Clock starts</dt><dd>9:00</dd></div>
+            <div><dt>Free until</dt><dd>11:00</dd></div></dl>
+            <p>The appointment sets the start.</p></div><div class="dtf-dial">
+            <b>Late check-in</b>
+            <div class="dtf-face"><svg viewBox="0 0 180 180" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <circle cx="90" cy="90" r="77" class="dtf-paper" stroke="none" />
+            <circle cx="90" cy="90" r="77" stroke-width="8" opacity=".16" />
+            <path d="M90.00 22.00L90.00 33.00" stroke-width="2.2" opacity="1" /><path d="M97.11 22.37L96.69 26.35" stroke-width="1" opacity="0.44" /><path d="M104.14 23.49L103.31 27.40" stroke-width="1" opacity="0.44" /><path d="M111.01 25.33L109.78 29.13" stroke-width="1" opacity="0.44" /><path d="M117.66 27.88L116.03 31.53" stroke-width="1" opacity="0.44" /><path d="M124.00 31.11L118.50 40.64" stroke-width="2.2" opacity="1" /><path d="M129.97 34.99L127.62 38.22" stroke-width="1" opacity="0.44" /><path d="M135.50 39.47L132.82 42.44" stroke-width="1" opacity="0.44" /><path d="M140.53 44.50L137.56 47.18" stroke-width="1" opacity="0.44" /><path d="M145.01 50.03L141.78 52.38" stroke-width="1" opacity="0.44" /><path d="M148.89 56.00L139.36 61.50" stroke-width="2.2" opacity="1" /><path d="M152.12 62.34L148.47 63.97" stroke-width="1" opacity="0.44" /><path d="M154.67 68.99L150.87 70.22" stroke-width="1" opacity="0.44" /><path d="M156.51 75.86L152.60 76.69" stroke-width="1" opacity="0.44" /><path d="M157.63 82.89L153.65 83.31" stroke-width="1" opacity="0.44" /><path d="M158.00 90.00L147.00 90.00" stroke-width="2.2" opacity="1" /><path d="M157.63 97.11L153.65 96.69" stroke-width="1" opacity="0.44" /><path d="M156.51 104.14L152.60 103.31" stroke-width="1" opacity="0.44" /><path d="M154.67 111.01L150.87 109.78" stroke-width="1" opacity="0.44" /><path d="M152.12 117.66L148.47 116.03" stroke-width="1" opacity="0.44" /><path d="M148.89 124.00L139.36 118.50" stroke-width="2.2" opacity="1" /><path d="M145.01 129.97L141.78 127.62" stroke-width="1" opacity="0.44" /><path d="M140.53 135.50L137.56 132.82" stroke-width="1" opacity="0.44" /><path d="M135.50 140.53L132.82 137.56" stroke-width="1" opacity="0.44" /><path d="M129.97 145.01L127.62 141.78" stroke-width="1" opacity="0.44" /><path d="M124.00 148.89L118.50 139.36" stroke-width="2.2" opacity="1" /><path d="M117.66 152.12L116.03 148.47" stroke-width="1" opacity="0.44" /><path d="M111.01 154.67L109.78 150.87" stroke-width="1" opacity="0.44" /><path d="M104.14 156.51L103.31 152.60" stroke-width="1" opacity="0.44" /><path d="M97.11 157.63L96.69 153.65" stroke-width="1" opacity="0.44" /><path d="M90.00 158.00L90.00 147.00" stroke-width="2.2" opacity="1" /><path d="M82.89 157.63L83.31 153.65" stroke-width="1" opacity="0.44" /><path d="M75.86 156.51L76.69 152.60" stroke-width="1" opacity="0.44" /><path d="M68.99 154.67L70.22 150.87" stroke-width="1" opacity="0.44" /><path d="M62.34 152.12L63.97 148.47" stroke-width="1" opacity="0.44" /><path d="M56.00 148.89L61.50 139.36" stroke-width="2.2" opacity="1" /><path d="M50.03 145.01L52.38 141.78" stroke-width="1" opacity="0.44" /><path d="M44.50 140.53L47.18 137.56" stroke-width="1" opacity="0.44" /><path d="M39.47 135.50L42.44 132.82" stroke-width="1" opacity="0.44" /><path d="M34.99 129.97L38.22 127.62" stroke-width="1" opacity="0.44" /><path d="M31.11 124.00L40.64 118.50" stroke-width="2.2" opacity="1" /><path d="M27.88 117.66L31.53 116.03" stroke-width="1" opacity="0.44" /><path d="M25.33 111.01L29.13 109.78" stroke-width="1" opacity="0.44" /><path d="M23.49 104.14L27.40 103.31" stroke-width="1" opacity="0.44" /><path d="M22.37 97.11L26.35 96.69" stroke-width="1" opacity="0.44" /><path d="M22.00 90.00L33.00 90.00" stroke-width="2.2" opacity="1" /><path d="M22.37 82.89L26.35 83.31" stroke-width="1" opacity="0.44" /><path d="M23.49 75.86L27.40 76.69" stroke-width="1" opacity="0.44" /><path d="M25.33 68.99L29.13 70.22" stroke-width="1" opacity="0.44" /><path d="M27.88 62.34L31.53 63.97" stroke-width="1" opacity="0.44" /><path d="M31.11 56.00L40.64 61.50" stroke-width="2.2" opacity="1" /><path d="M34.99 50.03L38.22 52.38" stroke-width="1" opacity="0.44" /><path d="M39.47 44.50L42.44 47.18" stroke-width="1" opacity="0.44" /><path d="M44.50 39.47L47.18 42.44" stroke-width="1" opacity="0.44" /><path d="M50.03 34.99L52.38 38.22" stroke-width="1" opacity="0.44" /><path d="M56.00 31.11L61.50 40.64" stroke-width="2.2" opacity="1" /><path d="M62.34 27.88L63.97 31.53" stroke-width="1" opacity="0.44" /><path d="M68.99 25.33L70.22 29.13" stroke-width="1" opacity="0.44" /><path d="M75.86 23.49L76.69 27.40" stroke-width="1" opacity="0.44" /><path d="M82.89 22.37L83.31 26.35" stroke-width="1" opacity="0.44" />
+            <path d="M14.17 76.63A77 77 0 0 1 63.66 17.64" class="dtf-line" stroke-width="9" />
+            <path d="M14.17 76.63L43.71 81.84M63.66 17.64L73.93 45.83" stroke-width="2.5" />
+            <g transform="translate(14.17 76.63)"><circle r="5.3" fill="currentColor" /></g>
+            <g transform="translate(63.66 17.64)"><circle r="5.3" class="dtf-paper" stroke-width="2.7" /></g></svg><span>Free time<strong>2 hours</strong></span></div>
+            <dl><div><dt><svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4" /></svg> Appointment</dt><dd>9:00</dd></div>
+            <div><dt><svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h12v12H2zM14 9h5l3 4v4h-8zM17 9v4h5" />
+            <circle cx="6" cy="18" r="2" class="dtf-paper" /><circle cx="18" cy="18" r="2" class="dtf-paper" /></svg> At the gate</dt><dd>9:20</dd></div>
+            <div><dt>Clock starts</dt><dd>9:20</dd></div>
+            <div><dt>Free until</dt><dd>11:20</dd></div></dl>
+            <p>The gate check-in sets the start.</p></div></div></figure>
+  </>
+)}
+
+{section === 'records' && (
+  <>
+    <figure class="not-prose dtf dtf-methods" aria-labelledby="dtf-methods">
+        <figcaption id="dtf-methods">How to verify a disputed check-in</figcaption><dl>
+            <div><dt><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M2 42h44M5 42V14L21 6l16 8v12M3 15l18-9 18 9" />
+        <path d="M10 42V22h21v6M10 27h17M10 32h10M10 37h10" />
+        <path d="M16 15h10v3H16z" class="dtf-fill" />
+        <path d="M22 30h14v9H22zM36 32h5l4 4v3h-9z" class="dtf-paper" />
+        <circle cx="27" cy="40" r="2.4" fill="currentColor" /><circle cx="40" cy="40" r="2.4" fill="currentColor" /></svg>Yard check-in</dt><dd>A staging log misses any wait outside a full yard.</dd></div>
+            <div><dt><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 42h41M6 42V13h20v29M10 18h12v10H10zM15 18v10M11 33h11" />
+        <path d="M3 8h26v5H3z" class="dtf-fill" />
+        <path d="M31 42V29h5v13M31 29l9-21 4 2-9 21z" class="dtf-paper" />
+        <path d="M38 13l4 2m-6 3 4 2m-6 3 4 2" class="dtf-line" />
+        <circle cx="33.5" cy="31" r="3" class="dtf-paper" /></svg>Guard shack</dt><dd>Match the original gate entry to the trailer ID.</dd></div>
+            <div><dt><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="4" y="6" width="25" height="36" rx="4" />
+        <circle cx="16.5" cy="18" r="7" /><circle cx="16.5" cy="18" r="2.5" fill="currentColor" />
+        <rect x="11" y="31" width="11" height="5" rx="2.5" class="dtf-fill" />
+        <path d="M33 18q3 3 0 6M37 14q7 7 0 14M41 10q11 11 0 22" /></svg>Drive-up intercom</dt><dd>Link the call time to the driver’s load number.</dd></div>
+            <div><dt><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M13 29H9L3 42h42l-6-13h-4M19 38h10M7 34h6m22 0h6M16 42l1-5m14 0 1 5" />
+        <path d="M24 35C21 31 12 23 12 16a12 12 0 0 1 24 0c0 7-9 15-12 19Z" class="dtf-fill" />
+        <circle cx="24" cy="16" r="5" class="dtf-paper" /></svg>GPS geofence</dt><dd>Check where the truck crossed the boundary.</dd></div>
+            <div><dt><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M11 42h26M20 35v7m8-7v7" />
+        <rect x="9" y="5" width="30" height="30" rx="3" />
+        <path d="M13 9h22v17H13zM18 30h12" />
+        <path d="M19 17l3 3 7-7" class="dtf-line" stroke-width="3" /></svg>Self-service kiosk</dt><dd>Look for the booking number and time on the receipt.</dd></div>
+            <div><dt><svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="10" y="3" width="24" height="42" rx="4" />
+        <path d="M18 7h8M20 40h4M15 15h9m-9 5h6m-6 5h3" />
+        <circle cx="33" cy="26" r="11" class="dtf-paper" />
+        <path d="M28 26l3 3 7-7" class="dtf-line" stroke-width="3" /></svg>Mobile check-in</dt><dd>Compare the driver’s message time with the site’s reply.</dd></div></dl></figure>
+  </>
+)}
+
+{section === 'geofence' && (
+  <>
+    <figure class="not-prose dtf dtf-gps" aria-labelledby="dtf-gps">
+        <figcaption id="dtf-gps">One boundary, two ways to get the time wrong</figcaption>
+            <div class="dtf-plan"><svg viewBox="0 0 660 275" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M0 183h365v-37h76v37h219v86H0" class="dtf-paper" stroke="none" />
+            <path d="M0 183h365V146M441 146v37h219M0 269h660" opacity=".5" />
+            <path d="M0 226h660" stroke-dasharray="14 12" opacity=".38" />
+            <path d="M19 249h70l-9-6m9 6-9 6M310 249h70l-9-6m9 6-9 6M530 249h70l-9-6m9 6-9 6" opacity=".45" />
+            <path d="M272 14H515V64H654V256H272Z" class="dtf-boundary" stroke-dasharray="7 6" stroke-width="2.6" />
+            <rect x="302" y="38" width="193" height="61" class="dtf-sand" stroke="none" />
+            <path d="M297 33h193v61H297z" class="dtf-paper" />
+            <path d="M297 63h193M307 42h133m-133 41h133" opacity=".36" />
+            <path d="M453 41h21v13h-21zM453 72h21v13h-21z" class="dtf-sand" />
+            <g transform="translate(318 94)"><path d="M0 0v7h26V0M-3 0h32" />
+          <path d="M0 8v52M26 8v52" opacity=".26" /><path d="M3 4h20" /></g><g transform="translate(361 94)"><path d="M0 0v7h26V0M-3 0h32" />
+          <path d="M0 8v52M26 8v52" opacity=".26" /><path d="M3 4h20" /></g><g transform="translate(404 94)"><path d="M0 0v7h26V0M-3 0h32" />
+          <path d="M0 8v52M26 8v52" opacity=".26" /><path d="M3 4h20" /></g><g transform="translate(447 94)"><path d="M0 0v7h26V0M-3 0h32" />
+          <path d="M0 8v52M26 8v52" opacity=".26" /><path d="M3 4h20" /></g>
+            <path d="M385 213q19 0 19-24v-34l-6 8m6-8 6 8" stroke-width="2.4" />
+            <rect x="359" y="157" width="24" height="23" rx="2" class="dtf-paper" />
+            <path d="M363 162h16v8h-16zM383 174h55" stroke-width="2" />
+            <path d="M387 174h51" class="dtf-line" stroke-width="4" stroke-dasharray="6 6" />
+            <g transform="translate(31 192) rotate(0)" stroke-width="1.4">
+            <rect x="1" y="3" width="104" height="24" rx="3" fill="currentColor" opacity=".12" stroke="none" />
+            <path d="M5 1h16v22H5zM71 1h11v22H71zM95 2h6v20h-6zM64 8h30v8H64z" fill="currentColor" />
+            <rect x="0" y="1" width="74" height="22" rx="2" class="dtf-paper" />
+            <path d="M4 2v20M7 5h61M7 19h61M12 5v14m9 0V5m9 0v14m9 0V5m9 0v14m9 0V5m9 0v14" opacity=".28" stroke-width=".9" />
+            <path d="M83 3h12l3 2h7q3 7 0 14h-7l-3 2H83z" class="dtf-fill" />
+            <path d="M85 2v19M93 5l3 1v12l-3 1zM93 1V0m0 22v2" fill="currentColor" />
+        </g><g transform="translate(147 192) rotate(0)" stroke-width="1.4">
+            <rect x="1" y="3" width="104" height="24" rx="3" fill="currentColor" opacity=".12" stroke="none" />
+            <path d="M5 1h16v22H5zM71 1h11v22H71zM95 2h6v20h-6zM64 8h30v8H64z" fill="currentColor" />
+            <rect x="0" y="1" width="74" height="22" rx="2" class="dtf-paper" />
+            <path d="M4 2v20M7 5h61M7 19h61M12 5v14m9 0V5m9 0v14m9 0V5m9 0v14m9 0V5m9 0v14" opacity=".28" stroke-width=".9" />
+            <path d="M83 3h12l3 2h7q3 7 0 14h-7l-3 2H83z" class="dtf-sand" />
+            <path d="M85 2v19M93 5l3 1v12l-3 1zM93 1V0m0 22v2" fill="currentColor" />
+        </g><g transform="translate(263 192) rotate(0)" stroke-width="1.4">
+            <rect x="1" y="3" width="104" height="24" rx="3" fill="currentColor" opacity=".12" stroke="none" />
+            <path d="M5 1h16v22H5zM71 1h11v22H71zM95 2h6v20h-6zM64 8h30v8H64z" fill="currentColor" />
+            <rect x="0" y="1" width="74" height="22" rx="2" class="dtf-paper" />
+            <path d="M4 2v20M7 5h61M7 19h61M12 5v14m9 0V5m9 0v14m9 0V5m9 0v14m9 0V5m9 0v14" opacity=".28" stroke-width=".9" />
+            <path d="M83 3h12l3 2h7q3 7 0 14h-7l-3 2H83z" class="dtf-sand" />
+            <path d="M85 2v19M93 5l3 1v12l-3 1zM93 1V0m0 22v2" fill="currentColor" />
+        </g>
+            <g transform="translate(552 87)">
+              <path d="M-26 52h78M-21 51V9h34v42M-17 14H9v15h-26zM14 38c14 0 1 13 14 13s4-19 4-24L22 15m5 7 2-3" />
+              <path d="M-23 4h38v6h-38z" class="dtf-fill" />
+            </g>
+            <g transform="translate(642 174) rotate(180)" stroke-width="1.4">
+            <rect x="1" y="3" width="104" height="24" rx="3" fill="currentColor" opacity=".12" stroke="none" />
+            <path d="M5 1h16v22H5zM71 1h11v22H71zM95 2h6v20h-6zM64 8h30v8H64z" fill="currentColor" />
+            <rect x="0" y="1" width="74" height="22" rx="2" class="dtf-paper" />
+            <path d="M4 2v20M7 5h61M7 19h61M12 5v14m9 0V5m9 0v14m9 0V5m9 0v14m9 0V5m9 0v14" opacity=".28" stroke-width=".9" />
+            <path d="M83 3h12l3 2h7q3 7 0 14h-7l-3 2H83z" class="dtf-fill" />
+            <path d="M85 2v19M93 5l3 1v12l-3 1zM93 1V0m0 22v2" fill="currentColor" />
+        </g>
+            <path d="M86 147v43M621 116v32" stroke-width="2.6" />
+            </svg><time datetime="08:50">8:50 a.m.</time><b class="dtf-a" aria-hidden="true">A</b><b class="dtf-b" aria-hidden="true">B</b></div>
+            <div class="dtf-key"><i aria-hidden="true"></i>GPS boundary</div>
+            <div class="dtf-split"><div><strong>A. Queue outside the line</strong>
+            <p>The truck joins the queue at <b>8:50</b>. The guard logs it at <b>9:10</b>. The gate record misses 20 minutes in line.</p></div>
+            <div><strong>B. Fuel stop inside the line</strong>
+            <p>GPS registers the truck at <b>8:50</b>. It joins the queue at <b>9:10</b>. The signal puts it in line 20 minutes early.</p></div></div></figure>
+  </>
+)}
+
+{section === 'invoice' && (
+  <>
+    <figure class="not-prose dtf dtf-ice" aria-labelledby="dtf-ice">
+        <figcaption id="dtf-ice">What the detention invoice leaves out</figcaption>
+            <div class="dtf-tip"><svg viewBox="0 0 640 116" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M0 103h41l27-19 17 2 24-17 18 10 38-3 51 24h205l50-24 19 3 25-18 17 2 16-11 38 29 22 3 32 19Z" class="dtf-sand" stroke="none" />
+            <path d="M120 116l55-21 33-27 29 1 37-41 24 3L329 4l29 23 26 5 35 42 21 2 26 22 54 18" class="dtf-paper" />
+            <path d="M329 5l-9 35 30-7 32 11-2 14 29 8-24-34-27-5Z M125 115l74-6 28-29-19-11-34 27Z M465 98l-41-10 15 20 73 7Z" class="dtf-sand" stroke="none" />
+            <path d="M275 28l-5 19-17 10-10 20-16 3M383 32l-2 26 18 10 11 22M330 4l-10 36" opacity=".55" />
+            </svg><span><b>$60</b> charge</span></div>
+            <div class="dtf-wave" aria-hidden="true"></div>
+            <div class="dtf-base"><svg viewBox="0 0 640 230" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M121 0l-10 26-30 20-1 24-23 15-20 41 16 27-27 36-9 35h607l-17-48-23-21 6-28-28-42-25-10-4-31-16-16-1-28" class="dtf-paper" />
+            <path d="M121 1l41 2-32 37-18 10-9 33-29 17-11 29 6 27-29 67H18l8-34 27-36-16-27 20-41 23-15 1-24 30-20Z
+              M514 1l-30 8 15 40 11 7 3 35 32 25-4 28 14 29 23 16 6 34h38l-16-47-23-21 6-28-28-42-25-10-4-31-16-16Z" class="dtf-sand" stroke="none" />
+            <path d="M131 7l-15 35-20 13-1 27-20 15-9 26M523 61l7 31 31 25-3 22 9 21M46 208l32-51-3-18M550 189l9 15-1 20" opacity=".5" />
+            </svg>
+              <div><b>40 minutes over</b><span>Three 15-minute blocks</span></div>
+              <div><b>Where did the truck wait?</b><span>Entrance queue, dock or shipping office</span></div>
+              <div><b>What kept the team from acting?</b><span>Check for a missing gate entry, unsigned paperwork or an alert nobody saw.</span></div>
+            </div></figure>
+  </>
+)}

@@ -1,0 +1,118 @@
+---
+import './warehouse-range.css';
+import { clockTime, putawaySchedule } from './warehouse-optimization';
+const initial = putawaySchedule(560);
+const deliveries = ['Wood screws', 'Drill bits', 'Work gloves'];
+---
+<figure class="putaway not-prose" id="putaway-timing">
+  <figcaption>Will the lane be clear for the 10 a.m. delivery?</figcaption>
+  <label>
+    <span>Operator available from <strong data-available aria-hidden="true">9:20 a.m.</strong></span>
+    <input class="warehouse-range" type="range" min="530" max="570" step="5" value="560" disabled aria-valuetext="9:20 a.m." />
+  </label>
+  <div class="key" aria-hidden="true"><span>Waiting</span><span>Putaway</span></div>
+  <div class="timeline">
+    <div class="scale" aria-hidden="true"><span>9:00</span><span>9:30</span><b>10:00</b><span>10:30</span></div>
+    {initial.jobs.map((job, i) => (
+      <div class="job">
+        <p><span>{deliveries[i]} ready at {clockTime(job.ready)}</span><strong data-wait>{job.wait} min wait</strong></p>
+        <div class="lane" aria-hidden="true" style={`--ready:${(job.ready - 540) / 90 * 100}%; --waiting:${job.wait / 90 * 100}%`}></div>
+      </div>
+    ))}
+  </div>
+  <div class="result" role="status" aria-atomic="true">
+    <strong>Lane clear at <span data-finish>{initial.finish}</span></strong>
+    <b data-margin>{initial.margin}</b>
+    <p>Longest wait for putaway <b data-longest>{initial.longest} min</b></p>
+    <p>Operator time waiting for loads <b data-idle>{initial.idle} min</b></p>
+  </div>
+</figure>
+
+<script>
+  import { clockTime, putawaySchedule } from './warehouse-optimization';
+
+  function initializePutaway() {
+    const figure = document.getElementById('putaway-timing');
+    const control = figure?.querySelector('input');
+    if (!figure || !control?.disabled) return;
+
+    const rows = figure.querySelectorAll<HTMLElement>('.job');
+    const min = Number(control.min);
+    const span = Number(control.max) - min;
+    const update = () => {
+      const start = control.valueAsNumber;
+      control.style.setProperty('--progress', (start - min) / span * 100 + '%');
+      const available = clockTime(start) + ' a.m.';
+      control.setAttribute('aria-valuetext', available);
+      figure.querySelector('[data-available]')!.textContent = available;
+      const { jobs, finish, margin, idle, longest } = putawaySchedule(start);
+      jobs.forEach((job, i) => {
+        const lane = rows[i].querySelector<HTMLElement>('.lane')!;
+        lane.style.setProperty('--waiting', job.wait / 90 * 100 + '%');
+        rows[i].querySelector('[data-wait]')!.textContent = job.wait ? job.wait + ' min wait' : 'No wait';
+      });
+      figure.querySelector('[data-finish]')!.textContent = finish;
+      figure.querySelector('[data-margin]')!.textContent = margin;
+      figure.querySelector('[data-idle]')!.textContent = idle + ' min';
+      figure.querySelector('[data-longest]')!.textContent = longest + ' min';
+    };
+    control.addEventListener('input', update);
+    control.disabled = false;
+    update();
+  }
+  initializePutaway();
+  document.addEventListener('astro:page-load', initializePutaway);
+</script>
+
+<style>
+  .putaway {
+    --wait: repeating-linear-gradient(-45deg,#fe5000 0 5px,var(--blog-canvas,#fff8e9) 5px 8px);
+    margin: 1.8rem 0;
+    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    color: var(--blog-ink, #000);
+    font-variant-numeric: tabular-nums;
+    break-inside: avoid;
+    container-type: inline-size;
+  }
+  figcaption, .result strong { font: 600 1.5rem/1.2 'DD-Recoleta', Georgia, serif; }
+  label { display: block; margin-top: 1rem; }
+  label span, p { display: flex; justify-content: space-between; gap: .3rem; align-items: baseline; margin: 0; }
+  .key { display: flex; gap: 1.25rem; font-size: .9rem; }
+  .key span { display: flex; align-items: center; gap: .4rem; }
+  .key span::before { content: ''; width: 1rem; height: 1rem; background: currentColor; }
+  .key span:first-child::before, .lane::before { background: var(--wait); }
+  .timeline { margin: 1rem 0 1.3rem; font-size: .94rem; }
+  .scale { display: grid; grid-template-columns: 1fr 2fr 2fr 1fr; text-align: center; align-items: center; }
+  .scale :first-child { text-align: left; }
+  .scale :last-child { text-align: right; }
+  .scale b { text-decoration: underline 3px #fe5000; text-underline-offset: .25em; }
+  .job p { flex-wrap: wrap; }
+  .job p strong { white-space: nowrap; }
+  .lane {
+    height: 1.5rem;
+    position: relative;
+    margin-top: .2rem;
+    background: var(--blog-surface,#efe2d2);
+    display: flex;
+  }
+  .lane::before { content: ''; margin-left: var(--ready); width: var(--waiting); }
+  .lane::after { content: ''; width: calc(100% / 6); background: currentColor; }
+  .job { position: relative; margin-top: .8rem; }
+  .job::after {
+    content: ''; position: absolute; bottom: -.18rem; left: 66.6667%; height: 1.86rem;
+    border-left: 2px solid #fe5000; box-shadow: -1px 0 var(--blog-canvas,#fff8e9);
+  }
+  .result { border-top: 2px solid currentColor; padding-top: .9rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+  .result p { width: 100%; }
+  .result p b { white-space: nowrap; }
+  @container (max-width: 24rem) {
+    label, .result p { font-size: .9rem; }
+    .job p { font-size: .86rem; }
+    .result strong { font-size: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .lane::before { transition: width 150ms ease-out; } }
+  @media (forced-colors: active) {
+    .lane::after, .key span::before { background: CanvasText; forced-color-adjust: none; }
+    .lane::before, .key span:first-child::before { background: Highlight; forced-color-adjust: none; }
+  }
+</style>

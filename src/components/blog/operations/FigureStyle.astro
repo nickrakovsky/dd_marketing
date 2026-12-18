@@ -1,0 +1,9 @@
+---
+/** Send a figure family's CSS only on articles that use it, once per request. */
+interface Props { name: string; css: string }
+const { name, css } = Astro.props;
+const loaded = Astro.locals.figureStyles ??= new Set<string>();
+const first = !loaded.has(name);
+loaded.add(name);
+---
+{first && <style is:inline set:html={css} />}

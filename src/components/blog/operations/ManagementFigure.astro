@@ -1,0 +1,422 @@
+---
+import styles from './management.css?inline';
+import FigureStyle from './FigureStyle.astro';
+
+interface Props { section: 'storage' | 'wait' }
+const { section = 'storage' } = Astro.props;
+---
+<FigureStyle name="management" css={styles} />
+
+{section === 'storage' && (
+  <>
+    <figure class="mg-figure mg-storage not-prose">
+        <figcaption>Two ways to use 32 feet of clear height</figcaption>
+        <div class="mg-rack">
+        <div class="mg-bay-labels"><b>High-bay storage</b><b>Unused height</b></div>
+        <ul class="mg-bands" aria-label="Stock positions in the high-bay example"><li><b>Slow movers</b><span>20–32 ft</span></li><li><b>Medium movers</b><span>10–20 ft</span></li><li><b>Fast movers</b><span>0–10 ft</span></li></ul>
+        <svg viewBox="0 0 560 280" class="mg-rack-art" width="560" height="280" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+         <defs>
+          <pattern id="mg-unused" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 2l4-4M0 10 10 0M8 12l4-4" stroke="#fa560d" stroke-width="1.8" opacity=".68" /></pattern>
+         </defs>
+         <path d="M1 8H558M1 104H558M1 184H558" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-dasharray="3 4" />
+         <path d="M0 267h559" stroke="currentColor" stroke-width="1.5" />
+         <g transform="translate(20 0)"><rect x="-15" y="6" width="306" height="4.3" fill="#354248" /><g transform="translate(6 18)" fill="#3b464a" stroke="#182126" stroke-width=".95">
+        <rect width="40" height="78" rx="1" />
+        <path d="M36 0v78" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M20.0 0.0v26.00" opacity="1" stroke-width="1" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 26.0h40" />
+            <path d="M24.4 26.0v26.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 27.0h40" opacity=".28" stroke="white" />
+            <path d="M0 52.0h40" />
+            <path d="M24.4 52.0v26.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 53.0h40" opacity=".28" stroke="white" />
+        <rect x="-1" y="78" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 81h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(49 21)" fill="#3b464a" stroke="#182126" stroke-width=".95">
+        <rect width="40" height="75" rx="1" />
+        <path d="M36 0v75" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v25.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 25.0h40" />
+            <path d="M24.4 25.0v25.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 26.0h40" opacity=".28" stroke="white" />
+            <path d="M0 50.0h40" />
+            <path d="M20.0 50.0v25.00" opacity="1" stroke-width="1" />
+            <path d="M0 51.0h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="75" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 78h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(98 21)" fill="#3b464a" stroke="#182126" stroke-width=".95">
+        <rect width="40" height="75" rx="1" />
+        <path d="M36 0v75" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v25.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 25.0h40" />
+            <path d="M24.4 25.0v25.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 26.0h40" opacity=".28" stroke="white" />
+            <path d="M0 50.0h40" />
+            <path d="M20.0 50.0v25.00" opacity="1" stroke-width="1" />
+            <path d="M0 51.0h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="75" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 78h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(141 24)" fill="#3b464a" stroke="#182126" stroke-width=".95">
+        <rect width="40" height="72" rx="1" />
+        <path d="M36 0v72" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v24.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 24.0h40" />
+            <path d="M20.0 24.0v24.00" opacity="1" stroke-width="1" />
+            <path d="M0 25.0h40" opacity=".28" stroke="white" />
+            <path d="M0 48.0h40" />
+            <path d="M24.4 48.0v24.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 49.0h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="72" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 75h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(190 24)" fill="#3b464a" stroke="#182126" stroke-width=".95">
+        <rect width="40" height="72" rx="1" />
+        <path d="M36 0v72" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v24.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 24.0h40" />
+            <path d="M20.0 24.0v24.00" opacity="1" stroke-width="1" />
+            <path d="M0 25.0h40" opacity=".28" stroke="white" />
+            <path d="M0 48.0h40" />
+            <path d="M24.4 48.0v24.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 49.0h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="72" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 75h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(233 18)" fill="#3b464a" stroke="#182126" stroke-width=".95">
+        <rect width="40" height="78" rx="1" />
+        <path d="M36 0v78" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M20.0 0.0v26.00" opacity="1" stroke-width="1" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 26.0h40" />
+            <path d="M24.4 26.0v26.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 27.0h40" opacity=".28" stroke="white" />
+            <path d="M0 52.0h40" />
+            <path d="M24.4 52.0v26.00" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 53.0h40" opacity=".28" stroke="white" />
+        <rect x="-1" y="78" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 81h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><rect x="0" y="102" width="276" height="4" fill="#3c4849" stroke="#232b2e" />
+            <path d="M1 103h274" stroke="#c7c6ba" /><g transform="translate(6 118)" fill="#ebd4b5" stroke="#8b684b" stroke-width=".95">
+        <rect width="40" height="58" rx="1" />
+        <path d="M36 0v58" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v19.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 19.33h40" />
+            <path d="M24.4 19.33v19.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 20.33h40" opacity=".28" stroke="white" />
+            <path d="M0 38.67h40" />
+            <path d="M20.0 38.67v19.33" opacity="1" stroke-width="1" />
+            <path d="M0 39.67h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="58" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 61h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(49 121)" fill="#ebd4b5" stroke="#8b684b" stroke-width=".95">
+        <rect width="40" height="55" rx="1" />
+        <path d="M36 0v55" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 18.33h40" />
+            <path d="M20.0 18.33v18.33" opacity="1" stroke-width="1" />
+            <path d="M0 19.33h40" opacity=".28" stroke="white" />
+            <path d="M0 36.67h40" />
+            <path d="M24.4 36.67v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 37.67h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="55" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 58h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(98 121)" fill="#ebd4b5" stroke="#8b684b" stroke-width=".95">
+        <rect width="40" height="55" rx="1" />
+        <path d="M36 0v55" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 18.33h40" />
+            <path d="M20.0 18.33v18.33" opacity="1" stroke-width="1" />
+            <path d="M0 19.33h40" opacity=".28" stroke="white" />
+            <path d="M0 36.67h40" />
+            <path d="M24.4 36.67v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 37.67h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="55" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 58h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(141 115)" fill="#ebd4b5" stroke="#8b684b" stroke-width=".95">
+        <rect width="40" height="61" rx="1" />
+        <path d="M36 0v61" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M20.0 0.0v20.33" opacity="1" stroke-width="1" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 20.33h40" />
+            <path d="M24.4 20.33v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 21.33h40" opacity=".28" stroke="white" />
+            <path d="M0 40.67h40" />
+            <path d="M24.4 40.67v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 41.67h40" opacity=".28" stroke="white" />
+        <rect x="-1" y="61" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 64h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(190 115)" fill="#ebd4b5" stroke="#8b684b" stroke-width=".95">
+        <rect width="40" height="61" rx="1" />
+        <path d="M36 0v61" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M20.0 0.0v20.33" opacity="1" stroke-width="1" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 20.33h40" />
+            <path d="M24.4 20.33v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 21.33h40" opacity=".28" stroke="white" />
+            <path d="M0 40.67h40" />
+            <path d="M24.4 40.67v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 41.67h40" opacity=".28" stroke="white" />
+        <rect x="-1" y="61" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 64h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(233 118)" fill="#ebd4b5" stroke="#8b684b" stroke-width=".95">
+        <rect width="40" height="58" rx="1" />
+        <path d="M36 0v58" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v19.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 19.33h40" />
+            <path d="M24.4 19.33v19.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 20.33h40" opacity=".28" stroke="white" />
+            <path d="M0 38.67h40" />
+            <path d="M20.0 38.67v19.33" opacity="1" stroke-width="1" />
+            <path d="M0 39.67h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="58" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 61h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><rect x="0" y="182" width="276" height="4" fill="#3c4849" stroke="#232b2e" />
+            <path d="M1 183h274" stroke="#c7c6ba" /><g transform="translate(6 201)" fill="#ff621b" stroke="#8f320f" stroke-width=".95">
+        <rect width="40" height="55" rx="1" />
+        <path d="M36 0v55" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 18.33h40" />
+            <path d="M20.0 18.33v18.33" opacity="1" stroke-width="1" />
+            <path d="M0 19.33h40" opacity=".28" stroke="white" />
+            <path d="M0 36.67h40" />
+            <path d="M24.4 36.67v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 37.67h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="55" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 58h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(49 195)" fill="#ff621b" stroke="#8f320f" stroke-width=".95">
+        <rect width="40" height="61" rx="1" />
+        <path d="M36 0v61" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M20.0 0.0v20.33" opacity="1" stroke-width="1" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 20.33h40" />
+            <path d="M24.4 20.33v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 21.33h40" opacity=".28" stroke="white" />
+            <path d="M0 40.67h40" />
+            <path d="M24.4 40.67v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 41.67h40" opacity=".28" stroke="white" />
+        <rect x="-1" y="61" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 64h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(98 195)" fill="#ff621b" stroke="#8f320f" stroke-width=".95">
+        <rect width="40" height="61" rx="1" />
+        <path d="M36 0v61" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M20.0 0.0v20.33" opacity="1" stroke-width="1" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 20.33h40" />
+            <path d="M24.4 20.33v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 21.33h40" opacity=".28" stroke="white" />
+            <path d="M0 40.67h40" />
+            <path d="M24.4 40.67v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 41.67h40" opacity=".28" stroke="white" />
+        <rect x="-1" y="61" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 64h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(141 198)" fill="#ff621b" stroke="#8f320f" stroke-width=".95">
+        <rect width="40" height="58" rx="1" />
+        <path d="M36 0v58" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v19.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 19.33h40" />
+            <path d="M24.4 19.33v19.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 20.33h40" opacity=".28" stroke="white" />
+            <path d="M0 38.67h40" />
+            <path d="M20.0 38.67v19.33" opacity="1" stroke-width="1" />
+            <path d="M0 39.67h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="58" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 61h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(190 198)" fill="#ff621b" stroke="#8f320f" stroke-width=".95">
+        <rect width="40" height="58" rx="1" />
+        <path d="M36 0v58" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v19.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 19.33h40" />
+            <path d="M24.4 19.33v19.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 20.33h40" opacity=".28" stroke="white" />
+            <path d="M0 38.67h40" />
+            <path d="M20.0 38.67v19.33" opacity="1" stroke-width="1" />
+            <path d="M0 39.67h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="58" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 61h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(233 201)" fill="#ff621b" stroke="#8f320f" stroke-width=".95">
+        <rect width="40" height="55" rx="1" />
+        <path d="M36 0v55" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h40" />
+            <path d="M24.4 0.0v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h40" opacity=".28" stroke="white" />
+            <path d="M0 18.33h40" />
+            <path d="M20.0 18.33v18.33" opacity="1" stroke-width="1" />
+            <path d="M0 19.33h40" opacity=".28" stroke="white" />
+            <path d="M0 36.67h40" />
+            <path d="M24.4 36.67v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 37.67h40" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="55" height="6" width="42" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 58h15.0m4 0h15.0" stroke="#42352a" stroke-width="2.8" />
+        </g><rect x="0" y="262" width="276" height="4" fill="#3c4849" stroke="#232b2e" />
+            <path d="M1 263h274" stroke="#c7c6ba" /><rect x="-2" y="7" width="5" height="259" rx=".7" fill="#556062" stroke="#202a2d" />
+            <path d="M0 10V264" stroke="#f8edd9" stroke-width="1.25" stroke-dasharray="2.6 6" />
+            <path d="M-4 266h9" stroke="#1b2223" stroke-width="3" /><path d="M-14 9v257" stroke="#283238" stroke-width="2.3" /><path d="M0 9L-14 56.5L0 104M-14 9L0 56.5L-14 104M-14 9H0M-14 104H0" fill="none" stroke="#334043" stroke-width="1.4" /><path d="M0 104L-14 144.0L0 184M-14 104L0 144.0L-14 184M-14 104H0M-14 184H0" fill="none" stroke="#334043" stroke-width="1.4" /><path d="M0 184L-14 224.5L0 265M-14 184L0 224.5L-14 265M-14 184H0M-14 265H0" fill="none" stroke="#334043" stroke-width="1.4" /><rect x="90" y="7" width="5" height="259" rx=".7" fill="#556062" stroke="#202a2d" />
+            <path d="M92 10V264" stroke="#f8edd9" stroke-width="1.25" stroke-dasharray="2.6 6" />
+            <path d="M88 266h9" stroke="#1b2223" stroke-width="3" /><rect x="182" y="7" width="5" height="259" rx=".7" fill="#556062" stroke="#202a2d" />
+            <path d="M184 10V264" stroke="#f8edd9" stroke-width="1.25" stroke-dasharray="2.6 6" />
+            <path d="M180 266h9" stroke="#1b2223" stroke-width="3" /><rect x="274" y="7" width="5" height="259" rx=".7" fill="#556062" stroke="#202a2d" />
+            <path d="M276 10V264" stroke="#f8edd9" stroke-width="1.25" stroke-dasharray="2.6 6" />
+            <path d="M272 266h9" stroke="#1b2223" stroke-width="3" /><path d="M290 9v257" stroke="#283238" stroke-width="2.3" /><path d="M276 9L290 56.5L276 104M290 9L276 56.5L290 104M290 9H276M290 104H276" fill="none" stroke="#334043" stroke-width="1.4" /><path d="M276 104L290 144.0L276 184M290 104L276 144.0L290 184M290 104H276M290 184H276" fill="none" stroke="#334043" stroke-width="1.4" /><path d="M276 184L290 224.5L276 265M290 184L276 224.5L290 265M290 184H276M290 265H276" fill="none" stroke="#334043" stroke-width="1.4" /></g><g transform="translate(430 0)"><rect x="-15" y="6" width="140" height="4.3" fill="#354248" /><rect x="3" y="11" width="108" height="174" fill="#ffcfad" />
+            <rect x="3" y="11" width="108" height="174" fill="url(#mg-unused)" /><rect x="0" y="102" width="110" height="4" fill="#3c4849" stroke="#232b2e" />
+            <path d="M1 103h108" stroke="#c7c6ba" /><rect x="0" y="182" width="110" height="4" fill="#3c4849" stroke="#232b2e" />
+            <path d="M1 183h108" stroke="#c7c6ba" /><g transform="translate(6 201)" fill="#ff621b" stroke="#8f320f" stroke-width=".95">
+        <rect width="49" height="55" rx="1" />
+        <path d="M45 0v55" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h49" />
+            <path d="M29.89 0.0v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 1.0h49" opacity=".28" stroke="white" />
+            <path d="M0 18.33h49" />
+            <path d="M24.5 18.33v18.33" opacity="1" stroke-width="1" />
+            <path d="M0 19.33h49" opacity=".28" stroke="white" />
+            <path d="M0 36.67h49" />
+            <path d="M29.89 36.67v18.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 37.67h49" opacity=".28" stroke="white" />
+        <rect x="4" y="5" width="13" height="8" fill="#fffae7" stroke="none" />
+        <path d="M6 7h8m-8 2h6" stroke="#525046" stroke-width="1" />
+        <rect x="-1" y="55" height="6" width="51" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 58h19.5m4 0h19.5" stroke="#42352a" stroke-width="2.8" />
+        </g><g transform="translate(58 195)" fill="#ff621b" stroke="#8f320f" stroke-width=".95">
+        <rect width="49" height="61" rx="1" />
+        <path d="M45 0v61" stroke="#0f1f20" stroke-width="6" opacity=".12" />
+
+            <path d="M0 0.0h49" />
+            <path d="M24.5 0.0v20.33" opacity="1" stroke-width="1" />
+            <path d="M0 1.0h49" opacity=".28" stroke="white" />
+            <path d="M0 20.33h49" />
+            <path d="M29.89 20.33v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 21.33h49" opacity=".28" stroke="white" />
+            <path d="M0 40.67h49" />
+            <path d="M29.89 40.67v20.33" opacity="0.25" stroke-width="3.8" />
+            <path d="M0 41.67h49" opacity=".28" stroke="white" />
+        <rect x="-1" y="61" height="6" width="51" fill="#b68e64" stroke="#44382c" />
+        <path d="M3 64h19.5m4 0h19.5" stroke="#42352a" stroke-width="2.8" />
+        </g><rect x="0" y="262" width="110" height="4" fill="#3c4849" stroke="#232b2e" />
+            <path d="M1 263h108" stroke="#c7c6ba" /><rect x="-2" y="7" width="5" height="259" rx=".7" fill="#556062" stroke="#202a2d" />
+            <path d="M0 10V264" stroke="#f8edd9" stroke-width="1.25" stroke-dasharray="2.6 6" />
+            <path d="M-4 266h9" stroke="#1b2223" stroke-width="3" /><path d="M-14 9v257" stroke="#283238" stroke-width="2.3" /><path d="M0 9L-14 56.5L0 104M-14 9L0 56.5L-14 104M-14 9H0M-14 104H0" fill="none" stroke="#334043" stroke-width="1.4" /><path d="M0 104L-14 144.0L0 184M-14 104L0 144.0L-14 184M-14 104H0M-14 184H0" fill="none" stroke="#334043" stroke-width="1.4" /><path d="M0 184L-14 224.5L0 265M-14 184L0 224.5L-14 265M-14 184H0M-14 265H0" fill="none" stroke="#334043" stroke-width="1.4" /><rect x="108" y="7" width="5" height="259" rx=".7" fill="#556062" stroke="#202a2d" />
+            <path d="M110 10V264" stroke="#f8edd9" stroke-width="1.25" stroke-dasharray="2.6 6" />
+            <path d="M106 266h9" stroke="#1b2223" stroke-width="3" /><path d="M124 9v257" stroke="#283238" stroke-width="2.3" /><path d="M110 9L124 56.5L110 104M124 9L110 56.5L124 104M124 9H110M124 104H110" fill="none" stroke="#334043" stroke-width="1.4" /><path d="M110 104L124 144.0L110 184M124 104L110 144.0L124 184M124 104H110M124 184H110" fill="none" stroke="#334043" stroke-width="1.4" /><path d="M110 184L124 224.5L110 265M124 184L110 224.5L124 265M124 184H110M124 265H110" fill="none" stroke="#334043" stroke-width="1.4" /></g><g transform="translate(137 217)" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="0" cy="50" rx="14" ry="1.8" fill="#31302b" opacity=".18" />
+        <g fill="#203036" stroke="#152025" stroke-width="1">
+        <path d="M-5 25l1 20-3 3h7l1-17 4 15-3 2h8L7 25Z" />
+        <circle cx="0" cy="8" r="4" fill="#aa6845" />
+        <path d="M-4 5q0-5 5-5t5 6H-7v-1Z" fill="#fff3cd" />
+        <path d="M-1 12q-6 0-6 5l1 11h13l1-11q0-5-9-5" />
+        <path d="M-6 15l-4 8-5-5m21-2 2 6-7 3" fill="none" stroke="#1c2a30" stroke-width="4.5" />
+        <path d="M-10 18l-7 3-4-10 7-3Z" fill="#fff6e3" stroke-width="1.8" />
+        <path d="M-4 13h8l2 13h-11Z" fill="#ffda5e" />
+        <path d="M-4 18h9m-9 4h9" fill="none" stroke="#faf9e6" stroke-width="2" />
+        </g></g><g fill="#394548" stroke="#1b2428" stroke-linejoin="round" stroke-width="1.6">
+        <ellipse cx="359" cy="267" rx="43" ry="2.5" opacity=".15" stroke="none" />
+        <path d="M335 258V136h6v122h6V155h4v103Z" fill="#758084" />
+        <path d="M350 164h-18v19h-41l-4 2h49v-15h14Z" fill="#283336" />
+        <rect x="332" y="147" width="12" height="4" fill="#ffbe74" />
+        <path d="M350 213l15 19v22h-16Z" />
+        <path d="M362 248l3-52h25l7 55" stroke-width="3" fill="none" />
+        <path d="M361 196v-4h30v4Z" fill="#ed5416" />
+        <path d="M383 216h5v13h-12v-4h7Z" />
+        <path d="M369 227l5-9m-4-2 8 4" fill="none" stroke-width="2.4" />
+        <path d="M361 219l10 9v9h22l6 9v14h-49v-15Z" fill="#ff611c" />
+        <path d="M372 241h16v6h-16z" fill="#fff1d2" stroke="none" />
+        <path d="M395 257h-39l-10 3h-33v3h81Z" />
+        <g fill="#2b3030">
+        <circle cx="388" cy="258" r="8" /><circle cx="357" cy="260" r="6" /><circle cx="318" cy="263" r="3" />
+        </g>
+        <g fill="#d2c8b3" stroke="none"><circle cx="388" cy="258" r="3.5" /><circle cx="357" cy="260" r="2.5" /></g>
+        </g>
+        </svg>
+        </div>
+        <p class="mg-point">Keep frequent picks within easy reach. The rack on the right uses only the bottom 10 feet, leaving 22 feet above the stock.</p>
+        </figure>
+  </>
+)}
+
+{section === 'wait' && (
+  <>
+    <figure class="mg-figure mg-dock not-prose">
+          <figcaption>How much of the 90-minute wait came after the appointment?</figcaption>
+          <p class="mg-intro">The carrier asked for 8 a.m. Receiving confirmed 9 a.m.</p>
+          <div class="mg-timeline">
+            <div class="mg-events">
+              <div><time datetime="08:00">8:00</time>Gate</div>
+              <div><time datetime="09:00">9:00</time>Booking</div>
+              <div><time datetime="09:30">9:30</time>Door</div>
+            </div>
+            <div class="mg-segments">
+              <div><b>60 min</b>Early arrival</div>
+              <div><b>30 min</b>Delay</div>
+            </div>
+          </div>
+        </figure>
+  </>
+)}

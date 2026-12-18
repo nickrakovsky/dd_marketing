@@ -1,0 +1,119 @@
+---
+import HardwareSymbols from './HardwareSymbols.astro';
+
+const sites = ['Mill Rd', 'King St'];
+const picks = [
+  { bin: 'A12', name: 'Wood screws', unit: 'boxes', icon: 'screws', quantities: [16, 8] },
+  { bin: 'B04', name: 'Drill bits', unit: 'packs', icon: 'bit', quantities: [4, 2] },
+  { bin: 'C07', name: 'Tape measures', unit: 'cases', icon: 'measure', quantities: [1, 0] },
+  { bin: 'D06', name: 'Work gloves', unit: 'cases', icon: 'gloves', quantities: [0, 2] },
+];
+const separateStops = picks.reduce((count, row) => count + row.quantities.filter(Boolean).length, 0);
+---
+
+<figure class="batch-picks not-prose" id="batch-picking-example">
+  <svg width="0" height="0" aria-hidden="true" class="supplies">
+    <defs>
+      <HardwareSymbols prefix="pick" />
+      <symbol id="pick-pallet" viewBox="0 0 96 76">
+        <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" fill="var(--paper)">
+          <path d="M5 59H70L91 46v13L70 72H5Z" />
+          <path d="M5 64H70L91 51M70 59v13M28 64v8M48 64v8M80 58v7" fill="none" />
+          <path d="M10 59V19L30 6H86V46L66 59Z" />
+          <path d="M10 19H66L86 6M66 19V59M10 39H66L86 26M38 59V19L58 6" fill="none" />
+          <path d="M20 59V19L40 6H47L27 19V59ZM49 59V19L69 6H76L56 19V59Z" stroke="none" fill="#fe5000" />
+          <path d="M10 19H66M10 39H66M10 59H66" fill="none" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <figcaption>Two job sites on the morning truck</figcaption>
+  <div role="table" aria-label="Pick quantities for each site and the combined batch">
+    <div role="row" class="heading">
+      <div role="columnheader">Pick location</div>
+      {sites.map(site => (
+        <div role="columnheader">
+          <svg viewBox="0 0 96 76" aria-hidden="true"><use href="#pick-pallet" /></svg>
+          {site}
+        </div>
+      ))}
+      <div role="columnheader">One batch</div>
+    </div>
+    {picks.map(({ bin, name, unit, icon, quantities }) => (
+      <div role="row">
+        <div role="rowheader">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href={'#pick-' + icon} /></svg>
+          <div>{name}<span>{bin} · {unit}</span></div>
+        </div>
+        {quantities.map(quantity => <div role="cell">{quantity || '–'}</div>)}
+        <div role="cell">{quantities.reduce((sum, n) => sum + n, 0)}</div>
+      </div>
+    ))}
+    <div class="stops" role="row">
+      <div role="rowheader">Bin visits</div>
+      <div role="cell" aria-colspan="2">{separateStops} in two runs</div>
+      <div role="cell">{picks.length}</div>
+    </div>
+  </div>
+  <p>Picking both orders together cuts the trip from six stops to four. At A12, the picker takes all 24 boxes of screws in one stop.</p>
+</figure>
+
+<style>
+  .batch-picks {
+    --paper: var(--blog-canvas, #fff8e9);
+    --ink: var(--blog-ink, #000);
+    margin: 1.75rem 0;
+    container-type: inline-size;
+    font: 400 1rem/1.35 Inter, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    break-inside: avoid;
+  }
+  .supplies { position: absolute; }
+  figcaption { font: 600 1.45rem/1.2 'DD-Recoleta', Georgia, serif; margin-bottom: 1rem; }
+  [role="row"] {
+    display: grid;
+    grid-template-columns: 41% 19% 19% 21%;
+    text-align: center;
+    border-bottom: 1px solid var(--blog-rule, #ddc9ac);
+  }
+  [role="row"] > div { display: grid; align-content: center; justify-items: center; padding: .65rem .15rem; }
+  [role="row"] > div:first-child {
+    display: flex;
+    text-align: left;
+    align-items: center;
+    gap: .75rem;
+    padding-left: 0;
+    font-weight: 600;
+  }
+  [role="row"] > div:last-child { background: var(--blog-surface, #f8edd9); font-weight: 700; }
+  .heading { border-bottom-color: var(--ink); font-weight: 650; }
+  .heading > div { align-content: end; }
+  .heading > div:first-child { align-items: end; }
+  .heading > div:last-child { border-top: 3px solid #fe5000; }
+  .heading svg { width: min(4.5rem, 15cqi); margin-bottom: .35rem; }
+  [role="rowheader"] svg {
+    width: clamp(2.2rem, 7cqi, 3rem);
+    flex-shrink: 0;
+    fill: var(--paper);
+    stroke: currentColor;
+    stroke-width: 2.7;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  [role="rowheader"] span { display: block; font-size: .88em; font-weight: 400; margin-top: .1rem; }
+  .stops { border-top: 1px solid var(--ink); border-bottom: 0; font-weight: 700; }
+  .stops [aria-colspan] { grid-column: span 2; }
+  .stops > div:last-child { background: var(--ink); color: var(--paper); }
+  p { margin: 1rem 0 0; }
+  @container (max-width: 31rem) {
+    [role="table"] { font-size: .875rem; }
+    [role="row"] > div:first-child { gap: .35rem; }
+    [role="rowheader"] svg { width: 1.85rem; }
+    .heading { text-wrap: balance; }
+  }
+  @container (max-width: 24rem) {
+    [role="rowheader"] svg { display: none; }
+  }
+</style>

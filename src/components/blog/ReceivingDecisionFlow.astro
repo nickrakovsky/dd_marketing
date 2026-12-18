@@ -1,0 +1,83 @@
+<figure class="receiving-flow not-prose" aria-label="How to record a delivery with both damage and a shortage">
+  <strong>50 cases ordered</strong>
+  <ul class="split">
+    <li>
+      <strong>48 received</strong>
+      <ul class="split">
+        <li><strong>46 intact</strong>Put away the cases that passed inspection.</li>
+        <li><strong>2 crushed</strong>Label and hold them for review.</li>
+      </ul>
+    </li>
+    <li><strong>2 short</strong>Recount, then report the shortage to the buyer.</li>
+  </ul>
+</figure>
+
+<style>
+  .receiving-flow {
+    margin: 1.75rem 0;
+    container-type: inline-size;
+    color: var(--blog-ink, #000);
+    text-align: center;
+    font: 400 1rem/1.4 Inter, Arial, sans-serif;
+    overflow-wrap: normal;
+  }
+  strong {
+    display: block;
+    margin: 0 0 .25rem;
+    color: inherit;
+    font: 700 clamp(1.05rem, 3.4cqi, 1.38rem)/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif;
+  }
+  .split {
+    --branch: 1rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    list-style: none;
+    padding: var(--branch) 0 0;
+    margin: .4rem 0 0;
+  }
+  .split .split { grid-template-columns: repeat(2, 1fr); }
+  li { position: relative; margin: 0; padding: calc(var(--branch) + .4rem) .5rem 0; }
+  li:has(ul) { padding-inline: 0; }
+  .split::before, li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: var(--branch);
+    border-inline-start: 1px solid currentColor;
+  }
+  .split::after {
+    content: '';
+    position: absolute;
+    top: var(--branch);
+    left: calc(100% / 3);
+    right: calc(100% / 6);
+    border-top: 1px solid currentColor;
+  }
+  .split .split::after { left: 25%; right: 25%; }
+  @container (max-width: 425px) {
+    .split, .split .split {
+      display: block;
+      margin: 0 0 0 .6rem;
+      padding: 0 0 0 1.35rem;
+      text-align: left;
+    }
+    .split::before, .split::after { display: none; }
+    li { padding: .8rem 0 0; }
+    li::before {
+      left: -1.35rem;
+      top: 0;
+      width: 1rem;
+      height: 1.5rem;
+      border-bottom: 1px solid currentColor;
+    }
+    li:first-child::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 -1.35rem;
+      border-left: 1px solid currentColor;
+    }
+    .receiving-flow > strong { text-align: left; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+const steps = [
+  { id: '1-check-the-purchase-order', title: 'Check the PO', icon: 'M12 6h24v34H12z M18 14h12 M18 20h8 M18 26h5', accent: 'M23 32l4 4 9-11' },
+  { id: '2-carrier-communication-and-arrival', title: 'Check in', icon: 'M3 32V13h25v19M28 20h9l7 8v5h-3M18 33h14 M7 33H3 M13 30a4 4 0 1 0 .01 0 M36 30a4 4 0 1 0 .01 0', accent: 'M33 20v7h9 M8 18h14' },
+  { id: '3-perform-the-initial-inspection', title: 'Inspect', icon: 'M6 9h26v12 M6 9v25h13 M17 9v10h5V9 M37 35l7 7', accent: 'M31 19a9 9 0 1 0 .01 0' },
+  { id: '4-focus-on-unloading', title: 'Unload', icon: 'M5 8h7l4 28h24 M19 32h19V14H17z M18 37a3 3 0 1 0 .01 0 M36 37a3 3 0 1 0 .01 0', accent: 'M25 14v7h5v-7' },
+  { id: '5-further-inspection-and-counting', title: 'Count', icon: 'M5 10v28h38V10z M5 24h38 M24 10v28', accent: 'M13 10v5h3v-5 M32 10v5h3v-5 M13 24v5h3v-5 M32 24v5h3v-5' },
+  { id: '6-putaway-or-processing', title: 'Put away', icon: 'M6 6v36 M42 6v36 M11 20V9h11v11 M26 20V9h11v11 M11 37V26h11v11', accent: 'M4 20h40 M4 37h40' },
+  { id: '7-issue-resolution', title: 'Resolve issues', icon: 'M5 7h37v26H24l-11 8v-8H5z', accent: 'M16 20l5 5 10-11' },
+];
+---
+<nav class="receiving-steps not-prose" aria-label="Jump to a warehouse receiving step">
+  <ol>
+    {steps.map(step => (
+      <li>
+        <a href={'#' + step.id}>
+          <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+            <path d={step.icon} />
+            <path d={step.accent} stroke="#fe5000" stroke-width="2.8" />
+          </svg>
+          <span>{step.title}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .receiving-steps { margin: 1.5rem 0; color: var(--blog-ink, #000); container-type: inline-size; }
+  ol { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin: 0; padding: 0; list-style: none; }
+  li { margin: 0; padding: 0; position: relative; }
+  li+li::before { content: ''; position: absolute; top: 1.7rem; left: 0; width: calc(100% - 3.4rem); transform: translateX(-50%); border-block-start: 1px solid currentColor; opacity: .35; pointer-events: none; }
+  a {
+    display: flex; flex-direction: column; align-items: center; gap: .55rem;
+    color: inherit; text-decoration: none; text-align: center; text-wrap: balance;
+    padding: .3rem .1rem; font: 600 .925rem/1.26 Inter, sans-serif;
+  }
+  svg { flex: none; width: 2.8rem; height: 2.8rem; }
+  a:is(:hover, :focus-visible) span { text-decoration: underline 2px #fe5000; text-underline-offset: .22em; }
+  a:focus-visible { outline: 2px solid currentColor; }
+  @container (max-width: 35rem) {
+    ol { grid-template-columns: 1fr; }
+    a { flex-direction: row; gap: 1rem; font-size: 1rem; min-height: 3.15rem; }
+    svg { width: 2rem; height: 2rem; }
+    li+li::before { width: 0; height: .85rem; border-inline-start: 1px solid currentColor; border-block-start: none; top: -.425rem; left: 1.1rem; }
+  }
+</style>

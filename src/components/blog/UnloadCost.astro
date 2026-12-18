@@ -1,0 +1,134 @@
+---
+import FigureStyle from './operations/FigureStyle.astro';
+import unloadCost from './unload-cost.css?inline';
+import './calculator-range.css';
+const fields = [
+  { name: 'quote', label: 'Contractor quote ($)', min: 0, max: 100000, value: 168, delta: 10 },
+  { name: 'people', label: 'People unloading', min: 1, max: 100, value: 2, delta: 1 },
+  { name: 'minutes', label: 'Minutes per person', min: 1, max: 1440, value: 90, delta: 15 },
+  { name: 'rate', label: 'Hourly cost per person ($)', min: 0, max: 100000, value: 32, delta: 1 },
+  { name: 'supplies', label: 'Equipment and supplies ($)', min: 0, max: 100000, value: 24, delta: 5 },
+  { name: 'exact', label: 'Extra coverage ($)', min: 0, max: 1000000000, value: 65, delta: 5 },
+];
+---
+<FigureStyle name="unload-cost" css={unloadCost} />
+<form id="unload-cost" class="st-panel st-cost not-prose" aria-labelledby="st-compare" autocomplete="off">
+  <h3 id="st-compare">Which crew costs less on this shift?</h3>
+  <div class="st-chart" aria-hidden="true">
+    <div><span>Contractor</span><b data-bid>$168</b></div>
+    <div class="st-track"><span class="st-bid" style="width:90.81%"></span></div>
+    <div><span>In-house crew</span><b data-house>$185</b></div>
+    <div class="st-track"><span class="st-base" style="width:64.86%"></span><span class="st-extra" style="width:35.14%"></span></div>
+    <small><span data-normal>$120 labor and supplies</span><span data-premium>$65 extra coverage</span></small>
+  </div>
+  <div class="st-overtime">
+    <label for="crew-ot">Extra cost to cover other work</label><strong data-shift>$65</strong>
+    <input type="range" min="0" max="200" value="65" step="1" name="extra" id="crew-ot" style="--fraction:.325" />
+    <div class="st-presets">
+      <button type="button" data-prem="0">No extra cost</button>
+      <button type="button" data-prem="65" aria-pressed="true">$65 overtime</button>
+      <button type="button" data-prem="equal">Break even</button>
+    </div>
+  </div>
+  <output class="st-answer" aria-atomic="true" aria-live="polite">
+    <strong>The contractor costs $17 less.</strong>
+    <span>With $65 for coverage, the in-house cost is $185 against a $168 quote. The two costs match at $48 in extra coverage.</span>
+  </output>
+  <details>
+    <summary>Use your own quote and labor costs</summary>
+    <div class="st-values">
+      {fields.map(({ name, label, min, max, value, delta }) => (
+        <div class="st-param">
+          <label for={'crew-' + name}>{label}</label>
+          <div>
+            <button type="button" data-step={-delta} aria-label={'Decrease ' + label.toLowerCase()}>−</button>
+            <input id={'crew-' + name} name={name} min={min} max={max} value={value} type="number"
+              step={min ? '1' : '0.01'} inputmode={min ? 'numeric' : 'decimal'} required />
+            <button type="button" data-step={delta} aria-label={'Increase ' + label.toLowerCase()}>+</button>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="st-math">2 people × 1.5 hours × $32, plus $24 for equipment and supplies.</p>
+    <button type="reset">Reset to the $168 example</button>
+  </details>
+</form>
+
+<script>
+  import { compareCrews, money } from './article-calculators';
+  import { isInvalid, mark, onCalculator, paintTrack } from './calculator-controls';
+
+  onCalculator('unload-cost', form => {
+    const fields = [...form.querySelectorAll<HTMLInputElement>('input[type=number]')];
+    const slider = form.querySelector<HTMLInputElement>('#crew-ot')!;
+    const exact = form.querySelector<HTMLInputElement>('#crew-exact')!;
+    const presets = form.querySelectorAll<HTMLButtonElement>('[data-prem]');
+    const el = (selector: string) => form.querySelector<HTMLElement>(selector)!;
+    const values = () => fields.map(field => field.valueAsNumber);
+    const dollars = (amount: number) => money(Math.round(amount * 100));
+
+    function update() {
+      const invalid = fields.find(isInvalid);
+      el('.st-chart').hidden = el('.st-math').hidden = Boolean(invalid);
+      for (const button of form.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+        const field = button.parentElement!.querySelector('input')!;
+        button.disabled = Number(button.dataset.step) < 0 ?
+          field.valueAsNumber <= Number(field.min) : field.valueAsNumber >= Number(field.max);
+      }
+      if (invalid) {
+        const kind = invalid.step === '1' ? 'a whole number' : 'an amount in dollars and cents';
+        el('output strong').textContent = 'Check ' + invalid.labels![0].textContent!.toLowerCase() + '.';
+        el('output span').textContent = 'Enter ' + kind + ' from ' + invalid.min + ' to ' + Number(invalid.max).toLocaleString('en-US') + '.';
+        presets[2].disabled = true;
+        return;
+      }
+      const data = values();
+      const [quote, workers, minutes, rate, supplies, extra] = data;
+      const { labor, base, total, gap, difference } = compareCrews(data);
+      const add = Math.round(extra * 100);
+      const bid = Math.round(quote * 100);
+      const max = Math.max(bid, total, 1);
+      if (document.activeElement !== slider) slider.max = String(Math.max(200, Math.ceil(Math.max(gap, add) / 5000) * 50));
+      slider.step = add % 100 ? '0.01' : '1';
+      slider.valueAsNumber = extra;
+      paintTrack(slider, money(add));
+      el('[data-shift]').textContent = money(add);
+      for (const button of presets) {
+        const amount = button.dataset.prem === 'equal' ? gap : Number(button.dataset.prem) * 100;
+        button.disabled = amount < 0;
+        mark(button, amount === add);
+      }
+      el('.st-bid').style.width = bid / max * 100 + '%';
+      el('.st-base').style.width = base / max * 100 + '%';
+      el('.st-extra').style.width = add / max * 100 + '%';
+      el('[data-bid]').textContent = money(bid);
+      el('[data-house]').textContent = money(total);
+      el('[data-normal]').textContent = money(base) + ' labor and supplies';
+      el('[data-premium]').textContent = money(add) + ' extra coverage';
+      el('.st-math').textContent = workers + (workers === 1 ? ' person' : ' people') + ' × ' + minutes.toLocaleString('en-US') +
+        ' min at ' + dollars(rate) + ' per hour = ' + money(labor) + ' in labor. Equipment and supplies add ' + dollars(supplies) + '.';
+      el('output strong').textContent = difference === 0 ? 'Both crews cost ' + money(bid) + '.' :
+        (difference > 0 ? 'Your crew costs ' : 'The contractor costs ') + money(Math.abs(difference)) + ' less.';
+      const note = gap > 0 ? 'The two costs match at ' + money(gap) + ' in extra coverage.' :
+        gap === 0 ? 'The crews cost the same before you add coverage.' :
+          'Even without coverage, the contractor costs ' + money(-gap) + ' less.';
+      el('output span').textContent = difference === 0 ?
+        'Any additional cost to cover other work would make the contractor cheaper.' :
+        'With ' + money(add) + ' for coverage, the in-house cost is ' + money(total) + ' against a ' + money(bid) + ' quote. ' + note;
+    }
+
+    slider.oninput = () => { exact.value = slider.value; };
+    for (const button of form.querySelectorAll<HTMLButtonElement>('[data-step]')) button.onclick = () => {
+      const field = button.parentElement!.querySelector('input')!;
+      const current = Number.isFinite(field.valueAsNumber) ? field.valueAsNumber : Number(field.defaultValue);
+      const next = Math.round((current + Number(button.dataset.step)) * 100) / 100;
+      field.valueAsNumber = Math.max(Number(field.min), Math.min(Number(field.max), next));
+      update();
+    };
+    for (const button of presets) button.onclick = () => {
+      exact.valueAsNumber = button.dataset.prem === 'equal' ? compareCrews(values()).gap / 100 : Number(button.dataset.prem);
+      update();
+    };
+    return update;
+  });
+</script>

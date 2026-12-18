@@ -1,0 +1,58 @@
+export const articleVideos = {
+  E4DGu3dwsxY: {
+    title: 'Which door can take the refrigerated load?',
+    note: 'Nick Rakovsky explains why some sites reserve doors for cold storage or quality checks. Before sending the early truck to an open door, check how far the pallets would have to travel across a warm dock to reach the cold room.',
+    label: 'Play 0:57',
+    short: true,
+    start: 0,
+  },
+  y9ZJO3Jzs8w: {
+    title: 'Stop Letting Carrier Emails Run Your Dock',
+    note: 'Nick Rakovsky walks through the two-pallet substitution. The carrier and coordinator agree on a change by email. What will the person unloading the trailer see?',
+    label: 'Watch video',
+    short: false,
+    start: 0,
+  },
+  _Tzt10Q2yTA: {
+    title: 'Investigating inventory shrinkage',
+    note: 'A missing case can point to theft. What evidence would you need to rule out a receiving or counting error first?',
+    label: 'Watch video',
+    short: true,
+    start: 0,
+  },
+  xlcMFa_qXJU: {
+    title: 'Your first weeks as warehouse manager',
+    note: 'Which decision could you hand back to a supervisor on your next shift?',
+    label: 'Watch video',
+    short: true,
+    start: 0,
+  },
+  cpCqE5AVCaY: {
+    title: 'The power of a shout-out',
+    note: 'Who made the last shift easier for someone else? At tomorrow’s meeting, name the decision they made and the trouble it saved.',
+    label: 'Watch video',
+    short: true,
+    start: 0,
+  },
+  'e_Shxlc-F_0': {
+    title: 'Four hidden warehouse management mistakes',
+    note: 'Look for a delay your team has learned to work around. Which step could you change to prevent it next time?',
+    label: 'Watch video',
+    short: false,
+    start: 0,
+  },
+  JQuf6WAYM4o: {
+    title: 'Drop Trailers vs Live Unload: Which Is Better?',
+    note: 'Start with the checks to make before switching a lane. Who moves the trailers, where will they wait and how will dispatch know one is ready?',
+    label: 'Play from 15:24',
+    short: false,
+    start: 924,
+  },
+  zuzG9GArpic: {
+    title: 'How to Avoid Detention Time & Demurrage Before Fees Pile Up',
+    note: 'What evidence would a driver and a receiver need to settle a disagreement about the start of free time?',
+    label: 'Watch video',
+    short: false,
+    start: 0,
+  },
+} as const;

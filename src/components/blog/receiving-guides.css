@@ -1,0 +1,261 @@
+#content :is(.cold-chain-guide, .coordinator-guide) {
+  --guide-ink: var(--blog-ink, #171717);
+  --guide-body: var(--blog-ink, #344155);
+  --guide-muted: var(--blog-muted, #505966);
+  --guide-line: var(--blog-rule, #e5d3b3);
+  --guide-paper: var(--blog-surface, #fffdf8);
+  --guide-wash: var(--blog-surface, #f8edda);
+  --guide-accent: var(--blog-orange, #fd4f00);
+  --guide-action: var(--blog-ink, #191919);
+  --guide-action-ink: var(--blog-selected-ink, #fff);
+  --guide-serif: 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif;
+  --guide-sans: Inter, Arial, sans-serif;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-quick {
+  margin: 1.45em 0;
+  container-type: inline-size;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--guide-line);
+  border-radius: 0.55rem;
+  background: var(--guide-paper);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  padding: 0.95rem 1rem;
+  color: var(--guide-ink);
+  text-decoration: none;
+  font: 600 0.95em/1.26 var(--guide-sans);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut + .cc-shortcut {
+  border-inline-start: 1px solid var(--guide-line);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut:first-child {
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut:last-child {
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut svg {
+  flex: 0 0 auto;
+  color: var(--guide-accent);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut strong,
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut small {
+  display: block;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut strong {
+  color: var(--guide-ink);
+  font-weight: 720;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut small {
+  margin-top: 0.2rem;
+  color: var(--guide-muted);
+  font: 400 0.8em/1.45 var(--guide-sans);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut:hover {
+  background: var(--guide-wash);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut:focus-visible {
+  outline: 2px solid var(--guide-ink);
+  outline-offset: 3px;
+  z-index: 1;
+}
+@container (max-width: 32rem) {
+  #content :is(.cold-chain-guide, .coordinator-guide) .cc-quick-grid {
+    grid-template-columns: 1fr;
+  }
+  #content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 0.95rem;
+  }
+  #content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut + .cc-shortcut {
+    border-inline-start: 0;
+    border-top: 1px solid var(--guide-line);
+  }
+  #content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut:first-child {
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+  #content :is(.cold-chain-guide, .coordinator-guide) .cc-shortcut:last-child {
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-hero {
+  margin: 1.45em 0;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0.65rem;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-hero figcaption {
+  margin-top: 0.55rem;
+  font: 400 0.78em/1.45 var(--guide-sans);
+  color: var(--guide-muted);
+}
+
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-evidence {
+  margin: 1.15em 0 1.55em;
+  padding: 0.2em 0 0.25em 1.05em;
+  border-inline-start: 4px solid var(--guide-accent);
+  color: var(--guide-body);
+  scroll-margin-top: 6rem;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-evidence .cc-evidence-source {
+  display: block;
+  margin: 0 0 0.35em;
+  font: 650 0.75em/1.4 var(--guide-sans);
+  color: var(--guide-muted);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-evidence h3 {
+  margin: 0 0 0.35em;
+  font: 650 1.27em/1.2 var(--guide-serif);
+  color: var(--guide-ink);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-evidence p {
+  margin: 0 0 0.55em;
+  font: 400 1em/1.5 var(--guide-serif);
+  color: var(--guide-body);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-evidence a,
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-trace a {
+  color: var(--guide-ink);
+  font: 650 0.84em/1.5 var(--guide-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--guide-accent);
+  text-underline-offset: 0.2em;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-evidence a:hover,
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-trace a:hover {
+  text-decoration-thickness: 2px;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-evidence a:focus-visible,
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-trace a:focus-visible {
+  outline: 2px solid var(--guide-ink);
+  outline-offset: 3px;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-trace h3 {
+  margin: 1.45em 0 0.45em;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-trace p {
+  margin: 0 0 0.45em;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-trace {
+  margin: 1.4em 0;
+}
+@media print {
+  #content :is(.cold-chain-guide, .coordinator-guide) .cc-evidence {
+    break-inside: avoid;
+  }
+}
+#content :is(.cold-chain-guide, .coordinator-guide) #cc-example-heading {
+  scroll-margin-block-start: 5.5rem;
+}
+
+#content :is(.cold-chain-guide, .coordinator-guide) :is(.cc-look-result, .cc-bib-group) {
+  margin: 0;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) :is(.cc-look-result, .cc-bib-group) > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  color: var(--guide-ink);
+  font: 650 1em/1.35 var(--guide-serif);
+  padding: 0.77em 0;
+}
+#content
+  :is(.cold-chain-guide, .coordinator-guide)
+  :is(.cc-look-result, .cc-bib-group)
+  > summary::-webkit-details-marker {
+  display: none;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) :is(.cc-look-result, .cc-bib-group) > summary::after {
+  content: '';
+  width: 0.43em;
+  height: 0.43em;
+  flex: none;
+  margin-right: 0.25em;
+  border: solid var(--guide-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#content
+  :is(.cold-chain-guide, .coordinator-guide)
+  :is(.cc-look-result, .cc-bib-group)[open]
+  > summary::after {
+  transform: rotate(225deg);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) :is(.cc-look-links, .cc-bib-group) a {
+  color: var(--guide-ink);
+  font: 620 0.83em/1.45 var(--guide-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--guide-accent);
+  text-underline-offset: 0.2em;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-look-links a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) :is(.cc-look-links, .cc-bib-group) a:hover {
+  text-decoration-thickness: 2px;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib {
+  scroll-margin-top: 5rem;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib-group {
+  border-top: 1px solid var(--guide-line);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib-group:last-child {
+  border-bottom: 1px solid var(--guide-line);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.8em;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib-group li {
+  display: grid;
+  gap: 0.08em;
+  margin: 0;
+  padding: 0.35em 0 0.55em;
+  scroll-margin-block-start: 6rem;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib-group li a {
+  justify-self: start;
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib-group li span {
+  color: var(--guide-muted);
+  font: 400 0.82em/1.45 var(--guide-sans);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib-group > h3 {
+  margin: 0 0 0.3em;
+  color: var(--guide-ink);
+  font: 650 0.97em/1.35 var(--guide-serif);
+}
+#content :is(.cold-chain-guide, .coordinator-guide) .cc-bib-group li:target {
+  padding-inline-start: 0.65em;
+  border-inline-start: 3px solid var(--guide-accent);
+}
+@media print {
+  #content .cold-chain-guide .cc-quick,
+  #content .coordinator-guide .cc-quick {
+    display: none;
+  }
+}

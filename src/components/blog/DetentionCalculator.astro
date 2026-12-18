@@ -1,0 +1,130 @@
+---
+import FigureStyle from './operations/FigureStyle.astro';
+import LaneInput from './LaneInput.astro';
+import articleCalculators from './article-calculators.css?inline';
+import laneTools from './lane-tools.css?inline';
+import './calculator-range.css';
+const times = [['Appointment', '09:00'], ['Gate check-in', '08:55'], ['Release', '11:40']];
+---
+<FigureStyle name="article-calculators" css={articleCalculators} />
+<FigureStyle name="lane-tools" css={laneTools} />
+<form id="detention-calculator" class="dd-calc not-prose lt-tool" data-calc="DETENTION" aria-label="Check a detention invoice" autocomplete="off">
+  <h3>Check a detention invoice</h3>
+  <p>Select a time and drag to adjust it. Use local times from the same day. In this example, free time starts at the later of the appointment and gate check-in. Each started block is billed in full, with no cap.</p>
+  <div class="dd-fields">
+    <div class="lt-clocks">
+      {times.map(([label, time], i) => (
+        <div class="lt-time">
+          <input type="time" hidden name={'x' + i} value={time} aria-label={label} required />
+          <button type="button" data-clock={i} aria-pressed={i === 0} aria-controls="lt-face">
+            <span>{label}</span>
+            <b>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 12V6" class="lt-hour" />
+                <path d="M12 12V4" class="lt-minute" />
+              </svg>
+              <span>{time}</span>
+            </b>
+          </button>
+        </div>
+      ))}
+    </div>
+    <div class="lt-picker" id="lt-face" role="group" aria-label="Adjust time">
+      <div><label for="lt-hour">Hour</label><input id="lt-hour" type="range" min="1" max="12" step="1" value="9" /></div>
+      <div><label for="lt-minute">Minute</label><input id="lt-minute" type="range" min="0" max="59" step="1" value="0" /></div>
+      <div class="lt-options" role="group" aria-label="Time of day">
+        <button type="button" data-period="0">AM</button>
+        <button type="button" data-period="1">PM</button>
+      </div>
+    </div>
+    <LaneInput index={3} label="Free time" limit={240} step={5} value={120} unit="min" />
+    <LaneInput index={4} label="Hourly rate" limit={200} step={5} value={80} unit="$" />
+    <div class="lt-increment">
+      <span>Bill in blocks of</span>
+      <div class="lt-options" role="group" aria-label="Billing increment">
+        <button type="button" data-block="1">Per minute</button>
+        <button type="button" data-block="15" aria-pressed="true">15 min</button>
+        <button type="button" data-block="30">30 min</button>
+        <button type="button" data-block="60">1 hour</button>
+      </div>
+    </div>
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    <span data-error></span>
+    <strong>$60 detention charge</strong>
+    <span class="dd-rates">
+      <span>Clock starts<b>9:00 AM</b></span>
+      <span>Elapsed<b>160 min</b></span>
+      <span>Over free time<b>40 min</b></span>
+      <span>Billed<b>45 min</b></span>
+    </span>
+    <small>3 × 15 min. Rounding adds 5 min to the bill.</small>
+  </output>
+  <button type="reset">Reset example</button>
+</form>
+
+<script>
+  import { detentionInvoice, money, timeOfDay } from './article-calculators';
+  import { mark, onCalculator, paintTrack, readField, showWarning } from './calculator-controls';
+  import { laneInputs } from './lane-tools';
+
+  onCalculator('detention-calculator', form => {
+    const read = laneInputs(form);
+    const fields = [...form.querySelectorAll<HTMLInputElement>('input[type=time]')];
+    const clocks = form.querySelectorAll<HTMLButtonElement>('[data-clock]');
+    const periods = form.querySelectorAll<HTMLButtonElement>('[data-period]');
+    const blocks = form.querySelectorAll<HTMLButtonElement>('[data-block]');
+    const hour = form.querySelector<HTMLInputElement>('#lt-hour')!;
+    const minute = form.querySelector<HTMLInputElement>('#lt-minute')!;
+    const current = () => readField(fields[active]);
+    let active = 0;
+    let increment = 15;
+
+    function selectClock(i: number) {
+      active = i;
+      const time = current();
+      const name = clocks[active].firstElementChild!.textContent;
+      form.querySelector('#lt-face')!.setAttribute('aria-label', 'Adjust ' + name);
+      clocks.forEach((button, j) => mark(button, j === i));
+      periods.forEach((button, j) => mark(button, j === Math.floor(time / 720)));
+      hour.valueAsNumber = Math.floor(time / 60) % 12 || 12;
+      minute.valueAsNumber = time % 60;
+      for (const slider of [hour, minute]) {
+        slider.setAttribute('aria-label', name + (slider === hour ? ' hour' : ' minute'));
+        paintTrack(slider, timeOfDay(time));
+      }
+    }
+
+    function update() {
+      const times = fields.map(readField);
+      clocks.forEach((button, i) => {
+        button.querySelector('b span')!.textContent = timeOfDay(times[i]);
+        button.querySelector('.lt-hour')!.setAttribute('transform', 'rotate(' + times[i] * .5 + ' 12 12)');
+        button.querySelector('.lt-minute')!.setAttribute('transform', 'rotate(' + times[i] * 6 + ' 12 12)');
+      });
+      blocks.forEach(button => mark(button, Number(button.dataset.block) === increment));
+      selectClock(active);
+      const values = read();
+      if (values.some(Number.isNaN)) return showWarning(form, 'Use whole minutes and an hourly rate of zero or more, to the nearest cent.');
+      const result = detentionInvoice([...times, ...values, increment]);
+      if (!result) return showWarning(form, 'Release must be at or after gate check-in on the same day.');
+      showWarning(form);
+      const { start, elapsed, over, billed, charge, note } = result;
+      form.querySelector('output strong')!.textContent = money(charge) + ' detention charge';
+      form.querySelector('output small')!.textContent = note;
+      const labels = [timeOfDay(start), elapsed + ' min', over + ' min', billed + ' min'];
+      form.querySelectorAll('.dd-rates b').forEach((item, i) => item.textContent = labels[i]);
+    }
+
+    function setTime(period: number) {
+      fields[active].valueAsNumber = (period * 720 + hour.valueAsNumber % 12 * 60 + minute.valueAsNumber) * 60000;
+    }
+    clocks.forEach((button, i) => button.onclick = () => selectClock(i));
+    hour.oninput = minute.oninput = () => setTime(Math.floor(current() / 720));
+    periods.forEach((button, i) => button.onclick = () => { setTime(i); update(); });
+    blocks.forEach(button => button.onclick = () => { increment = Number(button.dataset.block); update(); });
+    form.addEventListener('reset', () => { active = 0; increment = 15; });
+    return update;
+  });
+</script>

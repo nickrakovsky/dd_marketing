@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="376" viewBox="0 0 400 376" font-family="Helvetica Neue,Arial,sans-serif" fill="#181818">
+  <title>Carrier scorecard workbook preview</title>
+  <desc>A detail of the example rows for carriers A, B and C, followed by blank rows for entering your own data.</desc>
+  <defs>
+    <filter id="shade" x="-12%" y="-12%" width="130%" height="135%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <path d="M25 29H374V353H25Z" fill="#4a3019" opacity=".21" filter="url(#shade)"/>
+  <rect x="28" y="23" width="349" height="330" rx="4" fill="#ebdcc3" stroke="#cabb9d" stroke-width="2"/>
+  <rect x="21" y="16" width="350" height="330" rx="4" fill="#fffbed" stroke="#d7c6a9" stroke-width="2"/>
+  <path d="M16 9H326L365 48V336Q365 340 361 340H16Q12 340 12 336V13Q12 9 16 9Z" fill="#fff" stroke="#deceb6" stroke-width="2"/>
+  <path d="M326 9L365 48V57L325 49Z" fill="#e1cfb5"/>
+  <path d="M326 9L365 48H330Q326 48 326 44Z" fill="#fd4f00"/>
+  <text x="30" y="55" font-size="32" font-weight="700" letter-spacing="-1.1">Carrier scorecard</text>
+  <path d="M31 70H345" stroke="#fd4f00" stroke-width="4"/>
+  <g transform="translate(30 88)">
+    <path d="M0 0H316V38H0Z"/>
+    <g fill="#fff" font-weight="600" font-size="19.5">
+      <text x="10" y="26">Carrier</text>
+      <text x="119" y="26" text-anchor="middle">Offers</text>
+      <text x="197" y="26" text-anchor="middle">On time</text>
+      <text x="275" y="26" text-anchor="middle">Score</text>
+    </g>
+    <path d="M0 38H153V149H0Z" fill="#fff8e9"/>
+    <path d="M153 75H235V112H153Z" fill="#f4f5f6"/>
+    <path d="M235 38H316V149H235Z" fill="#faede5"/>
+    <path d="M0 38V149H316V38M0 75H316M0 112H316M85 38V149M153 38V149M235 38V149" fill="none" stroke="#d9cebb" stroke-width="1.8"/>
+    <g font-size="22" text-anchor="middle">
+      <g font-weight="600">
+        <text x="42" y="64">A</text><text x="42" y="101">B</text><text x="42" y="138">C</text>
+      </g>
+      <text x="119" y="64">43</text><text x="119" y="101">33</text><text x="119" y="138">11</text>
+      <text x="194" y="64">69.0%</text><text x="194" y="101">47.4%</text><text x="194" y="138">77.8%</text>
+      <g font-size="23" font-weight="700">
+        <text x="275" y="64">79.2%</text><text x="275" y="101">40.2%</text><text x="275" y="138">78.5%</text>
+      </g>
+    </g>
+    <path d="M0 164H316V195H0Z" fill="#faede5"/>
+    <path d="M0 164H6V195H0Z" fill="#fd4f00"/>
+    <text x="15" y="187" font-size="21.5" font-weight="700">Your carriers</text>
+    <path d="M0 195H153V236H0Z" fill="#fff0bf"/>
+    <path d="M0 216H153V236H0Z" fill="#fff5e5"/>
+    <path d="M235 195H316V236H235Z" fill="#faede5"/>
+    <path d="M0 195H316V236H0ZM0 216H316M85 195V236M153 195V236M235 195V236" fill="none" stroke="#d9cebb" stroke-width="1.8"/>
+    <rect x="1" y="195" width="84" height="21" fill="none" stroke="#13724e" stroke-width="4"/>
+    <rect x="80" y="211" width="11" height="11" fill="#13724e" stroke="#fff" stroke-width="1.5"/>
+  </g>
+</svg>

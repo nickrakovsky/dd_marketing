@@ -3,7 +3,7 @@ import { BENTO_FORWARDED_METHODS } from '../src/lib/bento-config.mjs';
 
 /**
  * Form submission tests targeting the actual DOM structure in:
- *   - src/components/LeadMagnetForm.astro  (blog lead magnets)
+ *   - src/components/blog/ArticleResource.astro (article downloads)
  *   - src/components/home/CTA.astro        (homepage bottom CTA, id="cta-bento-form")
  *   - src/components/pages/HomePage.astro  (homepage hero, id="book-demo")
  */
@@ -67,69 +67,32 @@ test.describe('Bento SDK via Partytown', () => {
 });
 
 
-test.describe('LeadMagnetForm (Blog Posts)', () => {
-  // carrier-scorecards embeds multiple LeadMagnetForm instances — confirmed source of truth
-  const TEST_POST = '/posts/carrier-scorecards';
-
-  test('submits email to /api/bento-track and shows success state', async ({ page }) => {
-    let bentoPayload: Record<string, unknown> | null = null;
-
-    // Intercept the server-side Bento proxy (the real endpoint the form POSTs to)
-    await page.route('**/api/bento-track', async (route) => {
-      const req = route.request();
-      if (req.method() === 'POST') {
-        bentoPayload = JSON.parse(req.postData() || '{}');
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify({ ok: true }),
-        });
-      } else {
-        await route.continue();
-      }
-    });
-
-    // Stub window.open so the PDF redirect doesn't open a real tab and doesn't
-    // cause the test to flake waiting for a popup event. Capture the URL for assertion.
-    await page.addInitScript(() => {
-      (window as any).__openedUrls = [];
-      window.open = (url?: string | URL) => {
-        (window as any).__openedUrls.push(typeof url === 'string' ? url : url?.toString() ?? '');
-        return null;
-      };
-    });
-
-    const response = await page.goto(TEST_POST, { waitUntil: 'domcontentloaded' });
-    expect(response?.status(), `Article response: ${response?.url() ?? page.url()}`).toBe(200);
-
-    // LeadMagnetForm renders <form class="lead-magnet-form"> inside
-    // <div class="lead-magnet-container">. The post has multiple — target the first visible one.
-    const form = page.locator('form.lead-magnet-form').first();
-    // STRICT: if this form doesn't exist on the URL, the test must fail — no silent return.
-    await expect(form).toBeVisible();
-
-    // Fill and submit
-    await form.locator('input[name="email"]').fill('e2e-test@datadocks.com');
-    await form.locator('button[type="submit"]').click();
-
-    // After submit the inline script:
-    //   1. Hides the form (adds class "hidden", removes "block")
-    //   2. Shows .success-message inside the same .lead-magnet-container
-    const container = page.locator('.lead-magnet-container').first();
-    await expect(container.locator('.success-message')).toBeVisible({ timeout: 5000 });
-    await expect(form).toBeHidden();
-
-    // Verify the intercepted Bento payload has the right shape
-    expect(bentoPayload).not.toBeNull();
-    expect((bentoPayload as Record<string, unknown>).email).toBe('e2e-test@datadocks.com');
-    expect((bentoPayload as Record<string, unknown>).event).toBeTruthy();
-    expect((bentoPayload as Record<string, unknown>).source).toContain('/posts/carrier-scorecards');
-
-    // The form triggers window.open(redirectUrl) — assert the PDF URL was targeted
-    const openedUrls: string[] = await page.evaluate(() => (window as any).__openedUrls || []);
-    expect(openedUrls.length).toBeGreaterThan(0);
-    expect(openedUrls[0]).toContain('Carrier_Scorecard');
+test('a single scorecard signup reveals all three workbook links', async ({ page }) => {
+  const requests: unknown[] = [];
+  await page.route('**/api/bento-track', async route => {
+    requests.push(route.request().postDataJSON());
+    await route.fulfill({ json: { ok: true } });
   });
+
+  const source = '/posts/carrier-scorecards';
+  const response = await page.goto(source, { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+  const offers = page.locator('[data-article-resource]');
+  await expect(offers).toHaveCount(3);
+  const first = offers.first();
+  await expect(first.locator('a[download]')).toBeHidden();
+  await first.getByLabel('Email address').fill('reader@example.com');
+  await first.getByRole('button', { name: 'Subscribe & get the workbook' }).click();
+
+  for (const offer of await offers.all()) {
+    await expect(offer.locator('form')).toBeHidden();
+    await expect(offer.locator('a[download]')).toBeVisible();
+    await expect(offer.locator('a[download]')).toHaveAttribute('href', '/files/Carrier_Scorecard_DataDocks.xlsx');
+  }
+  expect(requests).toEqual([expect.objectContaining({
+    email: 'reader@example.com', event: '$subscribescorecards', source, ctaId: 'resource-top',
+    metadata: { newsletterConsent: true },
+  })]);
 });
 
 

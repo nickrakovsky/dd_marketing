@@ -1,0 +1,365 @@
+---
+import './warehouse-range.css';
+import { compareDelayCosts } from './dock-delay-costs';
+
+const regular = { weeks: 1, loads: 100, minutes: 30, rate: 75 };
+const peak = { weeks: 1, loads: 150, minutes: 45, rate: 75 };
+const charges = [
+  { name: 'chargebacks', label: 'Chargebacks', amount: 1000, range: 2000 },
+  { name: 'overtime', label: 'Overtime', amount: 300, range: 1000 },
+  { name: 'carrier', label: 'Extra freight', amount: 300, range: 1000 },
+];
+const reduction = 15;
+const totalCharges = charges.reduce((sum, c) => sum + c.amount, 0);
+const initial = compareDelayCosts([regular], charges.map(c => c.amount), reduction);
+
+// The tracks cover typical values. Exact entries can extend the scale.
+const groups = [
+  ...[regular, peak].map((period, i) => ({
+    title: i === 0 ? 'Detention' : 'Peak volume',
+    fields: [
+      { name: 'loads', label: 'Billed loads/week', amount: period.loads, min: 0, max: 1000000, range: 300, step: 1 },
+      { name: 'minutes', label: 'Avg. billed min/load', amount: period.minutes, min: 0, max: 10080, range: 120, step: .01 },
+      { name: 'rate', label: 'Rate ($/hour)', amount: period.rate, min: 0, max: 100000, range: 200, step: .01 },
+    ],
+  })),
+  {
+    title: 'Other costs for',
+    fields: charges.map(charge => ({
+      ...charge, label: charge.label + ' ($)', min: 0, max: 1000000000, step: .01,
+    })),
+  },
+];
+---
+
+<figure class="dock-delay-costs not-prose" id="dock-delay-costs">
+  <figcaption>Dock delay calculator</figcaption>
+  <fieldset class="inputs" disabled>
+    <div class="actions">
+      <strong id="cost-horizon">Estimate costs for</strong>
+      <button type="button" data-reset>Reset example</button>
+    </div>
+    <div class="horizon" role="radiogroup" aria-labelledby="cost-horizon">
+      {[1, 4, 13, 52].map(weeks => (
+        <label><input type="radio" name="horizon" value={weeks} checked={weeks === 1} />
+          <span>{weeks} {weeks === 1 ? 'week' : 'weeks'}</span>
+        </label>
+      ))}
+      <label><input type="radio" name="horizon" value="custom" /> Custom</label>
+    </div>
+    <fieldset class="field duration" hidden disabled>
+      <label>Total weeks
+        <input type="number" name="weeks" inputmode="numeric" min="1" max="520" required value="1" />
+      </label>
+      <input class="warehouse-range" type="range" min="1" max="52" data-range="52" value="1" aria-label="Adjust total weeks" />
+    </fieldset>
+    <p class="projection" role="status" aria-atomic="true">
+      <b data-loads>{regular.loads} billed loads</b> in <span data-period>{initial.period}</span>.
+      <span data-potential>Cutting {reduction} minutes per load could save {initial.savings}.</span>
+    </p>
+    <label class="seasonal" hidden><input type="checkbox" name="include-peak" /> Include peak weeks</label>
+    <fieldset class="field split" hidden disabled>
+      <label><span>Peak weeks out of <span data-weeks></span></span>
+        <input type="number" name="peak-weeks" inputmode="numeric" min="1" max="12" required value="1" />
+      </label>
+      <input class="warehouse-range" type="range" min="1" max="12" data-range="12" value="1" aria-label="Adjust peak weeks" />
+    </fieldset>
+    {groups.map((group, i) => (
+      <fieldset class={i === 2 ? 'charges' : 'period'} hidden={i === 1} disabled={i === 1}>
+        <legend>{group.title} {i === 2 && <span data-period>{initial.period}</span>}</legend>
+        <div class="fields">
+          {group.fields.map(field => (
+            <div class="field">
+              <label><span>{field.label}</span>
+                <input type="number" name={field.name} inputmode={field.step === 1 ? 'numeric' : 'decimal'}
+                  min={field.min} max={field.max} step={field.step} required value={field.amount} />
+              </label>
+              <input class="warehouse-range" type="range" min={field.min} max={field.range} data-range={field.range} value={field.amount}
+                aria-label={'Adjust ' + field.label} />
+            </div>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+
+    <p class="error" role="alert" hidden></p>
+    <div class="estimate">
+      <p class="headline"><strong data-total>{initial.total}</strong> over <span data-period>{initial.period}</span></p>
+      <p><b data-detention>{initial.detention}</b> in detention for <span data-hours>{initial.hours}</span>, plus <b data-extra>{initial.extra}</b> in other charges.</p>
+
+      <label class="reduction">
+        <span>Cut billed time per load by up to <b aria-hidden="true" data-minutes>{reduction} min</b></span>
+        <input class="warehouse-range" type="range" min="0" max={regular.minutes} step="1" value={reduction} />
+      </label>
+      <div class="avoided">
+        <label>Other charges avoided ($)
+          <input type="number" name="avoided" inputmode="decimal" min="0" step="0.01" value="0" aria-describedby="avoided-error" />
+        </label>
+        <input class="warehouse-range" type="range" min="0" max={totalCharges} value="0" aria-label="Adjust other charges avoided" />
+        <div class="presets" role="group" aria-label="Other charges avoided">
+          <button type="button" value="0" aria-pressed="true">None</button>
+          <button type="button" value="500" aria-pressed="false">$500</button>
+          <button type="button" value={totalCharges} aria-pressed="false">All</button>
+        </div>
+      </div>
+      <p role="alert" id="avoided-error" hidden></p>
+      <div class="bar" aria-hidden="true" style={`--saved:${initial.shareSaved * 100}%`}></div>
+      <p class="comparison" role="status" aria-atomic="true">
+        <span><b data-revised>{initial.revised}</b> revised cost</span>
+        <span><b data-savings>{initial.savings}</b> saved</span>
+      </p>
+    </div>
+  </fieldset>
+</figure>
+
+<script>
+  import { compareDelayCosts } from './dock-delay-costs';
+
+  function initializeDelayCosts() {
+    const inputs = document.querySelector<HTMLFieldSetElement>('#dock-delay-costs .inputs');
+    if (!inputs?.disabled) return;
+
+    const horizons = inputs.querySelectorAll<HTMLInputElement>('[name="horizon"]');
+    const duration = inputs.querySelector<HTMLFieldSetElement>('.duration')!;
+    const customWeeks = duration.querySelector<HTMLInputElement>('[name="weeks"]')!;
+    const projection = inputs.querySelector<HTMLElement>('.projection')!;
+    const seasonal = inputs.querySelector<HTMLElement>('.seasonal')!;
+    const includePeak = seasonal.querySelector('input')!;
+    const split = inputs.querySelector<HTMLFieldSetElement>('.split')!;
+    const peakWeeks = split.querySelector<HTMLInputElement>('[name="peak-weeks"]')!;
+    const peakSlider = split.querySelector<HTMLInputElement>('[type=range]')!;
+    const periods = Array.from(inputs.querySelectorAll<HTMLFieldSetElement>('.period'));
+    const charges = Array.from(inputs.querySelectorAll<HTMLInputElement>('.charges input[type=number]'));
+    const slider = inputs.querySelector<HTMLInputElement>('.reduction input')!;
+    const estimate = inputs.querySelector<HTMLElement>('.estimate')!;
+    const error = inputs.querySelector<HTMLElement>('.error')!;
+
+    const avoided = estimate.querySelector<HTMLInputElement>('[name="avoided"]')!;
+    const avoidedError = estimate.querySelector<HTMLElement>('#avoided-error')!;
+    const avoidedSlider = estimate.querySelector<HTMLInputElement>('.avoided input[type=range]')!;
+    const presets = estimate.querySelector<HTMLElement>('.presets')!;
+    const choices = Array.from(presets.querySelectorAll('button'));
+    const [, example, all] = choices;
+    const comparison = estimate.querySelector<HTMLElement>('.comparison')!;
+    const bar = estimate.querySelector<HTMLElement>('.bar')!;
+    const amounts = inputs.querySelectorAll<HTMLInputElement>('input[type=number]');
+    let reduction = slider.valueAsNumber;
+    let requested = avoided.valueAsNumber || 0;
+    let avoidAll = false;
+
+    const fields = Array.from(inputs.querySelectorAll('.field'), field => ({
+      exact: field.querySelector<HTMLInputElement>('[type=number]')!,
+      range: field.querySelector<HTMLInputElement>('[type=range]')!,
+    }));
+    const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 });
+    const paint = (input: HTMLInputElement) => {
+      const min = Number(input.min);
+      const ratio = (input.valueAsNumber - min) / (Number(input.max) - min || 1);
+      input.style.setProperty('--progress', ratio * 100 + '%');
+    };
+
+    const update = () => {
+      const horizon = inputs.querySelector<HTMLInputElement>('[name="horizon"]:checked')!.value;
+      duration.hidden = duration.disabled = horizon !== 'custom';
+      const weeks = duration.disabled ? Number(horizon) : customWeeks.valueAsNumber;
+      seasonal.hidden = (!duration.disabled && !customWeeks.validity.valid) || weeks <= 1;
+      const showPeak = !seasonal.hidden && includePeak.checked;
+      periods[1].hidden = periods[1].disabled = !showPeak;
+      split.hidden = split.disabled = !showPeak || weeks === 2;
+      if (showPeak) {
+        split.querySelector('[data-weeks]')!.textContent = String(weeks);
+        if (Number(peakWeeks.max) !== weeks - 1) {
+          peakWeeks.max = String(weeks - 1);
+          if (peakWeeks.valueAsNumber > weeks - 1) peakWeeks.value = peakWeeks.max;
+        }
+        peakSlider.max = peakWeeks.max;
+      }
+      for (const { exact, range } of fields) {
+        if (exact.value && exact.validity.valid) {
+          if (exact.valueAsNumber > Number(range.max)) range.max = String(Math.ceil(exact.valueAsNumber));
+          range.step = Number.isInteger(exact.valueAsNumber) ? '1' : exact.step;
+          range.value = exact.value;
+        }
+        paint(range);
+      }
+      const invalid = inputs.querySelector<HTMLInputElement>('.field input:invalid');
+      estimate.hidden = projection.hidden = !!invalid;
+      error.hidden = !invalid;
+      if (invalid) {
+        error.textContent = invalid.labels![0].textContent!.trim() + ' — ' + invalid.validationMessage;
+        return;
+      }
+
+      // Peak weeks replace normal weeks within the chosen period.
+      const peak = showPeak ? (weeks === 2 ? 1 : peakWeeks.valueAsNumber) : 0;
+      const rows = periods.filter(p => !p.disabled).map((p, index) => {
+        const value = (name: string) => p.querySelector<HTMLInputElement>(`[name="${name}"]`)!.valueAsNumber;
+        const count = index === 0 ? weeks - peak : peak;
+        const type = index === 0 ? 'Regular volume' : 'Peak volume';
+        p.querySelector('legend')!.textContent = showPeak
+          ? type + ' · ' + count + (count === 1 ? ' week' : ' weeks')
+          : 'Detention';
+        return { weeks: count, loads: value('loads'), minutes: value('minutes'), rate: value('rate') };
+      });
+      const longest = Math.ceil(Math.max(...rows.map(p => p.minutes)));
+      slider.max = String(longest);
+      slider.value = String(Math.min(reduction, longest));
+      slider.disabled = longest === 0;
+      const cut = slider.valueAsNumber;
+      const other = charges.map(c => c.valueAsNumber);
+      const limit = other.reduce((sum, amount) => sum + Math.round(amount * 100), 0) / 100;
+      // A chosen dollar amount stays fixed when costs grow. Only “All” follows the total.
+      if (Number(all.value) !== limit) {
+        avoided.value = String(avoidAll ? limit : Math.min(requested, limit));
+      }
+      avoided.max = avoidedSlider.max = all.value = String(limit);
+      avoided.disabled = avoidedSlider.disabled = limit === 0;
+      avoidedSlider.step = Number.isInteger(limit) && limit >= 10 && Number.isInteger(avoided.valueAsNumber) ? '1' : '0.01';
+      avoidedSlider.value = avoided.value || '0';
+      avoidedSlider.setAttribute('aria-valuetext', currency.format(avoidedSlider.valueAsNumber));
+      paint(avoidedSlider);
+      paint(slider);
+      example.hidden = limit <= Number(example.value);
+      presets.hidden = limit === 0;
+      for (const button of choices) {
+        const selected = !presets.hidden && !button.hidden && Number(button.value) === avoided.valueAsNumber;
+        button.setAttribute('aria-pressed', String(selected));
+      }
+      const result = compareDelayCosts(rows, other, cut, avoided.valueAsNumber || 0);
+      const loadCount = rows.reduce((sum, p) => sum + p.weeks * p.loads, 0);
+      const timeCut = cut + (cut === 1 ? ' minute' : ' minutes');
+      const cap = rows.some(p => p.minutes < cut) ? 'up to ' : '';
+      projection.querySelector('[data-loads]')!.textContent =
+        loadCount.toLocaleString('en-US') + (loadCount === 1 ? ' billed load' : ' billed loads');
+      projection.querySelector('[data-potential]')!.textContent = cut && loadCount
+        ? `Cutting ${cap}${timeCut} per load could save ${compareDelayCosts(rows, [], cut).savings}.`
+        : `Detention costs ${result.detention}.`;
+      const valid = avoided.validity.valid;
+      avoidedError.hidden = valid;
+      comparison.hidden = bar.hidden = !valid;
+      avoidedError.textContent = valid ? '' : avoided.validity.rangeOverflow
+        ? 'Avoided charges cannot exceed ' + result.extra + ' in other costs.'
+        : avoided.validationMessage;
+
+      slider.setAttribute('aria-valuetext', timeCut);
+      inputs.querySelectorAll('[data-period]').forEach(node => { node.textContent = result.period; });
+      estimate.querySelector('[data-minutes]')!.textContent = cut + ' min';
+      for (const key of ['total', 'hours', 'detention', 'extra', 'revised', 'savings'] as const) {
+        estimate.querySelector(`[data-${key}]`)!.textContent = result[key];
+      }
+      bar.style.setProperty('--saved', result.shareSaved * 100 + '%');
+    };
+
+    choices.forEach(button => button.addEventListener('click', () => {
+      avoidAll = button === all;
+      requested = Number(button.value);
+      avoided.value = button.value;
+      update();
+    }));
+    inputs.querySelector('[data-reset]')!.addEventListener('click', () => {
+      horizons[0].checked = true;
+      includePeak.checked = false;
+      amounts.forEach(field => { field.value = field.defaultValue; });
+      fields.forEach(({ range }) => { range.max = range.dataset.range!; });
+      avoidAll = false;
+      requested = 0;
+      reduction = Number(slider.defaultValue);
+      update();
+    });
+    inputs.addEventListener('input', event => {
+      if (event.target === slider) reduction = slider.valueAsNumber;
+      if (event.target === avoidedSlider) avoided.value = avoidedSlider.value;
+      if (event.target === avoidedSlider || event.target === avoided) {
+        avoidAll = false;
+        requested = avoided.validity.valid ? avoided.valueAsNumber || 0 : 0;
+      }
+      const field = fields.find(({ range }) => range === event.target);
+      if (field) field.exact.value = field.range.value;
+      update();
+    });
+    inputs.disabled = false;
+    update();
+  }
+  initializeDelayCosts();
+  document.addEventListener('astro:page-load', initializeDelayCosts);
+</script>
+
+<style>
+  .dock-delay-costs {
+    container-type: inline-size;
+    margin: 1.75rem 0;
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  figcaption { font: 600 1.55rem/1.2 'DD-Recoleta', Georgia, serif; }
+  p, fieldset, legend { margin: 0; padding: 0; min-width: 0; border: 0; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .75rem; margin-top: .3rem; }
+  .seasonal, .actions button { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
+  .actions button { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  .horizon { display: flex; border: 1px solid currentColor; }
+  .horizon label {
+    display: grid; place-items: center; position: relative; flex: 1; cursor: pointer;
+    min-height: 44px; font-weight: 600; text-align: center;
+  }
+  .horizon label + label { border-left: 1px solid var(--blog-ink, #000); }
+  .horizon input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .horizon label:has(:checked) { color: var(--blog-canvas, #fff8ee); background: var(--blog-ink, #000); }
+  .horizon label:has(:focus-visible) { outline: 3px solid #fe5000; outline-offset: 2px; z-index: 1; }
+  .projection { margin: .8rem 0; border-left: 3px solid #fe5000; padding-left: .7rem; }
+  .duration, .split { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; margin-top: .5rem; }
+  .duration label, .split label { display: flex; align-items: center; gap: .5rem; }
+  .duration input[type=number], .split input[type=number] { width: 4.5rem; }
+  .seasonal[hidden], .duration[hidden], .split[hidden] { display: none; }
+  input { font: inherit; color: inherit; accent-color: var(--blog-ink, #000); }
+  input[type=checkbox] { margin: 0; width: 1.15rem; height: 1.15rem; cursor: pointer; }
+  input:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .period, .charges { margin: .6rem 0; }
+  .period + .period { border-top: 1px solid var(--blog-rule, #c9b8a2); padding-top: .8rem; }
+  legend { margin-bottom: .45rem; font-weight: 700; }
+  .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+  .field { min-width: 0; align-self: end; }
+  .fields label { display: block; font-size: .93rem; }
+  input[type=number] {
+    display: block; width: 100%; min-width: 0; min-height: 44px; padding: .25rem .4rem; appearance: textfield;
+    font-size: 1rem; font-weight: 600;
+    background: var(--blog-canvas, #fff8ee); border: 1px solid var(--blog-rule, #c9b8a2); border-radius: 0;
+  }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+  input:invalid { outline: 2px solid #fe5000; }
+  .estimate, .error { background: var(--blog-surface, #efe2d2); padding: clamp(1rem, 3.5cqi, 1.5rem); overflow-wrap: anywhere; }
+  .headline { margin-bottom: .35rem; }
+  .headline strong { margin-right: .25rem; font: 800 clamp(2.4rem, 8cqi, 3.1rem)/1 Bruta, 'Bruta-Fallback', Impact, sans-serif; }
+  .reduction { display: block; margin-top: 1rem; font-weight: 600; }
+  .reduction span, .comparison { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; }
+  .reduction b, .comparison b { font: 600 1.35rem/1.2 'DD-Recoleta', Georgia, serif; }
+  .avoided { margin: .35rem 0 1.1rem; font-weight: 600; }
+  .avoided label { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+  .avoided input[type=number] { width: min(42%, 9rem); text-align: right; }
+  .presets { display: flex; border: 1px solid currentColor; }
+  .presets button { cursor: pointer; flex: 1; min-height: 44px; font-weight: 600; color: inherit; }
+  .presets button + button { border-left: 1px solid var(--blog-ink, #000); }
+  .presets button[aria-pressed=true] { color: var(--blog-canvas, #fff8ee); background: var(--blog-ink, #000); }
+  .presets button:focus-visible { outline: 3px solid #fe5000; outline-offset: 2px; z-index: 1; }
+  .presets[hidden], button[hidden] { display: none; }
+  .comparison[hidden] { display: none; }
+  .bar { position: relative; margin: .5rem 0; height: 1.25rem; background: currentColor; }
+  .bar::after { content: ''; position: absolute; inset: 0 0 0 auto; width: var(--saved); background: repeating-linear-gradient(-45deg, #fe5000 0 4px, var(--blog-canvas, #fff8ee) 4px 7px); }
+  @container (max-width: 30rem) {
+    .actions, .horizon { font-size: .875rem; }
+    .fields, .duration, .split { grid-template-columns: 1fr; gap: 0; }
+    .fields label, .duration label, .split label { display: grid; grid-template-columns: 1fr 40%; align-items: center; }
+    .duration input[type=number], .split input[type=number] { width: 100%; }
+    .comparison { font-size: .93rem; }
+    .comparison b { display: block; }
+  }
+  @container (max-width: 24rem) {
+    .horizon label span { max-width: 5ch; line-height: 1.15; }
+  }
+  @media (forced-colors: active) {
+    .horizon label:has(:checked) { text-decoration: underline; }
+    .presets button[aria-pressed=true] { outline: 3px solid Highlight; outline-offset: -4px; }
+    .bar { background: CanvasText; forced-color-adjust: none; }
+    .bar::after { background: Highlight; }
+  }
+</style>

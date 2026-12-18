@@ -1,0 +1,368 @@
+#content :is(.cg-panel, .cg-transfer, .cg-sheet) {
+  container: congestion / inline-size;
+  color: var(--cold-ink);
+  font-variant-numeric: tabular-nums;
+  break-inside: avoid;
+  margin: 1.55em 0;
+  scroll-margin-top: 6rem;
+}
+#content .cg-panel {
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  padding: clamp(0.9rem, 3vw, 1.4rem);
+  --cg-stripe: repeating-linear-gradient(-55deg, var(--cold-ink) 0 1.5px, transparent 1.5px 5px);
+  --cg-trucks: 5.2rem;
+}
+#content :is(.cg-panel, .cg-transfer) figcaption,
+#content .cg-sheet :is(h3, h4) {
+  font: 700 1.28em/1.2 var(--cold-serif);
+  margin: 0;
+  color: inherit;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+#content :is(.cg-panel, .cg-sheet) p {
+  margin: 0.6em 0 0;
+  font: 400 0.96em/1.44 var(--cold-serif);
+  color: var(--cold-body);
+  text-wrap: pretty;
+}
+#content .cg-schedules:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.15rem;
+  padding: 0.2rem;
+  background: var(--field);
+  border-radius: 0.47rem;
+  border: 1px solid var(--rule);
+  margin: 1.08rem 0 0;
+}
+#content .cg-schedules button {
+  min-height: 2.75rem;
+  padding: 0.42rem 0.25rem;
+  font: 650 0.96rem/1.22 var(--cold-sans);
+  border-radius: 0.3rem;
+  cursor: pointer;
+  text-wrap: balance;
+  color: inherit;
+}
+#content .cg-schedules button[aria-pressed='true'] {
+  background: var(--cold-action);
+  color: var(--cold-action-ink);
+}
+#content .cg-schedules button[aria-pressed='false']:hover {
+  background: var(--tint);
+}
+#content .cg-plot {
+  margin: 1rem 0;
+  font: 600 0.88rem/1.3 var(--cold-sans);
+}
+#content .cg-row {
+  display: grid;
+  grid-template-columns: var(--cg-trucks) 1fr;
+  align-items: center;
+}
+#content .cg-ruler {
+  color: var(--cold-muted);
+  margin-bottom: 0.55rem;
+}
+#content .cg-ruler div {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 1.15rem;
+}
+#content .cg-ruler div span {
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  min-width: 2.3rem;
+  margin-inline: -1.15rem;
+}
+#content .cg-axis {
+  position: relative;
+  height: 2.12rem;
+  margin-right: 1.15rem;
+  display: flex;
+  align-items: center;
+  box-shadow: 1px 0 var(--rule);
+  background: linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 0 / calc(100% / 6) 100%;
+}
+#content .cg-axis span {
+  position: absolute;
+  height: 74%;
+}
+#content .cg-wait {
+  background: var(--cg-stripe);
+  width: calc(100% * var(--duration) / 6);
+  right: calc(100% - 100% * var(--end) / 6);
+}
+#content .cg-service {
+  left: calc(100% * var(--start) / 6);
+  width: calc(100% / 6);
+  background: var(--cold-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.2rem;
+}
+#content .cg-service svg {
+  display: block;
+  width: 94%;
+  height: 88%;
+  max-width: 3rem;
+  margin: 0;
+}
+#content .cg-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  font-size: 0.84rem;
+  margin: 1rem 0 0 var(--cg-trucks);
+}
+#content .cg-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+#content .cg-legend span::before {
+  content: '';
+  width: 1.25rem;
+  height: 0.8rem;
+  background: var(--cg-stripe);
+  border-radius: 0.12rem;
+}
+#content .cg-legend span + span::before {
+  background: var(--cold-accent);
+}
+#content .cg-panel output {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+  border-block: 1px solid var(--rule);
+  padding: 1rem 0;
+  font: 550 0.9rem/1.3 var(--cold-sans);
+  color: var(--cold-muted);
+  text-wrap: pretty;
+}
+#content .cg-panel output strong {
+  display: block;
+  color: var(--cold-ink);
+  font: 700 1.6rem/1.15 var(--cold-serif);
+  margin-bottom: 0.19rem;
+}
+#content .cg-transfer figcaption {
+  margin-bottom: 1rem;
+}
+#content .cg-transfer ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#content .cg-transfer li {
+  position: relative;
+  font: 450 0.9rem/1.45 var(--cold-sans);
+  margin: 0;
+  color: var(--cold-body);
+}
+#content .cg-transfer li + li:before {
+  content: '';
+  position: absolute;
+  top: 1.6rem;
+  right: calc(100% + 0.26rem);
+  width: calc(118% - 4.1rem);
+  height: 1px;
+  background: var(--rule);
+}
+#content .cg-transfer svg {
+  display: block;
+  width: 3.3rem;
+  height: auto;
+  margin: 0;
+  color: var(--cold-ink);
+}
+#content .cg-transfer b {
+  display: block;
+  color: var(--cold-ink);
+  font: 700 1.14rem/1.15 var(--cold-serif);
+  margin: 0.65rem 0 0.45rem;
+}
+#content .cg-sheet {
+  border: 0;
+  padding: 0;
+}
+#content .cg-visit {
+  display: grid;
+  grid-template-columns: 0.94fr 1.26fr;
+  align-items: center;
+  gap: 5%;
+  border-block: 1px solid var(--rule);
+  padding: 1.15rem 0;
+  margin: 1.1rem 0;
+  color: inherit;
+  font: 500 0.9rem/1.32 var(--cold-sans);
+}
+#content .cg-visit :is(dl, dt, dd, ul, li) {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: inherit;
+}
+#content .cg-visit dl div {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.5rem;
+}
+#content .cg-visit dl div + div {
+  margin-top: 0.55rem;
+}
+#content .cg-visit dd {
+  grid-column: 1;
+  grid-row: 1;
+  font-weight: 700;
+}
+#content .cg-split strong {
+  display: block;
+  font: 700 1.32rem/1.19 var(--cold-serif);
+  color: var(--cold-ink);
+  text-wrap: pretty;
+}
+#content .cg-split {
+  --cg-pre: var(--cold-muted);
+  --cg-unload: var(--cold-ink);
+  --cg-sign: var(--cold-accent);
+  --cg-exit: var(--rule);
+}
+#content .cg-split > div {
+  height: 1rem;
+  border-radius: 0.23rem;
+  margin: 0.9rem 0 1rem;
+  background: linear-gradient(
+    to right,
+    var(--cg-pre) 0 22.222%,
+    var(--cg-unload) 22.222% 61.111%,
+    var(--cg-sign) 61.111% 88.889%,
+    var(--cg-exit) 88.889%
+  );
+}
+#content .cg-split li {
+  display: grid;
+  grid-template-columns: 0.85rem 1fr auto;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+#content .cg-split li + li {
+  margin-top: 0.72rem;
+}
+#content .cg-split li::before {
+  content: '';
+  display: block;
+  width: 0.76rem;
+  height: 0.76rem;
+  border-radius: 0.13rem;
+  background: var(--cg-pre);
+}
+#content .cg-split li:nth-child(2)::before {
+  background: var(--cg-unload);
+}
+#content .cg-split li:nth-child(3)::before {
+  background: var(--cg-sign);
+}
+#content .cg-split li:nth-child(4)::before {
+  background: var(--cg-exit);
+  box-shadow: inset 0 0 0 1px var(--cold-muted);
+}
+@container congestion (max-width:38rem) {
+  #content .cg-transfer ol {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  #content .cg-transfer li {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    gap: 1rem;
+  }
+  #content .cg-transfer li + li:before {
+    left: 1.6rem;
+    top: calc(-1.2rem - 0.05rem);
+    width: 1px;
+    height: 1.15rem;
+  }
+  #content .cg-transfer b {
+    margin: 0 0 0.3rem;
+  }
+}
+@container congestion (max-width:31rem) {
+  #content .cg-plot {
+    --cg-trucks: 4.2rem;
+    font-size: 0.8rem;
+  }
+  #content .cg-legend {
+    margin-left: 0;
+    gap: 1rem;
+  }
+  #content .cg-schedules button {
+    font-size: 0.87rem;
+  }
+  #content .cg-panel output {
+    gap: 3%;
+    font-size: 0.8rem;
+  }
+  #content .cg-panel output strong {
+    font-size: 1.3rem;
+  }
+  #content .cg-visit {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  #content .cg-split {
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+}
+@container congestion (max-width:22rem) {
+  #content .cg-schedules button {
+    font-size: 0.83rem;
+  }
+  #content .cg-panel output {
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    font-size: 0.88rem;
+  }
+  #content .cg-panel output span {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  #content .cg-panel output strong {
+    margin: 0;
+    min-width: 4rem;
+    font-size: 1.12rem;
+  }
+  #content .cg-plot {
+    --cg-trucks: 3.95rem;
+    font-size: 0.76rem;
+  }
+  #content .cg-axis {
+    height: 1.88rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #content .cg-wait {
+    transition: width 0.25s ease-out;
+  }
+}
+@media print {
+  #content .cg-panel {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #content .cg-schedules button[aria-pressed='false'] {
+    display: none;
+  }
+}

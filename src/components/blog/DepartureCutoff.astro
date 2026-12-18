@@ -1,0 +1,122 @@
+<figure class="departure-cutoff not-prose">
+  <figcaption>When to start for a 2 p.m. departure</figcaption>
+  <fieldset disabled>
+    <legend>Choose a loading time in minutes</legend>
+    <div class="durations">
+      {[15, 20, 25, 30, 35, 40, 45, 50, 55, 60].map(minutes => (
+        <label>
+          <input type="radio" name="loading-minutes" value={minutes} checked={minutes === 40} />
+          {minutes}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <ol aria-label="Latest start times">
+    <li><time data-move>12:55 p.m.</time>Move pallets to the loading lane</li>
+    <li><time data-start>1:10 p.m.</time>Start loading</li>
+    <li><time>1:50 p.m.</time>Check the load and paperwork</li>
+    <li><time>2:00 p.m.</time>Leave for the store</li>
+  </ol>
+  <p aria-live="polite" aria-atomic="true">
+    If loading starts at 1:25 p.m. when Door 4 clears, the truck can leave at
+    <strong data-depart>2:15 p.m.</strong>
+    <span data-impact>15 minutes late</span>
+  </p>
+</figure>
+
+<script>
+  function setupDepartureCutoffs() {
+    document.querySelectorAll('.departure-cutoff').forEach(chart => {
+      const choices = chart.querySelector('fieldset');
+      if (!choices?.disabled) return;
+
+      const cutoff = 14 * 60;
+      const doorFree = 13 * 60 + 25;
+      const finalChecks = 10;
+      const movePallets = 15;
+      const time = (minutes: number) =>
+        (Math.floor(minutes / 60) % 12 || 12) + ':' + String(minutes % 60).padStart(2, '0') + ' p.m.';
+
+      const update = () => {
+        const loading = Number(choices.querySelector<HTMLInputElement>('input:checked')!.value);
+        const latestStart = cutoff - finalChecks - loading;
+        const departure = doorFree + loading + finalChecks;
+        const difference = departure - cutoff;
+        const impact = difference === 0 ? 'On time' : Math.abs(difference) + ' minutes ' + (difference > 0 ? 'late' : 'early');
+
+        chart.querySelector('[data-move]')!.textContent = time(latestStart - movePallets);
+        chart.querySelector('[data-start]')!.textContent = time(latestStart);
+        chart.querySelector('[data-depart]')!.textContent = time(departure);
+        chart.querySelector('[data-impact]')!.textContent = impact;
+      };
+      choices.addEventListener('change', update);
+      choices.disabled = false;
+      update();
+    });
+  }
+
+  setupDepartureCutoffs();
+  document.addEventListener('astro:page-load', setupDepartureCutoffs);
+</script>
+
+<style>
+  .departure-cutoff {
+    container-type: inline-size;
+    margin: 1.75rem 0;
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  figcaption { font: 600 1.4rem/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
+  fieldset { border: 0; padding: 0; min-width: 0; margin: 1.15rem 0 1.5rem; }
+  legend { padding: 0; font-weight: 600; }
+  .durations {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    margin-top: .5rem;
+    border: 1px solid currentColor;
+    gap: 1px;
+    background: currentColor;
+  }
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    font-weight: 650;
+    min-height: 46px;
+    background: var(--blog-canvas, #fff8e9);
+    cursor: pointer;
+  }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  label:has(:checked) { background: var(--blog-ink, #000); color: var(--blog-canvas, #fff8e9); }
+  @media (hover: hover) {
+    label:hover { background: #fe5000; color: #000; }
+  }
+  label:has(:focus-visible) { outline: 3px solid #fe5000; outline-offset: -3px; }
+  @container (max-width: 30rem) {
+    .durations { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  ol { margin: .4rem 0 1.25rem; padding: 0; list-style: none; }
+  li { margin: 0; padding: 0 0 1rem; display: grid; grid-template-columns: 6rem 1fr; gap: 2.25rem; position: relative; }
+  li:last-child { padding: 0; }
+  time { text-align: right; white-space: nowrap; font-weight: 650; }
+  li::before, li:not(:last-child)::after { content: ''; position: absolute; background: currentColor; left: 7.125rem; transform: translateX(-50%); top: .725em; }
+  li::before { width: .68rem; height: .68rem; border-radius: 50%; margin-top: -.34rem; }
+  li:not(:last-child)::after { height: 100%; width: 2px; }
+  li:last-child::before { background: #fe5000; z-index: 1; }
+  p {
+    margin: 0; padding: 1rem 1.25rem;
+    background: var(--blog-surface, #efe2d2);
+  }
+  p strong { white-space: nowrap; }
+  [data-impact] { display: block; margin-top: .5rem; font: 600 1.5rem/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
+  @container (max-width: 24rem) {
+    li { font-size: .94rem; grid-template-columns: 5.4rem 1fr; gap: 1.8rem; }
+    li::before, li:not(:last-child)::after { left: 6.3rem; }
+  }
+  @media (forced-colors: active) {
+    label { border: 1px solid ButtonText; }
+    label:has(:checked) { outline: 3px solid Highlight; outline-offset: -4px; }
+    li::before { outline: 1px solid CanvasText; }
+  }
+</style>

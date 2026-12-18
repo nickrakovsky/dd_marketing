@@ -1,0 +1,40 @@
+---
+import { checks } from '../../../data/warehouse-audit-checks.json';
+import AuditAreaIcon from '../../AuditAreaIcon.astro';
+import styles from './audit-checks.css?inline';
+
+const areas = [...new Set(checks.map(check => check.area))];
+const prompts = [
+  ['criterion', 'Check against'],
+  ['evidence', 'Look for'],
+  ['nextStep', 'Follow up'],
+] as const;
+---
+<style is:inline set:html={styles} />
+<div class="not-prose wa-checklist" data-audit-checklist id="practical-checklist">
+  {areas.map((area, index) => {
+    const rows = checks.filter(check => check.area === area);
+    return (
+      <details class="audit-check-area" id={`audit-area-${index + 1}`}>
+        <summary id={`audit-area-title-${index + 1}`}>
+          <AuditAreaIcon area={area} />
+          <span>{area}</span>
+          <small>{rows.length} checks</small>
+        </summary>
+        <ol class="audit-checks">
+          {rows.map(check => (
+            <li class="audit-check" id={`audit-check-${check.id.toLowerCase()}`}>
+              <div class="wa-check-name"><span>{check.id}</span><strong>{check.label}</strong></div>
+              <p>{check.question}</p>
+              <dl>
+                {prompts.map(([field, label]) => (
+                  <div><dt>{label}</dt><dd>{check[field].replace(/; (\w)/g, (_, c) => '. ' + c.toUpperCase())}</dd></div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ol>
+      </details>
+    );
+  })}
+</div>

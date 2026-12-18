@@ -48,7 +48,6 @@ import FAQ from '../../components/FAQ.astro';
 import YardTypeSelector from '@/components/solid/micro-apps/YardTypeSelector';
 import YardTypeNoscript from '@/components/solid/micro-apps/YardTypeNoscript.astro';
 import { filterPublished } from '../../lib/content-status';
-import { warehouseAuditHeadings } from '../../data/warehouse-audit-article';
 import WarehouseAuditArticle from '../articles/WarehouseAuditArticle.astro';
 
 import WmsConnectedOperations from '../blog/WmsConnectedOperations.astro';
@@ -57,6 +56,24 @@ import DynamicSlottingRefill from '../blog/DynamicSlottingRefill.astro';
 import TeamCoverageScenarios from '../blog/TeamCoverageScenarios.astro';
 import DwellTimeJourney from '../blog/DwellTimeJourney.astro';
 import ReceivingDamageRecord from '../blog/ReceivingDamageRecord.astro';
+import PickRouteMap from '../blog/PickRouteMap.astro';
+import SlottingTrial from '../blog/SlottingTrial.astro';
+import BatchPickingExample from '../blog/BatchPickingExample.astro';
+import PutawayTiming from '../blog/PutawayTiming.astro';
+import OptimizationChecklist from '../blog/OptimizationChecklist.astro';
+import WarehouseTwinSchedule from '../blog/WarehouseTwinSchedule.astro';
+import WarehouseTwinReplay from '../blog/WarehouseTwinReplay.astro';
+import DockDelayCosts from '../blog/DockDelayCosts.astro';
+import SharedDoorTimeline from '../blog/SharedDoorTimeline.astro';
+import WarehouseTwinSignals from '../blog/WarehouseTwinSignals.astro';
+import SetupChecklistDownload from '../blog/SetupChecklistDownload.astro';
+import ReceivingSteps from '../blog/ReceivingSteps.astro';
+import StoreOrderAllocation from '../blog/StoreOrderAllocation.astro';
+import DepartureCutoff from '../blog/DepartureCutoff.astro';
+import ReceivingArticleNavigation from '../blog/ReceivingArticleNavigation.astro';
+import ReceivingRelatedReading from '../blog/ReceivingRelatedReading.astro';
+import ReceivingDecisionFlow from '../blog/ReceivingDecisionFlow.astro';
+import ReceivingKit from '../blog/ReceivingKit.astro';
 import ReceivingLoadFormat from '../blog/ReceivingLoadFormat.astro';
 import ReceivingOrderToReceipt from '../blog/ReceivingOrderToReceipt.astro';
 import RetailInventoryPressure from '../blog/RetailInventoryPressure.astro';
@@ -79,7 +96,6 @@ import CoERemit from '../blog/coe/CoERemit.astro';
 import CoEValueBalance from '../blog/coe/CoEValueBalance.astro';
 import CoELocalized from '../blog/coe/CoELocalized.astro';
 import CoESharedImprovement from '../blog/coe/CoESharedImprovement.astro';
-import CareerPathDiagram from '../blog/CareerPathDiagram.astro';
 
 import AILimits from '../blog/AILimits.astro';
 import ProcessOptional from '../blog/ProcessOptional.astro';
@@ -110,7 +126,65 @@ import AgencyContinuity from '../blog/AgencyContinuity.astro';
 import IncomingLoadLoss from '../blog/IncomingLoadLoss.astro';
 import ProviderDependence from '../blog/ProviderDependence.astro';
 
+import WarehouseAuditFigure from '../blog/operations/WarehouseAuditFigure.astro';
+import ManagementFigure from '../blog/operations/ManagementFigure.astro';
+import TeamIncentives from '../blog/operations/TeamIncentives.astro';
+import UnloadingFigure from '../blog/operations/UnloadingFigure.astro';
+import CarrierScorecard from '../blog/operations/CarrierScorecard.astro';
+import DockCongestion from '../blog/operations/DockCongestion.astro';
+import DropTrailerFigure from '../blog/operations/DropTrailerFigure.astro';
+import DetentionFigure from '../blog/operations/DetentionFigure.astro';
+import DirectorFigure from '../blog/operations/DirectorFigure.astro';
+import RecruitingFigure from '../blog/operations/RecruitingFigure.astro';
+import NearshoringFigure from '../blog/operations/NearshoringFigure.astro';
+import ColdChainGuide from '../blog/ColdChainGuide.astro';
+import CoordinatorGuide from '../blog/CoordinatorGuide.astro';
+import ArticleResource from '../blog/ArticleResource.astro';
+import ArticleVideo from '../blog/operations/ArticleVideo.astro';
+import DwellCalculator from '../blog/DwellCalculator.astro';
+import DwellBookings from '../blog/DwellBookings.astro';
+import DwellRecovery from '../blog/DwellRecovery.astro';
+import DwellReductions from '../blog/DwellReductions.astro';
+import DwellClocks from '../blog/DwellClocks.astro';
+import StockCalculator from '../blog/StockCalculator.astro';
+import UnloadCost from '../blog/UnloadCost.astro';
+import DropCalculator from '../blog/DropCalculator.astro';
+import DetentionCalculator from '../blog/DetentionCalculator.astro';
+import CoEPilotVisit from '../blog/coe/CoEPilotVisit.astro';
+import AuditChecklist from '../blog/operations/AuditChecklist.astro';
+import ArticleExample from '../blog/operations/ArticleExample.astro';
+import '../blog/operations/article-tools.css';
+import '../blog/operations/coverage.css';
+
 const blogComponents = {
+  WarehouseAuditFigure,
+  ManagementFigure,
+  TeamIncentives,
+  UnloadingFigure,
+  CarrierScorecard,
+  DockCongestion,
+  DropTrailerFigure,
+  DetentionFigure,
+  DirectorFigure,
+  RecruitingFigure,
+  NearshoringFigure,
+  ColdChainGuide,
+  CoordinatorGuide,
+  ArticleResource,
+  ArticleVideo,
+  DwellCalculator,
+  DwellBookings,
+  DwellRecovery,
+  DwellReductions,
+  DwellClocks,
+  StockCalculator,
+  UnloadCost,
+  DropCalculator,
+  DetentionCalculator,
+  CoEPilotVisit,
+  AuditChecklist,
+  ArticleExample,
+
   NoShowRecoveryWindow,
   SharedReceivingCapacity,
   ReceivingInspectionMatch,
@@ -145,6 +219,24 @@ const blogComponents = {
   TeamCoverageScenarios,
   DwellTimeJourney,
   ReceivingDamageRecord,
+  PickRouteMap,
+  SlottingTrial,
+  BatchPickingExample,
+  PutawayTiming,
+  OptimizationChecklist,
+  WarehouseTwinSchedule,
+  WarehouseTwinReplay,
+  DockDelayCosts,
+  SharedDoorTimeline,
+  WarehouseTwinSignals,
+  SetupChecklistDownload,
+  ReceivingSteps,
+  StoreOrderAllocation,
+  DepartureCutoff,
+  ReceivingArticleNavigation,
+  ReceivingRelatedReading,
+  ReceivingDecisionFlow,
+  ReceivingKit,
   ReceivingLoadFormat,
   ReceivingOrderToReceipt,
   RetailInventoryPressure,
@@ -201,10 +293,8 @@ interface Props {
 
 const { entry } = Astro.props;
 const hasYardSelector = entry.slug === 'best-yard-management-options';
-const hasCareerDiagram = entry.slug === 'logistics-coordinator-career-path';
 const asOf = Astro.locals.publicationDate ?? new Date();
-const { Content, headings: mdxHeadings } = await entry.render();
-const headings = entry.slug === 'warehouse-audit-checklist' ? warehouseAuditHeadings : mdxHeadings;
+const { Content, headings } = await entry.render();
 
 const postType = entry.data.postType?.discriminant || 'article';
 const isVideo = postType === 'video' || postType === 'short';
@@ -235,7 +325,7 @@ if (relatedPosts.length < 3) {
 // Image loading priority belongs to this request, including concurrent visits.
 Astro.locals.mdxImageCount = 0;
 // Top-of-article tools put the following raster images below the initial view.
-Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
+Astro.locals.prioritizeMdxImage = !hasYardSelector;
 ---
 
 {isVideo ? (
@@ -371,7 +461,6 @@ Astro.locals.prioritizeMdxImage = !hasYardSelector && !hasCareerDiagram;
         </Fragment>
       )}
     </Fragment>
-    {hasCareerDiagram && <CareerPathDiagram slot="top-interactive" />}
     {hasYardSelector && (
       <YardTypeSelector slot="top-interactive" client:visible />
     )}

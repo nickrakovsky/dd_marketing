@@ -1,0 +1,89 @@
+---
+const files = [
+  { title: 'Receiving SOP', use: 'Print the seven steps and a worked receipt (PDF).', file: 'warehouse-receiving-sop.pdf', preview: 'sop' },
+  { title: 'Receipt checklist', use: 'Sign off five checks before closing a delivery (CSV).', file: 'warehouse-receiving-checklist.csv', preview: 'checklist' },
+  { title: 'Blank receiving form', use: 'Record counts and exceptions for each SKU (CSV).', file: 'warehouse-receiving-record.csv', preview: 'record' },
+];
+---
+
+<section id="warehouse-receiving-kit" class="receiving-kit not-prose" data-receiving-kit aria-labelledby="receiving-kit-title">
+  <h3 id="receiving-kit-title" tabindex="-1">Receiving SOP &amp; templates</h3>
+  <ul class="kit-files" aria-label="Files in the receiving kit">
+    {files.map(({ title, use, file, preview }) => (
+      <li data-file-url={`/downloads/${file}`}>
+        <img src={`/images/receiving-kit-${preview}.webp`} width="680" height="540" loading="lazy" decoding="async" alt="" />
+        <div class="sheet-caption">
+          <strong data-file-title>{title}</strong>
+          <p>{use}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <form method="post" action="/api/bento-track" data-newsletter-signup>
+    <p id="receiving-kit-note">Subscribe to the DataDocks email newsletter to download all three files. You can unsubscribe at any time. <a href="/privacy-policy">Privacy policy</a></p>
+    <label for="receiving-kit-email">Email address</label>
+    <div class="kit-fields">
+      <input id="receiving-kit-email" type="email" name="email" required autocomplete="email" aria-describedby="receiving-kit-note receiving-kit-status" disabled />
+      <button type="submit" disabled>Subscribe &amp; download</button>
+    </div>
+    <p id="receiving-kit-status" role="status" aria-live="polite"></p>
+    <noscript><p>Enable JavaScript to subscribe and download the kit.</p></noscript>
+  </form>
+</section>
+<script>
+  import { initReceivingKit } from '../../lib/receiving-kit';
+  const init = () => {
+    const kit = document.querySelector<HTMLElement>('[data-receiving-kit]');
+    if (kit) initReceivingKit(kit);
+  };
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+<style>
+  .receiving-kit {
+    margin: 2rem 0;
+    padding: clamp(1rem, 4%, 1.75rem);
+    background: var(--blog-surface, #efe2d2);
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.5 Inter, Arial, sans-serif;
+    container-type: inline-size;
+    scroll-margin-top: 2rem;
+  }
+  .receiving-kit h3 {
+    color: inherit;
+    margin: 0 0 1.4rem;
+    font: 800 clamp(1.85rem, 8.6cqi, 3.25rem)/1.02 Bruta, 'Bruta-Fallback', Impact, sans-serif;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .kit-files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 3cqi, 1.4rem); margin: 0; padding: 0; list-style: none; }
+  .kit-files li { min-width: 0; margin: 0; padding: 0; }
+  .kit-files img { display: block; width: 100%; aspect-ratio: 680/540; height: auto; margin: 0; border: 1px solid #000; border-radius: 0; box-shadow: 2px 3px 0 rgb(0 0 0 / 14%); }
+  .sheet-caption { margin: .85rem 0 0; }
+  .sheet-caption strong { display: block; color: inherit; font: 600 clamp(1.05rem, 3.3cqi, 1.25rem)/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
+  .sheet-caption p { margin: .35rem 0 0; color: inherit; font: 400 .9rem/1.45 Inter, Arial, sans-serif; }
+  .receiving-kit form { margin: 1.5rem 0 0; }
+  .receiving-kit form[hidden] { display: none; }
+  #receiving-kit-note { margin: 0 0 .85rem; max-width: 62ch; font: 400 1rem/1.45 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
+  .receiving-kit label { display: block; font-size: .94rem; font-weight: 600; }
+  .kit-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; margin-top: .35rem; }
+  .kit-fields input { min-height: 54px; min-width: 0; width: 100%; padding: .6rem .8rem; color: var(--blog-ink, #000); background: var(--blog-canvas, #fff8ee); border: 1px solid currentColor; border-right: 0; border-radius: 0; font: 400 1.125rem/1.3 'DD-Recoleta', Georgia, serif; }
+  .kit-fields button { min-height: 54px; padding: .6rem 1rem; color: #fff; background: #fe5000; border: 0; border-radius: 0; font: 700 1.25rem/1.25 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; cursor: pointer; }
+  .kit-fields button:hover:enabled { color: #fff; background: #000; }
+  .kit-fields button:disabled { opacity: .7; cursor: wait; }
+  .receiving-kit a, .kit-files :global(a) { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  .receiving-kit :global(:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
+  .kit-fields button:focus-visible { outline-color: var(--blog-ink, #000); }
+  #receiving-kit-status { margin: .75rem 0 0; font-size: .94rem; }
+  #receiving-kit-status:empty { display: none; }
+  @container (max-width: 465px) {
+    .kit-files { grid-template-columns: 1fr; gap: 1rem; }
+    .kit-files li { display: grid; grid-template-columns: minmax(64px, 30%) 1fr; gap: 1rem; align-items: center; }
+    .sheet-caption { margin: 0; }
+  }
+  @container (max-width: 390px) {
+    .kit-fields { grid-template-columns: 1fr; }
+    .kit-fields input { border-right: 1px solid currentColor; border-bottom: 0; }
+  }
+  @media print { .receiving-kit form { display: none; } }
+</style>
