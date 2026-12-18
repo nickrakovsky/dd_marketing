@@ -1,0 +1,116 @@
+---
+import FigureStyle from './operations/FigureStyle.astro';
+import articleCalculators from './article-calculators.css?inline';
+import './calculator-range.css';
+const fields = [
+  { label: 'Time of count', max: 1439, value: '08:00', start: 480, nudge: 15, units: 'minutes' },
+  { label: 'Parts on hand', max: 300, start: 120, nudge: 10, units: 'parts' },
+  { label: 'Parts used per hour', max: 180, start: 60, nudge: 5, units: 'parts per hour' },
+  { label: 'Truck arrival', max: 1439, value: '09:50', start: 590, nudge: 5, units: 'minutes' },
+  { label: 'Minutes from truck to line', max: 120, start: 30, nudge: 5, units: 'minutes' },
+];
+---
+<FigureStyle name="article-calculators" css={articleCalculators} />
+<form id="stock-calculator" class="dd-calc not-prose" data-calc="STOCK" aria-label="Will the parts arrive in time?" autocomplete="off">
+  <h3>Will the parts arrive in time?</h3>
+  <p>Try a delivery from the example or drag the sliders to match your shift. Count usable stock only. Assume steady demand and times on the same day.</p>
+  <div class="stock-options" role="group" aria-label="Try a delivery scenario">
+    <button type="button" data-load="0">On schedule</button>
+    <button type="button" data-load="1" aria-pressed="true">50 min late</button>
+    <button type="button" data-load="2">Use 20 spare parts</button>
+  </div>
+  <div class="dd-fields">
+    {fields.map(({ label, max, value, start, nudge, units }, i) => (
+      <div class="dd-adjust" data-nudge={nudge}>
+        <label id={'stock-' + i + '-label'} for={'stock-' + i}>{label}</label>
+        <input aria-label={'Adjust ' + label.toLowerCase()} type="range" min="0" max={max} step="1"
+          value={start} data-max={max} data-units={units} style={'--fraction:' + start / max} />
+        <div>
+          <button type="button" aria-label={'Reduce ' + label.toLowerCase() + ' by ' + nudge + ' ' + units} data-dir="-1">−</button>
+          {value ?
+            <input name={'x' + i} id={'stock-' + i} type="time" value={value} required /> :
+            <input name={'x' + i} id={'stock-' + i} type="number" min="0" max="9999999" step="1" value={start} required />
+          }
+          <button type="button" aria-label={'Increase ' + label.toLowerCase() + ' by ' + nudge + ' ' + units} data-dir="1">+</button>
+        </div>
+      </div>
+    ))}
+  </div>
+  <output aria-live="polite">
+    <span data-error></span>
+    <strong>20 extra parts needed</strong>
+    <span class="dd-supply" aria-hidden="true"><span style="width:85.714%"></span></span>
+    <span class="dd-rates">
+      <span>Stock lasts<b>120 min</b></span>
+      <span>Parts reach line<b>10:20</b></span>
+      <span><span data-gap>Time uncovered</span><b>20 min</b></span>
+    </span>
+    <small>The latest truck arrival that keeps the line running is 09:30. The stripes show the gap in supply.</small>
+  </output>
+  <button type="reset">Reset example</button>
+</form>
+
+<script>
+  import { clock, stockCoverage } from './article-calculators';
+  import { isInvalid, mark, onCalculator, paintTrack, readField, showWarning } from './calculator-controls';
+
+  onCalculator('stock-calculator', form => {
+    const choices = form.querySelectorAll<HTMLButtonElement>('[data-load]');
+    const examples = [[480, 120, 60, 540, 30], [480, 120, 60, 590, 30], [480, 140, 60, 590, 30]];
+    const describe = (n: number) => n < 1 && n > 0 ? 'Under 1 min' : n.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' min';
+    const rows = [...form.querySelectorAll<HTMLElement>('.dd-adjust')].map(row => {
+      const [slider, field] = row.querySelectorAll('input');
+      const [minus, plus] = row.querySelectorAll('button');
+      const isTime = field.type === 'time';
+      const max = isTime ? 1439 : Number(field.max);
+      function set(value: number) {
+        field.valueAsNumber = Math.max(0, Math.min(value, max)) * (isTime ? 60000 : 1);
+      }
+      slider.oninput = () => set(slider.valueAsNumber);
+      for (const button of [minus, plus]) button.onclick = () => {
+        const value = isInvalid(field) ? slider.valueAsNumber : readField(field);
+        set(value + Number(row.dataset.nudge) * Number(button.dataset.dir));
+        update();
+      };
+      return { slider, field, minus, plus, isTime, max, set };
+    });
+    function update() {
+      const data = rows.map(({ slider, field, minus, plus, isTime, max }) => {
+        if (isInvalid(field)) return NaN;
+        const value = readField(field);
+        if (!isTime && document.activeElement !== slider) {
+          slider.max = String(Math.min(max, Math.max(Number(slider.dataset.max), Math.ceil(value / 100) * 100)));
+        }
+        slider.valueAsNumber = value;
+        paintTrack(slider, isTime ? clock(value) : value + ' ' + slider.dataset.units);
+        minus.disabled = value <= 0;
+        plus.disabled = value >= max;
+        return value;
+      });
+      choices.forEach((choice, i) => mark(choice, examples[i].every((v, j) => data[j] === v)));
+      if (data.some(Number.isNaN)) return showWarning(form, 'Complete each field. Use whole numbers for counts and minutes.');
+      const result = stockCoverage(data);
+      if (!result) return showWarning(form, 'Enter a positive hourly rate. The truck must arrive at or after the count and the parts must reach the line on the same day.');
+      showWarning(form);
+      const { delay, supply, need, latest, ready } = result;
+      form.querySelector('output strong')!.textContent = need === 0 ? 'Stock covers the wait' :
+        need.toLocaleString('en-US') + (need === 1 ? ' extra part needed' : ' extra parts needed');
+      const supplyBar = form.querySelector<HTMLElement>('.dd-supply')!;
+      supplyBar.hidden = delay === 0;
+      supplyBar.querySelector('span')!.style.width = Math.min(100, supply / Math.max(1, delay) * 100) + '%';
+      const values = [describe(supply), clock(ready), describe(Math.abs(delay - supply))];
+      form.querySelector('[data-gap]')!.textContent = need ? 'Time uncovered' : 'Time to spare';
+      form.querySelectorAll('.dd-rates b').forEach((item, i) => item.textContent = values[i]);
+      const note = latest < data[0] ? 'Even an immediate arrival leaves too little time to get the bin to the line.' :
+        latest >= 1440 ? 'Stock covers the rest of the day at this rate.' :
+          'The latest truck arrival that keeps the line running is ' + clock(latest) + '.';
+      form.querySelector('small')!.textContent = note + (need ? ' The stripes show the gap in supply.' :
+        delay === supply ? ' There’s no time to spare.' : '');
+    }
+    choices.forEach((button, i) => button.onclick = () => {
+      rows.forEach((row, j) => row.set(examples[i][j]));
+      update();
+    });
+    return update;
+  });
+</script>

@@ -1,0 +1,277 @@
+---
+import GuideShortcuts from './GuideShortcuts.astro';
+import './receiving-guides.css';
+
+interface Props {
+  section?: 'navigation' | 'paths' | 'shift' | 'scope' | 'training' | 'handoff' | 'pay' | 'comparison' | 'postings' | 'offer' | 'international' | 'resume' | 'interview' | 'sources';
+}
+
+const { section = 'navigation' } = Astro.props;
+const careerPaths = [
+  ["Tracking down shortages", "Inventory control specialist", "Trace a missing case", "Compare the purchase order, the receiving record and the case count on the pallet. Find where the figures first stopped matching.", "An inventory manager can use that finding to change how the team checks deliveries."],
+  ["Finding patterns in delays", "Logistics analyst", "Investigate a late route", "Compare a month of late arrivals on one route. Separate missed pickups from changes your site requested. Which cause would you tackle first?", "A supply chain analyst might follow those delays through to production schedules and customer orders."],
+  ["Choosing carriers", "Logistics specialist", "Recommend a carrier", "Compare two carriers on the same route. Put their rates, service records and extra charges side by side. Explain which carrier you’d choose for the next load and why.", "A procurement manager might use the same evidence to negotiate the next contract."],
+  ["Reworking a schedule", "Load planner", "Recover a missed pickup", "Rebuild the day’s plan after one missed pickup. Show which deliveries would move and what you’d tell the affected drivers.", "A fleet manager might use recurring gaps in the schedule to decide where to base a spare truck."],
+  ["Leading a shift", "Warehouse supervisor", "Run a shift handoff", "Ask to lead one handoff. Give each open load an owner, a next action and a time to check back. Ask your colleague what they still had to clarify.", "A warehouse manager can use feedback from several shifts to set a handoff procedure for the whole site."],
+];
+const salaries = [
+  {"experience": "Under 1 year", "pay": 39909},
+  {"experience": "1–2 years", "pay": 44743},
+  {"experience": "2–4 years", "pay": 49906},
+  {"experience": "5–8 years", "pay": 60559},
+  {"experience": "Over 8 years", "pay": 78820},
+];
+const highestPay = Math.max(...salaries.map(row => row.pay));
+const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0});
+---
+
+<div class="coordinator-guide">
+  {section === 'navigation' && (
+    <GuideShortcuts title="Career guide shortcuts" links={[
+      { href: '#what-comes-after-logistics-coordinator', label: 'Career paths', description: 'Explore five routes', icon: 'guide' },
+      { href: '#interview-guide', label: 'Interview guide', description: 'Get the 22-page PDF', icon: 'download' },
+      { href: '#offer', label: 'Salary calculator', description: 'Compare two offers', icon: 'calculator' },
+    ]} />
+  )}
+  {section === 'paths' && (
+    <figure class="career-map not-prose" aria-label="Career options for logistics coordinators">
+      <div class="map-head"><strong>Five paths from logistics coordination</strong></div>
+      <div class="tree">
+        <div class="map-key" aria-hidden="true"><span>Work you enjoy</span><i></i><span>Role to explore</span><i></i></div>
+        {careerPaths.map(([interest, destination, exercise, example, outcome]) => (
+          <details class="branch">
+            <summary>
+              <span class="step">{interest}</span>
+              <i aria-hidden="true"></i>
+              <span class="step destination"><b>{destination}</b></span>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="fieldwork">
+              <b>{exercise}</b>
+              <p>{example}</p>
+              <p>{outcome}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </figure>
+  )}
+  {section === 'shift' && (
+    <div class="shift not-prose">
+     <div><b>07:40</b><div><strong>Check the carrier’s update</strong><p>A driver booked for 08:00 expects to arrive at 10:30. Ask for the load number and the revised arrival time. Check whether production needs anything on that trailer before noon.</p></div></div>
+     <div><b>07:50</b><div><strong>Find a workable slot</strong><p>The crew can take the trailer at 10:45. Confirm the new time with the carrier and receiving lead. Keep the original booking in the record so you can explain the change later.</p></div></div>
+     <div><b>10:35</b><div><strong>Resolve a discrepancy</strong><p>The driver is here. The pallet count matches, but the supplier has substituted two pallets. Flag the affected items, check who can approve the change and make sure the receiver has the revised instructions.</p></div></div>
+     <div><b>11:15</b><div><strong>Close the loop</strong><p>Confirm what the receiver actually took in. If the order still shows a shortage, tell the planner which items are outstanding and who is chasing the supplier.</p></div></div>
+    </div>
+  )}
+  {section === 'scope' && (
+    <div class="scope-list not-prose">
+     <div><h4>Floor operations</h4><ol>
+      <li>Check labels and paperwork against the pallets at the door.</li>
+      <li>Reconcile a scanner discrepancy with the receiving team and document what arrived.</li>
+      <li>Coordinate the crew and decide the unloading order when two urgent loads arrive together.</li>
+     </ol></div>
+     <div><h4>Carrier management</h4><ol>
+      <li>Contact a late carrier and confirm a revised arrival time.</li>
+      <li>Compare quotes and assign a shipment to an approved carrier.</li>
+      <li>Run a carrier performance review and negotiate a change to the service agreement.</li>
+     </ol></div>
+     <div><h4>Orders and inventory</h4><ol>
+      <li>Enter purchase orders and match receipts to the right order lines.</li>
+      <li>Work with sales and purchasing to match delivery commitments to <a href="/benefits/increase-capacity">available dock capacity</a>.</li>
+      <li>Review shortages and lead times, then propose new reorder points to the buyer.</li>
+     </ol></div>
+     <div><h4>Fleet dispatch</h4><ol>
+      <li>Assign drivers to booked loads and keep the dispatch schedule current.</li>
+      <li>Rework a route after a delay and notify the next receiving site.</li>
+      <li>Plan around vehicle maintenance and compare mileage and fuel use across routes.</li>
+     </ol></div>
+    </div>
+  )}
+  {section === 'training' && (
+    <div class="reference-list not-prose">
+     <a href="https://www.msscusa.org/certified-logistics-technician-clt-courses/"><strong>Certified Logistics Associate (CLA)</strong><span>Start with MSSC’s foundation in material handling, quality and warehouse operations.</span></a>
+     <a href="https://www.ascm.org/cltd-certification"><strong>Certified in Logistics, Transportation and Distribution (CLTD)</strong><span>Explore ASCM’s program for people moving into transport planning, distribution and returns.</span></a>
+     <a href="https://www.ascm.org/cscp-certification"><strong>Certified Supply Chain Professional (CSCP)</strong><span>See how ASCM covers decisions across suppliers, production, distribution and customers.</span></a>
+    </div>
+  )}
+  {section === 'handoff' && (
+    <aside class="sample not-prose"><p>“Load 184 arrived at 10:35, and receiving has confirmed door 4 for 10:45. Two substitute pallets are awaiting buyer approval, so I’ll call the buyer again at 10:40 and update the receiving lead.”</p></aside>
+  )}
+  {section === 'pay' && (
+    <div class="pay-scale not-prose">
+    <h3>Logistics coordinator pay by experience</h3>
+    <p>Estimated annual pay for U.S. logistics coordinators</p>
+    <dl>
+      {salaries.map(({ experience, pay }) => (
+        <div>
+          <dt>{experience}</dt>
+          <dd><i aria-hidden="true" style={{ '--v': (100 * pay / highestPay) + '%' }}></i><b>{currency.format(pay)}</b></dd>
+        </div>
+      ))}
+    </dl>
+    <a href="https://www.salary.com/research/salary/recruiting/logistics-coordinator-salary">Salary.com estimates, December 1, 2026</a>
+    </div>
+  )}
+  {section === 'comparison' && (
+    <aside class="cc-evidence not-prose"><h3>Why do some salary guides give a much higher number?</h3><p>Check the occupation behind the figure. O*NET lists logistics coordinator among the job titles reported by cargo and freight agents. A figure for logisticians can include people responsible for analyzing and redesigning entire supply chains. Compare the duties with the job you want.</p><a href="https://www.onetonline.org/link/summary/43-5011.00">See O*NET’s job titles and freight duties</a></aside>
+  )}
+  {section === 'postings' && (
+    <div class="posting-pair not-prose">
+     <div><div><strong>Shipper Support</strong><b>$22.55–$29.18</b></div><p>Investigate missed pickups and delivery issues by chat and email. Amazon asked for experience with office software and a background in customer support or back-office work.</p></div>
+     <div><div><strong>Prepaid Transportation</strong><b>$27.01–$32.69</b></div><p>Assign work, coach coordinators and use shipment data to improve carrier performance. Amazon asked for intermediate Excel skills and listed SQL as a preference.</p></div>
+    </div>
+  )}
+  {section === 'offer' && (
+    <div id="offer" class="offer not-prose">
+     <fieldset disabled>
+       <legend>Compare base pay in U.S. dollars</legend>
+       <div class="payfields">
+         <label>Hourly rate ($)<input inputmode="decimal" id="rate" type="number" required step="0.01" value="24" min="0" /></label>
+         <label>Hours per week<input inputmode="decimal" id="hours" type="number" required step="any" min="1" max="168" value="40" /></label>
+         <label>Paid weeks<input inputmode="decimal" id="weeks" type="number" required step="any" min="1" max="52" value="52" /></label>
+         <label>Annual offer ($)<input inputmode="decimal" id="salary-offer" type="number" required step=".01" value="50000" min="0" /></label>
+       </div>
+     </fieldset>
+     <noscript>Enable JavaScript to compare your own offers.</noscript>
+     <div aria-live="polite" aria-atomic="true" class="payresult"><strong id="annual">$49,920 a year at the hourly rate</strong><span id="difference">The annual offer pays $80 more per year.</span></div>
+     <p>Hourly rate × regular hours per week × paid weeks. Before taxes. Excludes overtime, bonuses, benefits and shift premiums.</p>
+    </div>
+  )}
+  {section === 'international' && (
+    <div class="reference-list not-prose">
+     <a href="https://www.jobbank.gc.ca/wagereport/occupation/477"><strong>Canada’s Job Bank</strong><span>Look up hourly pay in Canadian dollars by province or city. The figures cover both production and transportation logistics coordinators.</span></a>
+     <a href="https://nationalcareers.service.gov.uk/job-profiles/import-export-clerk"><strong>UK National Careers Service</strong><span>For jobs involving international freight and customs paperwork, compare the import-export clerk profile. It lists £25,000 to £40,000 per year for that specific role.</span></a>
+    </div>
+  )}
+  {section === 'resume' && (
+    <div class="resume not-prose"><div><b>Typical résumé line</b><p>Responsible for scheduling and carrier communication.</p></div><div><b>With evidence</b><p>Introduced a shared rescheduling log for two receiving shifts. Follow-up calls fell from 12 in 40 booking changes to 5 in the next 40.</p></div></div>
+  )}
+  {section === 'interview' && (
+    <aside class="sample not-prose"><p>“I’d check the load requirements, deadlines and whether another door can take either truck. If the production line needs parts from one of them, I’d confirm priority with the shift lead. I’d give the waiting driver a place to park and a time for the next update, then record the revised order so the next shift can see what’s outstanding.”</p></aside>
+  )}
+  {section === 'sources' && (
+    <div class="cc-bib">
+      <details class="cc-bib-group"><summary>U.S. logistics coordinator pay</summary><ul class="not-prose">
+       <li><a href="https://www.salary.com/research/salary/recruiting/logistics-coordinator-salary">Salary.com, Logistics Coordinator Salary</a><span>National average, middle 50% and annual pay estimates by experience as of December 1, 2026.</span></li>
+       </ul></details>
+      <details class="cc-bib-group"><summary>Job duties and management careers</summary><ul class="not-prose">
+       <li><a href="https://www.onetonline.org/link/summary/43-5011.00">O*NET OnLine, Cargo and Freight Agents</a><span>Reported job titles, freight documents and shipment tracking tasks</span></li>
+       <li><a href="https://www.bls.gov/ooh/business-and-financial/logisticians.htm">U.S. Bureau of Labor Statistics, Logisticians</a><span>What the broader analytical and planning occupation covers</span></li>
+       <li><a href="https://www.bls.gov/ooh/management/transportation-storage-and-distribution-managers.htm">U.S. Bureau of Labor Statistics, Transportation, Storage, and Distribution Managers</a><span>Responsibilities and experience for a possible management path</span></li>
+       <li><a href="/posts/10-ways-logistics-coordinators-add-value">10 Ways Logistics Coordinators Add Value with Less Distraction</a><span>DataDocks examples of higher-level work a coordinator can take on</span></li>
+       </ul></details>
+    </div>
+  )}
+</div>
+
+<script>
+  import { initCoordinatorOffer } from './coordinator-offer';
+
+  const offer = document.querySelector<HTMLElement>('.coordinator-guide .offer');
+  if (offer) initCoordinatorOffer(offer);
+</script>
+
+<style is:global>
+  #content .coordinator-guide :is(.shift,.offer,.resume,.sample){margin:1.55em 0;container-type:inline-size}
+  #content .coordinator-guide :is(.shift,.resume) p,#content .coordinator-guide .sample p{margin:0;font:400 1em/1.48 var(--guide-serif);color:var(--guide-body)}
+  #content .coordinator-guide .shift{border-bottom:1px solid var(--guide-line)}
+  #content .coordinator-guide .shift b,#content .coordinator-guide .resume b{font:670 .81em/1.32 var(--guide-sans);color:var(--guide-muted)}
+  #content .coordinator-guide .shift>div{display:grid;grid-template-columns:4em 1fr;gap:.5em;padding:1em 0;border-top:1px solid var(--guide-line)}
+  #content .coordinator-guide .shift b{padding-top:.13em;font-variant-numeric:tabular-nums}
+  #content .coordinator-guide .shift strong{display:block;color:var(--guide-ink);font:730 .94em/1.35 var(--guide-sans);margin:0 0 .35em}
+  #content .coordinator-guide .offer,#content .coordinator-guide .resume{border:1px solid var(--guide-line);border-radius:.5rem;background:var(--guide-wash);padding:1.2em}
+  #content .coordinator-guide .offer fieldset{margin:0;padding:0;border:0;min-width:0}
+  #content .coordinator-guide .offer legend{margin-bottom:1em;font:700 1.15em/1.28 var(--guide-serif);color:var(--guide-ink)}
+  #content .coordinator-guide .payfields{display:grid;grid-template-columns:1fr 1fr;gap:.85em}
+  #content .coordinator-guide .payfields label{display:flex;flex-direction:column;justify-content:space-between;gap:.3em;min-width:0;color:var(--guide-muted);font:650 .83em/1.32 var(--guide-sans)}
+  #content .coordinator-guide .payfields input{width:100%;min-width:0;border:1px solid var(--guide-line);border-radius:.25em;background:var(--guide-paper);color:var(--guide-ink);padding:.5em .6em;font:520 max(16px,1.08em)/1.44 var(--guide-sans);min-height:44px}
+  #content .coordinator-guide .payfields input:focus-visible{outline:2px solid var(--guide-accent)}
+  #content .coordinator-guide .payresult{display:grid;gap:.35em;border-block:1px solid var(--guide-line);margin:1.15em 0 .75em;padding:1em 0;color:var(--guide-body);font:400 1em/1.4 var(--guide-serif)}
+  #content .coordinator-guide .payresult strong{color:var(--guide-ink);font:700 1.18em/1.2 var(--guide-serif)}
+  #content .coordinator-guide .offer p{font:420 .8em/1.5 var(--guide-sans);color:var(--guide-muted);margin:0}
+  #content .coordinator-guide .resume b{display:block;margin-bottom:.35em}
+  #content .coordinator-guide .resume>div+div{border-top:1px solid var(--guide-line);margin-top:.95em;padding-top:.95em}
+  #content .coordinator-guide .sample{padding:.35rem 0 .35rem 1.2em;border-left:4px solid var(--guide-accent)}
+
+  @container (max-width:29rem){#content .coordinator-guide .shift>div{grid-template-columns:1fr;gap:.32em}}
+  @container (max-width:17rem){#content .coordinator-guide .payfields{grid-template-columns:1fr}}
+  #content .coordinator-guide :is(.career-map,.scope-list,.reference-list,.pay-scale,.posting-pair){margin:1.55em 0; color:var(--guide-ink)}
+  #content .coordinator-guide .career-map{container-type:inline-size;--track:1.45rem;--columns:minmax(0,1.08fr) 1.65rem minmax(0,1fr) 1.15rem;--gap:.8rem}
+  #content .coordinator-guide .map-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.22em 1rem;padding:.8em 1.05em;background:var(--guide-action);color:var(--guide-action-ink);border-radius:.5rem}
+  #content .coordinator-guide .map-head strong{font:650 1.15em/1.26 var(--guide-serif);color:inherit}
+  #content .coordinator-guide .tree{position:relative;padding-left:calc(2 * var(--track))}
+  #content .coordinator-guide .map-key,#content .coordinator-guide .branch>summary{display:grid;grid-template-columns:var(--columns);align-items:center;gap:var(--gap);padding-inline:.25em .6em}
+  #content .coordinator-guide .map-key{padding-block:1.2em .6em;color:var(--guide-muted);font:600 .77em/1.35 var(--guide-sans)}
+  #content .coordinator-guide .branch,#content .coordinator-guide .map-key{position:relative;border-bottom:1px solid var(--guide-line);margin:0}
+  #content .coordinator-guide .tree>:is(.branch,.map-key)::before{content:'';position:absolute;top:0;bottom:-1px;left:calc(-1 * var(--track));border-left:2px solid var(--guide-line)}
+  #content .coordinator-guide .tree>.branch:last-of-type::before{display:none}
+  #content .coordinator-guide .branch:last-of-type summary::before{content:'';position:absolute;left:calc(-1 * var(--track));top:-1px;bottom:50%;border-left:2px solid var(--guide-line)}
+  #content .coordinator-guide .branch>summary{position:relative;cursor:pointer;list-style:none;padding-block:.98em;font:650 .9em/1.35 var(--guide-sans);text-align:left}
+  #content .coordinator-guide .branch>summary::-webkit-details-marker{display:none}
+  #content .coordinator-guide .branch>summary::after{content:'';position:absolute;top:calc(50% - 5px);left:calc(-1 * var(--track) - 4px);width:var(--track);height:10px;background:radial-gradient(circle at 5px 50%,var(--guide-accent) 4.5px,transparent 5px),linear-gradient(var(--guide-line),var(--guide-line)) 100% 50% / calc(100% - 7px) 2px no-repeat}
+  #content .coordinator-guide .branch .step{display:grid;gap:.2em;line-height:1.3;overflow-wrap:break-word}
+  #content .coordinator-guide .step b{font-weight:690}
+  #content .coordinator-guide .step:first-child{color:var(--guide-body);font-weight:500}
+  #content .coordinator-guide .branch summary>i{background:var(--guide-accent);height:.92em;clip-path:polygon(0 43%,78% 43%,57% 10%,66% 4%,100% 50%,66% 96%,57% 90%,78% 57%,0 57%)}
+  #content .coordinator-guide .branch .toggle{width:.65em;height:.65em;justify-self:end;margin-top:-.26em;border:solid var(--guide-accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  #content .coordinator-guide .branch[open] .toggle{margin-top:.25em;transform:rotate(225deg)}
+  #content .coordinator-guide .branch>summary:hover .step b,#content .coordinator-guide .branch[open] .step b{text-decoration:underline;text-decoration-color:var(--guide-accent);text-underline-offset:.2em}
+  #content .coordinator-guide .branch>summary:focus-visible,#content .coordinator-guide :is(.reference-list,.career-map,.posting-pair,.pay-scale) a:focus-visible{outline:2px solid var(--guide-ink);outline-offset:3px}
+  #content .coordinator-guide .branch .fieldwork{margin:0 0 1em;padding:.9em 1em;background:var(--guide-wash);border-left:3px solid var(--guide-accent);border-radius:0 .45rem .45rem 0}
+  #content .coordinator-guide .fieldwork b{display:block;font:670 .86em/1.4 var(--guide-sans);color:var(--guide-ink)}
+  #content .coordinator-guide :is(.fieldwork,.posting-pair) p{font:400 1em/1.48 var(--guide-serif);color:var(--guide-body);margin:.35em 0 0}
+  #content .coordinator-guide .fieldwork p+p{margin-top:.65em}
+  #content .coordinator-guide :is(.career-map,.pay-scale,.posting-pair,.scope-list) a,#content .coordinator-guide .reference-list strong{font-weight:625;color:var(--guide-ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--guide-accent);text-underline-offset:.19em}
+  #content .coordinator-guide :is(.career-map,.pay-scale,.posting-pair,.scope-list) a:hover,#content .coordinator-guide .reference-list a:hover strong{text-decoration-thickness:2px}
+  #content .coordinator-guide #offer{scroll-margin-block-start:6rem}
+  @container (max-width:31rem){
+   #content .coordinator-guide .tree{--track:.8rem;--gap:.45rem;--columns:minmax(0,1.1fr) 1.2rem minmax(0,1fr) .85rem}
+   #content .coordinator-guide .map-key,#content .coordinator-guide .branch>summary{padding-inline:.12em .25em}
+   #content .coordinator-guide .map-head{padding:.75em}
+   #content .coordinator-guide .branch>summary{font-size:.85em}
+  }
+  @container (max-width:21em){
+   #content .coordinator-guide .tree{--track:.65rem;--columns:minmax(0,1fr) .95rem;--gap:.4rem}
+   #content .coordinator-guide .map-key{visibility:hidden;height:.55rem;padding:0;border:none}
+   #content .coordinator-guide .branch>summary{grid-template-areas:"step toggle" "dest toggle";row-gap:.22em}
+   #content .coordinator-guide .step{grid-area:step}
+   #content .coordinator-guide .branch .destination{grid-area:dest;display:flex;align-items:center;gap:.45em}
+   #content .coordinator-guide .branch .destination::before{content:'';flex:none;width:1.15em;height:.75em;background:var(--guide-accent);clip-path:polygon(0 43%,78% 43%,57% 10%,66% 4%,100% 50%,66% 96%,57% 90%,78% 57%,0 57%)}
+   #content .coordinator-guide .branch .toggle{grid-area:toggle}
+   #content .coordinator-guide .branch summary>i{display:none}
+  }
+  #content .coordinator-guide .scope-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16.4em),1fr));gap:1.35em 1.85em}
+  #content .coordinator-guide .scope-list>div{border-top:2px solid var(--guide-line);padding-top:.8em}
+  #content .coordinator-guide .scope-list h4{font:650 1.15em/1.28 var(--guide-serif);margin:0 0 .58em}
+  #content .coordinator-guide .scope-list ol{display:grid;gap:.62em;padding-left:1.5em;margin:0;font:400 .95em/1.45 var(--guide-serif);list-style:decimal;color:var(--guide-body)}
+  #content .coordinator-guide .scope-list li{padding-left:.2em;margin:0}
+  #content .coordinator-guide .scope-list li::marker{font:680 .92em var(--guide-sans);color:var(--guide-ink)}
+  #content .coordinator-guide :is(.reference-list,.posting-pair){border-block:1px solid var(--guide-line)}
+  #content .coordinator-guide .reference-list a,#content .coordinator-guide .posting-pair>div{display:block;padding:.88em 0;text-decoration:none}
+  #content .coordinator-guide .reference-list a+a,#content .coordinator-guide .posting-pair>div+div{border-top:1px solid var(--guide-line)}
+  #content .coordinator-guide .reference-list a{font:430 .88em/1.52 var(--guide-sans);color:var(--guide-muted)}
+  #content .coordinator-guide .reference-list strong{display:block;margin-bottom:.3em;font-size:1.06em;line-height:1.38}
+  #content .coordinator-guide .posting-pair>div>div{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:1em;row-gap:.26em;font:650 .95em/1.4 var(--guide-sans)}
+  #content .coordinator-guide .posting-pair b{font-variant-numeric:tabular-nums}
+  #content .coordinator-guide .pay-scale{padding:1.25em;background:var(--guide-wash);border:1px solid var(--guide-line);border-radius:.55rem;container-type:inline-size}
+  #content .coordinator-guide .pay-scale h3{margin:0;font:680 1.24em/1.28 var(--guide-serif)}
+  #content .coordinator-guide .pay-scale p,#content .coordinator-guide .pay-scale>a{margin:.4em 0 0;font:425 .8em/1.48 var(--guide-sans);color:var(--guide-muted)}
+  #content .coordinator-guide .pay-scale>a{display:inline-block;font-weight:610;color:var(--guide-ink)}
+  #content .coordinator-guide .pay-scale dl{display:grid;margin:1.25em 0 1em;gap:.92em;font:550 .86em/1.4 var(--guide-sans);font-variant-numeric:tabular-nums}
+  #content .coordinator-guide .pay-scale dl>div{display:grid;grid-template-columns:7.25em minmax(0,1fr);align-items:center}
+  #content .coordinator-guide .pay-scale dd{display:grid;grid-template-columns:minmax(0,1fr) 5.1em;align-items:center;column-gap:.7em;text-align:right;margin:0}
+  #content .coordinator-guide .pay-scale i{display:block;height:.84em;background:var(--guide-accent);width:var(--v);border-radius:0 2px 2px 0}
+  #content .coordinator-guide .payfields input[aria-invalid="true"]{border:2px solid var(--guide-accent)}
+  @container (max-width:21rem){
+   #content .coordinator-guide .pay-scale dl>div{grid-template-columns:6.9em minmax(0,1fr)}
+   #content .coordinator-guide .pay-scale dd{column-gap:.25em;grid-template-columns:minmax(0,1fr) 4.8em}
+  }
+  @media (max-width:480px){#content .coordinator-guide .pay-scale{padding:1em .75em}}
+  @media print{
+   #content .coordinator-guide :is(.branch,.scope-list>div,.posting-pair>div,.pay-scale,.offer){break-inside:avoid}
+   #content .coordinator-guide .pay-scale i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+   #content .coordinator-guide .branch .toggle{visibility:hidden}
+  }
+  #content .coordinator-guide .posting-pair strong{font-weight:675}
+</style>

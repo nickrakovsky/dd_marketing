@@ -1,0 +1,29 @@
+---
+const icons = {
+  guide: 'M3 4.5c4-.7 6.3.2 9 2 2.7-1.8 5-2.7 9-2v14c-3.8-.6-6.2.2-9 2-2.8-1.8-5.2-2.6-9-2zM12 6.5v14',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  document: 'M5 3.5h10l4 4v13H5zM14.5 3.5v4.8h4.4M8.5 12h7m-7 4h5',
+  calculator: 'M4 3h16v18H4zM7 6h10v3H7zM7 13h1m3.5 0h1m3.5 0h1M7 17h1m3.5 0h1m3.5 0h1',
+};
+
+interface Props {
+  title: string;
+  links: { href: string; label: string; description: string; icon: keyof typeof icons }[];
+}
+
+const { title, links } = Astro.props;
+---
+
+<nav class="cc-quick not-prose" aria-label={title}>
+  <div class="cc-quick-grid">
+    {links.map(({ href, label, description, icon }) => (
+      <a class="cc-shortcut" href={href}>
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d={icons[icon]} />
+        </svg>
+        <span><strong>{label}</strong><small>{description}</small></span>
+      </a>
+    ))}
+  </div>
+</nav>

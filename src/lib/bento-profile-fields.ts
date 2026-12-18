@@ -9,6 +9,14 @@ export const BENTO_ACTION_KINDS = {
   demo_booked: 'demo_booking',
   $subscribeLCCP: 'resource_request',
   $subscribescorecards: 'resource_request',
+  $subscribeColdChain: 'resource_request',
+  $subscribeWarehouseAudit: 'resource_request',
+  $subscribeManagerReadiness: 'resource_request',
+  $subscribeIncentivePilot: 'resource_request',
+  $subscribeDirectorCase: 'resource_request',
+  $subscribeShiftCoverage: 'resource_request',
+  $subscribeCenterCharter: 'resource_request',
+  $subscribeDockShiftLog: 'resource_request',
   'Warehouse Receiving Kit Requested': 'resource_request',
   'Warehouse Setup Checklist Requested': 'resource_request',
 } as const;
@@ -18,6 +26,14 @@ export type BentoWebsiteEvent = keyof typeof BENTO_ACTION_KINDS;
 export const RESOURCE_NAMES = {
   $subscribeLCCP: 'logistics_coordinator_career_path',
   $subscribescorecards: 'carrier_scorecards',
+  $subscribeColdChain: 'cold_chain_dock_forms',
+  $subscribeWarehouseAudit: 'warehouse_audit',
+  $subscribeManagerReadiness: 'manager_readiness',
+  $subscribeIncentivePilot: 'incentive_pilot',
+  $subscribeDirectorCase: 'director_case',
+  $subscribeShiftCoverage: 'shift_coverage',
+  $subscribeCenterCharter: 'center_charter',
+  $subscribeDockShiftLog: 'dock_shift_log',
   'Warehouse Receiving Kit Requested': 'warehouse_receiving_kit',
   'Warehouse Setup Checklist Requested': 'warehouse_setup_checklist',
 } as const;
@@ -68,6 +84,11 @@ export function buildProfileFields(input: ValidatedEvidence): Record<string, str
     });
     if (input.event in RESOURCE_NAMES) {
       fields.dd_resource_request_name = RESOURCE_NAMES[input.event as keyof typeof RESOURCE_NAMES];
+    }
+    if (kind === 'resource_request' && input.metadata.newsletterConsent === true) {
+      // Timestamp the request only. Bento owns delivery and suppression state.
+      fields.dd_newsletter_opt_in_requested_at = input.receivedAt;
+      fields.dd_newsletter_opt_in_requested_from = input.source ?? UNKNOWN;
     }
     if (kind === 'demo_booking') fields.dd_demo_booking_evidence = 'website_reported';
   }

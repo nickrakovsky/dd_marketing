@@ -1,0 +1,20 @@
+/* Shared across the receiving guides, figures and calculators. */
+#content {
+  --cold-ink: var(--blog-ink, #171717);
+  --cold-body: var(--blog-ink, #344155);
+  --cold-muted: var(--blog-muted, #505966);
+  --cold-line: var(--blog-rule, #e5d3b3);
+  --cold-wash: var(--blog-surface, #f8edda);
+  --cold-accent: var(--blog-orange, #fd4f00);
+  --cold-orange: var(--cold-accent);
+  --cold-action: var(--blog-ink, #191919);
+  --cold-action-ink: var(--blog-selected-ink, #fff);
+  --cold-serif: 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif;
+  --cold-sans: Inter, Arial, sans-serif;
+  --tint: var(--blog-surface, #f8edd9);
+  --field: var(--blog-paper, #fffaf0);
+  --rule: var(--cold-line);
+}
+.dark #content {
+  --field: #232323;
+}

@@ -1,0 +1,49 @@
+---
+import FigureStyle from './operations/FigureStyle.astro';
+import dwellValue from './dwell-value.css?inline';
+---
+<FigureStyle name="dwell-value" css={dwellValue} />
+<figure class="dv-panel not-prose" id="dwell-recovery">
+  <figcaption>Did the truck actually leave sooner?</figcaption>
+  <p>Take the 200 visits from the check-in trial. Each driver now clears the gate in 10 minutes instead of 15. Keep the rest of the visit the same, except for the queue.</p>
+  <span class="dv-prompt">How much of that five-minute gain ends up in the queue?</span>
+  <div class="dv-choices" role="group" aria-label="Additional time waiting at the door">
+    <button type="button" aria-pressed="true" data-choice="0">None</button>
+    <button type="button" aria-pressed="false" data-choice="2">2 minutes</button>
+    <button type="button" aria-pressed="false" data-choice="5">All 5 minutes</button>
+  </div>
+  <div class="dv-lane">
+    <span><b>Before</b><span>15 min at check-in</span></span>
+    <span class="dv-track" aria-hidden="true"><i></i></span>
+  </div>
+  <div class="dv-lane">
+    <span><b>After</b><span id="dv-later">10 min at check-in</span></span>
+    <span class="dv-track" aria-hidden="true"><i style="width:66.66667%"></i><i style="width:0"></i></span>
+  </div>
+  <div class="dv-answer" role="status" aria-live="polite" aria-atomic="true">
+    <b>16 hours 40 minutes saved across 200 visits</b>
+    <span>Each truck leaves five minutes earlier. Check the actual departure records before treating this as a reduction in dwell.</span>
+  </div>
+</figure>
+
+<script>
+  import { mark, onArticle } from './calculator-controls';
+
+  onArticle('dwell-recovery', block => {
+    const choices = block.querySelectorAll<HTMLButtonElement>('[data-choice]');
+    for (const button of choices) button.onclick = () => {
+      const wait = Number(button.dataset.choice);
+      choices.forEach(other => mark(other, other === button));
+      block.querySelector('#dv-later')!.textContent = '10 min at check-in' + (wait ? ' + ' + wait + ' min waiting' : '');
+      const stripe = block.querySelector<HTMLElement>('.dv-track i+i')!;
+      stripe.style.width = wait / 15 * 100 + '%';
+      const [heading, note] = wait === 5 ?
+        ['No change in total dwell', 'All five minutes moved into the queue. Check crew and staging availability before investing in another gate change.'] :
+        wait === 2 ?
+          ['10 hours saved across 200 visits', 'Each truck leaves three minutes earlier. The extra queue time used up 6 hours 40 minutes of the gain across those visits.'] :
+          ['16 hours 40 minutes saved across 200 visits', 'Each truck leaves five minutes earlier. Check the actual departure records before treating this as a reduction in dwell.'];
+      block.querySelector('.dv-answer b')!.textContent = heading;
+      block.querySelector('.dv-answer span')!.textContent = note;
+    };
+  });
+</script>

@@ -1,0 +1,339 @@
+/* The orange marks identify the interval, geofence and waterline.
+   Supporting surfaces follow the article illustration palette. */
+#content .dtf {
+  --d-paper: #fff8ee;
+  --d-sand: #efe2d2;
+  --d-muted: rgb(0 0 0 / 0.73);
+  --d-rule: rgb(0 0 0 / 0.23);
+  --d-ink: #000;
+  --d-accent: #fd4f00;
+  container: detention / inline-size;
+  background: #fff5e1;
+  border: 1px solid var(--d-rule);
+  border-radius: 0;
+  color: var(--d-ink);
+  padding: clamp(0.85rem, 3vw, 1.55rem);
+  margin: 1.75em 0;
+  font: 460 0.96rem/1.45 var(--cold-sans);
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+@media screen {
+  .dark #content .dtf {
+    --d-paper: #262626;
+    --d-sand: #393939;
+    --d-muted: rgb(255 245 225 / 0.8);
+    --d-rule: rgb(255 245 225 / 0.31);
+    --d-ink: #fff5e1;
+    background: #181818;
+  }
+}
+#content .dtf :is(p, ul, li, dl, dt, dd, figcaption) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#content .dtf figcaption {
+  font: 650 1.4rem/1.24 var(--cold-serif);
+  letter-spacing: -0.015em;
+  color: inherit;
+  text-align: center;
+  text-wrap: balance;
+}
+#content .dtf p {
+  color: var(--d-muted);
+  font: inherit;
+  margin-top: 0.5rem;
+}
+#content .dtf :is(b, strong) {
+  font-weight: 680;
+  color: var(--d-ink);
+}
+#content .dtf > p {
+  text-align: center;
+  max-width: 39em;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+#content .dtf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--d-ink);
+}
+#content .dtf-paper {
+  fill: var(--d-paper);
+}
+#content .dtf-sand {
+  fill: var(--d-sand);
+}
+#content .dtf-fill {
+  fill: var(--d-accent);
+}
+#content .dtf-line {
+  stroke: var(--d-accent);
+}
+#content .dtf-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.2rem;
+}
+#content .dtf-split > div:first-child {
+  padding-right: clamp(0.85rem, 3.8cqi, 1.75rem);
+}
+#content .dtf-split > div + div {
+  border-left: 1px solid var(--d-rule);
+  padding-left: clamp(0.85rem, 3.8cqi, 1.75rem);
+}
+#content .dtf-dial {
+  text-align: center;
+}
+#content .dtf-dial > b {
+  font-size: 1.04rem;
+}
+#content .dtf-face {
+  display: grid;
+  align-items: center;
+  width: min(100%, 12.5rem);
+  margin: 0.42rem auto 0.7rem;
+}
+#content .dtf-face > * {
+  grid-area: 1/1;
+}
+#content .dtf-face span {
+  font: 550 0.84rem/1.3 var(--cold-sans);
+  color: var(--d-muted);
+}
+#content .dtf-face strong {
+  display: block;
+  font: 690 1.3rem/1.3 var(--cold-sans);
+}
+#content .dtf-dial dl > div {
+  padding: 0.34rem 0.42rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 0.65em;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--d-rule);
+}
+#content .dtf-dial dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+#content .dtf-dial dt svg {
+  width: 1.28rem;
+  flex: none;
+}
+#content .dtf-dial dd {
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+#content .dtf-dial dl > div:last-child {
+  background: var(--d-sand);
+  font-weight: 660;
+}
+#content .dtf-dial p {
+  font-size: 0.91rem;
+  text-align: left;
+  padding-left: 0.42rem;
+}
+#content .dtf-methods dl {
+  margin-top: 0.8rem;
+  font: 450 0.9rem/1.35 var(--cold-sans);
+  color: var(--d-muted);
+}
+#content .dtf-methods dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: center;
+  padding: 0.42rem 0;
+  break-inside: avoid;
+}
+#content .dtf-methods dl > div + div {
+  border-top: 1px solid var(--d-rule);
+}
+#content .dtf-methods dl > div:last-child {
+  padding-bottom: 0;
+}
+#content .dtf-methods dt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 650;
+  color: var(--d-ink);
+}
+#content .dtf-methods svg {
+  width: 1.75rem;
+  flex: none;
+}
+#content .dtf-plan {
+  position: relative;
+  margin-top: 1rem;
+  border-radius: 0.35rem;
+  overflow: hidden;
+  background: var(--d-sand);
+}
+#content .dtf-plan .dtf-boundary {
+  fill: var(--d-paper);
+  fill-opacity: 0.52;
+  stroke: var(--d-accent);
+}
+#content .dtf-plan b {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  font-size: clamp(0.8rem, 3cqi, 1.1rem);
+  width: clamp(1.35rem, 6.2cqi, 2.25rem);
+  aspect-ratio: 1;
+  background: var(--d-ink);
+  color: var(--d-paper);
+}
+#content .dtf-plan .dtf-a {
+  left: 13.03%;
+  top: 53.45%;
+}
+#content .dtf-plan .dtf-b {
+  left: 94.09%;
+  top: 42.18%;
+}
+#content .dtf-plan time {
+  position: absolute;
+  top: 12%;
+  left: 5%;
+  font: 650 clamp(0.96rem, 4.2cqi, 1.65rem)/1.2 var(--cold-sans);
+  font-variant-numeric: tabular-nums;
+}
+#content .dtf-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+}
+#content .dtf-key i {
+  width: 2.2rem;
+  border-top: 3px dashed var(--d-accent);
+}
+#content .dtf-gps .dtf-split {
+  margin-top: 1rem;
+  border-top: 1px solid var(--d-rule);
+  padding-top: 1rem;
+}
+#content .dtf-gps .dtf-split p {
+  font-size: 0.92rem;
+  margin-top: 0.32rem;
+}
+#content .dtf-ice {
+  text-align: center;
+}
+#content .dtf-ice :is(.dtf-tip, .dtf-wave, .dtf-base) {
+  position: relative;
+  isolation: isolate;
+}
+#content .dtf-ice svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+#content .dtf-tip {
+  margin-top: 0.9rem;
+  padding: 3.85rem 0 0.58rem;
+  font-size: 0.86rem;
+  font-weight: 550;
+  line-height: 1.2;
+}
+#content .dtf-tip b {
+  display: block;
+  font: bold 1.6rem/1.2 var(--cold-sans);
+}
+#content .dtf-base {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+  text-wrap: balance;
+}
+#content .dtf-base > div {
+  width: 68%;
+  padding: 0.83rem 0;
+}
+#content .dtf-base > div:first-of-type {
+  width: 52%;
+}
+#content .dtf-base > div + div {
+  border-top: 1px solid var(--d-rule);
+}
+#content .dtf-base > div:last-child {
+  padding-bottom: 1.35rem;
+  width: 76%;
+}
+#content .dtf-base b {
+  display: block;
+  font-size: 1rem;
+}
+#content .dtf-base span {
+  display: block;
+  color: var(--d-muted);
+  margin: 0.18em 0 0;
+  font-size: 0.91rem;
+}
+#content .dtf-wave {
+  height: 2px;
+  background: var(--d-accent);
+  z-index: 1;
+}
+@container detention (max-width:28rem) {
+  #content .dtf-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #content .dtf-split > div:first-child {
+    padding-right: 0;
+  }
+  #content .dtf-split > div + div {
+    border: 0;
+    border-top: 1px solid var(--d-rule);
+    padding: 1rem 0 0;
+    margin-top: 1rem;
+  }
+  #content .dtf-methods dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.24rem;
+    padding: 0.65rem 0;
+  }
+  #content .dtf-methods dd {
+    padding-left: 2.3rem;
+  }
+  #content .dtf-gps .dtf-split {
+    border-top: none;
+    padding-top: 0;
+  }
+  #content .dtf-tip {
+    font-size: 0.8rem;
+    padding: 3.8rem 0 0.55rem;
+  }
+  #content .dtf-tip b {
+    font-size: 1.22rem;
+  }
+  #content .dtf-base > div:first-of-type {
+    width: 57%;
+  }
+  #content .dtf-base b {
+    font-size: 0.94rem;
+  }
+  #content .dtf-base span {
+    font-size: 0.875rem;
+  }
+}
+@media print {
+  #content .dtf {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}

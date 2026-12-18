@@ -1,0 +1,348 @@
+---
+import styles from './carrier-scorecard.css?inline';
+import FigureStyle from './FigureStyle.astro';
+import '../calculator-range.css';
+
+interface Props { section: 'calculator' | 'booking' | 'overlap' | 'savings' | 'dispatch' }
+const { section = 'calculator' } = Astro.props;
+---
+<FigureStyle name="carrier-scorecard" css={styles} />
+
+{section === 'calculator' && (
+  <>
+    <div id="score-calculator" class="not-prose sc-board" role="region" aria-label="Carrier scorecard">
+          <div class="sc-modes" role="group" aria-label="Choose a scorecard" hidden>
+            <button type="button" aria-controls="sc-samples" aria-pressed="true">Compare examples</button>
+            <button type="button" aria-controls="sc-personal" aria-pressed="false">Score my carrier</button>
+          </div>
+          <div id="sc-samples">
+            <div class="sc-head"><span>Overall</span><span>Acceptance</span><span>On time</span><span>Error-free</span></div>
+            <div class="sc-line" data-counts="43,31,29,20,28">
+            <div class="sc-name"><b>Carrier A</b><strong>79.2%</strong></div><div class="sc-rate">
+              <span class="sc-label">Acceptance</span>
+              <b>72.1%</b><span class="sc-meter" aria-hidden="true"><i style="width:72.093%"></i></span>
+              <span class="sc-count">31 of 43</span>
+            </div><div class="sc-rate">
+              <span class="sc-label">On time</span>
+              <b>69.0%</b><span class="sc-meter" aria-hidden="true"><i style="width:68.966%"></i></span>
+              <span class="sc-count">20 of 29</span>
+            </div><div class="sc-rate">
+              <span class="sc-label">Error-free</span>
+              <b>96.6%</b><span class="sc-meter" aria-hidden="true"><i style="width:96.552%"></i></span>
+              <span class="sc-count">28 of 29</span>
+            </div>
+        </div><div class="sc-line" data-counts="33,19,19,9,3">
+            <div class="sc-name"><b>Carrier B</b><strong>40.2%</strong></div><div class="sc-rate">
+              <span class="sc-label">Acceptance</span>
+              <b>57.6%</b><span class="sc-meter" aria-hidden="true"><i style="width:57.576%"></i></span>
+              <span class="sc-count">19 of 33</span>
+            </div><div class="sc-rate">
+              <span class="sc-label">On time</span>
+              <b>47.4%</b><span class="sc-meter" aria-hidden="true"><i style="width:47.368%"></i></span>
+              <span class="sc-count">9 of 19</span>
+            </div><div class="sc-rate">
+              <span class="sc-label">Error-free</span>
+              <b>15.8%</b><span class="sc-meter" aria-hidden="true"><i style="width:15.789%"></i></span>
+              <span class="sc-count">3 of 19</span>
+            </div>
+        </div><div class="sc-line" data-counts="11,10,9,7,6">
+            <div class="sc-name"><b>Carrier C</b><strong>78.5%</strong></div><div class="sc-rate">
+              <span class="sc-label">Acceptance</span>
+              <b>90.9%</b><span class="sc-meter" aria-hidden="true"><i style="width:90.909%"></i></span>
+              <span class="sc-count">10 of 11</span>
+            </div><div class="sc-rate">
+              <span class="sc-label">On time</span>
+              <b>77.8%</b><span class="sc-meter" aria-hidden="true"><i style="width:77.778%"></i></span>
+              <span class="sc-count">7 of 9</span>
+            </div><div class="sc-rate">
+              <span class="sc-label">Error-free</span>
+              <b>66.7%</b><span class="sc-meter" aria-hidden="true"><i style="width:66.667%"></i></span>
+              <span class="sc-count">6 of 9</span>
+            </div>
+        </div>
+            <label class="sc-switch" hidden>
+              <input type="checkbox" role="switch" id="sc-recheck">
+              <span>What if one late delivery per carrier was actually on time?</span>
+            </label>
+            <p id="sc-impact" aria-live="polite">A leads C by less than a point. C made only nine deliveries, so one disputed arrival could change the ranking.</p>
+          </div>
+          <div id="sc-personal" hidden>
+            <p id="sc-terms">For one lane and period, count each load you offered this carrier under the agreed terms, including loads they declined.</p>
+            <p id="sc-help">Drag a truck, type a count or paste five cells into the first field.</p>
+            <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+              <defs>
+                <g id="sc-truck" stroke="#24211d" stroke-width="1.5" stroke-linejoin="round">
+                  <path d="M3 16h37v4H3z" fill="#24211d" />
+                  <path d="M1 1h25v16H1z" fill="#fff8ee" />
+                  <path d="M5 4v7m4-7v7m4-7v7m4-7v7m4-7v7" stroke="#d7c6ae" />
+                  <path d="M3 14h21" stroke="#fe5000" stroke-dasharray="5 2" />
+                  <path d="M27 4h8l5 8 3 2v6H27z" fill="#fe5000" />
+                  <path d="M31 7h4l3 5h-7z" fill="#fff8ee" stroke-width="1.2" />
+                  <path d="M31 15h3M40 17h2" stroke="#fff8ee" />
+                  <g fill="#24211d"><circle cx="7" cy="20" r="3.2" /><circle cx="16" cy="20" r="3.2" /><circle cx="36" cy="20" r="3.2" /></g>
+                  <path d="M7 20h.1m8.9 0h.1m19.9 0h.1" stroke="#fff8ee" stroke-width="2.8" stroke-linecap="round" />
+                </g>
+              </defs>
+            </svg>
+            <div class="sc-entries"><div class="sc-field">
+          <label id="sc-name-0" for="sc-input-0">Loads offered</label>
+          <div class="sc-route">
+            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-0" aria-valuetext="No count entered">
+            <span class="sc-road" aria-hidden="true">
+              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
+            </span>
+          </div>
+          <input class="sc-value" id="sc-input-0" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
+        </div><div class="sc-field">
+          <label id="sc-name-1" for="sc-input-1">Loads accepted</label>
+          <div class="sc-route">
+            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-1" aria-valuetext="No count entered">
+            <span class="sc-road" aria-hidden="true">
+              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
+            </span>
+          </div>
+          <input class="sc-value" id="sc-input-1" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
+        </div><div class="sc-field">
+          <label id="sc-name-2" for="sc-input-2">Loads delivered</label>
+          <div class="sc-route">
+            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-2" aria-valuetext="No count entered">
+            <span class="sc-road" aria-hidden="true">
+              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
+            </span>
+          </div>
+          <input class="sc-value" id="sc-input-2" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
+        </div><div class="sc-field">
+          <label id="sc-name-3" for="sc-input-3">Arrived on time</label>
+          <div class="sc-route">
+            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-3" aria-valuetext="No count entered">
+            <span class="sc-road" aria-hidden="true">
+              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
+            </span>
+          </div>
+          <input class="sc-value" id="sc-input-3" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
+        </div><div class="sc-field">
+          <label id="sc-name-4" for="sc-input-4">Error-free</label>
+          <div class="sc-route">
+            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-4" aria-valuetext="No count entered">
+            <span class="sc-road" aria-hidden="true">
+              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
+            </span>
+          </div>
+          <input class="sc-value" id="sc-input-4" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
+        </div></div>
+            <output for="sc-input-0 sc-input-1 sc-input-2 sc-input-3 sc-input-4" aria-live="polite" aria-atomic="true">
+              <span class="sc-result"><span>Overall<strong>Pending</strong></span><span>Acceptance<b>–</b></span><span>On time<b>–</b></span><span>Error-free<b>–</b></span></span>
+              <span id="sc-advice">How many loads did you offer this carrier?</span>
+            </output>
+          </div>
+        </div>
+  </>
+)}
+
+{section === 'booking' && (
+  <>
+    <figure class="ct-booking not-prose">
+          <figcaption><time datetime="08:30">08:30</time> The receiver asks for a two-hour delay. Dispatch confirms the new time.</figcaption>
+          <ol aria-label="Appointment history">
+            <li><svg viewBox="0 0 110 86" fill="none" stroke="#26231d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true" focusable="false">
+          <ellipse cx="57" cy="77" rx="39" ry="3" stroke="none" fill="#654020" opacity=".18" />
+          <circle cx="54" cy="43" r="33" fill="#b6bbb9" />
+          <circle cx="54" cy="43" r="27" fill="#fff9eb" stroke-width="1.8" />
+          <path d="M54 20v3m0 40v3M31 43h3m40 0h3M42.5 23l1.2 2m20.6 36 1.2 2M34 31.5l2 1.2m36 20.6 2 1.2M34 54.5l2-1.2m36-20.6 2-1.2M42.5 63l1.2-2m20.6-36 1.2-2" stroke-width="1.6" />
+          <path d="M54 43V26" stroke-width="2.6" />
+          <path d="M54 43H35" stroke-width="4" />
+          <circle cx="54" cy="43" r="3" fill="#b6bbb9" stroke-width="1.9" />
+          <circle cx="80" cy="64" r="13.5" fill="#e1dfd5" />
+                   <path d="m75 59 10 10m0-10-10 10" stroke-width="3.4" />
+        </svg><time datetime="09:00">09:00</time><span>Original slot</span></li>
+            <li><svg viewBox="0 0 177 86" fill="none" stroke="#26231d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.05" aria-hidden="true" focusable="false">
+          <ellipse cx="89" cy="76.5" rx="84" ry="3.5" stroke="none" fill="#654020" opacity=".18" />
+          <path d="M131 76V30h38v46" fill="#ebdbc1" />
+          <path d="M131 51h38v23h-38" fill="#ff7737" />
+          <path d="M132 54h36" stroke="#ffe8ab" stroke-width="1.3" />
+          <path d="M130 32h40l3-7h-46z" fill="#282d2e" />
+          <path d="M136 36h12v11h-12zm17 0h11v11h-11z" fill="#9eb4bb" stroke-width="1.5" />
+          <path d="m138 43 5-5m13 7 6-6" stroke="#eef0ec" stroke-width="1.45" />
+          <path d="M74 63h36l-4-15-9-13H77z" fill="#fd6223" />
+          <path d="M72 31q2-6 7-6h7l11 10H75" fill="#ff8f4e" />
+          <path d="M96 48h11l5 4v13H86V39h10l6 9" fill="#ff8046" />
+          <path d="M89 40v8h12l-6-8z" fill="#748a94" stroke-width="1.6" />
+          <path d="M88 52h4m-12-9v17" stroke-width="1.25" />
+          <path d="M105 54h7m-6 3h6m-2 5h4v5h-5" fill="#242a2d" />
+          <path d="M12 56h81v9h-81z" fill="#3c4444" />
+          <path d="M8 26h65v31H8z" fill="#fff9ee" />
+          <path d="M12 30h56v17H12z" fill="#f3e7d2" stroke="none" />
+          <path d="M14 30v17m5-17v17m5-17v17m5-17v17m5-17v17m5-17v17m5-17v17m5-17v17m5-17v17m5-17v17m5-17v17" stroke="#d6bda3" stroke-width="1" />
+          <path d="M10 52h61" stroke="#fc632a" stroke-dasharray="7 6" stroke-width="2.4" />
+          <path d="M51 60h16v9H51zm21 0h13v9H72z" fill="#bbc3c2" />
+          <path d="M11 68v-3q3-6 9-6h21q5 0 8 6v3m42 0q1-10 10-10t10 10" fill="#ff8046" />
+          <g fill="#282b2c"><circle cx="21" cy="69" r="7" /><circle cx="39" cy="69" r="7" /><circle cx="101" cy="69" r="7" /></g>
+          <g fill="#eee7d9" stroke="none"><circle cx="21" cy="69" r="3" /><circle cx="39" cy="69" r="3" /><circle cx="101" cy="69" r="3" /></g>
+          <path d="M120 59 104 9l5-2 16 51z" fill="#fff7df" />
+          <path d="m108 13 14 43" stroke="#ff6226" stroke-width="3.4" stroke-linecap="butt" stroke-dasharray="6 6" />
+          <path d="M119 76V55h9v21" fill="#f5d39a" />
+          <circle cx="123.5" cy="60" r="1.7" fill="#26231d" />
+          <path d="M4 76.5h169" />
+        </svg><time datetime="10:55">10:55</time><span>Gate check-in</span></li>
+            <li><svg viewBox="0 0 110 86" fill="none" stroke="#26231d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true" focusable="false">
+          <ellipse cx="57" cy="77" rx="39" ry="3" stroke="none" fill="#654020" opacity=".18" />
+          <circle cx="54" cy="43" r="33" fill="#ff6930" />
+          <circle cx="54" cy="43" r="27" fill="#fff9eb" stroke-width="1.8" />
+          <path d="M54 20v3m0 40v3M31 43h3m40 0h3M42.5 23l1.2 2m20.6 36 1.2 2M34 31.5l2 1.2m36 20.6 2 1.2M34 54.5l2-1.2m36-20.6 2-1.2M42.5 63l1.2-2m20.6-36 1.2-2" stroke-width="1.6" />
+          <path d="M54 43V26" stroke-width="2.6" />
+          <path d="M54 43 44 26" stroke-width="4" />
+          <circle cx="54" cy="43" r="3" fill="#ff6930" stroke-width="1.9" />
+          <circle cx="80" cy="64" r="13.5" fill="#ff712e" />
+                   <path d="m73 64 5 5 9-11" stroke-width="3.7" />
+        </svg><time datetime="11:00">11:00</time><span>Confirmed slot</span></li>
+          </ol>
+          <div class="ct-result">
+            <strong>Five minutes early</strong>
+            <p>The original slot makes the driver look 115 minutes late. In this example, the agreed check-in window extends 30 minutes before and after the last confirmed slot.</p>
+            <div><b>Carrier</b> On time</div><div><b>Facility</b> One reschedule</div>
+          </div>
+        </figure>
+  </>
+)}
+
+{section === 'overlap' && (
+  <>
+    <figure class="sc-overlap not-prose">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+            <g id="sc-case" fill="var(--cold-ink)">
+              <path d="M1 6 4 1h12l3 5v14H1Z" /><path d="M1 6h18M10 1v10" stroke="var(--tint)" stroke-width="1.6" />
+            </g>
+            <g id="sc-damage">
+              <path d="M1 6 4 1h12l3 5v14H1Z" fill="var(--cold-accent)" stroke="var(--cold-ink)" stroke-width="1.4" />
+              <path d="m6 7 8 8m0-8-8 8" stroke="#181818" stroke-width="2.4" />
+            </g>
+          </defs></svg>
+          <figcaption>How many deliveries passed both checks?</figcaption>
+          <p>Suppose Carrier A’s only error was a damaged load. Both cases below give it the same on-time and error-free rates.</p>
+          <div class="sc-scenario">
+              <div class="sc-situation">The damaged load arrived on time<strong>19 of 29 passed both</strong></div>
+              <div aria-hidden="true" class="sc-boxes">
+                <svg viewBox="0 0 374 48" width="374" height="48">
+                  <path d="M246 0v48" stroke="var(--cold-line)" stroke-width="1.25" />
+                  <use href="#sc-case" x="0" y="0" /><use href="#sc-case" x="24" y="0" /><use href="#sc-case" x="48" y="0" /><use href="#sc-case" x="72" y="0" /><use href="#sc-case" x="96" y="0" /><use href="#sc-case" x="120" y="0" /><use href="#sc-case" x="144" y="0" /><use href="#sc-case" x="168" y="0" /><use href="#sc-case" x="192" y="0" /><use href="#sc-case" x="216" y="0" /><use href="#sc-case" x="0" y="25" /><use href="#sc-case" x="24" y="25" /><use href="#sc-case" x="48" y="25" /><use href="#sc-case" x="72" y="25" /><use href="#sc-case" x="96" y="25" /><use href="#sc-case" x="120" y="25" /><use href="#sc-case" x="144" y="25" /><use href="#sc-case" x="168" y="25" /><use href="#sc-damage" x="192" y="25" /><use href="#sc-case" x="216" y="25" /><use href="#sc-case" x="258" y="0" /><use href="#sc-case" x="282" y="0" /><use href="#sc-case" x="306" y="0" /><use href="#sc-case" x="330" y="0" /><use href="#sc-case" x="354" y="0" /><use href="#sc-case" x="258" y="25" /><use href="#sc-case" x="282" y="25" /><use href="#sc-case" x="306" y="25" /><use href="#sc-case" x="330" y="25" />
+                </svg>
+                <span>20 on time</span><span>9 late</span>
+              </div>
+            </div><div class="sc-scenario">
+              <div class="sc-situation">The damaged load arrived late<strong>20 of 29 passed both</strong></div>
+              <div aria-hidden="true" class="sc-boxes">
+                <svg viewBox="0 0 374 48" width="374" height="48">
+                  <path d="M246 0v48" stroke="var(--cold-line)" stroke-width="1.25" />
+                  <use href="#sc-case" x="0" y="0" /><use href="#sc-case" x="24" y="0" /><use href="#sc-case" x="48" y="0" /><use href="#sc-case" x="72" y="0" /><use href="#sc-case" x="96" y="0" /><use href="#sc-case" x="120" y="0" /><use href="#sc-case" x="144" y="0" /><use href="#sc-case" x="168" y="0" /><use href="#sc-case" x="192" y="0" /><use href="#sc-case" x="216" y="0" /><use href="#sc-case" x="0" y="25" /><use href="#sc-case" x="24" y="25" /><use href="#sc-case" x="48" y="25" /><use href="#sc-case" x="72" y="25" /><use href="#sc-case" x="96" y="25" /><use href="#sc-case" x="120" y="25" /><use href="#sc-case" x="144" y="25" /><use href="#sc-case" x="168" y="25" /><use href="#sc-case" x="192" y="25" /><use href="#sc-case" x="216" y="25" /><use href="#sc-case" x="258" y="0" /><use href="#sc-case" x="282" y="0" /><use href="#sc-case" x="306" y="0" /><use href="#sc-case" x="330" y="0" /><use href="#sc-case" x="354" y="0" /><use href="#sc-case" x="258" y="25" /><use href="#sc-case" x="282" y="25" /><use href="#sc-damage" x="306" y="25" /><use href="#sc-case" x="330" y="25" />
+                </svg>
+                <span>20 on time</span><span>9 late</span>
+              </div>
+            </div>
+        </figure>
+  </>
+)}
+
+{section === 'savings' && (
+  <>
+    <figure class="ss-time not-prose" id="dwell-savings" aria-labelledby="ss-caption">
+        <figcaption id="ss-caption">How much time could drivers save?</figcaption>
+        <div class="ss-head">
+            <svg class="ss-art" viewBox="0 0 360 156" fill="none" stroke="#201f1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <g stroke="currentColor">
+         <path d="M8 145h344" stroke-width="2" />
+         <path d="M36 151h105m17 0h15m69 0h85" opacity=".23" />
+         <path d="M271 24h20m-33 10h39m16 0h7M3 62h11M1 73h19M7 84h7" opacity=".5" stroke-width="2.5" />
+        </g>
+        <path d="M85 114h246v15H85z" fill="#35322e" />
+        <path d="M93 39h152v75H93z" fill="#fff5df" />
+        <path d="M93 39h152v5H93zM93 105h152v9H93z" fill="#d7c7ae" stroke-width="1.5" />
+        <path d="M142 109h100" stroke="#f34d0e" stroke-width="4" stroke-linecap="butt" stroke-dasharray="12 10" />
+        <path d="M145 49v51m11-51v51m11-51v51m11-51v51m11-51v51m11-51v51m11-51v51m11-51v51m11-51v51" stroke="#e9dcc4" stroke-width="2" />
+        <path d="M237 39h8v75h-8z" fill="#f3e5c9" stroke-width="1.5" />
+        <path d="M145 120h50v16h-50z" fill="#b9b4a8" />
+        <path d="M157 122v12m26-12v12" stroke-width="3.5" />
+        <path d="M251 113V55c0-5 3-7 7-7h14c11 0 21 5 28 16l13 22 21 4c7 2 11 7 11 13v20h-8c-5-13-24-13-30 0h-32v-10Z" fill="#ff6827" />
+        <path d="M253 55h34l-15-6h-15Z" fill="#ffa870" stroke="none" />
+        <path d="M262 48v65m10-45h23l11 18h-34z" fill="#272b2c" />
+        <path d="M276 71h8l10 12h-8zm12 0h4l9 12h-3z" fill="#89979a" stroke="none" />
+        <path d="M271 86v26h34V88m-27 5h6" stroke-width="1.7" />
+        <path d="M273 102h35l9-10h21l4 4h-22l-9 10h-38Z" fill="#ffdda5" stroke="none" />
+        <path d="M311 85v-4h-6m0 7h-5V77h5z" fill="#fff1d2" stroke-width="1.8" />
+        <path d="M277 115h27v17h-27zM338 121h12v10h-12z" fill="#d3c6b1" />
+        <path d="M279 123h23m38-18h5m-5 5h5m-5 5h5" stroke-width="2" />
+        <path d="M326 101h9v6h-9z" fill="#fff4e3" stroke-width="1.5" />
+        <path d="M207 127q0-12 13-12h39q11 0 15 12" fill="#f7581b" />
+
+        <g transform="translate(93 131)">
+          <circle r="14" fill="#252522" />
+          <circle r="9" fill="#feeaca" stroke="#191918" />
+          <circle r="3" fill="#262523" />
+          <circle r="6.1" fill="none" stroke="#433e36" stroke-dasharray="1 5.39" stroke-width="2" />
+        </g>
+        <g transform="translate(124 131)">
+          <circle r="14" fill="#252522" />
+          <circle r="9" fill="#feeaca" stroke="#191918" />
+          <circle r="3" fill="#262523" />
+          <circle r="6.1" fill="none" stroke="#433e36" stroke-dasharray="1 5.39" stroke-width="2" />
+        </g>
+        <g transform="translate(224 131)">
+          <circle r="14" fill="#252522" />
+          <circle r="9" fill="#feeaca" stroke="#191918" />
+          <circle r="3" fill="#262523" />
+          <circle r="6.1" fill="none" stroke="#433e36" stroke-dasharray="1 5.39" stroke-width="2" />
+        </g>
+        <g transform="translate(255 131)">
+          <circle r="14" fill="#252522" />
+          <circle r="9" fill="#feeaca" stroke="#191918" />
+          <circle r="3" fill="#262523" />
+          <circle r="6.1" fill="none" stroke="#433e36" stroke-dasharray="1 5.39" stroke-width="2" />
+        </g>
+        <g transform="translate(324 131)">
+          <circle r="14" fill="#252522" />
+          <circle r="9" fill="#feeaca" stroke="#191918" />
+          <circle r="3" fill="#262523" />
+          <circle r="6.1" fill="none" stroke="#433e36" stroke-dasharray="1 5.39" stroke-width="2" />
+        </g>
+        <path d="M68 20V9h14v11m-20-10V3h26v7zM34 34l-6-7-8 9 8 6m88-8 6-7 8 9-8 6" fill="#ff651e" />
+        <circle cx="75" cy="78" r="61" fill="#ff661e" stroke-width="3" />
+        <circle cx="75" cy="78" r="55" fill="#fff5df" stroke-width="2" />
+        <circle class="ss-wedge" cx="75" cy="78" r="26.5" transform="rotate(-90 75 78)" stroke="#ff9d67" stroke-linecap="butt" stroke-width="53" pathLength="60" stroke-dasharray="5 60" />
+        <g stroke-width="3"><path d="M75 26v6" transform="rotate(0 75 78)" /><path d="M75 26v4" transform="rotate(30 75 78)" /><path d="M75 26v4" transform="rotate(60 75 78)" /><path d="M75 26v6" transform="rotate(90 75 78)" /><path d="M75 26v4" transform="rotate(120 75 78)" /><path d="M75 26v4" transform="rotate(150 75 78)" /><path d="M75 26v6" transform="rotate(180 75 78)" /><path d="M75 26v4" transform="rotate(210 75 78)" /><path d="M75 26v4" transform="rotate(240 75 78)" /><path d="M75 26v6" transform="rotate(270 75 78)" /><path d="M75 26v4" transform="rotate(300 75 78)" /><path d="M75 26v4" transform="rotate(330 75 78)" /></g>
+        <path class="ss-hand" d="M75 85V36" transform="rotate(30 75 78)" stroke-width="4.3" />
+        <circle cx="75" cy="78" r="5.8" fill="#242321" />
+        <circle cx="75" cy="78" r="1.8" fill="#fff5df" stroke="none" />
+        </svg>
+            <output for="ss-minutes ss-loads" aria-live="polite" aria-atomic="true">
+                <strong>50</strong>
+                <span>truck-hours per month</span>
+                <small>5 min × 600 loads = 3,000 min</small>
+            </output>
+        </div>
+        <div class="ss-range" hidden>
+          <label for="ss-minutes"><span>Minutes saved per load</span><b aria-hidden="true">5</b>
+            <input type="range" min="0" max="30" step="1" value="5" id="ss-minutes" aria-valuetext="5 minutes saved per load">
+          </label>
+          <label for="ss-loads"><span>Loads per month</span><b aria-hidden="true">600</b>
+            <input type="range" min="0" max="3000" step="10" value="600" id="ss-loads" aria-valuetext="600 loads per month">
+          </label>
+        </div>
+        <p>A drop in <a href="/posts/dwell-time-in-trucking">dwell time</a> can leave the bill unchanged. To estimate savings on <a href="/posts/truck-detention-accessorial-fees">detention charges</a>, check each visit against the agreed free time and billing increments.</p>
+        </figure>
+  </>
+)}
+
+{section === 'dispatch' && (
+  <>
+    <figure class="sc-friday not-prose">
+          <figcaption>Friday dispatch plan</figcaption>
+          <dl>
+            <div><dt>Thursday, 10 am</dt><dd><b>Shipping</b> sends the load list and pickup windows to Carrier A.</dd></div>
+            <div><dt>Thursday, noon</dt><dd><b>Carrier A</b> confirms which loads it can cover and flags any gaps.</dd></div>
+            <div><dt>Thursday, 2 pm</dt><dd><b>Dispatch</b> books the remaining loads with a backup carrier and sends customer service the confirmed schedule.</dd></div>
+            <div><dt>Friday, close</dt><dd><b>The dock lead</b> checks which loads left on time and records the reason for each missed pickup.</dd></div>
+          </dl>
+        </figure>
+  </>
+)}
+
+<script src="./carrier-scorecard.js"></script>

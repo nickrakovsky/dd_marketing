@@ -1,3 +1,4 @@
+import { articlePlacements } from './article-resource-placements';
 import { BENTO_ACTION_KINDS, RESOURCE_NAMES, buildProfileFields } from './bento-profile-fields';
 import type { BentoWebsiteEvent } from './bento-profile-fields';
 import { comparisonFields } from './opendock-demo-fields';
@@ -175,13 +176,6 @@ export function buildBentoEvent(body: unknown, receivedAt = new Date()) {
   const visitorUuid = optionalString(body.visitorUuid, 'visitorUuid');
   const metadataInput = optionalRecord(body.metadata, 'metadata');
   const metadata: Record<string, unknown> = {};
-  const newsletterRequest = metadataInput.newsletterConsent === true
-    && (event === 'Warehouse Receiving Kit Requested' || event === 'Warehouse Setup Checklist Requested');
-  if (newsletterRequest) {
-    metadata.newsletterConsent = true;
-    metadata.newsletter = 'DataDocks';
-    metadata.resource = RESOURCE_NAMES[event];
-  }
   for (const key of ['selectedSystem', 'subCategory', 'integrationEcosystem']) {
     const value = optionalString(metadataInput[key], `metadata.${key}`, 512);
     if (value) metadata[key] = value;
@@ -196,6 +190,29 @@ export function buildBentoEvent(body: unknown, receivedAt = new Date()) {
     const value = optionalString(body[inputKey], inputKey, 128);
     if (value) context[outputKey] = value;
   }
+  const placements = Object.values(articlePlacements).filter(item => item.event === event);
+  const optedIn = metadataInput.newsletterConsent === true;
+  if (placements.length) {
+    const path = source?.replace(/\/$/, '');
+    const matchingForm = placements.some(item => path === '/posts/' + item.slug && context.cta_id === item.ctaId);
+    // Older download forms made resource requests without a newsletter disclosure.
+    const legacyAudit = event === '$subscribeWarehouseAudit' && body.ctaId === undefined
+      && (path === '/posts/warehouse-audit-checklist' || path === '/posts/warehouse-audit-overview');
+    const legacyForm = (event === '$subscribescorecards' || event === '$subscribeLCCP')
+      && (!path || path === '/posts/' + placements[0].slug)
+      && (body.ctaId === undefined || ['resource-top', 'resource-middle', 'resource-bottom', 'resource-inline'].includes(context.cta_id));
+    const legacy = metadataInput.newsletterConsent === undefined && (legacyAudit || legacyForm);
+    if (!legacy && !(optedIn && matchingForm)) {
+      throw new BentoInputError('Expected an explicit newsletter signup from the matching resource form');
+    }
+  }
+  const newsletterRequest = optedIn && Object.hasOwn(RESOURCE_NAMES, event);
+  if (newsletterRequest) {
+    metadata.newsletterConsent = true;
+    metadata.newsletter = 'DataDocks';
+    metadata.resource = RESOURCE_NAMES[event as keyof typeof RESOURCE_NAMES];
+  }
+
   const occurredAt = optionalString(body.occurredAt, 'occurredAt', 40);
   if (occurredAt && (
     !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/.test(occurredAt)

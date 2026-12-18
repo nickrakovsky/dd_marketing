@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="320" viewBox="0 0 360 320" font-family="Inter,Helvetica Neue,Arial,sans-serif" fill="#191919">
+  <title>Dock shift log</title>
+  <desc>A blank spreadsheet for recording each truck’s visit, with a row ready for the first entry.</desc>
+  <defs>
+    <filter id="shade" x="-14%" y="-14%" width="135%" height="135%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect x="21" y="24" width="316" height="274" rx="4" fill="#4a3019" opacity=".21" filter="url(#shade)"/>
+  <rect x="27" y="22" width="316" height="274" rx="4" fill="#ebdcc3" stroke="#cabb9d" stroke-width="2"/>
+  <rect x="20" y="16" width="316" height="274" rx="4" fill="#fffbed" stroke="#d7c6a9" stroke-width="2"/>
+  <path d="M17 9H294L329 44V280Q329 284 325 284H17Q13 284 13 280V13Q13 9 17 9Z" fill="#fff" stroke="#deceb6" stroke-width="2"/>
+  <path d="M294 9L329 44V53L293 46Z" fill="#e1cfb5"/>
+  <path d="M294 9L329 44H298Q294 44 294 40Z" fill="#fe5000"/>
+  <text x="29" y="55" font-size="33" font-weight="700" letter-spacing="-1">Dock shift log</text>
+  <path d="M29 70H312" stroke="#fe5000" stroke-width="4"/>
+  <g transform="translate(29 86)">
+    <path d="M0 0H283V37H0Z"/>
+    <g fill="#fff" font-weight="600" font-size="18">
+      <text x="8" y="25">Shift</text>
+      <text x="75" y="25">Carrier</text>
+      <text x="167" y="25">Door</text>
+      <text x="228" y="25">Gate</text>
+    </g>
+    <path d="M0 37H283V181H0Z" fill="#fff9ee"/>
+    <path d="M0 73H283V109H0ZM0 145H283V181H0Z" fill="#fff"/>
+    <path d="M0 37H283V181H0ZM64 37V181M158 37V181M218 37V181M0 73H283M0 109H283M0 145H283" fill="none" stroke="#dbcebb" stroke-width="2"/>
+    <rect x="0" y="37" width="64" height="36" fill="none" stroke="#12624a" stroke-width="3"/>
+    <rect x="59" y="68" width="10" height="10" fill="#12624a"/>
+  </g>
+</svg>

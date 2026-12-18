@@ -1,0 +1,386 @@
+#content .ns-figure {
+  container-type: inline-size;
+  margin: 1.75em 0;
+  padding: clamp(0.9rem, 3.8vw, 1.55rem);
+  border-radius: 0.64rem;
+  border: 1px solid var(--rule);
+  background: var(--tint);
+  font: 500 0.94rem/1.45 var(--cold-sans);
+  color: var(--cold-ink);
+  font-variant-numeric: tabular-nums;
+  --ns-light: var(--blog-canvas, #fff8ee);
+  --ns-mid: var(--blog-muted, #9c806d);
+}
+#content .ns-figure figcaption {
+  font: 700 1.45rem/1.24 var(--cold-serif);
+  text-wrap: balance;
+  color: inherit;
+  margin: 0;
+}
+#content .ns-figure p {
+  margin: 0.35rem 0 1.05rem;
+  font: 500 0.93rem/1.45 var(--cold-sans);
+  color: var(--cold-muted);
+}
+#content .ns-figure footer {
+  display: block;
+  color: var(--cold-muted);
+  font: 450 0.82rem/1.55 var(--cold-sans);
+  margin-top: 1rem;
+}
+#content .ns-figure footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
+  text-decoration-color: var(--cold-accent);
+}
+#content .ns-trade fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+#content .ns-trade :is(.ns-blind, input) {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+}
+#content .ns-trade label {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-align: center;
+  background: var(--ns-light);
+  border: 1px solid var(--rule);
+  min-height: 44px;
+  padding: 0.5rem 0.3rem;
+  border-radius: 0.32rem;
+  font: 600 0.85rem/1.3 var(--cold-sans);
+  flex: 1 1 auto;
+}
+#content .ns-trade input:focus-visible + label {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+#content .ns-trade input:checked + label {
+  background: var(--cold-action);
+  color: var(--cold-action-ink);
+  border-color: transparent;
+}
+#content .ns-trade label:hover {
+  border-color: var(--cold-ink);
+}
+#content .ns-plot {
+  display: none;
+  width: 100%;
+}
+#content .ns-trade #ns-period-0:checked ~ .ns-plot:nth-of-type(1),
+#content .ns-trade #ns-period-1:checked ~ .ns-plot:nth-of-type(2),
+#content .ns-trade #ns-period-2:checked ~ .ns-plot:nth-of-type(3),
+#content .ns-trade #ns-period-3:checked ~ .ns-plot:nth-of-type(4) {
+  display: block;
+}
+#content .ns-trade .ns-takeaway {
+  color: inherit;
+  font: 700 1.12rem/1.38 var(--cold-serif);
+  margin: 1rem 0;
+  border-left: 3px solid var(--cold-accent);
+  padding-left: 0.8rem;
+}
+#content .ns-key {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.86rem;
+  padding-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+#content .ns-key span,
+#content .ns-money dt {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+#content .ns-key span:before,
+#content .ns-money dt:before {
+  content: '';
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.16rem;
+  background: var(--ns-mid);
+  flex: none;
+}
+#content .ns-key span + span:before {
+  background: var(--cold-ink);
+}
+#content .ns-figure :is(dl, dt, dd) {
+  margin: 0;
+  padding: 0;
+}
+#content .ns-pair {
+  display: grid;
+  grid-template-columns: 7.6rem minmax(0, 1fr) 4rem;
+  gap: 0.82rem;
+  align-items: center;
+  padding: 0.54rem 0;
+  border-top: 1px solid var(--rule);
+}
+#content .ns-figure dt {
+  font-weight: 650;
+}
+#content .ns-pair dd > div {
+  display: grid;
+  grid-template-columns: 1fr 5.2rem;
+  align-items: center;
+  text-align: right;
+  font-size: 0.85rem;
+}
+#content .ns-pair dd > div + div {
+  font-weight: 700;
+}
+#content .ns-track {
+  display: block;
+  height: 0.65rem;
+  background: var(--ns-light);
+  border-radius: 0 2px 2px 0;
+}
+#content .ns-track i {
+  height: 100%;
+  display: block;
+  background: var(--ns-mid);
+  border-radius: 0 2px 2px 0;
+}
+#content .ns-pair dd > div + div i {
+  background: var(--cold-ink);
+}
+#content .ns-figure .ns-change {
+  font-weight: 600;
+  text-align: right;
+  font-size: 0.9rem;
+}
+#content .ns-stack {
+  display: flex;
+  gap: 3px;
+  overflow: hidden;
+  height: 1.6rem;
+  border-radius: 0.3rem;
+  margin-bottom: 1.25rem;
+}
+#content .ns-money dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.24rem 0.75rem;
+  border-top: 1px solid var(--rule);
+  padding: 0.8rem 0;
+}
+#content .ns-money dl > div:nth-child(1) dt:before,
+#content .ns-stack i:first-child {
+  background: var(--cold-ink);
+}
+#content .ns-money dl > div:nth-child(2) dt:before,
+#content .ns-stack i:nth-child(2) {
+  background: #fd4f00;
+}
+#content .ns-stack i:last-child {
+  background: var(--ns-mid);
+}
+#content .ns-money dd {
+  font-weight: 700;
+}
+#content .ns-money dd:last-child {
+  grid-column: 1/-1;
+  color: var(--cold-muted);
+  font-weight: 450;
+  padding-left: 1.28rem;
+}
+@container (max-width:33rem) {
+  #content .ns-trade label {
+    flex: 1 1 43%;
+  }
+  #content .ns-pair {
+    grid-template-columns: 1fr auto;
+    gap: 0.23rem;
+  }
+  #content .ns-pair dd:first-of-type {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #content .ns-figure .ns-change {
+    grid-area: 1/2;
+  }
+}
+@container (max-width:19rem) {
+  #content .ns-money dl > div {
+    grid-template-columns: 1fr;
+  }
+  #content .ns-money dd {
+    padding-left: 1.28rem;
+  }
+  #content .ns-key {
+    gap: 0.65rem;
+    font-size: 0.78rem;
+  }
+}
+
+#content .rv {
+  --rv-ink: #000;
+  --rv-paper: #fff5e1;
+  --rv-sand: #efe2d2;
+  --rv-muted: rgb(0 0 0 / 0.76);
+  --rv-rule: rgb(0 0 0 / 0.24);
+  --rv-orange: #fd4f00;
+  container: route-figure / inline-size;
+  break-inside: avoid;
+  margin: 1.55em 0;
+  padding: 1.25em 0;
+  color: var(--rv-ink);
+  border-block: 1px solid var(--rv-rule);
+}
+@media screen {
+  .dark #content .rv {
+    --rv-ink: #fff5e1;
+    --rv-paper: #181818;
+    --rv-sand: #353535;
+    --rv-muted: rgb(255 245 225 / 0.8);
+    --rv-rule: rgb(255 245 225 / 0.32);
+  }
+}
+#content .rv :where(figcaption, dl, dt, dd, div, p) {
+  padding: 0;
+  margin: 0;
+  font: 500 0.94rem/1.48 var(--cold-sans);
+  color: inherit;
+  text-wrap: pretty;
+}
+#content .rv figcaption {
+  font: 650 1.24em/1.2 var(--cold-serif);
+  margin: 0 auto 1.2rem;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+#content .rv svg {
+  display: block;
+  margin: auto;
+  height: auto;
+  width: 100%;
+  color: var(--rv-ink);
+}
+#content .rv .rv-paper {
+  fill: var(--rv-paper);
+}
+#content .rv .rv-sand {
+  fill: var(--rv-sand);
+}
+#content .rv .rv-orange {
+  fill: var(--rv-orange);
+}
+#content .rv .rv-signal {
+  stroke: var(--rv-orange);
+}
+#content .rv .rv-glass {
+  stroke: var(--rv-paper);
+}
+#content .rv-routes dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem 5%;
+}
+#content .rv-routes dt {
+  font-size: 1.02rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+#content .rv-routes dd {
+  margin-top: 0.37rem;
+  color: var(--rv-muted);
+}
+#content .rv-routes svg {
+  max-width: 22rem;
+  margin-bottom: 0.85rem;
+}
+#content .rv-check {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  align-items: center;
+  gap: 6%;
+  max-width: 40rem;
+  margin: auto;
+}
+#content .rv-check svg {
+  max-width: 15.5rem;
+}
+#content .rv-check dl div {
+  padding: 0.65rem 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.65rem;
+}
+#content .rv-check dl div + div {
+  border-top: 1px dashed var(--rv-rule);
+}
+#content .rv-check dt {
+  color: var(--rv-muted);
+}
+#content .rv-check dd {
+  font: 700 1rem/1.35 var(--cold-sans);
+  font-variant-numeric: tabular-nums;
+}
+#content .rv-check dl div:last-child dd {
+  text-decoration: underline 2px var(--rv-orange);
+  text-underline-offset: 0.2em;
+}
+#content .rv-crossing p {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--rv-sand);
+  border-radius: 0.32rem;
+}
+#content .rv-crossing b {
+  font-weight: 700;
+  color: inherit;
+}
+@container route-figure (max-width:40rem) {
+  #content .rv-check dl div {
+    display: block;
+    padding: 0.52rem 0;
+  }
+  #content .rv-check dd {
+    margin-top: 0.15rem;
+  }
+}
+@container route-figure (max-width:33rem) {
+  #content .rv-routes dl {
+    grid-template-columns: 1fr;
+  }
+  #content .rv-routes svg {
+    max-width: 21rem;
+  }
+}
+@container route-figure (max-width:23rem) {
+  #content .rv-check {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  #content .rv-check svg {
+    max-width: 11rem;
+  }
+  #content .rv-check dl div {
+    display: flex;
+  }
+}
+@media print {
+  #content .rv {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

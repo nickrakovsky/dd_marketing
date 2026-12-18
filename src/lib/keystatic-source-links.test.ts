@@ -195,3 +195,33 @@ describe('scheduled blog articles in the Keystatic editor', () => {
     expect(roundTrip(saved)).toBe(saved);
   });
 });
+
+describe('revised logistics articles in the Keystatic editor', () => {
+  it.each([
+    'cold-chain-compliance',
+    'logistics-coordinator-career-path',
+    'warehouse-audit-checklist',
+    'dwell-time-in-trucking',
+    'comprehensive-guide-to-manufacturing-logistics',
+    'warehouse-management-career',
+    'warehouse-motivation',
+    'lumper-services',
+    'carrier-scorecards',
+    'loading-dock-congestion',
+    'what-is-a-supply-chain-center-of-excellence',
+    'reduced-headcount',
+    'drop-trailer-vs-live-unload',
+    'truck-detention-accessorial-fees',
+    'become-a-warehouse-director',
+    'warehouse-recruiting',
+    'nearshoring-logistics',
+  ])('preserves components and their settings in %s', async slug => {
+    const { content } = matter(readFileSync(resolve(process.cwd(), `src/content/posts/${slug}.mdx`), 'utf8'));
+    const original = await componentMetadata(content);
+    expect(original.length).toBeGreaterThan(0);
+    const saved = roundTrip(content);
+    expect(await componentMetadata(saved)).toEqual(original);
+    expect(saved).not.toMatch(/^\s*(?:import|export)\b|DD_[A-Z_]+_TOOL/m);
+    expect(roundTrip(saved)).toBe(saved);
+  });
+});
