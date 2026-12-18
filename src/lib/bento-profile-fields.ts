@@ -9,9 +9,18 @@ export const BENTO_ACTION_KINDS = {
   demo_booked: 'demo_booking',
   $subscribeLCCP: 'resource_request',
   $subscribescorecards: 'resource_request',
+  'Warehouse Receiving Kit Requested': 'resource_request',
+  'Warehouse Setup Checklist Requested': 'resource_request',
 } as const;
 
 export type BentoWebsiteEvent = keyof typeof BENTO_ACTION_KINDS;
+
+export const RESOURCE_NAMES = {
+  $subscribeLCCP: 'logistics_coordinator_career_path',
+  $subscribescorecards: 'carrier_scorecards',
+  'Warehouse Receiving Kit Requested': 'warehouse_receiving_kit',
+  'Warehouse Setup Checklist Requested': 'warehouse_setup_checklist',
+} as const;
 
 interface ValidatedEvidence {
   email: string;
@@ -57,9 +66,8 @@ export function buildProfileFields(input: ValidatedEvidence): Record<string, str
       [`${prefix}_received_at`]: input.receivedAt,
       [`${prefix}_occurred_at`]: input.occurredAt ?? UNKNOWN,
     });
-    if (kind === 'resource_request') {
-      fields.dd_resource_request_name = input.event === '$subscribeLCCP'
-        ? 'logistics_coordinator_career_path' : 'carrier_scorecards';
+    if (input.event in RESOURCE_NAMES) {
+      fields.dd_resource_request_name = RESOURCE_NAMES[input.event as keyof typeof RESOURCE_NAMES];
     }
     if (kind === 'demo_booking') fields.dd_demo_booking_evidence = 'website_reported';
   }

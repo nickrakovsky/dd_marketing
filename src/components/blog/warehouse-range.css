@@ -1,0 +1,50 @@
+/* Keep the full 44px target around the slim visible rail and handle. */
+input.warehouse-range {
+  --grip-width: 13px;
+  --grip-height: 20px;
+  --grip: #fe5000;
+  --rail: color-mix(in srgb, currentColor 32%, transparent);
+  display: block;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--blog-ink, #000);
+  background: linear-gradient(to right, currentColor var(--progress, 0%), var(--rail) var(--progress, 0%))
+    center / 100% 3px no-repeat;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+input.warehouse-range:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+input.warehouse-range:disabled { opacity: .5; cursor: default; }
+input.warehouse-range::-webkit-slider-runnable-track { height: var(--grip-height); background: transparent; }
+input.warehouse-range::-moz-range-track { height: var(--grip-height); background: transparent; }
+input.warehouse-range::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--grip-width);
+  height: var(--grip-height);
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: var(--grip);
+  cursor: grab;
+}
+input.warehouse-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--grip-width);
+  height: var(--grip-height);
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: var(--grip);
+  cursor: grab;
+}
+input.warehouse-range:active::-webkit-slider-thumb { cursor: grabbing; }
+input.warehouse-range:active::-moz-range-thumb { cursor: grabbing; }
+@media (forced-colors: active) {
+  input.warehouse-range { --grip: Highlight; --rail: CanvasText; forced-color-adjust: none; color: CanvasText; }
+}

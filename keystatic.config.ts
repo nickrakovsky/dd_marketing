@@ -155,6 +155,84 @@ const mdxComponents = {
         label: 'Dwell Time Journey',
         schema: {},
     }),
+    PickRouteMap: block({
+        label: 'Warehouse pick route map',
+        schema: {},
+    }),
+    SlottingTrial: block({
+        label: 'Slotting and replenishment time',
+        schema: {},
+    }),
+    BatchPickingExample: block({
+        label: 'Batch picking comparison',
+        schema: {},
+    }),
+    PutawayTiming: block({
+        label: 'Putaway staffing timeline',
+        schema: {},
+    }),
+    OptimizationChecklist: block({
+        label: 'Warehouse optimization shift worksheet',
+        schema: {},
+    }),
+    WarehouseTwinSchedule: block({
+        label: 'Digital twin dock schedule',
+        schema: {},
+    }),
+    WarehouseTwinReplay: block({
+        label: 'Digital twin shift replay',
+        schema: {},
+    }),
+    DockDelayCosts: block({
+        label: 'Dock delay costs',
+        schema: {},
+    }),
+    SharedDoorTimeline: block({
+        label: 'Shared door timeline',
+        schema: {},
+    }),
+    WarehouseTwinSignals: block({
+        label: 'Dock sensor and staging scan',
+        schema: {},
+    }),
+    SetupChecklistDownload: block({
+        label: 'Warehouse setup checklist signup',
+        schema: {},
+    }),
+    ReceivingSteps: block({
+        label: 'Seven steps of warehouse receiving',
+        schema: {},
+    }),
+    StoreOrderAllocation: block({
+        label: 'Store order allocation',
+        schema: {},
+    }),
+    DepartureCutoff: block({
+        label: 'Plan a departure time',
+        schema: {},
+    }),
+    ReceivingArticleNavigation: block({
+        label: 'Receiving guide navigation',
+        schema: {},
+    }),
+    ReceivingRelatedReading: block({
+        label: 'Receiving related article or video',
+        schema: {
+            kind: fields.select({
+                label: 'Resource',
+                options: [{ label: 'Article', value: 'article' }, { label: 'Video', value: 'video' }],
+                defaultValue: 'article',
+            }),
+        },
+    }),
+    ReceivingDecisionFlow: block({
+        label: 'Receiving decision flow',
+        schema: {},
+    }),
+    ReceivingKit: block({
+        label: 'Printable receiving SOP and CSV templates',
+        schema: {},
+    }),
     ReceivingDamageRecord: block({
         label: 'Receiving Damage Record',
         schema: {},
@@ -428,6 +506,12 @@ const mdxComponents = {
     }),
     // Raw HTML elements used directly in MDX bodies still need declaring,
     // otherwise the editor treats them as unknown components.
+    span: block({
+        label: 'Section link target',
+        schema: {
+            id: fields.text({ label: 'Existing section ID' }),
+        },
+    }),
     'lite-youtube': block({
         label: 'YouTube Embed (lite)',
         schema: {

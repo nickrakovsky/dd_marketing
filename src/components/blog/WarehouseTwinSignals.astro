@@ -1,0 +1,48 @@
+<figure class="twin-signals not-prose" id="door-and-lane-signals">
+  <figcaption>When can the next truck unload?</figcaption>
+  <ol>
+    <li>
+      <svg viewBox="0 0 96 62" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M3 53h90M7 53V9h15v44M22 18h5" />
+        <path d="M42 16h31v25H42zM73 25h10l7 10v10h-5m-9 0H57m-10 0h-5v-4h31m5-15v9h12" />
+        <circle cx="52" cy="48" r="5" /><circle cx="81" cy="48" r="5" />
+        <path d="M30 14q4 4 0 8m5-12q8 8 0 16" stroke="#fe5000" />
+      </svg>
+      <div>
+        <strong>3:35 p.m. · Door 2 sensor</strong>
+        <p>The trailer pulls away. The sensor reports an empty door.</p>
+      </div>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 62" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M3 53h90M51 46h37v7H51zM54 46V18h31v28M65 18v10h9V18M59 46v7m21-7v7" />
+        <path d="M10 15h22v15h-9l-3 17h-9l3-17h-4zM15 20h11M35 16v13" />
+        <path d="m38 20 24 11m-24-6 24 13" stroke="#fe5000" />
+        <path d="M64 30v10m4-10v10m6-10v10m4-10v10" />
+      </svg>
+      <div>
+        <strong>3:47 p.m. · WMS scan</strong>
+        <p>The operator scans the last pallet out of Lane B. The next load can use both spaces.</p>
+      </div>
+    </li>
+  </ol>
+</figure>
+
+<style>
+  .twin-signals {
+    color: var(--blog-ink, #000);
+    margin: 1.75rem 0;
+    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    container-type: inline-size;
+  }
+  figcaption { font: 600 1.45rem/1.2 'DD-Recoleta', Georgia, serif; }
+  ol { padding: 0; margin: .9rem 0 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  li { margin: 0; padding: 0; }
+  svg { display: block; width: 6rem; margin-bottom: .65rem; }
+  p { margin: .25rem 0 0; }
+  @container (max-width: 32rem) {
+    ol { grid-template-columns: 1fr; gap: 1.25rem; }
+    li { display: grid; grid-template-columns: 20% minmax(0,1fr); gap: .9rem; }
+    svg { width: 100%; }
+  }
+</style>

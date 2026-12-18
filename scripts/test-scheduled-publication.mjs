@@ -157,14 +157,15 @@ const queueRenderExpectations = new Map();
 const evergreenChecklist = {
   slot: 'evergreen',
   slug: 'warehouse-setup-checklist',
-  title: 'Warehouse Setup Checklist for a New Facility',
+  title: 'New Warehouse Setup Checklist for Opening Day',
   author: 'DataDocks Team',
   pubDate: '2026-10-23T00:00:00.000Z',
   sourcePath: 'internal/blog-staging/post-14-warehouse-setup-checklist/warehouse-setup-checklist.mdx',
   sourceSha256: 'a8e139bbb312cc9cdf36ad7cc08aacf9c1d9bf7962a33d2d90e6e27c6878c677',
-  sourceBodySha256: '60fe085c60ef10af38209aa0c30750279790fa010f7c339e6b526b5994a02397',
+  // Keep the original staging provenance above and pin the December refresh here.
+  sourceBodySha256: 'a241109c6f1fdcb470e10f1b868542622d0daaeb70386456e2e539e11227b7ea',
   contentPath: 'src/content/posts/warehouse-setup-checklist.mdx',
-  cardImage: '../../assets/blog-images/warehouse-optimization-strategies-cover.png',
+  cardImage: '../../assets/blog-images/warehouse-setup-rack-walkthrough.png',
   provenance: 'warehouse-setup-research',
 };
 for (const slot of [...slots.slice(27), evergreenChecklist]) {
@@ -207,7 +208,9 @@ for (const slot of [...slots.slice(27), evergreenChecklist]) {
     assert.ok(renderer.includes(`import ${name} from `) && renderer.includes(`\n  ${name},`),
       `${label}: ${name} must be imported and registered in the article renderer`);
     assert.match(cms, new RegExp(`\\b${name}:\\s*block\\(`), `${label}: ${name} must be editable in Keystatic`);
-    const marker = component.match(/<(figure|nav|[a-z][a-z\d]*(?:-[a-z\d]+)+)\b[^>]*class="([^"]+)"/);
+    const marker = slot === evergreenChecklist
+      ? component.match(/<(nav|section)\b[^>]*class="([^"]+)"/)
+      : component.match(/<(figure|nav|[a-z][a-z\d]*(?:-[a-z\d]+)+)\b[^>]*class="([^"]+)"/);
     assert.ok(marker, `${label}: ${name} must expose its illustration or article navigation markup`);
     markers.push({ tag: marker[1], classes: marker[2] });
   }

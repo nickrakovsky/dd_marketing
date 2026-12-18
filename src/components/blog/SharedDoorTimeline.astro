@@ -1,0 +1,66 @@
+<figure class="shared-door-timeline not-prose">
+  <figcaption>Door 4 on the afternoon shift</figcaption>
+  <div class="lane">
+    <strong>Inbound</strong>
+    <p>The supplier checks in, waits in the yard and backs into Door 4. The crew unloads the trailer and clears the door for shipping by 1:25 p.m.</p>
+    <div class="track" aria-hidden="true">
+      <span class="work">Unloading</span>
+      <span class="ticks"><span>12:45</span><span class="handoff">1:25</span></span>
+    </div>
+  </div>
+  <div class="lane">
+    <strong>Outbound</strong>
+    <p>The crew picks and stages the store order by 12:45 p.m. The carrier is ready to load at 1:10, waits 15 minutes for the door and leaves at 2:15.</p>
+    <div class="track" aria-hidden="true">
+      <span class="wait"></span>
+      <span class="work">Loading and checks</span>
+      <span class="ticks"><span class="ready">1:10</span><span class="handoff">1:25</span><span class="end">2:15</span></span>
+    </div>
+  </div>
+  <p class="key"><span class="wait" aria-hidden="true"></span>Shipping waits for the door from 1:10 to 1:25 p.m.</p>
+</figure>
+
+<style>
+  .shared-door-timeline {
+    container-type: inline-size;
+    margin: 1.75rem 0; color: var(--blog-ink, #000);
+    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+  }
+  figcaption { font: 650 1.4rem/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
+  .lane { margin-top: 1.2rem; }
+  .lane strong { font-weight: 700; }
+  p { margin: .25rem 0 0; }
+  /* Both tracks cover the same 90 minutes. Shipping is ready 25 minutes in
+     and takes over the door after another 15 minutes. */
+  .track {
+    display: grid; grid-template-columns: 25fr 15fr 50fr; grid-template-rows: 2.4rem auto;
+    margin-top: .75rem; background: linear-gradient(var(--blog-surface, #efe2d2) 2.4rem, transparent 2.4rem);
+  }
+  .work {
+    display: grid; place-items: center;
+    font-weight: 650; color: var(--blog-canvas, #fff8ee); background: var(--blog-ink, #000);
+    grid-column: 1 / 3; text-align: center;
+  }
+  .wait {
+    grid-column: 2;
+    background: repeating-linear-gradient(-45deg, #fe5000 0 5px, var(--blog-canvas, #fff8ee) 5px 8px);
+  }
+  .wait + .work { grid-column: 3; }
+  .ticks {
+    grid-column: 1 / -1; display: grid; grid-template-columns: 25fr 15fr 50fr;
+    font-size: .95rem; line-height: 1.45; font-variant-numeric: tabular-nums; margin-top: .25rem;
+  }
+  .ticks span { grid-row: 1; width: fit-content; }
+  .ready { grid-column: 2; transform: translateX(-50%); }
+  .handoff { grid-column: 3; transform: translateX(-50%); }
+  .end { grid-column: 3; justify-self: end; }
+  .key { display: flex; align-items: center; gap: .65rem; margin-top: 1.25rem; }
+  .key .wait { width: 1.6rem; height: 1.1rem; flex-shrink: 0; }
+  @container (max-width: 24rem) {
+    .work, .ticks { font-size: .875rem; line-height: 1.2; }
+  }
+  @media (forced-colors: active) {
+    .work { border: 1px solid CanvasText; }
+    .wait { border: 2px dashed Highlight; }
+  }
+</style>

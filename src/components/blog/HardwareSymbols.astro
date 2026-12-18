@@ -1,0 +1,34 @@
+---
+import WoodScrewBox from './WoodScrewBox.astro';
+interface Props { prefix: string }
+const { prefix } = Astro.props;
+---
+<symbol id={prefix + '-screws'} viewBox="0 0 64 64">
+  <WoodScrewBox />
+</symbol>
+<symbol id={prefix + '-bit'} viewBox="0 0 64 64">
+  <g transform="rotate(45 32 32)">
+    <path d="M27-1h10v20H27Z" />
+    <path d="M25 14h14v6H25Z" fill="#fe5000" />
+    <path d="M25 20h14v8l-3 3 3 3v8l-3 3 3 3v8l-3 3 3 3-7 6-7-6v-8l3-3-3-3v-8l3-3-3-3v-8l3-3Z" />
+    <path d="M39 20c0 8-14 7-14 14m14 0c0 8-14 7-14 14m14 0c0 8-14 7-14 14" stroke-width="4" fill="none" />
+  </g>
+</symbol>
+<symbol id={prefix + '-measure'} viewBox="0 0 64 64">
+  <path d="M5 42V27C5 16 13 8 25 8s21 9 21 21v20H12c-4 0-7-3-7-7Z" fill="#fe5000" />
+  <circle cx="25" cy="28" r="13" />
+  <path d="m19 33 11-11m-4 11 5-5" />
+  <path d="M8 46h50v10H8Z" />
+  <path d="M16 46v5m7-5v3m7-3v5m7-5v3m7-3v5m7-5v3m7-5v16" />
+</symbol>
+<symbol id={prefix + '-gloves'} viewBox="0 0 64 64">
+  <g transform="rotate(-16 24 31)">
+    <path d="M12 48 5 32q-1-6 4-5l4 5V13a3 3 0 0 1 6 0v9V9a3 3 0 0 1 6 0v13V11a3 3 0 0 1 6 0v13V17a3 3 0 0 1 6 0v18l-5 13Z" />
+    <path d="M11 47h22v10H11Z" fill="#fe5000" />
+  </g>
+  <g transform="rotate(15 41 33)">
+    <path d="M31 48q-4-7-4-15V18a3 3 0 0 1 6 0v8V13a3 3 0 0 1 6 0v12V9a3 3 0 0 1 6 0v16V13a3 3 0 0 1 6 0v22l4-7q5-4 6 2l-11 18Z" />
+    <path d="M51 34q-6 1-7 8M34 32v5m6-5v5" fill="none" />
+    <path d="M30 48h21v10H30Z" fill="#fe5000" />
+  </g>
+</symbol>

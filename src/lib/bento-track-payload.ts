@@ -1,4 +1,4 @@
-import { BENTO_ACTION_KINDS, buildProfileFields } from './bento-profile-fields';
+import { BENTO_ACTION_KINDS, RESOURCE_NAMES, buildProfileFields } from './bento-profile-fields';
 import type { BentoWebsiteEvent } from './bento-profile-fields';
 import { comparisonFields } from './opendock-demo-fields';
 
@@ -175,6 +175,13 @@ export function buildBentoEvent(body: unknown, receivedAt = new Date()) {
   const visitorUuid = optionalString(body.visitorUuid, 'visitorUuid');
   const metadataInput = optionalRecord(body.metadata, 'metadata');
   const metadata: Record<string, unknown> = {};
+  const newsletterRequest = metadataInput.newsletterConsent === true
+    && (event === 'Warehouse Receiving Kit Requested' || event === 'Warehouse Setup Checklist Requested');
+  if (newsletterRequest) {
+    metadata.newsletterConsent = true;
+    metadata.newsletter = 'DataDocks';
+    metadata.resource = RESOURCE_NAMES[event];
+  }
   for (const key of ['selectedSystem', 'subCategory', 'integrationEcosystem']) {
     const value = optionalString(metadataInput[key], `metadata.${key}`, 512);
     if (value) metadata[key] = value;
@@ -215,7 +222,8 @@ export function buildBentoEvent(body: unknown, receivedAt = new Date()) {
   });
 
   return compact({
-    type: event,
+    // One opt-in event both subscribes the reader and records the resource request.
+    type: newsletterRequest ? '$subscribe' : event,
     email,
     date: occurredAt,
     // Retained for old integrations; Bento's public docs do not guarantee their mapping.
