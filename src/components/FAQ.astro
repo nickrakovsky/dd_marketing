@@ -2,11 +2,13 @@
 import { marked } from 'marked';
 
 interface FAQItem {
+  id?: string;
   question: string;
   answer: string;
 }
 
 interface Props {
+  sectionId?: string;
   content?: {
     faqs: FAQItem[];
     frequentlyAskedQuestionsText?: string;
@@ -20,6 +22,7 @@ interface Props {
 const {
   content,
   faqs: directFaqs,
+  sectionId,
   headerAlign = "center",
   noHeader = false,
   noBackground = false,
@@ -36,7 +39,7 @@ const formatAnswer = (raw: string) => {
 };
 ---
 
-<section class:list={["blog-faq not-prose w-full my-16", { "blog-faq-panel": !noBackground, "py-12 px-6 sm:px-8 lg:px-10 bg-[#F8EDD9]/50 rounded-2xl border border-[#E5D3B3] shadow-sm": !noBackground }]}>
+<section id={sectionId} class:list={["blog-faq not-prose w-full my-16", { "blog-faq-panel": !noBackground, "py-12 px-6 sm:px-8 lg:px-10 bg-[#F8EDD9]/50 rounded-2xl border border-[#E5D3B3] shadow-sm": !noBackground }]}>
   <div class="w-full max-w-5xl mx-auto">
     {!noHeader && (
       <div class:list={["mb-10", headerAlign === "left" ? "text-left" : "text-center"]}>
@@ -62,6 +65,7 @@ const formatAnswer = (raw: string) => {
               </summary>
               <div 
                 class="px-5 pb-5 pt-2 text-neutral-700 dark:text-[color:var(--blog-muted,#d4d4d4)] text-base font-sans leading-relaxed border-t border-[#E5D3B3]/40 dark:border-[var(--blog-rule,rgba(38,38,38,0.8))] [&_a]:text-[#fd4f00] [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-[#e04500]"
+                id={faq.id}
                 set:html={formatAnswer(faq.answer)}
               />
             </details>
@@ -82,6 +86,7 @@ const formatAnswer = (raw: string) => {
               </summary>
               <div 
                 class="px-5 pb-5 pt-2 text-neutral-700 dark:text-[color:var(--blog-muted,#d4d4d4)] text-base font-sans leading-relaxed border-t border-[#E5D3B3]/40 dark:border-[var(--blog-rule,rgba(38,38,38,0.8))] [&_a]:text-[#fd4f00] [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-[#e04500]"
+                id={faq.id}
                 set:html={formatAnswer(faq.answer)}
               />
             </details>

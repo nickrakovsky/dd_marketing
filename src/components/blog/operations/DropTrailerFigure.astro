@@ -1,0 +1,228 @@
+---
+import styles from './drop-trailers.css?inline';
+import FigureStyle from './FigureStyle.astro';
+
+interface Props { section: 'tractor' | 'pool' | 'moves' | 'shuttle' | 'bookings' | 'duration' }
+const { section = 'tractor' } = Astro.props;
+---
+<FigureStyle name="drop-trailers" css={styles} />
+
+{section === 'tractor' && (
+  <>
+    <figure class="not-prose dv dv-power" aria-labelledby="dv-power-title">
+          <figcaption id="dv-power-title">One tractor makes the round trip</figcaption>
+            <ol><li><svg viewBox="0 0 200 63" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M1 56h198" opacity=".34" /><path d="M118 40h41v6h-41zM127 38h15" fill="currentColor" />
+          <path d="M147 40V10q17 0 23 14l3 6 13 3q5 1 5 7v5h-44z" class="dv-accent" />
+          <path d="M158 21h8l5 9h-13zm-6-4v18m5-2h10" class="dv-paper" stroke-width="1.4" />
+          <path d="M185 37h6m-2 5h4v4h-5m-45-14V16m19 25h10v6h-10z" class="dv-beige" />
+          <path d="M149 46v-6h10v6z" class="dv-paper" />
+          <circle cx="125" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="125" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="141" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="141" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="180" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="180" cy="48" r="3" class="dv-paper" stroke="none" /><path d="M6 38v11m-2 1h5M8 40h33" stroke-width="3" />
+          <rect x="5" y="6" width="136" height="32" rx="1" class="dv-paper" />
+          <path d="M5 10h136M5 34h136M11 10v24m123-24v24" stroke-width="1.1" />
+          <path d="M19 36h103" stroke-width="2.1" stroke-dasharray="7 9" class="dv-route" />
+          <path d="M47 29V17h14v12zM54 17v4" stroke-width="1.25" class="dv-beige" /><path d="M61 29V17h14v12zM68 17v4" stroke-width="1.25" class="dv-beige" /><path d="M75 29V17h14v12zM82 17v4" stroke-width="1.25" class="dv-beige" /><circle cx="19" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="19" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="35" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="35" cy="48" r="3" class="dv-paper" stroke="none" /></svg><div><b>To the customer</b>Haul the first trailer 300 miles and drop it.</div></li><li><svg viewBox="0 0 200 63" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M1 56h198" opacity=".34" /><g transform="translate(-52 0)"><path d="M118 40h41v6h-41zM127 38h15" fill="currentColor" />
+          <path d="M147 40V10q17 0 23 14l3 6 13 3q5 1 5 7v5h-44z" class="dv-accent" />
+          <path d="M158 21h8l5 9h-13zm-6-4v18m5-2h10" class="dv-paper" stroke-width="1.4" />
+          <path d="M185 37h6m-2 5h4v4h-5m-45-14V16m19 25h10v6h-10z" class="dv-beige" />
+          <path d="M149 46v-6h10v6z" class="dv-paper" />
+          <circle cx="125" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="125" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="141" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="141" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="180" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="180" cy="48" r="3" class="dv-paper" stroke="none" /></g>
+            <path d="M16 36h37m-13-9h19m-30 18h27" opacity=".42" />
+            <path d="M154 32h31m-7-7 7 7-7 7" class="dv-route" stroke-width="3" /></svg><div><b>To the supplier</b>Drive the tractor alone for 12 miles.</div></li><li><svg viewBox="0 0 200 63" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M1 56h198" opacity=".34" /><g transform="translate(200 0) scale(-1 1)"><path d="M118 40h41v6h-41zM127 38h15" fill="currentColor" />
+          <path d="M147 40V10q17 0 23 14l3 6 13 3q5 1 5 7v5h-44z" class="dv-accent" />
+          <path d="M158 21h8l5 9h-13zm-6-4v18m5-2h10" class="dv-paper" stroke-width="1.4" />
+          <path d="M185 37h6m-2 5h4v4h-5m-45-14V16m19 25h10v6h-10z" class="dv-beige" />
+          <path d="M149 46v-6h10v6z" class="dv-paper" />
+          <circle cx="125" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="125" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="141" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="141" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="180" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="180" cy="48" r="3" class="dv-paper" stroke="none" /><path d="M6 38v11m-2 1h5M8 40h33" stroke-width="3" />
+          <rect x="5" y="6" width="136" height="32" rx="1" class="dv-paper" />
+          <path d="M5 10h136M5 34h136M11 10v24m123-24v24" stroke-width="1.1" />
+          <path d="M19 36h103" stroke-width="2.1" stroke-dasharray="7 9" class="dv-route" />
+          <path d="M47 29V17h14v12zM54 17v4" stroke-width="1.25" class="dv-beige" /><path d="M61 29V17h14v12zM68 17v4" stroke-width="1.25" class="dv-beige" /><path d="M75 29V17h14v12zM82 17v4" stroke-width="1.25" class="dv-beige" /><circle cx="19" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="19" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="35" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="35" cy="48" r="3" class="dv-paper" stroke="none" /></g></svg><div><b>Back to your site</b>Pick up a second loaded trailer for the return trip.</div></li></ol>
+            <p>After the trip, the customer has one extra trailer and the supplier is one short.</p>
+        </figure>
+  </>
+)}
+
+{section === 'pool' && (
+  <>
+    <figure class="not-prose dv dv-pool" aria-labelledby="dv-pool-title">
+          <figcaption id="dv-pool-title">How many empties can you use?</figcaption>
+            <div class="dv-balance"><svg viewBox="-2 0 245 88" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 0)">
+            <path d="M0 86 9 50h53l9 36" opacity=".3" />
+            <path d="M12 61h11v14H12zm35 0h11v14H47z" fill="currentColor" />
+            <rect x="8" y="5" width="54" height="57" rx="2" class="dv-beige" />
+            <path d="M11 11h48v45H11z" class="dv-paper" />
+            <path d="M35 11v45M22 11v45m26-45v45M21 42h7m14 0h7M19 19h6m20 0h6M16 62v5h38v-5" stroke-width="1.5" />
+            <path d="M11 59h48" stroke-dasharray="5 6" stroke-width="1.7" />
+            <circle cx="51" cy="35" r="10" class="dv-paper" />
+            <path d="m46 35 3.5 3.5 6-7" stroke-width="2.7" /></g><g transform="translate(85 0)">
+            <path d="M0 86 9 50h53l9 36" opacity=".3" />
+            <path d="M12 61h11v14H12zm35 0h11v14H47z" fill="currentColor" />
+            <rect x="8" y="5" width="54" height="57" rx="2" class="dv-beige" />
+            <path d="M11 11h48v45H11z" class="dv-paper" />
+            <path d="M35 11v45M22 11v45m26-45v45M21 42h7m14 0h7M19 19h6m20 0h6M16 62v5h38v-5" stroke-width="1.5" />
+            <path d="M11 59h48" stroke-dasharray="5 6" stroke-width="1.7" />
+            <circle cx="51" cy="35" r="10" class="dv-paper" />
+            <path d="m46 35 3.5 3.5 6-7" stroke-width="2.7" /></g><g transform="translate(170 0)">
+            <path d="M0 86 9 50h53l9 36" opacity=".3" />
+            <path d="M12 61h11v14H12zm35 0h11v14H47z" fill="currentColor" />
+            <rect x="8" y="5" width="54" height="57" rx="2" class="dv-beige" />
+            <path d="M11 11h48v45H11z" class="dv-paper" />
+            <path d="M35 11v45M22 11v45m26-45v45M21 42h7m14 0h7M19 19h6m20 0h6M16 62v5h38v-5" stroke-width="1.5" />
+            <path d="M11 59h48" stroke-dasharray="5 6" stroke-width="1.7" />
+            <g transform="rotate(13 51 35)">
+            <path d="M47 22h9l7 7v19H39V30z" class="dv-accent" />
+            <circle cx="51" cy="27" r="1.6" fill="#000" stroke="none" />
+            <path d="m45 43 7-7a4 4 0 0 1 4-5l-2 3 2 2 3-2a4 4 0 0 1-5 5l-6 7z" fill="#000" stroke="none" />
+            </g></g></svg><dl>
+              <div><dt>Empty trailers in the yard</dt><dd>3</dd></div>
+              <div><dt>Tagged for repair</dt><dd>−1</dd></div>
+              <div><dt>Ready to load</dt><dd>2</dd></div>
+            </dl></div>
+        </figure>
+  </>
+)}
+
+{section === 'moves' && (
+  <>
+    <span id="3-double-drop-and-pull" aria-hidden="true"></span>
+    <span id="3-carrier-spotting-at-a-site-without-a-yard-jockey" aria-hidden="true"></span>
+    <figure class="not-prose dv dv-moves" aria-labelledby="dv-moves-title">
+          <figcaption id="dv-moves-title">Three moves to get the load to Door 4</figcaption><ol><li><svg viewBox="0 0 171 38" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M86 3H8M8 35h78" opacity=".53" /><path d="M33 8V5h10v3m48 0V5h10v3M33 30v3h10v-3m48 0v3h10v-3M115 10V7h5v3m-5 18v3h5v-3" fill="currentColor" />
+          <rect x="28" y="8" width="73" height="22" rx="1.6" class="dv-paper" />
+          <path d="M36 12v14m6-14v14m6-14v14m33-14v14m6-14v14m6-14v14" opacity=".32" stroke-width="1" />
+          <text x="64.5" y="24.5" stroke="none" fill="currentColor" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="750" font-size="15">A</text>
+          <path d="M102 14h6v10h-6z" class="dv-beige" />
+          <path d="M106 8h13l6 4v14l-6 4h-13z" class="dv-accent" />
+          <path d="m115 11 4 2v12l-4 2z" class="dv-paper" /><path d="M163 19h-27m6-6-6 6 6 6" class="dv-route" stroke-width="2.4" /></svg><div>
+              <b>Park trailer A</b><span>Gate to yard space B12</span></div></li><li><svg viewBox="0 0 171 38" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 2h10v34H8z" class="dv-beige" /><path d="M18 5h4v5h-4m0 18h4v5h-4" fill="currentColor" /><path d="M12 9v20" opacity=".5" /><path d="M33 8V5h10v3m48 0V5h10v3M33 30v3h10v-3m48 0v3h10v-3M115 10V7h5v3m-5 18v3h5v-3" fill="currentColor" />
+          <rect x="28" y="8" width="73" height="22" rx="1.6" class="dv-paper" />
+          <path d="M36 12v14m6-14v14m6-14v14m33-14v14m6-14v14m6-14v14" opacity=".32" stroke-width="1" />
+          <text x="64.5" y="24.5" stroke="none" fill="currentColor" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="750" font-size="15">B</text>
+          <path d="M102 14h6v10h-6z" class="dv-beige" />
+          <path d="M106 8h13l6 4v14l-6 4h-13z" class="dv-accent" />
+          <path d="m115 11 4 2v12l-4 2z" class="dv-paper" /><path d="M136 19h27m-6-6 6 6-6 6" class="dv-route" stroke-width="2.4" /></svg><div>
+              <b>Move trailer B</b><span>Door 4 to yard space B13</span></div></li><li><svg viewBox="0 0 171 38" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 2h10v34H8z" class="dv-beige" /><path d="M18 5h4v5h-4m0 18h4v5h-4" fill="currentColor" /><path d="M12 9v20" opacity=".5" /><path d="M33 8V5h10v3m48 0V5h10v3M33 30v3h10v-3m48 0v3h10v-3M115 10V7h5v3m-5 18v3h5v-3" fill="currentColor" />
+          <rect x="28" y="8" width="73" height="22" rx="1.6" class="dv-paper" />
+          <path d="M36 12v14m6-14v14m6-14v14m33-14v14m6-14v14m6-14v14" opacity=".32" stroke-width="1" />
+          <text x="64.5" y="24.5" stroke="none" fill="currentColor" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="750" font-size="15">A</text>
+          <path d="M102 14h6v10h-6z" class="dv-beige" />
+          <path d="M106 8h13l6 4v14l-6 4h-13z" class="dv-accent" />
+          <path d="m115 11 4 2v12l-4 2z" class="dv-paper" /><path d="M163 19h-27m6-6-6 6 6 6" class="dv-route" stroke-width="2.4" /></svg><div>
+              <b>Bring trailer A to the door</b><span>Yard space B12 to Door 4</span></div></li></ol>
+        </figure>
+  </>
+)}
+
+{section === 'shuttle' && (
+  <>
+    <figure class="not-prose dv dv-shuttle" aria-labelledby="dv-shuttle-title">
+          <figcaption id="dv-shuttle-title">What does the shuttle quote cover?</figcaption>
+          <div class="dv-journey">
+            <div><svg viewBox="-2 0 160 85" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M0 78h156" opacity=".4" />
+          <g transform="translate(9 9) scale(.71)"><g transform="translate(0 0)">
+            <path d="M0 86 9 50h53l9 36" opacity=".3" />
+            <path d="M12 61h11v14H12zm35 0h11v14H47z" fill="currentColor" />
+            <rect x="8" y="5" width="54" height="57" rx="2" class="dv-beige" />
+            <path d="M11 11h48v45H11z" class="dv-paper" />
+            <path d="M35 11v45M22 11v45m26-45v45M21 42h7m14 0h7M19 19h6m20 0h6M16 62v5h38v-5" stroke-width="1.5" />
+            <path d="M11 59h48" stroke-dasharray="5 6" stroke-width="1.7" />
+            <circle cx="51" cy="35" r="10" class="dv-paper" />
+            <path d="m46 35 3.5 3.5 6-7" stroke-width="2.7" /></g><g transform="translate(69 0)">
+            <path d="M0 86 9 50h53l9 36" opacity=".3" />
+            <path d="M12 61h11v14H12zm35 0h11v14H47z" fill="currentColor" />
+            <rect x="8" y="5" width="54" height="57" rx="2" class="dv-beige" />
+            <path d="M11 11h48v45H11z" class="dv-paper" />
+            <path d="M35 11v45M22 11v45m26-45v45M21 42h7m14 0h7M19 19h6m20 0h6M16 62v5h38v-5" stroke-width="1.5" />
+            <path d="M11 59h48" stroke-dasharray="5 6" stroke-width="1.7" />
+            <circle cx="51" cy="35" r="10" class="dv-paper" />
+            <path d="m46 35 3.5 3.5 6-7" stroke-width="2.7" /></g><g transform="translate(138 0)">
+            <path d="M0 86 9 50h53l9 36" opacity=".3" />
+            <path d="M12 61h11v14H12zm35 0h11v14H47z" fill="currentColor" />
+            <rect x="8" y="5" width="54" height="57" rx="2" class="dv-beige" />
+            <path d="M11 11h48v45H11z" class="dv-paper" />
+            <path d="M35 11v45M22 11v45m26-45v45M21 42h7m14 0h7M19 19h6m20 0h6M16 62v5h38v-5" stroke-width="1.5" />
+            <path d="M11 59h48" stroke-dasharray="5 6" stroke-width="1.7" />
+            <circle cx="51" cy="35" r="10" class="dv-paper" />
+            <path d="m46 35 3.5 3.5 6-7" stroke-width="2.7" /></g></g>
+          <path d="M39 71h73v7H39z" class="dv-beige" />
+          <path d="M42 74h66" stroke-width="3" stroke-dasharray="7 6" /></svg><b>Shared yard</b></div>
+            <div class="dv-arrows"><span>Loaded trailer</span><svg viewBox="0 0 168 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h156m-8-7 8 7-8 7" class="dv-route" stroke-width="3" />
+           <path d="M5 38h156" stroke-dasharray="5 6" /><path d="m13 31-8 7 8 7" /></svg><span>Empty return</span></div>
+            <div><svg viewBox="0 0 160 85" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M1 78h158" opacity=".4" />
+          <path d="M10 78V13H148V78Z" class="dv-beige" />
+          <path d="M7 8h144v6H7zM20 21h20v7H20zm32 0h20v7H52zm32 0h20v7H84zm32 0h20v7h-20z" class="dv-paper" />
+          <path d="M22 78V37h49v41zm66 0V37h49v41z" class="dv-paper" />
+          <path d="M28 78V43h37v35zm66 0V43h37v35z" fill="currentColor" />
+          <path d="M94 43h37v35H94zM94 52h37m-37 9h37m-37 9h37" class="dv-beige" stroke-width="1.5" />
+          <path d="M30 68h15v10H30zM45 68h16v10H45zM37 58h16v10H37z" class="dv-paper" />
+          <path d="M15 68v10m63-10v10m64-10v10" stroke-width="3" /></svg><b>Your dock</b></div>
+          </div>
+          <p>In this example the provider delivers a loaded trailer and takes an empty back. Check the price for both legs.</p>
+        </figure>
+  </>
+)}
+
+{section === 'bookings' && (
+  <>
+    <figure class="not-prose dv dv-bookings" aria-labelledby="dv-bookings-title">
+          <figcaption id="dv-bookings-title">Two bookings for trailer 418</figcaption>
+            <div class="dv-journey">
+              <div><svg viewBox="0 0 96 65" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 57h92" />
+          <rect x="7" y="14" width="32" height="43" class="dv-beige" />
+          <path d="M4 13h38V7H4zm8 7h11v37H12zm14 0h9v16h-9zM15 25h5v11h-5z" class="dv-paper" />
+          <path d="M45 57V34h9v23z" class="dv-accent" /><path d="M49 32h42v5H49z" class="dv-paper" />
+          <path d="M55 34.5h33" stroke-width="3.3" stroke-dasharray="4 5" />
+          <path d="M85 57V44h4v13z" class="dv-beige" /></svg><time datetime="07:00">7:00 am</time>Gate check-in<br>Space B12</div>
+              <div class="dv-gap"><b>7 hours</b><span>between starts</span></div>
+              <div><svg viewBox="0 0 96 65" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 57h92" />
+          <path d="M10 57V10h76v47z" class="dv-beige" />
+          <path d="M7 5h82v6H7zm14 52V18h54v39z" class="dv-paper" />
+          <path d="M26 57V23h44v34z" fill="currentColor" />
+          <path d="M29 43h18v14H29zm18 0h18v14H47zM38 29h18v14H38z" class="dv-beige" />
+          <path d="M38 43v5m18-5v5m-9-19v5" />
+          <path d="M15 44v13m66-13v13" stroke-width="4" class="dv-route" /></svg><time datetime="14:00">2:00 pm</time>Unload<br>Door 6</div>
+            </div>
+            <p>Receiving can book other loads at Door 6 during the gap.</p>
+        </figure>
+  </>
+)}
+
+{section === 'duration' && (
+  <>
+    <figure class="not-prose dv dv-clocks" aria-labelledby="dv-clocks-title">
+          <figcaption id="dv-clocks-title">How long did each stay?</figcaption>
+          <dl>
+            <div><dt><svg viewBox="105 0 95 59" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M118 40h41v6h-41zM127 38h15" fill="currentColor" />
+          <path d="M147 40V10q17 0 23 14l3 6 13 3q5 1 5 7v5h-44z" class="dv-accent" />
+          <path d="M158 21h8l5 9h-13zm-6-4v18m5-2h10" class="dv-paper" stroke-width="1.4" />
+          <path d="M185 37h6m-2 5h4v4h-5m-45-14V16m19 25h10v6h-10z" class="dv-beige" />
+          <path d="M149 46v-6h10v6z" class="dv-paper" />
+          <circle cx="125" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="125" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="141" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="141" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="180" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="180" cy="48" r="3" class="dv-paper" stroke="none" /></svg>Driver on site</dt><dd>12 min</dd></div>
+            <div><dt><svg viewBox="0 0 147 59" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 38v11m-2 1h5M8 40h33" stroke-width="3" /><path d="M112 39v16m-5 0h10m-15-16 10 11" />
+          <rect x="5" y="6" width="136" height="32" rx="1" class="dv-paper" />
+          <path d="M5 10h136M5 34h136M11 10v24m123-24v24" stroke-width="1.1" />
+          <path d="M19 36h103" stroke-width="2.1" stroke-dasharray="7 9" class="dv-route" />
+          <circle cx="19" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="19" cy="48" r="3" class="dv-paper" stroke="none" /><circle cx="35" cy="48" r="6.8" fill="currentColor" />
+            <circle cx="35" cy="48" r="3" class="dv-paper" stroke="none" /></svg>Trailer on site</dt><dd>27 hr</dd></div>
+          </dl>
+          <p>Trailer 418 stayed another <b>26 hours and 48 minutes</b> after the driver left.</p>
+        </figure>
+  </>
+)}

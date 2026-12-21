@@ -139,7 +139,9 @@ describe('scheduled blog articles in the Keystatic editor', () => {
   it.each([
     { slug: 'get-detention-warnings-in-time-to-act', components: ['lite-youtube', 'DetentionWarningWindow', 'DemoCapture'], videoId: 'zuzG9GArpic', sources: 0 },
     { slug: 'find-where-freight-slows-down', components: ['lite-youtube', 'WarehouseFlowBreakdown', 'DemoCapture'], videoId: 'ZXs0bX9jZxk', sources: 0 },
-    { slug: 'warehouse-setup-checklist', components: ['SetupArticleNavigation', 'SetupReadinessStages', 'SetupHandoffRehearsal'], sources: 2 },
+    { slug: 'warehouse-optimization-strategies', components: ['PickRouteMap', 'SlottingTrial', 'BatchPickingExample', 'RelatedFeatureCallout', 'PutawayTiming', 'OptimizationChecklist'], sources: 0 },
+    { slug: 'inbound-vs-outbound-logistics', components: ['StoreOrderAllocation', 'SharedDoorTimeline', 'DockDelayCosts', 'DepartureCutoff', 'RelatedFeatureCallout', 'DemoCapture'], sources: 0 },
+    { slug: 'warehouse-setup-checklist', components: ['SetupArticleNavigation', 'SetupReadinessStages', 'SetupChecklistDownload', 'SetupHandoffRehearsal'], sources: 2 },
     { slug: 'set-appointment-limits-by-load-type', components: ['lite-youtube', 'LoadTypeAvailability', 'DemoCapture'], videoId: 'QksqjjFk7wE', sources: 0 },
     { slug: 'confirm-pickup-details-before-the-driver-arrives', components: ['lite-youtube', 'PickupDetailsHandoff', 'DemoCapture'], videoId: 'PV_GomSDXwM', sources: 0 },
     { slug: 'set-response-expectations-for-warehouse-messages', components: ['lite-youtube', 'MessageResponseExpectations', 'DemoCapture'], videoId: 'e_Shxlc-F_0', sources: 0 },
@@ -179,13 +181,47 @@ describe('scheduled blog articles in the Keystatic editor', () => {
     }
     if (videoId) {
       expect(original.find(item => item.name === 'lite-youtube')?.props.videoid).toBe(videoId);
+    }
+    if (components.includes('DemoCapture')) {
       expect(original.find(item => item.name === 'DemoCapture')?.props).toEqual({ standalone: true });
       expect(content).toMatch(/\[[^\]]+\]\(#book-demo\)/);
     }
     const saved = roundTrip(content);
     expect(await componentMetadata(saved)).toEqual(original);
-    if (videoId) expect(saved).toContain(content.match(/\[[^\]]+\]\(#book-demo\)/)![0]);
+    const anchors = (body: string) => Array.from(body.matchAll(/<span id="([^"]+)"/g), match => match[1]);
+    expect(anchors(saved)).toEqual(anchors(content));
+    if (components.includes('DemoCapture')) expect(saved).toContain(content.match(/\[[^\]]+\]\(#book-demo\)/)![0]);
     expect(saved).not.toMatch(/^\s*(?:import|export)\b/m);
+    expect(roundTrip(saved)).toBe(saved);
+  });
+});
+
+describe('revised logistics articles in the Keystatic editor', () => {
+  it.each([
+    'cold-chain-compliance',
+    'logistics-coordinator-career-path',
+    'warehouse-audit-checklist',
+    'dwell-time-in-trucking',
+    'comprehensive-guide-to-manufacturing-logistics',
+    'warehouse-management-career',
+    'warehouse-motivation',
+    'lumper-services',
+    'carrier-scorecards',
+    'loading-dock-congestion',
+    'what-is-a-supply-chain-center-of-excellence',
+    'reduced-headcount',
+    'drop-trailer-vs-live-unload',
+    'truck-detention-accessorial-fees',
+    'become-a-warehouse-director',
+    'warehouse-recruiting',
+    'nearshoring-logistics',
+  ])('preserves components and their settings in %s', async slug => {
+    const { content } = matter(readFileSync(resolve(process.cwd(), `src/content/posts/${slug}.mdx`), 'utf8'));
+    const original = await componentMetadata(content);
+    expect(original.length).toBeGreaterThan(0);
+    const saved = roundTrip(content);
+    expect(await componentMetadata(saved)).toEqual(original);
+    expect(saved).not.toMatch(/^\s*(?:import|export)\b|DD_[A-Z_]+_TOOL/m);
     expect(roundTrip(saved)).toBe(saved);
   });
 });

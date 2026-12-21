@@ -1,0 +1,209 @@
+---
+import styles from './team-incentives.css?inline';
+import FigureStyle from './FigureStyle.astro';
+
+interface Props { section: 'guide' | 'board' | 'bonus' | 'training' }
+const { section = 'guide' } = Astro.props;
+---
+<FigureStyle name="team-incentives" css={styles} />
+
+{section === 'guide' && (
+  <>
+    <nav class="st-issues not-prose" aria-label="Find a starting point for your team"><p>What are you hearing on the floor?</p><a href="#tell-people-exactly-what-they-did-well"><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path fill="var(--cold-accent)" d="M4 13h8v9H4z" /><path d="M12 13 27 6v23l-15-7zM7 22l3 9h6l-3-8M30 14q4 3 0 7M7 13v9" /></svg><span><b>Good work goes unnoticed</b>Give credit for a specific decision</span></a><a href="#give-the-crew-a-decision-they-can-make"><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M4 5v27M31 5v27M4 16h27M4 29h27M8 16V8h9v8m2 0V8h8v8M12 8v3m11-3v3" /><path fill="var(--cold-accent)" d="M8 29v-9h12v9z" /><path d="M14 20v4" /></svg><span><b>The same complaints keep coming up</b>Run a trial the crew can judge</span></a><a href="#try-a-warehouse-incentive-the-whole-team-can-check"><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="7" width="30" height="20" rx="2" /><path d="M3 14q7 0 7-7m16 0q0 7 7 7M3 20q7 0 7 7m16 0q0-7 7-7" /><circle fill="var(--cold-accent)" cx="18" cy="17" r="6" /></svg><span><b>People want a share of the gains</b>Test a team bonus</span></a><a href="#let-the-team-choose-the-activity"><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="11" r="5" /><path d="M22 20q10 0 10 10h-5" /><circle fill="var(--cold-accent)" cx="12" cy="12" r="6" /><path d="M2 30q0-10 10-10t10 10Z" /></svg><span><b>The shifts barely know each other</b>Find time both crews can share</span></a><a href="#give-someone-the-chance-to-learn-a-new-job"><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false"><path d="M3 31h30M5 31V21h9v10m0-14v-2h9v16M7 13l13-9m-6 0h6v6" /><path fill="var(--cold-accent)" d="M23 31V9h8v22z" /></svg><span><b>The job feels like a dead end</b>Plan paid time to learn a skill</span></a></nav>
+  </>
+)}
+
+{section === 'board' && (
+  <>
+    <figure class="mb-board not-prose" data-mb-state="early" aria-labelledby="mb-title">
+          <figcaption id="mb-title">When should the receiver call putaway?</figcaption>
+          <p class="mb-intro">Compare two sample Friday shifts, before and after a week of earlier calls.</p>
+          <div class="mb-switch" role="group" aria-label="When the receiver calls putaway" hidden>
+            <button type="button" aria-pressed="false" data-mb-call="late">After the full load</button>
+            <button type="button" aria-pressed="true" data-mb-call="early">After the first row</button>
+          </div>
+          <svg class="mb-scene" viewBox="0 0 712 240" width="712" height="240" aria-hidden="true" focusable="false" stroke="#262724" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">
+        <defs>
+          <g id="mb-skid">
+            <path stroke="none" fill="#55310e" opacity=".17" d="M-53 -1 0 -23 66 0 12 23 0 24Z" />
+            <path fill="#ecc48e" d="M-54 0V-10L0 -33 54 -10V0L0 23Z" />
+            <path fill="#b88757" d="M0 23V13L54 -10V0Z" />
+            <path fill="#ffdfa1" d="M-54 -10 0 -33 54 -10 0 13Z" />
+            <path fill="#2b231c" stroke="none" d="M-48 -5 -30 3V8L-48 0ZM-23 6 -5 14V19L-23 11ZM5 14 23 6V11L5 19ZM30 3 48 -5V0L30 8Z" />
+            <path fill="#ff8d4a" d="M-48 -11V-46L0 -66 48 -46V-11L0 9Z" />
+            <path fill="#ec540e" d="M0 9V-26L48 -46V-11Z" />
+            <path fill="#ffc48c" d="M-48 -46 0 -66 48 -46 0 -26Z" />
+            <path fill="#ffd6a9" stroke="none" d="M-40 -42 -32 -39 16 -59 8 -62Z M-16 -32 -8 -29 40 -49 32 -52Z" />
+            <path fill="none" stroke-width="1.15" d="M-24 -1V-36L24 -56M24 -1V-36L-24 -56M-48 -29 0 -9 48 -29" />
+            <path fill="#fff6e2" stroke-width=".8" d="M-43 -38 -31 -33V-25L-43 -30Z M8 -8 19 -13V-5L8 0Z" />
+            <path fill="none" stroke-width="1" d="M-41 -35 -33 -32 M-41 -33 -36 -31 M10 -6 17 -9 M10 -4 15 -6" />
+          </g>
+        </defs>
+        <!-- Sealed floor, pale expansion joints and a marked putaway aisle -->
+        <path d="M0 0H712V240H0Z" fill="#ebdfc9" stroke="none" />
+        <g fill="none" stroke="#d7c8ad" stroke-width="1.25">
+          <path d="M28 0 590 240M235 0 712 203M445 0 712 114M625 0 712 37M0 79 378 240M0 164 178 240" />
+          <path d="M0 240 564 0M211 240 712 27M423 240 712 117M631 240 712 205M0 153 360 0" />
+        </g>
+        <path fill="#dacdb4" stroke="none" d="M392 240 712 104V186L584 240ZM0 207 431 24 400 12 0 182Z" />
+        <path stroke="#fff9e8" stroke-width="5" d="M392 240 712 104M584 240 712 186M0 182 428 0M0 206 482 0" />
+        <path fill="#fff9e8" stroke="none" d="M635 205 680 186 670 182 709 177 696 193 687 189 642 208Z" />
+        <!-- Dock shelter, segmented overhead door and bollards -->
+        <g transform="matrix(1 -.425 0 1 0 153)">
+          <path fill="#c6b598" d="M0 0H370V-180H0Z" />
+          <path fill="#e0cfac" d="M0 -9H370V-181H0Z" />
+          <path stroke="#b09b7d" stroke-width="1" d="M16 -10V-180M32 -10V-180M183 -10V-180M200 -10V-180M218 -10V-180M236 -10V-180M254 -10V-180M272 -10V-180" />
+          <path fill="#414846" d="M41 0V-150H171V0Z" />
+          <path fill="#283436" d="M51 -2V-141H161V-2Z" />
+          <path fill="#4a5554" d="M51 0V-140L92 -103V-35Z" />
+          <path d="M51 -24 91 -62M51 -59 91 -96M51 -94 91 -132" stroke="#707d79" stroke-width="1.5" />
+          <path fill="#9d9787" d="M51 -1 92 -36H161V-1Z" />
+          <path d="M41 -1H171L196 19H66Z" fill="#677474" />
+          <path d="M56 2H170M63 8H178M70 14H184" stroke="#3a484a" stroke-width="1.25" />
+          <path d="M51 -84H161V-152H51Z" fill="#d2cdba" />
+          <path d="M51 -90H161M51 -108H161M51 -126H161" stroke="#776c5f" />
+          <path d="M38 -2V-150H49V-2ZM163 -2V-150H174V-2Z" fill="#bead8b" />
+          <path fill="#fa6423" d="M188 -53H204V-30H188Z" />
+          <circle cx="196" cy="-46" r="3.3" fill="#fcf5db" />
+          <circle cx="196" cy="-36" r="3.3" fill="#273339" />
+        </g>
+        <path d="M0 154 362 0H410L0 174Z" fill="#473d25" opacity=".08" stroke="none" />
+        <g fill="#ff7427">
+          <path d="M24 148V103a6 4 0 1 1 12 0v45a6 4 0 1 1 -12 0Z M176 84V39a6 4 0 1 1 12 0v45a6 4 0 1 1 -12 0Z" />
+          <path stroke="none" fill="#282d2c" d="M25 111q5 3 10 0v8q-5 3 -10 0ZM177 47q5 3 10 0v8q-5 3 -10 0Z" />
+        </g>
+        <!-- Two marked rows, with every pallet shown -->
+        <path fill="#e4d4b8" stroke="#ac987b" stroke-width="1" d="M317 57 536 150 390 212 171 119Z" />
+        <g stroke="#fff9ea" stroke-width="3.6" fill="none"><path transform="translate(317 88)" d="M-65 0 0 -27 65 0 0 27Z" /><path transform="translate(390 119)" d="M-65 0 0 -27 65 0 0 27Z" /><path transform="translate(463 150)" d="M-65 0 0 -27 65 0 0 27Z" /><path transform="translate(244 119)" d="M-65 0 0 -27 65 0 0 27Z" /><path transform="translate(317 150)" d="M-65 0 0 -27 65 0 0 27Z" /><path transform="translate(390 181)" d="M-65 0 0 -27 65 0 0 27Z" /></g>
+        <path fill="none" stroke="#a49378" stroke-width="1" stroke-dasharray="4 4" d="M244 88 463 181M390 88 244 150M463 119 317 181" />
+        <g class="mb-movable" transform="translate(317 88)">
+        <use href="#mb-skid" />
+        </g><g class="mb-movable" transform="translate(390 119)">
+        <use href="#mb-skid" />
+        </g><g class="mb-movable" transform="translate(244 119)">
+        <use href="#mb-skid" />
+        </g><g transform="translate(463 150)">
+        <use href="#mb-skid" />
+        </g><g class="mb-movable" transform="translate(317 150)">
+        <use href="#mb-skid" />
+        </g><g transform="translate(390 181)">
+        <use href="#mb-skid" />
+        </g>
+        <!-- Three-quarter view of a parked orange lift -->
+        <g transform="translate(539 155)">
+          <path fill="#422e0b" opacity=".18" stroke="none" d="M-43 26 101 -39 169 -10 18 58Z" />
+          <path fill="#45504e" d="M7 3 -56 30 -62 28 1 0ZM39 17 -24 44 -30 42 33 14Z" />
+          <path fill="#171d20" d="M14 5V-54L102 -90 151 -69V-17L60 23Z" />
+          <path fill="#fb6019" d="M55 15V-27L147 -67Q155 -66 155 -55V-27Q155 -18 146 -14L58 23Z" />
+          <path fill="#ff9053" d="M15 -44 101 -81 149 -65 56 -25Z" />
+          <path fill="#374443" d="M79 -40 109 -53 109 -29 79 -16Z" />
+          <path stroke="#afaa8d" stroke-width="2" d="M86 -26 103 -33" />
+          <g fill="#1e282b">
+            <ellipse cx="70" cy="-1" rx="14" ry="18" transform="rotate(18 70 -1)" />
+            <ellipse cx="135" cy="-28" rx="11" ry="15" transform="rotate(18 135 -28)" />
+          </g>
+          <g fill="#f3ead4">
+            <ellipse cx="70" cy="-1" rx="7.5" ry="10" transform="rotate(18 70 -1)" />
+            <ellipse cx="135" cy="-28" rx="5.6" ry="8" transform="rotate(18 135 -28)" />
+          </g>
+          <path stroke="#202730" stroke-width="4" d="M70 -2V0M135 -29V-27" />
+          <path stroke="#212926" stroke-width="6" fill="none" d="M26 -48V-108L79 -130V-75M26 -108 71 -89 126 -112V-58M71 -89V-35" />
+          <path fill="#374547" d="M19 -111 79 -136 131 -114 71 -88Z" />
+          <path fill="#f6e8cd" stroke-width="1.4" d="M31 -110 38 -113 78 -96 71 -93ZM46 -116 53 -119 93 -102 86 -99ZM61 -122 68 -125 108 -108 101 -105ZM76 -128 82 -131 122 -114 116 -111Z" />
+          <path fill="#394445" d="M69 -55 88 -63 89 -80Q92 -87 99 -83L112 -77 110 -54 88 -46 88 -35 73 -29Z" />
+          <path stroke-width="4" d="M56 -25 60 -68" />
+          <ellipse cx="61" cy="-69" rx="11" ry="3" transform="rotate(16 61 -69)" fill="none" stroke-width="2.6" />
+          <path fill="#343f41" d="M0 2V-118L10 -114V6ZM33 16V-104L43 -100V20Z" />
+          <path d="M3 -115 39 -100M4 -84 35 -71M4 -29 35 -16" stroke="#243334" stroke-width="6" />
+          <path d="M5 -107V0M38 -93V14" stroke="#adad9b" stroke-width="1.5" />
+          <path fill="#485455" d="M-4 -29 44 -9V0L-4 -20Z" />
+        </g>
+        </svg>
+          <div class="mb-figures" aria-live="polite" aria-atomic="true">
+            <p class="mb-sr">Call after the first row</p>
+            <dl><div><dt>Next truck’s wait</dt>
+             <dd data-mb-before="24 min" data-mb-trial="9 min"><strong>9 min</strong><span>Previously 24 min</span></dd></div><div><dt>Pallets at handover</dt>
+             <dd data-mb-before="6" data-mb-trial="2"><strong>2</strong><span>Previously 6</span></dd></div><div><dt>Operator interruptions</dt>
+             <dd data-mb-before="1" data-mb-trial="4"><strong>4</strong><span>Previously 1</span></dd></div></dl>
+          </div>
+          <p class="mb-review"><strong>Friday’s shift change</strong> Both leads bring the week’s results. The early call freed up space but interrupted restocking. Next week the crew will try a fixed time for putaway.</p>
+        </figure>
+  </>
+)}
+
+{section === 'bonus' && (
+  <>
+    <figure class="st-bonus not-prose st-panel" id="team-bonus">
+        <figcaption>Can one case change the payout?</figcaption>
+        <p>The crew averaged <strong>56 minutes</strong> per truck. The system shows <strong>992 correct cases out of 1,000</strong>. The crew disputes three of the eight flagged cases.</p>
+        <div class="st-boxes" aria-hidden="true"><span class="st-verified"><svg viewBox="0 0 58 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+         <path class="st-crate" d="M3 20 9 10h40l6 10v35H3Z" />
+         <path d="M3 20h52M24 10l-1 10v8l3-1 3 1 3-1 3 1v-8l-1-10Z" fill="#ffefca" />
+         <path d="M9 49h10m-10-4h6" stroke-width="1.6" />
+         <circle cx="40" cy="39" r="10.5" class="st-status" />
+         <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
+         <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span><span class="st-verified"><svg viewBox="0 0 58 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+         <path class="st-crate" d="M3 20 9 10h40l6 10v35H3Z" />
+         <path d="M3 20h52M24 10l-1 10v8l3-1 3 1 3-1 3 1v-8l-1-10Z" fill="#ffefca" />
+         <path d="M9 49h10m-10-4h6" stroke-width="1.6" />
+         <circle cx="40" cy="39" r="10.5" class="st-status" />
+         <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
+         <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span><span class=""><svg viewBox="0 0 58 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+         <path class="st-crate" d="M3 20 9 10h40l6 10v35H3Z" />
+         <path d="M3 20h52M24 10l-1 10v8l3-1 3 1 3-1 3 1v-8l-1-10Z" fill="#ffefca" />
+         <path d="M9 49h10m-10-4h6" stroke-width="1.6" />
+         <circle cx="40" cy="39" r="10.5" class="st-status" />
+         <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
+         <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span><span class=""><svg viewBox="0 0 58 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+         <path class="st-crate" d="M3 20 9 10h40l6 10v35H3Z" />
+         <path d="M3 20h52M24 10l-1 10v8l3-1 3 1 3-1 3 1v-8l-1-10Z" fill="#ffefca" />
+         <path d="M9 49h10m-10-4h6" stroke-width="1.6" />
+         <circle cx="40" cy="39" r="10.5" class="st-status" />
+         <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
+         <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span><span class=""><svg viewBox="0 0 58 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+         <path class="st-crate" d="M3 20 9 10h40l6 10v35H3Z" />
+         <path d="M3 20h52M24 10l-1 10v8l3-1 3 1 3-1 3 1v-8l-1-10Z" fill="#ffefca" />
+         <path d="M9 49h10m-10-4h6" stroke-width="1.6" />
+         <circle cx="40" cy="39" r="10.5" class="st-status" />
+         <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
+         <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span><span class=""><svg viewBox="0 0 58 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+         <path class="st-crate" d="M3 20 9 10h40l6 10v35H3Z" />
+         <path d="M3 20h52M24 10l-1 10v8l3-1 3 1 3-1 3 1v-8l-1-10Z" fill="#ffefca" />
+         <path d="M9 49h10m-10-4h6" stroke-width="1.6" />
+         <circle cx="40" cy="39" r="10.5" class="st-status" />
+         <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
+         <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span><span class=""><svg viewBox="0 0 58 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+         <path class="st-crate" d="M3 20 9 10h40l6 10v35H3Z" />
+         <path d="M3 20h52M24 10l-1 10v8l3-1 3 1 3-1 3 1v-8l-1-10Z" fill="#ffefca" />
+         <path d="M9 49h10m-10-4h6" stroke-width="1.6" />
+         <circle cx="40" cy="39" r="10.5" class="st-status" />
+         <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
+         <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span><span class=""><svg viewBox="0 0 58 62" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+         <path class="st-crate" d="M3 20 9 10h40l6 10v35H3Z" />
+         <path d="M3 20h52M24 10l-1 10v8l3-1 3 1 3-1 3 1v-8l-1-10Z" fill="#ffefca" />
+         <path d="M9 49h10m-10-4h6" stroke-width="1.6" />
+         <circle cx="40" cy="39" r="10.5" class="st-status" />
+         <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
+         <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span></div>
+        <div class="st-key"><span>Cleared on review</span><span>Counted as errors</span></div>
+        <div class="st-controls" role="group" aria-labelledby="st-clear"><b id="st-clear">How many of the three were right all along?</b><div><button type="button" aria-pressed="false" data-cleared="0">None</button><button type="button" aria-pressed="false" data-cleared="1">One</button><button type="button" aria-pressed="true" data-cleared="2">Two</button><button type="button" aria-pressed="false" data-cleared="3">Three</button></div></div>
+        <output class="st-award" aria-live="polite" aria-atomic="true">
+        <span><small>Correct cases</small><strong data-b-cases>994 of 1,000</strong></span>
+        <span><small>Accuracy</small><strong data-b-rate>99.4%</strong></span>
+        <span><small>Team bonus</small><strong data-b-amount>$0</strong></span>
+        <b data-b-note>One case short. A third correction would earn all eight people $75 each.</b></output>
+        </figure>
+  </>
+)}
+
+{section === 'training' && (
+  <>
+    <ol class="st-plan not-prose">
+    <li><span>Session 1</span><strong>Watch a booking</strong><div>Follow one appointment from the carrier’s request to a door assignment. Ask the coordinator to explain why an apparently empty slot might be unavailable.</div></li>
+    <li><span>Session 2</span><strong>Handle a change together</strong><div>Work through a late arrival. Find a suitable alternative and draft the update for the driver and the receiving team.</div></li>
+    <li><span>Session 3</span><strong>Take the next routine booking under supervision</strong><div>Have the coordinator check the work and agree which decisions still need a second opinion.</div></li>
+    </ol>
+  </>
+)}
+
+<script src="./team-incentives.js"></script>

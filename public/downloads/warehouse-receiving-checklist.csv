@@ -1,0 +1,6 @@
+﻿Receipt ID,Check before close,Suggested owner,Completion check,Initials,Result,Evidence or exception reference
+,Identify the load,Dock coordinator and receiver,"Match the carrier reference and PO line. Record the door, arrival time and receiver.",,,
+,Check the goods,Receiver,"Inspect against the load instructions, count in the PO unit and recount discrepancies.",,,
+,Reconcile quantities,Receiver,"Confirm available, held and rejected quantities add up to the physical count. Record shortages separately.",,,
+,Assign exceptions,Receiving lead,"Record the reason, evidence and owner. Include the hold location and release authority for held stock.",,,
+,Confirm handoff,Putaway operator and receiving lead,Confirm the destination and posting time. Leave an owner for any open decision.,,,

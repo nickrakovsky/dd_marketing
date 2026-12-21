@@ -1,0 +1,84 @@
+/* The move and the path are the accents. The coverage and slot labels carry
+   their meaning in ink on the article palette, even without color. */
+#content :is(#team-coverage-scenarios, #warehouse-process-comparison) {
+  --diagram-paper: #fff5e1;
+  --diagram-surface: #efe2d2;
+  --diagram-panel: #fffaf0;
+  --diagram-ink: #000;
+  --diagram-muted: rgb(0 0 0 / 0.72);
+  --diagram-rule: rgb(0 0 0 / 0.22);
+  --diagram-line: #9c806d;
+  --diagram-accent: #fd4f00;
+  border-top: 1px solid var(--diagram-rule);
+}
+html.dark #content :is(#team-coverage-scenarios, #warehouse-process-comparison) {
+  --diagram-paper: #181818;
+  --diagram-surface: #343434;
+  --diagram-panel: #262626;
+  --diagram-ink: #fff5e1;
+  --diagram-muted: rgb(255 245 225 / 0.78);
+  --diagram-rule: rgb(255 245 225 / 0.32);
+  --diagram-line: #ad9686;
+}
+#content #team-coverage-scenarios {
+  --team-paper: var(--diagram-paper);
+  --team-panel: var(--diagram-panel);
+  --team-ink: var(--diagram-ink);
+  --team-muted: var(--diagram-muted);
+  --team-rule: var(--diagram-rule);
+  --team-neutral: var(--diagram-surface);
+  --team-brand-orange: var(--diagram-accent);
+  --team-orange: var(--diagram-ink);
+  --team-peach: var(--diagram-surface);
+}
+#content #team-coverage-scenarios .colleague-lead .portrait-vest {
+  fill: var(--diagram-accent);
+}
+#content #team-coverage-scenarios :is(.team-chain-arrow, .team-art-pressure) {
+  stroke: var(--diagram-muted);
+}
+#content #team-coverage-scenarios .team-station-gap .team-coverage-count {
+  border-color: var(--diagram-line);
+  background: var(--diagram-surface);
+  color: var(--diagram-ink);
+}
+#content #team-coverage-scenarios .team-option input:focus-visible + label {
+  outline-color: var(--diagram-ink);
+}
+#content #warehouse-process-comparison {
+  --paper: var(--diagram-paper);
+  --panel: var(--diagram-panel);
+  --ink: var(--diagram-ink);
+  --muted: var(--diagram-muted);
+  --rule: var(--diagram-rule);
+  --neutral: var(--diagram-panel);
+  --orange: var(--diagram-accent);
+  --peach: var(--diagram-surface);
+}
+#content #warehouse-process-comparison .row-number {
+  color: var(--muted);
+}
+#content #warehouse-process-comparison .direct-label {
+  fill: var(--ink);
+  font-weight: 650;
+}
+#content #warehouse-process-comparison :is(.selected-slot, .pack-block) {
+  stroke: var(--ink);
+  fill: var(--diagram-surface);
+}
+#content #warehouse-process-comparison .waiting-time {
+  fill: var(--paper);
+  stroke: var(--diagram-line);
+  stroke-dasharray: 3 2;
+}
+#content #warehouse-process-comparison .example:first-child :is(.pick-route, .handoff) {
+  stroke: var(--muted);
+}
+#content #warehouse-process-comparison .example:first-child .route-point {
+  fill: var(--muted);
+}
+#content
+  #warehouse-process-comparison
+  :is(.direct-route, .example:last-child .pick-route, .example:last-child .handoff) {
+  stroke-width: 2;
+}

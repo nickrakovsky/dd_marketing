@@ -1,0 +1,57 @@
+---
+import FigureStyle from './operations/FigureStyle.astro';
+import dwellValue from './dwell-value.css?inline';
+const periods = [{ label: '08:00 to 10:00', count: 30 }, { label: '14:00 to 16:00', count: 5 }];
+---
+<FigureStyle name="dwell-value" css={dwellValue} />
+<figure class="dv-panel not-prose" id="dwell-bookings">
+  <figcaption>Can six doors handle the morning rush?</figcaption>
+  <p>Each block is one booking. Six doors, each turning two trucks an hour, give you 24 slots per two-hour window. Assume the doors start clear and arrivals are evenly spaced.</p>
+  <span class="dv-prompt">Move bookings from morning to afternoon</span>
+  <div class="dv-choices" role="group" aria-label="Move bookings to the afternoon">
+    {[0, 3, 6, 9].map(n => (
+      <button type="button" aria-pressed={n === 0} data-choice={n}>{n ? n + ' trucks' : 'None'}</button>
+    ))}
+  </div>
+  {periods.map(({ label, count }) => (
+    <div class="dv-window">
+      <div><b>{label}</b><span data-arrivals>{count} trucks</span></div>
+      <div class="dv-slots" aria-hidden="true">
+        {Array.from({ length: 30 }, (_, j) => <i class={j < count ? j >= 24 ? 'spill' : 'arrival' : ''}></i>)}
+      </div>
+    </div>
+  ))}
+  <div class="dv-key" aria-hidden="true"><span>Booked</span><span>Open</span><span>Over capacity</span></div>
+  <div class="dv-answer" role="status" aria-live="polite" aria-atomic="true">
+    <b>6 more loads than the morning can handle</b>
+    <span>There are 19 open afternoon slots. Check which carriers could switch without missing a delivery cutoff.</span>
+  </div>
+</figure>
+
+<script>
+  import { mark, onArticle } from './calculator-controls';
+
+  onArticle('dwell-bookings', block => {
+    const choices = block.querySelectorAll<HTMLButtonElement>('[data-choice]');
+    for (const button of choices) button.onclick = () => {
+      choices.forEach(other => mark(other, other === button));
+      const moves = Number(button.dataset.choice);
+      const morning = 30 - moves;
+      const afternoon = 5 + moves;
+      block.querySelectorAll('.dv-window').forEach((group, i) => {
+        const count = i ? afternoon : morning;
+        group.querySelector('[data-arrivals]')!.textContent = count + ' trucks';
+        group.querySelectorAll('.dv-slots i').forEach((slot, j) => {
+          slot.className = j < count ? j >= 24 ? 'spill' : 'arrival' : '';
+        });
+      });
+      const [heading, note] = morning > 24 ?
+        [morning - 24 + ' more loads than the morning can handle', 'There are ' + (24 - afternoon) + ' open afternoon slots. Check which carriers could switch without missing a delivery cutoff.'] :
+        morning === 24 ?
+          ['All 24 morning slots are booked', 'The morning rush now fits exactly. A late start or a slow unload could still leave a truck waiting. The afternoon has 13 open slots.'] :
+          ['3 morning slots left in reserve', 'That gives the team room to handle three additional loads of the same size. The afternoon still has 10 open slots.'];
+      block.querySelector('.dv-answer b')!.textContent = heading;
+      block.querySelector('.dv-answer span')!.textContent = note;
+    };
+  });
+</script>

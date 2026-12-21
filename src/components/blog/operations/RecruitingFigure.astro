@@ -1,0 +1,112 @@
+---
+import styles from './staffing.css?inline';
+import FigureStyle from './FigureStyle.astro';
+
+interface Props { section: 'training' | 'overtime' | 'advert' | 'plan' | 'interview' }
+const { section = 'training' } = Astro.props;
+---
+<FigureStyle name="staffing" css={styles} />
+
+{section === 'training' && (
+  <>
+    <figure class="not-prose pd-figure "><figcaption>Morning training for an evening job</figcaption>
+          <div class="pd-ticket">
+            <div><span>Shipping and receiving clerk</span><b>Mundelein, IL</b><small>MacLean-Fogg, Monday to Friday</small></div>
+            <div><b>Training</b>6 a.m. to 2:30 p.m.<br>About 3 to 5 weeks</div>
+            <div><b>Regular shift</b>2:30 p.m. to midnight</div>
+            <div><b>Hourly pay</b>$22.66 base<br>Extra $2.50 on second shift</div>
+          </div>
+        <p class="pd-note">The <a href="https://careers.macleanfogg.com/jobs/710180-shipping-and-receiving-clerk-2nd-shift">MacLean-Fogg posting</a> gave candidates both schedules and flagged occasional overtime. A parent who can work evenings may still need several weeks of morning childcare to take the job.</p></figure>
+  </>
+)}
+
+{section === 'overtime' && (
+  <>
+    <figure class="not-prose pd-figure "><figcaption>How to spell out overtime expectations</figcaption>
+          <div class="pd-rewrite">
+            <div><b>A vague requirement</b><q>Must be flexible during peak season.</q></div>
+            <div><b>Details to include</b>Say which days the crew may work late, how much notice people get and whether they can turn down an extra shift.</div>
+          </div>
+        <p class="pd-note">Check the last busy month with your shift lead. Use the actual number of extra shifts and the notice people received.</p></figure>
+  </>
+)}
+
+{section === 'advert' && (
+  <>
+    <aside id="warehouse-job-ad-template" class="not-prose pd-figure pd-editor" aria-labelledby="pd-heading">
+          <h4 id="pd-heading">Write a warehouse job ad</h4>
+          <p>Choose a role and fill in the pay, schedule and location. The examples describe a kitchen supplies warehouse. Adapt the duties, equipment, training and application steps to your site before posting.</p>
+          <div class="pd-choices" role="group" aria-label="Job ad examples" hidden><button type="button" aria-pressed="true" aria-controls="pd-ad-0">Receiving</button><button type="button" aria-pressed="false" aria-controls="pd-ad-1">Picking</button><button type="button" aria-pressed="false" aria-controls="pd-ad-2">Packing</button></div>
+          <textarea aria-label="Receiving job ad" id="pd-ad-0" rows="13">Receiving clerk
+    [Company and worksite address]
+    [Employment type, workdays and shift times]
+    [Hourly pay range and any shift premium]
+    [Training hours and duration, overtime and notice]
+
+    You’ll join a four-person receiving crew at our north dock. We handle boxed kitchen supplies. When a truck arrives, you’ll check the trailer number, count cartons and match the items to the delivery note. If a pallet is short or damaged, you’ll photograph it and record the difference with the lead before you close the receipt.
+
+    What the shift is like
+    You’ll alternate between a standing desk and the dock, which gets cold when the doors are open. You’ll move cartons weighing up to 30 lb onto a cart. We supply gloves and a high-visibility vest.
+
+    What you’ll need
+    You can compare product codes, count mixed cases and write a short note explaining a discrepancy. You can learn our scanner and receiving software here. An experienced receiver will work alongside you during your first week. This role involves no forklift driving.
+
+    How to apply
+    Use the Apply button on this listing. Tell us about a time you caught a mistake in an order or record. A résumé is optional. We’ll reply within three business days. The next step is a 30-minute dock tour and interview with the receiving lead.</textarea><textarea aria-label="Picking job ad" id="pd-ad-1" rows="13" hidden>Warehouse order picker
+    [Company and worksite address]
+    [Employment type, workdays and shift times]
+    [Hourly pay range and any shift premium]
+    [Training hours and duration, overtime and notice]
+
+    You’ll pick kitchen supplies for our store customers. At the start of the shift, the lead assigns you an aisle and a cart. You’ll scan each shelf label, check the size and color on the order, then bring the completed totes to packing. If a shelf is empty, you’ll flag it for replenishment so the next picker knows.
+
+    What the shift is like
+    Most of the shift is spent walking and pushing a cart, with frequent reaching and lifting of items up to 20 lb. The aisles are heated in winter but have no air conditioning. We provide a scanner, cart and gloves.
+
+    What you’ll need
+    You can follow a list of locations and distinguish similar product numbers. During your first week, a trainer will walk your route with you and show you how to report shortages. You don’t need previous scanner experience.
+
+    How to apply
+    Choose Apply on this listing and confirm when you could start. We’ll reply within three business days to arrange a short call, followed by a walk through the picking area with the picking lead.</textarea><textarea aria-label="Packing job ad" id="pd-ad-2" rows="13" hidden>Packing associate
+    [Company and worksite address]
+    [Employment type, workdays and shift times]
+    [Hourly pay range and any shift premium]
+    [Training hours and duration, overtime and notice]
+
+    You’ll join the parcel team preparing customer orders for collection. You’ll scan the tote at your bench, match each item to the packing slip, choose a box and protect breakable items. Before sealing a parcel, you’ll check the shipping label. If the contents don’t match, you’ll set the tote aside for the lead to review.
+
+    What the shift is like
+    You’ll stand at a packing bench and move boxes weighing up to 25 lb onto a conveyor. The tape machines and conveyor run throughout the shift. We provide an adjustable bench, gloves and a label printer.
+
+    What you’ll need
+    You can check quantities, read item codes and explain a mismatch to a teammate. During your first week, a trainer will show you how to choose packaging for fragile goods and correct a label before dispatch. We teach you how to use our equipment.
+
+    How to apply
+    Use Apply on this listing and tell us when you can start. We’ll reply within three business days. Shortlisted applicants meet the packing lead for a 20-minute interview and a tour of the packing area.</textarea>
+          <div class="pd-toolbar" hidden>
+            <button type="button" data-copy class="dd-btn">Copy job ad</button>
+            <button type="button" data-restore>Reset this ad</button>
+            <span role="status"></span>
+          </div>
+          <p class="pd-note">Switching roles keeps your edits on this page. Copy any changes you want to keep before leaving.</p>
+        </aside>
+  </>
+)}
+
+{section === 'plan' && (
+  <>
+    <figure class="not-prose pd-figure "><figcaption>Can you show a candidate the training plan?</figcaption><dl class="pd-rows"><div><dt><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="34" rx="4" fill="var(--field)" /><path d="M5 18h38M14 4v8M34 4v8" /><path d="m15 29 6 6 12-12" stroke="var(--cold-accent)" stroke-width="4" /></svg>First shift</dt><dd>The lead pairs you with a receiver. Together you count a delivery and flag a shortage.</dd></div><div><dt><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V8h9m18 0h9v9m0 14v9h-9m-18 0H6v-9M13 16v16m5-16v16m8-16v16m9-16v16" /><path d="M22 16v16m9-16v16" stroke-width="3" /><path d="M4 24h40" stroke="var(--cold-accent)" stroke-width="3" /></svg>Midweek</dt><dd>You run the scanner while your trainer checks the quantities against the delivery note.</dd></div><div><dt><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="36" rx="2" fill="var(--field)" /><rect x="16" y="4" width="16" height="8" rx="3" fill="var(--pd-buff)" /><path d="M15 19h18M15 25h10M15 31h6" /><path d="m25 34 4 4 8-10" stroke="var(--cold-accent)" stroke-width="3" /></svg>Friday</dt><dd>You and the lead review one receipt, then decide which loads you can handle on your own.</dd></div></dl><p class="pd-note">An example for a new receiver. Check that the trainer is on the same shift before you offer a start date.</p></figure>
+  </>
+)}
+
+{section === 'interview' && (
+  <>
+    <figure class="not-prose pd-figure "><figcaption>Who covers the dock during an interview?</figcaption>
+          <div class="pd-window">
+            <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" fill="var(--field)" /><path d="M24 5A19 19 0 0 1 43 24" stroke="var(--cold-accent)" stroke-width="4" /><path d="M24 12v12l9 5M24 39v-2M9 24h2" /></svg><div><b>10:00 to 10:30 a.m.</b><span>The manager meets a candidate.</span></div>
+          </div>
+        <ol class="pd-steps"><li><b>9:55</b><span>The shift lead takes the radio and checks the next two bookings.</span></li><li><b>10:10</b><span>A carrier calls about a delay. The lead offers an open slot within the agreed limits.</span></li><li><b>10:30</b><span>The manager takes back the radio and reviews any issues that still need a decision.</span></li></ol><p class="pd-note">Agree in advance which calls must interrupt the interview and who takes them if the lead is busy.</p></figure>
+  </>
+)}
+
+<script src="./staffing.js"></script>

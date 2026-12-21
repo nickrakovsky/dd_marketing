@@ -1,0 +1,138 @@
+/* Area labels, icons and check codes correspond to the audit working pack. */
+#content .wa-checklist {
+  container-type: inline-size;
+  color: var(--cold-ink);
+  margin: 1.55em 0;
+  border-block-end: 1px solid var(--rule);
+  scroll-margin-top: 6rem;
+}
+#content .wa-checklist details {
+  border-block-start: 1px solid var(--rule);
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 6rem;
+}
+#content .wa-checklist summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) max-content auto;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.08rem 0.4rem;
+  font: 700 1.08em/1.26 var(--cold-serif);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+#content .wa-checklist summary::-webkit-details-marker {
+  display: none;
+}
+#content .wa-checklist summary::after {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border: solid var(--cold-accent);
+  border-width: 0 2px 2px 0;
+  margin: -0.23rem 0.22rem 0 0;
+  transform: rotate(45deg);
+}
+#content .wa-checklist [open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 0.25rem;
+}
+#content .wa-checklist summary:hover {
+  background: var(--cold-wash);
+}
+#content .wa-checklist .audit-area-icon {
+  color: var(--cold-body);
+}
+#content .wa-checklist .audit-area-icon-accent {
+  stroke: var(--cold-accent);
+}
+#content .wa-checklist small {
+  color: var(--cold-muted);
+  font: 580 0.88rem/1.3 var(--cold-sans);
+  letter-spacing: 0;
+}
+#content .wa-checklist :is(ol, li, dl, dt, dd, p) {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#content .wa-checklist ol {
+  background: var(--cold-wash);
+  padding: 0 clamp(1rem, 4cqi, 1.65rem);
+  margin: 0 0 1.2rem;
+  border-radius: 0.55rem;
+}
+#content .wa-checklist li {
+  padding: 1.35rem 0;
+  break-inside: avoid;
+}
+#content .wa-checklist li + li {
+  border-block-start: 1px solid var(--rule);
+}
+#content .wa-check-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem 0.75rem;
+  align-items: baseline;
+  font: 700 1.07em/1.23 var(--cold-serif);
+}
+#content .wa-check-name span {
+  border-inline-start: 3px solid var(--cold-accent);
+  padding-inline-start: 0.5rem;
+  font: 710 0.79rem/1.3 var(--cold-sans);
+  letter-spacing: 0.04em;
+}
+#content .wa-checklist p {
+  margin: 0.44em 0 0.95em;
+  font: 400 0.97em/1.45 var(--cold-serif);
+}
+#content .wa-checklist dl {
+  font: 440 0.92rem/1.53 var(--cold-sans);
+  color: var(--cold-body);
+}
+#content .wa-checklist dl > div {
+  display: grid;
+  grid-template-columns: 7.25rem 1fr;
+  gap: 0.45rem;
+}
+#content .wa-checklist dl > div + div {
+  margin-top: 0.68em;
+}
+#content .wa-checklist dt {
+  color: var(--cold-ink);
+  font-weight: 680;
+}
+@container (max-width:29rem) {
+  #content .wa-checklist summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.22rem 0.7rem;
+    padding: 0.92rem 0.2rem;
+  }
+  #content .wa-checklist svg {
+    grid-row: 1/3;
+  }
+  #content .wa-checklist summary::after {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  #content .wa-checklist small {
+    grid-column: 2;
+  }
+  #content .wa-checklist dl > div {
+    display: block;
+  }
+}
+@media print {
+  #content .wa-checklist details::details-content {
+    content-visibility: visible;
+  }
+  #content .wa-checklist summary::after {
+    display: none;
+  }
+  #content .wa-checklist summary {
+    break-after: avoid;
+  }
+}

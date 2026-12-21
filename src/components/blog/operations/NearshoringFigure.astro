@@ -1,0 +1,243 @@
+---
+import styles from './nearshoring.css?inline';
+import FigureStyle from './FigureStyle.astro';
+
+interface Props { section: 'imports' | 'route' | 'crossing' | 'investment' }
+const { section = 'imports' } = Astro.props;
+---
+<FigureStyle name="nearshoring" css={styles} />
+
+{section === 'imports' && (
+  <>
+    <figure class="ns-figure ns-trade not-prose" id="us-goods-imports">
+        <figcaption>Where U.S. goods imports come from</figcaption>
+        <p>Billions of U.S. dollars, before adjusting for inflation</p>
+        <fieldset><legend class="ns-blind">Compare import periods</legend><input type="radio" name="trade-period" id="ns-period-0" checked><label for="ns-period-0">2018 to 2025</label><input type="radio" name="trade-period" id="ns-period-1"><label for="ns-period-1">2018 to 2023</label><input type="radio" name="trade-period" id="ns-period-2"><label for="ns-period-2">2023 to 2025</label><input type="radio" name="trade-period" id="ns-period-3"><label for="ns-period-3">Jan–Oct 2025 vs. 2026</label><div class="ns-plot"><p class="ns-takeaway">Imports from Mexico rose by $190.6 billion between 2018 and 2025.</p>
+          <div class="ns-key" aria-hidden="true"><span>2018</span><span>2025</span></div>
+          <dl><div class="ns-pair"><dt>Mexico</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:26.4370%"></i></span>
+               <span>$343.7</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:41.1011%"></i></span>
+               <span>$534.3</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+55.5%</dd></div><div class="ns-pair"><dt>China</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:41.4242%"></i></span>
+               <span>$538.5</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:23.7425%"></i></span>
+               <span>$308.7</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>-42.7%</dd></div><div class="ns-pair"><dt>Canada</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:24.5058%"></i></span>
+               <span>$318.6</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:29.3786%"></i></span>
+               <span>$381.9</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+19.9%</dd></div><div class="ns-pair"><dt>Europe</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:43.9771%"></i></span>
+               <span>$571.7</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:64.6455%"></i></span>
+               <span>$840.4</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+47.0%</dd></div><div class="ns-pair"><dt>Rest of Asia</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:45.4562%"></i></span>
+               <span>$590.9</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:85.2266%"></i></span>
+               <span>$1,107.9</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+87.5%</dd></div><div class="ns-pair"><dt>Rest of world</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:13.2879%"></i></span>
+               <span>$172.7</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:18.5603%"></i></span>
+               <span>$241.3</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+39.7%</dd></div></dl></div><div class="ns-plot"><p class="ns-takeaway">Imports from Mexico rose by $129.2 billion between 2018 and 2023.</p>
+          <div class="ns-key" aria-hidden="true"><span>2018</span><span>2023</span></div>
+          <dl><div class="ns-pair"><dt>Mexico</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:26.4370%"></i></span>
+               <span>$343.7</span></div><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:36.3768%"></i></span>
+               <span>$472.9</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+37.6%</dd></div><div class="ns-pair"><dt>China</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:41.4242%"></i></span>
+               <span>$538.5</span></div><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:32.8642%"></i></span>
+               <span>$427.2</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>-20.7%</dd></div><div class="ns-pair"><dt>Canada</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:24.5058%"></i></span>
+               <span>$318.6</span></div><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:32.1543%"></i></span>
+               <span>$418.0</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+31.2%</dd></div><div class="ns-pair"><dt>Europe</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:43.9771%"></i></span>
+               <span>$571.7</span></div><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:55.8042%"></i></span>
+               <span>$725.5</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+26.9%</dd></div><div class="ns-pair"><dt>Rest of Asia</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:45.4562%"></i></span>
+               <span>$590.9</span></div><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:63.6379%"></i></span>
+               <span>$827.3</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+40.0%</dd></div><div class="ns-pair"><dt>Rest of world</dt><dd><div><span class="ns-blind">2018 </span><span class="ns-track" aria-hidden="true"><i style="width:13.2879%"></i></span>
+               <span>$172.7</span></div><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:15.8204%"></i></span>
+               <span>$205.7</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+19.1%</dd></div></dl></div><div class="ns-plot"><p class="ns-takeaway">Imports from Mexico rose by $61.4 billion between 2023 and 2025.</p>
+          <div class="ns-key" aria-hidden="true"><span>2023</span><span>2025</span></div>
+          <dl><div class="ns-pair"><dt>Mexico</dt><dd><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:36.3768%"></i></span>
+               <span>$472.9</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:41.1011%"></i></span>
+               <span>$534.3</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+13.0%</dd></div><div class="ns-pair"><dt>China</dt><dd><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:32.8642%"></i></span>
+               <span>$427.2</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:23.7425%"></i></span>
+               <span>$308.7</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>-27.8%</dd></div><div class="ns-pair"><dt>Canada</dt><dd><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:32.1543%"></i></span>
+               <span>$418.0</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:29.3786%"></i></span>
+               <span>$381.9</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>-8.6%</dd></div><div class="ns-pair"><dt>Europe</dt><dd><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:55.8042%"></i></span>
+               <span>$725.5</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:64.6455%"></i></span>
+               <span>$840.4</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+15.8%</dd></div><div class="ns-pair"><dt>Rest of Asia</dt><dd><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:63.6379%"></i></span>
+               <span>$827.3</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:85.2266%"></i></span>
+               <span>$1,107.9</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+33.9%</dd></div><div class="ns-pair"><dt>Rest of world</dt><dd><div><span class="ns-blind">2023 </span><span class="ns-track" aria-hidden="true"><i style="width:15.8204%"></i></span>
+               <span>$205.7</span></div><div><span class="ns-blind">2025 </span><span class="ns-track" aria-hidden="true"><i style="width:18.5603%"></i></span>
+               <span>$241.3</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+17.3%</dd></div></dl></div><div class="ns-plot"><p class="ns-takeaway">Imports from Mexico rose by $101.1 billion between the first ten months of 2025 and 2026.</p>
+          <div class="ns-key" aria-hidden="true"><span>Jan–Oct 2025</span><span>Jan–Oct 2026</span></div>
+          <dl><div class="ns-pair"><dt>Mexico</dt><dd><div><span class="ns-blind">Jan–Oct 2025 </span><span class="ns-track" aria-hidden="true"><i style="width:34.4270%"></i></span>
+               <span>$447.6</span></div><div><span class="ns-blind">Jan–Oct 2026 </span><span class="ns-track" aria-hidden="true"><i style="width:42.2023%"></i></span>
+               <span>$548.6</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+22.6%</dd></div><div class="ns-pair"><dt>China</dt><dd><div><span class="ns-blind">Jan–Oct 2025 </span><span class="ns-track" aria-hidden="true"><i style="width:20.5310%"></i></span>
+               <span>$266.9</span></div><div><span class="ns-blind">Jan–Oct 2026 </span><span class="ns-track" aria-hidden="true"><i style="width:19.0608%"></i></span>
+               <span>$247.8</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>-7.2%</dd></div><div class="ns-pair"><dt>Canada</dt><dd><div><span class="ns-blind">Jan–Oct 2025 </span><span class="ns-track" aria-hidden="true"><i style="width:24.7500%"></i></span>
+               <span>$321.7</span></div><div><span class="ns-blind">Jan–Oct 2026 </span><span class="ns-track" aria-hidden="true"><i style="width:26.1239%"></i></span>
+               <span>$339.6</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+5.6%</dd></div><div class="ns-pair"><dt>Europe</dt><dd><div><span class="ns-blind">Jan–Oct 2025 </span><span class="ns-track" aria-hidden="true"><i style="width:55.5804%"></i></span>
+               <span>$722.5</span></div><div><span class="ns-blind">Jan–Oct 2026 </span><span class="ns-track" aria-hidden="true"><i style="width:46.2840%"></i></span>
+               <span>$601.7</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>-16.7%</dd></div><div class="ns-pair"><dt>Rest of Asia</dt><dd><div><span class="ns-blind">Jan–Oct 2025 </span><span class="ns-track" aria-hidden="true"><i style="width:69.7900%"></i></span>
+               <span>$907.3</span></div><div><span class="ns-blind">Jan–Oct 2026 </span><span class="ns-track" aria-hidden="true"><i style="width:92.6521%"></i></span>
+               <span>$1,204.5</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+32.8%</dd></div><div class="ns-pair"><dt>Rest of world</dt><dd><div><span class="ns-blind">Jan–Oct 2025 </span><span class="ns-track" aria-hidden="true"><i style="width:15.8074%"></i></span>
+               <span>$205.5</span></div><div><span class="ns-blind">Jan–Oct 2026 </span><span class="ns-track" aria-hidden="true"><i style="width:16.4638%"></i></span>
+               <span>$214.0</span></div></dd>
+            <dd class="ns-change"><span class="ns-blind">Change </span>+4.2%</dd></div></dl></div></fieldset>
+        <footer>Source data from the U.S. Census Bureau for <a href="https://www.census.gov/foreign-trade/balance/c2010.html">Mexico</a>, <a href="https://www.census.gov/foreign-trade/balance/c5700.html">China</a>, <a href="https://www.census.gov/foreign-trade/balance/c1220.html">Canada</a>, <a href="https://www.census.gov/foreign-trade/balance/c0016.html">Asia</a>, <a href="https://www.census.gov/foreign-trade/balance/c0012.html">Europe</a>, <a href="https://www.census.gov/foreign-trade/balance/c0015.html">World</a>. Figures use the Census <a href="https://www.census.gov/foreign-trade/guide/sec5.html">country groups</a>. Rest of Asia excludes China. Rest of world covers the balance after subtracting the other five groups. The ten-month comparison uses January through October for both years.</footer></figure>
+  </>
+)}
+
+{section === 'route' && (
+  <>
+    <figure class="rv rv-routes not-prose" aria-labelledby="rv-route-title">
+          <figcaption id="rv-route-title">Will the load reach the German plant in time?</figcaption>
+          <dl>
+            <div><dt><svg viewBox="0 0 320 130" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="230" cy="33" r="24" class="rv-sand" stroke="none" />
+            <g opacity=".36" stroke-width="1.4">
+              <path d="M66 21h41m-15-6h36m-7 6h13m121 0h22m-8 6h30" />
+              <path d="M0 72 56 41l39 23 58-38 25 15 15-3 54 32 40-22 33 16v43H0Z" class="rv-sand" />
+              <path d="m93 64 22 13m26-43 14 9 10 1 43 31m33-9 12 7" />
+            </g>
+            <g class="rv-paper" stroke-width="1.4">
+              <path d="M265 70V39h10v28m5 0V30h10v40m-25-24h10m5-9h10" />
+              <path d="M221 104V63l29-15v15l29-15v15l29-15v56z" />
+              <path d="M253 104V88h39v16zm0-11h39m-39 5h39" /><path d="M251 69h9v12h-9z" /><path d="M266 69h9v12h-9z" /><path d="M281 69h9v12h-9z" /><path d="M296 69h9v12h-9z" />
+            </g>
+            <g transform="translate(40 104) scale(1.22)">
+            <path d="M0 0v-10m0-45L-11-34h5l-8 12h6l-9 13h34L8-22h6L6-34h5Z" class="rv-sand" /></g><g transform="translate(17 104) scale(0.83)">
+            <path d="M0 0v-10m0-45L-11-34h5l-8 12h6l-9 13h34L8-22h6L6-34h5Z" class="rv-sand" /></g><g transform="translate(52 104) scale(0.68)">
+            <path d="M0 0v-10m0-45L-11-34h5l-8 12h6l-9 13h34L8-22h6L6-34h5Z" class="rv-sand" /></g><g transform="translate(311 104) scale(0.7)">
+            <path d="M0 0v-10m0-45L-11-34h5l-8 12h6l-9 13h34L8-22h6L6-34h5Z" class="rv-sand" /></g>
+            <path d="M1 104h318v6H1z" class="rv-sand" />
+            <path d="M18 127v-17h20v17m244 0v-17h20v17m-195 0v-17h20v17m69 0v-17h20v17" class="rv-paper" />
+            <path d="m38 110 18 17m33 0 18-17m20 0 18 17m33 0 18-17m20 0 18 17m30 0 18-17" opacity=".55" />
+            <path d="M68 90v6m4-8h122v5H72z" fill="currentColor" />
+            <rect x="64" y="46" width="139" height="42" rx="1.5" class="rv-paper" />
+            <path d="M64 50h139M64 84h139M69 50v34m129-34v34" stroke-width="1.25" />
+            <path d="M79 86h115" stroke-width="2.4" stroke-dasharray="6 10" class="rv-signal" />
+            <path d="M207 49h17q5 0 10 9l4 14v20h-31z" class="rv-orange" />
+            <path d="M207 58h27m-13 3h10l3 11h-13zM217 58v25h13m-8-7h4" class="rv-paper" stroke-width="1.4" />
+            <path d="M234 80h4m-3 5h3m-6 4h8v4h-5m-35-4h14v8h-14z" class="rv-sand" />
+            <path d="M182 92h-45v7h45z" class="rv-sand" /><circle cx="86" cy="97" r="7" fill="currentColor" />
+            <circle cx="86" cy="97" r="3" stroke="none" class="rv-paper" /><circle cx="102" cy="97" r="7" fill="currentColor" />
+            <circle cx="102" cy="97" r="3" stroke="none" class="rv-paper" /><circle cx="118" cy="97" r="7" fill="currentColor" />
+            <circle cx="118" cy="97" r="3" stroke="none" class="rv-paper" /><circle cx="194" cy="97" r="7" fill="currentColor" />
+            <circle cx="194" cy="97" r="3" stroke="none" class="rv-paper" /><circle cx="228" cy="97" r="7" fill="currentColor" />
+            <circle cx="228" cy="97" r="3" stroke="none" class="rv-paper" />
+        </svg>From Slovakia by road</dt>
+              <dd>Ask when the supplier finishes quality checks. Can the truck leave in time to reach receiving before the shift ends?</dd>
+            </div>
+            <div><dt><svg viewBox="0 0 320 130" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="230" cy="33" r="24" class="rv-sand" stroke="none" />
+            <g opacity=".36" stroke-width="1.4">
+              <path d="M66 21h41m-15-6h36m-7 6h13m121 0h22m-8 6h30" />
+              <path d="M0 72 56 41l39 23 58-38 25 15 15-3 54 32 40-22 33 16v43H0Z" class="rv-sand" />
+              <path d="m93 64 22 13m26-43 14 9 10 1 43 31m33-9 12 7" />
+            </g>
+            <path d="M6 97V80h13V65h18v15h13V59h14v38m201 0V72h16V57h10v15h17v25" class="rv-paper" />
+            <path d="M258 98h60M3 98h75m-71 6h304" />
+            <path d="M18 97 38 47h14l13 50h-8L42 57 25 97z" class="rv-sand" />
+            <path d="M12 42h112v6H12z" class="rv-paper" />
+            <path d="M37 42V4h6v38M14 42 37 10m55 32L43 10m75 32L43 10M32 36h17M90 48v9m12-9v9" stroke-width="1.5" />
+            <path d="M83 56h26v6H83z" class="rv-sand" />
+            <path d="M87 89V67h20v22m-24-18h28v5H83zM93 67v-4h8v4z" class="rv-paper" />
+            <path d="M91 81h12m-12 4h12" />
+            <rect x="120" y="75" width="31" height="14" class="rv-sand" />
+                    <path d="M125 78v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="120" y="61" width="31" height="14" class="rv-paper" />
+                    <path d="M125 64v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="151" y="75" width="31" height="14" class="rv-paper" />
+                    <path d="M156 78v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="151" y="61" width="31" height="14" class="rv-sand" />
+                    <path d="M156 64v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="151" y="47" width="31" height="14" class="rv-orange" />
+                    <path d="M156 50v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="182" y="75" width="31" height="14" class="rv-sand" />
+                    <path d="M187 78v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="182" y="61" width="31" height="14" class="rv-paper" />
+                    <path d="M187 64v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="182" y="47" width="31" height="14" class="rv-sand" />
+                    <path d="M187 50v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="213" y="75" width="31" height="14" class="rv-orange" />
+                    <path d="M218 78v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" /><rect x="213" y="61" width="31" height="14" class="rv-sand" />
+                    <path d="M218 64v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1.2" opacity=".55" />
+            <path d="M65 89h174l23-7-15 24H75z" fill="currentColor" />
+            <path d="M72 99h178l-4 7H76z" class="rv-orange" />
+            <path d="M2 106h316v23H2z" stroke="none" class="rv-paper" />
+            <path d="M1 106h318M38 115h45m-26 7h45m-5-7h22m38 4h33m36-5h35m-15 8h36" />
+            <path d="M268 40q4-3 9 3 2-6 8-7m0 12q4-3 9 3 2-6 8-7" />
+        </svg>From North Africa by sea and road</dt>
+              <dd>Ask when the port stops accepting freight. If the load misses that sailing, which delivery slot can you still keep?</dd>
+            </div>
+          </dl>
+        </figure>
+  </>
+)}
+
+{section === 'crossing' && (
+  <>
+    <figure class="rv rv-crossing not-prose" aria-labelledby="rv-check-title">
+          <figcaption id="rv-check-title">Do the records agree on one shipment?</figcaption>
+          <div class="rv-check">
+            <svg viewBox="0 0 240 185" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="48" cy="32" r="25" class="rv-sand" stroke="none" />
+            <path d="M1 122V85l45-17 33 14 67-46 60 41 33-15v60Z" class="rv-sand" stroke="none" opacity=".58" />
+            <path d="M148 17h22m-10 6h34m-41 0h-6M33 44V8m173 36V8m-181 6 8-7 9 7m155 0 9-7 9 7" />
+            <path d="M6 179 28 120h184l22 59z" class="rv-sand" stroke="none" />
+            <path d="M24 123h192M18 148h204" stroke-width="1.25" opacity=".5" />
+            <path d="m8 179 21-55m202 55-20-55m-85 55-2-26m-5-18v-10" stroke-dasharray="7 7" />
+            <path d="M25 121V50h8v71m174 0V50h8v71m-101 0V50h8v71" class="rv-paper" />
+            <path d="M14 33h212v18H14zM43 40h53v20H43zm98 0h53v20h-53z" class="rv-paper" />
+            <path d="M69 44v11l-5-5m5 5 5-5m93-6v11l-5-5m5 5 5-5" stroke-width="2.5" />
+            <g transform="translate(146 69) scale(0.65)">
+            <rect x="1" y="0" width="67" height="77" rx="3" class="rv-paper" />
+            <path d="M9 67v18h9V67m33 0v18h9V67" fill="currentColor" />
+            <path d="M6 65V30Q6 10 17 10h35q11 0 11 20v35z" class="rv-sand" />
+            <path d="M11 45V31q0-5 5-5h37q5 0 5 5v14z" fill="currentColor" />
+            <path d="M35 26v19m-20-4 14-4m9 4 14-4" stroke-width="1.6" class="rv-glass" />
+            <path d="M20 17h3m10 0h3m10 0h3" />
+            <path d="M4 35h-6v10h6m60-10h6v10h-6" fill="currentColor" />
+            <path d="M5 74V60l10-4 3-9h33l3 9 10 4v14z" class="rv-orange" />
+            <path d="M20 74V54h29v20zM8 62h9v6H8zm44 0h9v6h-9zM3 73h63v7H3z" class="rv-paper" />
+            <path d="M24 59h21m-21 5h21m-21 5h21" stroke-width="1.45" /></g>
+            <path d="M114 126h92v6h-92z" class="rv-paper" />
+            <path d="M128 129h78" class="rv-signal" stroke-width="3.7" stroke-linecap="butt" stroke-dasharray="8 7" />
+            <path d="M92 159l8-21h38l10 21zM101 150V80h35v70z" class="rv-paper" />
+            <path d="M97 75h43v8H97zm9 15h25v22h-25zm0 28h25v32h-25z" class="rv-sand" />
+            <path d="M118 90v22m-17 13h4m8 10v5" />
+            <path d="M38 169h61m-72 0h5m139-8h44" opacity=".45" />
+            <g transform="translate(26 79) scale(1.04)">
+            <rect x="1" y="0" width="67" height="77" rx="3" class="rv-paper" />
+            <path d="M9 67v18h9V67m33 0v18h9V67" fill="currentColor" />
+            <path d="M6 65V30Q6 10 17 10h35q11 0 11 20v35z" class="rv-sand" />
+            <path d="M11 45V31q0-5 5-5h37q5 0 5 5v14z" fill="currentColor" />
+            <path d="M35 26v19m-20-4 14-4m9 4 14-4" stroke-width="1.6" class="rv-glass" />
+            <path d="M20 17h3m10 0h3m10 0h3" />
+            <path d="M4 35h-6v10h6m60-10h6v10h-6" fill="currentColor" />
+            <path d="M5 74V60l10-4 3-9h33l3 9 10 4v14z" class="rv-orange" />
+            <path d="M20 74V54h29v20zM8 62h9v6H8zm44 0h9v6h-9zM3 73h63v7H3z" class="rv-paper" />
+            <path d="M24 59h21m-21 5h21m-21 5h21" stroke-width="1.45" /></g>
+        </svg>
+            <dl>
+              <div><dt>Commercial invoice</dt><dd>480 parts</dd></div>
+              <div><dt>Packing list</dt><dd>24 cartons of 20 parts</dd></div>
+              <div><dt>Bill of lading</dt><dd>23 cartons</dd></div>
+            </dl>
+          </div>
+          <p><b>One carton apart.</b> The invoice and packing list agree. Ask the shipper to count the cartons on the truck before correcting any records.</p>
+        </figure>
+  </>
+)}
+
+{section === 'investment' && (
+  <>
+    <span id="what-the-2024-investment-figures-tell-us" aria-hidden="true"></span>
+    <figure class="ns-figure ns-money not-prose" id="mexico-investment">
+        <figcaption>Where Mexico’s $40.87 billion came from</figcaption>
+        <p>Foreign direct investment in 2025, in U.S. dollars</p>
+        <div class="ns-stack" aria-hidden="true"><i style="width:67.65109%"></i><i style="width:18.04991%"></i><i style="width:14.29900%"></i></div>
+        <dl><div><dt>Reinvested earnings</dt><dd>$27.65B</dd><dd>67.7% of the total. Profits that foreign investors left in the business.</dd></div><div><dt>New investment</dt><dd>$7.38B</dd><dd>18.0% of the total. New capital contributions and purchases of ownership stakes.</dd></div><div><dt>Intercompany accounts</dt><dd>$5.84B</dd><dd>14.3% of the total. Financing between related companies, including loans.</dd></div></dl>
+        <footer>Mexico’s <a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/09/asun_5128825_20260914_1789401184.pdf#page=81" lang="en">Secretariat of Economy, 2025–26 report</a> (PDF, in Spanish). <a href="https://www.gob.mx/cms/uploads/attachment/file/1070256/Informe_IED_Congreso_4T2025_35.pdf#page=14">Definitions of investment types</a> (PDF, in Spanish). Figures are rounded.</footer></figure>
+  </>
+)}

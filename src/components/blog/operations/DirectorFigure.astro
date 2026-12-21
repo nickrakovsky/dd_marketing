@@ -1,0 +1,66 @@
+---
+import styles from './staffing.css?inline';
+import FigureStyle from './FigureStyle.astro';
+
+interface Props { section: 'discount' | 'trial' | 'decisions' | 'delays' }
+const { section = 'discount' } = Astro.props;
+---
+<FigureStyle name="staffing" css={styles} />
+
+{section === 'discount' && (
+  <>
+    <figure class="not-prose pd-figure "><figcaption>Would a bulk order save the company money?</figcaption><dl class="pd-rows"><div><dt><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h18l20 20-15 15L5 20Z" fill="var(--pd-buff)" /><circle cx="14" cy="16" r="3" fill="var(--cold-accent)" /><path d="M20 22l10 10M24 20l5 5" /></svg>Purchasing</dt><dd>A supplier offers $2 off each of 1,000 cases if you take them in one delivery. That saves $2,000.</dd></div><div><dt><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18 24 7l19 11v22H5Z" fill="var(--field)" /><path d="M10 40V24h11v16M27 40V24h11v16" fill="var(--pd-buff)" /><path d="M10 28h11m6 0h11m-28 4h11m6 0h11" /><path d="M2 19 24 6l22 13" stroke="var(--cold-accent)" stroke-width="3" /></svg>Warehouse</dt><dd>Only half the order fits. Storing the other 500 cases off site would cost $1,200.</dd></div><div><dt><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h24v21H4z" fill="var(--pd-buff)" /><path d="M28 19h9l7 9v6H28Z" fill="var(--cold-accent)" /><path d="M33 20v8h10M4 29h23" /><g fill="var(--field)"><circle cx="13" cy="35" r="4" /><circle cx="36" cy="35" r="4" /></g></svg>Transport</dt><dd>Moving those cases to storage and back would cost another $900.</dd></div></dl><p class="pd-note">In this example, the deal costs $100 more. Ask whether the supplier will honor the discount if you split the order across two deliveries.</p></figure>
+  </>
+)}
+
+{section === 'trial' && (
+  <>
+    <figure class="not-prose pd-figure pd-cost"><figcaption>How many charges can the trial absorb?</figcaption>
+          <p>Compare two sets of 100 loads. Each detention charge costs $150. The trial costs $600.</p>
+          <div class="pd-totals">
+            <div><b>Before the trial</b><strong>$1,800</strong></div>
+            <div class="pd-bar" aria-hidden="true"><i style="width:92.3077%"></i></div>
+            <small>12 charges</small>
+            <div><b>During the trial</b><strong data-total>$1,350</strong></div>
+            <div class="pd-bar" aria-hidden="true"><i data-charges style="width:38.4615%"></i><i class="pd-stripe" style="width:30.7692%"></i></div>
+            <small><span data-bill>5 charges ($750)</span> + <span class="pd-key">$600 trial cost</span></small>
+          </div>
+          <div role="group" aria-label="Charges during the trial" class="pd-choices" hidden>
+            <button type="button" aria-pressed="true" data-bills="5">5 charges</button>
+            <button type="button" aria-pressed="false" data-bills="8">8 charges</button>
+            <button type="button" aria-pressed="false" data-bills="9">9 charges</button>
+          </div>
+          <output aria-live="polite" data-result>$450 under the original bill</output>
+        <p class="pd-note">Four fewer charges cover the trial. A fifth avoided charge puts you ahead, provided other costs hold steady.</p></figure>
+  </>
+)}
+
+{section === 'decisions' && (
+  <>
+    <figure class="not-prose pd-figure "><figcaption>Two trucks, one door. Who makes the call?</figcaption>
+          <div class="pd-loads">
+            <div><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h24v21H4z" fill="var(--pd-buff)" /><path d="M28 19h9l7 9v6H28Z" fill="var(--cold-accent)" /><path d="M33 20v8h10M4 29h23" /><g fill="var(--field)"><circle cx="13" cy="35" r="4" /><circle cx="36" cy="35" r="4" /></g></svg><span><b>Load 41</b>8:00 booking<br>Arrived 8:28</span></div>
+            <div><svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h24v21H4z" fill="var(--pd-buff)" /><path d="M28 19h9l7 9v6H28Z" fill="var(--cold-accent)" /><path d="M33 20v8h10M4 29h23" /><g fill="var(--field)"><circle cx="13" cy="35" r="4" /><circle cx="36" cy="35" r="4" /></g></svg><span><b>Load 42</b>8:30 booking<br>Arrived 8:25</span></div>
+          </div>
+        <ol class="pd-steps"><li><b>Receiving lead</b><span>Keeps the 8:30 slot for Load 42 and offers the late driver the next opening at 9:15.</span></li><li><b>Dispatch</b><span>Checks whether the new time puts the driver’s next pickup at risk.</span></li><li><b>Manager</b><span>Steps in if the only way to fit both trucks in would delay an outbound load.</span></li></ol><p class="pd-note">Example for a site where the lead can rebook late arrivals within the shift.</p></figure>
+  </>
+)}
+
+{section === 'delays' && (
+  <>
+    <figure class="not-prose pd-figure "><figcaption>Which driver waited past the appointment?</figcaption>
+          <p>Both trucks booked 9:00 a.m. on different days. Each waited 30 minutes from check-in to the door.</p>
+          <div class="pd-times">
+            <div><span>8:30</span><span>9:00</span><span>9:30</span></div>
+            <b>Monday</b>
+            <div class="pd-time" aria-hidden="true"><i></i></div>
+            <span>Checked in at 8:30. At the door by 9:00.</span>
+            <b>Tuesday</b>
+            <div class="pd-time" aria-hidden="true"><i></i></div>
+            <span>Checked in at 9:00. At the door by 9:30.</span>
+          </div>
+        <p class="pd-note">Only Tuesday’s driver waited past the appointment. Ask the lead what occupied the door until 9:30.</p></figure>
+  </>
+)}
+
+<script src="./staffing.js"></script>

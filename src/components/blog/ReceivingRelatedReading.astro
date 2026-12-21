@@ -1,0 +1,33 @@
+---
+import { getCachedCollection } from '../../lib/cached-content';
+import { isPublished } from '../../lib/content-status';
+
+interface Props { kind: 'article' | 'video' }
+const isVideo = Astro.props.kind === 'video';
+const collection = isVideo ? 'videos' : 'posts';
+const slug = isVideo ? 'yt-_tzt10q2yta' : 'inbound-vs-outbound-logistics';
+const anchor = isVideo ? '' : '#where-inbound-and-outbound-meet-the-loading-dock';
+const href = `/${collection}/${slug}${anchor}`;
+const entry = (await getCachedCollection(collection)).find(item => item.slug === slug);
+const visible = entry && isPublished(entry.data.pubDate, Astro.locals.publicationDate ?? new Date());
+---
+
+{visible && entry && (
+  <p class="receiving-related">
+    <a href={href}>{isVideo
+      ? 'Watch the one-minute video on dock access and inventory shrinkage.'
+      : 'See how inbound and outbound loads share a dock.'}</a>
+  </p>
+)}
+
+<style>
+  .receiving-related a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--blog-link, #fe5000);
+    text-underline-offset: .15em;
+  }
+  .receiving-related a:is(:hover, :focus-visible) { text-decoration-thickness: .14em; }
+  .receiving-related a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>

@@ -1,0 +1,170 @@
+---
+import FigureStyle from './operations/FigureStyle.astro';
+import articleCalculators from './article-calculators.css?inline';
+import dwellValue from './dwell-value.css?inline';
+import './calculator-range.css';
+const times = [
+  ['Gate arrival', '08:00'], ['Check-in complete', '08:15'], ['Unloading starts', '08:45'],
+  ['Unloading ends', '09:35'], ['Gate departure', '09:45'],
+];
+const labels = ['Check-in', 'Waiting', 'Unloading', 'Release'];
+---
+<FigureStyle name="article-calculators" css={articleCalculators} />
+<FigureStyle name="dwell-value" css={dwellValue} />
+<form id="dwell-calculator" class="dd-calc not-prose" data-calc="DWELL" aria-label="Calculate truck dwell time" autocomplete="off">
+  <h3>Calculate truck dwell time</h3>
+  <p>Use local times for one visit under 24 hours. An earlier time counts as the next day. If the clocks change for daylight saving time during the visit, calculate the elapsed time separately.</p>
+  <div class="dd-fields">
+    {times.map(([label, time], i) => (
+      <div>
+        <label for={'dwell-x' + i}><span>{label}</span></label>
+        <span class="dd-time-pair">
+          <button type="button" aria-label={'Move ' + label.toLowerCase() + ' five minutes earlier'} data-step="-5">−</button>
+          <input type="time" name={'x' + i} id={'dwell-x' + i} value={time} required />
+          <button type="button" aria-label={'Delay ' + label.toLowerCase() + ' by five minutes'} data-step="5">+</button>
+        </span>
+      </div>
+    ))}
+  </div>
+  <output aria-live="off">
+    <span data-error role="status"></span>
+    <span class="dv-total" role="status"><strong>105 minutes on site</strong><span>08:00–09:45</span></span>
+    <span class="dv-bar" aria-hidden="true">
+      {labels.map((_, i) => <i class={'dv-stage-' + i}></i>)}
+    </span>
+    <span class="dv-choose">Pick a stage to test a shorter visit</span>
+    <span class="dv-stages" role="group" aria-label="Select a stage to test a shorter visit">
+      {labels.map((label, i) => (
+        <button type="button" class={'dv-stage-' + i} data-phase={i} aria-pressed={i === 1}>
+          <span><i></i>{label}</span>
+          <b>{[15, 30, 50, 10][i]} min</b>
+          <span>{times[i][1]}–{times[i + 1][1]}</span>
+        </button>
+      ))}
+    </span>
+    <span class="dv-note">The truck spent 55 minutes outside unloading, or 52% of the visit.</span>
+    <span class="dv-tip"><b></b> <span></span></span>
+    <span class="dv-scenario">
+      <label for="dwell-adjust"><span>Cut waiting by</span><b>15 min</b></label>
+      <input id="dwell-adjust" type="range" min="0" max="30" step="1" value="15" style="--fraction:.5" />
+      <span class="dv-model" role="status" aria-live="polite" aria-atomic="true"><b></b><span></span></span>
+    </span>
+    <span class="dv-send">
+      <button type="button" class="dv-copy">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2" /><path d="M5 16H3V3h13v2" />
+        </svg>
+        Copy shift note
+      </button>
+      <span role="status"></span>
+    </span>
+  </output>
+  <button type="reset">Reset example</button>
+</form>
+
+<script>
+  import { clock, measureVisit } from './article-calculators';
+  import { isInvalid, mark, onCalculator, paintTrack, readField, showWarning } from './calculator-controls';
+
+  const questions = ['What held up check-in?', 'Why the wait?', 'What slowed unloading?', 'What held up the exit?'];
+  const action = [
+    'Match the booking with the documents the gate clerk received. Could the carrier send the missing details ahead?',
+    'Find out when the door, crew and staging lane were each ready. Which one became available last?',
+    'Compare similar freight and pallet counts. Look for an interruption such as waiting for equipment, and keep every required inspection in the plan.',
+    'Check when the last pallet came off and when the driver got the receipt. Who had to confirm the count or sign?',
+  ];
+  const mins = (n: number) => n + (n === 1 ? ' minute' : ' minutes');
+
+  onCalculator('dwell-calculator', form => {
+    const fields = [...form.querySelectorAll<HTMLInputElement>('input[type=time]')];
+    const slider = form.querySelector<HTMLInputElement>('#dwell-adjust')!;
+    const phases = form.querySelectorAll<HTMLButtonElement>('[data-phase]');
+    const labels = [...phases].map(button => button.firstElementChild!.textContent!.trim().toLowerCase());
+    const bars = form.querySelectorAll<HTMLElement>('.dv-bar i');
+    const el = (selector: string) => form.querySelector<HTMLElement>(selector)!;
+    const status = el('.dv-send span');
+
+    function update() {
+      if (fields.some(isInvalid)) return showWarning(form, 'Complete the five times for this visit.');
+      const data = fields.map(readField);
+      const visit = measureVisit(data);
+      if (!visit) return showWarning(form, 'Check the order of the times. The visit must last at least a minute and less than 24 hours.');
+      showWarning(form);
+      const { total, outside, stages, focus, crossed } = visit;
+      const overview = mins(total) + ' on site';
+      const extent = clock(data[0]) + '–' + clock(data[4]) + (crossed ? ' next day' : '');
+      const summary = !stages[2] ? 'Unloading shows zero minutes. Verify the handling timestamps before drawing conclusions.' :
+        !outside ? 'The entire visit is recorded as unloading. Check whether the other stages were timed separately.' :
+          'The truck spent ' + mins(outside) + ' outside unloading, or ' + Math.round(100 * outside / total) + '% of the visit.';
+      const range = (i: number) => clock(data[i]) + '–' + clock(data[i + 1]);
+      let stage = focus;
+      let projection = '';
+      el('.dv-total strong').textContent = overview;
+      el('.dv-total span').textContent = extent;
+      el('.dv-note').textContent = summary + (crossed ? ' Check the times if the truck left the same day.' : '');
+
+      function project() {
+        const cut = slider.valueAsNumber;
+        const end = data[0] + total - cut;
+        const exit = clock(end) + (end >= 1440 ? ' next day' : '');
+        paintTrack(slider, mins(cut) + ' saved');
+        el('.dv-scenario label b').textContent = cut + ' min';
+        projection = cut ? 'If ' + labels[stage] + ' took ' + mins(cut) + ' less and all other stages stayed the same, the truck could leave at ' + exit + ' after ' + mins(total - cut) + ' on site.' :
+          'With no change, the truck leaves at ' + exit + ' after ' + mins(total) + ' on site.';
+        el('.dv-model b').textContent = 'Leave at ' + exit;
+        el('.dv-model span').textContent = mins(total - cut) + ' on site if other stages stay the same.';
+        status.textContent = '';
+      }
+
+      function select(i: number) {
+        stage = i;
+        phases.forEach((button, j) => mark(button, j === i));
+        bars.forEach((bar, j) => bar.classList.toggle('dv-selected', i === j));
+        el('.dv-tip b').textContent = questions[i];
+        el('.dv-tip span').textContent = action[i];
+        el('.dv-scenario label span').textContent = 'Cut ' + labels[i] + ' by';
+        const max = Math.min(total - 1, stages[i] - (i === 2 ? 1 : 0));
+        slider.max = String(max);
+        slider.valueAsNumber = Math.min(Math.ceil(stages[i] / 2), 15, max);
+        el('.dv-scenario').hidden = max <= 0;
+        project();
+        if (!max) projection = '';
+      }
+
+      phases.forEach((button, i) => {
+        button.disabled = !stages[i];
+        button.querySelector('b')!.textContent = stages[i] + ' min';
+        button.lastElementChild!.textContent = range(i);
+        bars[i].style.width = 100 * stages[i] / total + '%';
+        button.onclick = () => select(i);
+      });
+      slider.oninput = project;
+      el('.dv-copy').onclick = async () => {
+        const durations = stages.map((n, i) => range(i) + ' ' + labels[i] + ', ' + mins(n)).join('\n');
+        const note = [extent + ', ' + overview, durations, summary, action[stage], projection].filter(Boolean).join('\n');
+        try {
+          await navigator.clipboard.writeText(note);
+          status.textContent = 'Copied';
+        } catch {
+          const manual = document.createElement('textarea');
+          manual.readOnly = true;
+          manual.setAttribute('aria-label', 'Shift note');
+          manual.value = note;
+          manual.rows = 7;
+          status.replaceChildren(manual);
+          manual.focus();
+          manual.select();
+        }
+      };
+      select(focus);
+    }
+
+    for (const button of form.querySelectorAll<HTMLButtonElement>('[data-step]')) button.onclick = () => {
+      const field = button.parentElement!.querySelector('input')!;
+      const time = readField(field) || 0;
+      field.valueAsNumber = (time + Number(button.dataset.step) + 1440) % 1440 * 60000;
+      update();
+    };
+    return update;
+  });
+</script>

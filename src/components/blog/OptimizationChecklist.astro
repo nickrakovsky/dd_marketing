@@ -1,0 +1,260 @@
+---
+const tests = [
+  {
+    issue: 'Pickers retrace their steps',
+    trial: 'Move one fast seller closer to packing. Time the picker’s walk and the refill trips from reserve.',
+    sample: 'SKU and pick location',
+    records: 'Use the same pick list at both locations. Start and finish with full shelves. Count both workers’ minutes even when they overlap.',
+    volume: 'Order lines',
+    primary: { inputs: ['Walking minutes', 'Refill minutes'], measure: 'Labor seconds per line', factor: 60 },
+    check: { inputs: ['Lines picked incorrectly'], measure: 'Mispicks per 100 lines', factor: 100 },
+    decision: 'Keep the closer slot if it saves labor per line without increasing the mispick rate.',
+  },
+  {
+    issue: 'A bin is empty but the system shows stock',
+    trial: 'Check the last transfer against the physical count. Try confirming each refill by scanning the destination bin.',
+    sample: 'SKU and bin',
+    records: 'Match refill tasks to destination scans. Count empty visits from the pick log and time the extra work on the refill route.',
+    volume: 'Pick attempts',
+    primary: { inputs: ['Empty-bin stops'], measure: 'Empty stops per 100 picks', factor: 100 },
+    check: { inputs: ['Refill minutes'], measure: 'Refill minutes per 100 picks', factor: 100 },
+    decision: 'If stops fall but refill time rises, compare the extra minutes with the time pickers used to spend hunting for stock.',
+  },
+  {
+    issue: 'Unloaded pallets wait at receiving',
+    trial: 'Move putaway coverage to the busiest delivery window. Check whether the operator spends more time waiting for loads.',
+    sample: 'Lane and delivery window',
+    records: 'Match each receiving release to the first putaway scan. Add the wait times across comparable loads. Log gaps when the operator had no load ready.',
+    volume: 'Loads released',
+    primary: { inputs: ['Total load wait in minutes'], measure: 'Wait minutes per load', factor: 1 },
+    check: { inputs: ['Operator idle minutes'], measure: 'Idle minutes per load', factor: 1 },
+    decision: 'If the lane clears in time on both shifts, move the start earlier only if the earlier stock release justifies the extra idle time.',
+  },
+  {
+    issue: 'Packed orders miss the truck',
+    trial: 'Pack by carrier cutoff. Check the last staging scan for each departure, including the later trucks.',
+    sample: 'Route and departure window',
+    records: 'Compare the final staging scan to the time loading had to start. Match scheduled departures to gate exits. Count each truck once in each measure.',
+    volume: 'Scheduled trucks',
+    primary: { inputs: ['Trucks staged late'], measure: 'Late loads per 100 trucks', factor: 100 },
+    check: { inputs: ['Trucks leaving late'], measure: 'Late exits per 100 trucks', factor: 100 },
+    decision: 'If freight is ready earlier but departures still slip, check door and crew availability before changing the packing sequence again.',
+  },
+  {
+    issue: 'Work stalls at shift change',
+    trial: 'Hand over each open load with a named owner and one next task. Check how soon work resumes and whether anyone repeats a task.',
+    sample: 'Work area and shift change',
+    records: 'List loads ready for work at handover. For each load, time the gap to the first task scan on the new shift. Check the task history for repeats.',
+    volume: 'Loads handed over',
+    primary: { inputs: ['Total gap in minutes'], measure: 'Restart minutes per load', factor: 1 },
+    check: { inputs: ['Tasks repeated'], measure: 'Repeats per 100 loads', factor: 100 },
+    decision: 'Keep the handover change if work resumes sooner and repeat work does not rise. Trace any load with no new scan before closing the test.',
+  },
+  {
+    issue: 'Two teams enter the same receipt',
+    trial: 'Have the second team pull the original record by receipt ID. Check that the posted quantities and stock status still match.',
+    sample: 'Receipt type and systems',
+    records: 'Match the receiving log to posted stock by receipt ID. Count repeat entries and flag each missing or incorrect posting, including stock on hold.',
+    volume: 'Receipts checked',
+    primary: { inputs: ['Repeat entries'], measure: 'Reentries per 100 receipts', factor: 100 },
+    check: { inputs: ['Missing or incorrect receipts'], measure: 'Errors per 100 receipts', factor: 100 },
+    decision: 'Resolve any missing or inaccurate postings before extending the change. Check whether repeat entries per 100 receipts fell.',
+  },
+];
+---
+
+<section class="optimization not-prose" id="optimization-checklist" aria-label="Warehouse tests for your shift">
+  <div class="tests">
+    {tests.map(test => (
+      <label>
+        <input type="checkbox" value={JSON.stringify(test)} />
+        <span><strong>{test.issue}</strong>{test.trial}</span>
+      </label>
+    ))}
+  </div>
+  <div class="actions" hidden>
+    <div class="buttons">
+      <button type="button" data-notes>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M7 7h13v15H7zM3 17V2h13v2" />
+        </svg>
+        Copy shift notes
+      </button>
+      <button type="button" data-sheet>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M2 3h20v18H2zM2 9h20M2 15h20M10 9v12M16 9v12" />
+        </svg>
+        Copy for spreadsheet
+      </button>
+    </div>
+    <p role="status"></p>
+    <textarea readonly hidden rows="8" aria-label="Selected worksheet for manual copying"></textarea>
+  </div>
+</section>
+
+<script>
+  type Metric = { inputs: string[]; measure: string; factor: number };
+  type ShiftTest = {
+    issue: string;
+    trial: string;
+    sample: string;
+    records: string;
+    volume: string;
+    primary: Metric;
+    check: Metric;
+    decision: string;
+  };
+
+  function shiftNotes(rows: ShiftTest[]) {
+    return rows.map(test => {
+      const results = [test.primary, test.check];
+      const inputs = [test.volume, ...results.flatMap(result => result.inputs)];
+      return [
+        test.issue.toUpperCase(),
+        test.trial,
+        test.records,
+        '',
+        'Owner __________    ' + test.sample + ' __________',
+        'Shift and date    Before __________    Trial __________',
+        ...inputs.map(input => input + '    Before ____    Trial ____'),
+        '',
+        ...results.flatMap(result => [
+          result.measure + ' = ' + (result.inputs.length > 1 ? '(' + result.inputs.join(' + ') + ')' : result.inputs[0])
+            + (result.factor === 1 ? '' : ' × ' + result.factor) + ' ÷ ' + test.volume.toLowerCase(),
+          'Before ______    Trial ______    Change ______',
+        ]),
+        '',
+        test.decision,
+        'Keep / adjust / stop __________    Follow-up and date __________',
+      ].join('\n');
+    }).join('\n\n');
+  }
+
+  function spreadsheet(rows: ShiftTest[]) {
+    const sheet: string[][] = [];
+    for (const test of rows) {
+      sheet.push([test.issue], [test.trial], [test.records], ['Owner'], [test.sample],
+        ['Measure', 'Before', 'Trial', 'Change'], ['Shift and date']);
+      const volume = sheet.push([test.volume]);
+      const results = [test.primary, test.check].map(result => {
+        const first = sheet.length + 1;
+        result.inputs.forEach(input => sheet.push([input]));
+        return { ...result, first, last: sheet.length };
+      });
+      // With the first cell at A1, each array length is the row number just added.
+      for (const { measure, first, last, factor } of results) {
+        const rate = (col: string) => {
+          const values = col + first + ':' + col + last;
+          const count = col + volume;
+          return `=IF(AND(ISNUMBER(${count}),${count}>0,COUNT(${values})=${last - first + 1}),ROUND(SUM(${values})*${factor}/${count},2),"")`;
+        };
+        const line = sheet.length + 1;
+        const delta = `=IF(COUNT(B${line}:C${line})=2,ROUND(C${line}-B${line},2),"")`;
+        sheet.push([measure, rate('B'), rate('C'), delta]);
+      }
+      sheet.push([test.decision], ['Keep / adjust / stop'], ['Follow-up and date']);
+    }
+    return sheet.map(row => row.join('\t')).join('\n');
+  }
+
+  function initializeChecklist() {
+    const list = document.getElementById('optimization-checklist');
+    const actions = list?.querySelector<HTMLElement>('.actions');
+    if (!list || !actions?.hidden) return;
+    const boxes = Array.from(list.querySelectorAll<HTMLInputElement>('input'));
+    const status = actions.querySelector('[role="status"]')!;
+    const manual = actions.querySelector<HTMLTextAreaElement>('textarea[hidden]')!;
+    const notesButton = actions.querySelector<HTMLButtonElement>('[data-notes]')!;
+    const sheetButton = actions.querySelector<HTMLButtonElement>('[data-sheet]')!;
+    let rows: ShiftTest[] = [];
+
+    function update() {
+      const chosen = boxes.filter(box => box.checked);
+      rows = (chosen.length ? chosen : boxes).map(box => JSON.parse(box.value));
+      manual.hidden = true;
+      status.textContent = '';
+    }
+
+    async function copy(text: string, success: string) {
+      const selection = rows;
+      notesButton.disabled = sheetButton.disabled = true;
+      manual.hidden = true;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (selection === rows) status.textContent = success;
+      } catch {
+        if (selection !== rows) return;
+        status.textContent = 'Copy the selected text below.';
+        manual.value = text;
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+      } finally {
+        notesButton.disabled = sheetButton.disabled = false;
+      }
+    }
+    notesButton.addEventListener('click', () => copy(shiftNotes(rows), 'Shift notes copied.'));
+    sheetButton.addEventListener('click', () => copy(spreadsheet(rows), 'Copied for cell A1.'));
+    list.addEventListener('change', update);
+    update();
+    actions.hidden = false;
+  }
+  initializeChecklist();
+  document.addEventListener('astro:page-load', initializeChecklist);
+</script>
+
+<style>
+  .optimization {
+    margin: 1.75rem 0;
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.5 Inter, Arial, sans-serif;
+    container-type: inline-size;
+  }
+  .tests { border-block: 1px solid currentColor; }
+  label {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: clamp(.65rem, 3cqi, 1rem);
+    padding-block: 1rem;
+    cursor: pointer;
+    break-inside: avoid;
+  }
+  label + label { border-block-start: 1px solid var(--blog-rule, #d6c6ab); }
+  input { margin: .15rem 0 0; width: 1.3rem; height: 1.3rem; accent-color: #fe5000; cursor: pointer; }
+  strong, button { font: 650 1.25rem/1.25 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
+  strong { display: block; margin-bottom: .28rem; }
+  textarea {
+    width: 100%;
+    padding: .8rem;
+    background: var(--blog-surface, #efe2d2);
+    border-inline-start: 3px solid #fe5000;
+    color: inherit;
+    font: inherit;
+    font-size: .92rem;
+    white-space: pre-wrap;
+    resize: vertical;
+  }
+  .buttons { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    padding: .8rem 1rem;
+    border: 1px solid var(--blog-ink, #000);
+    color: var(--blog-canvas, #fff8ee);
+    background: var(--blog-ink, #000);
+    cursor: pointer;
+  }
+  [data-sheet] { color: inherit; background: transparent; }
+  svg { width: 1.1em; height: 1.1em; }
+  button:hover, button:active { box-shadow: inset 0 -3px #fe5000; }
+  button:disabled { cursor: wait; }
+  :focus-visible { outline: 2px solid var(--blog-ink, #000); outline-offset: 3px; }
+  p { margin: .75rem 0 0; font-size: .94rem; }
+  p:empty { display: none; }
+  [role="status"] { font-weight: 650; }
+  @container (max-width: 29rem) { button { width: 100%; } }
+  @media print { .actions { display: none; } }
+</style>

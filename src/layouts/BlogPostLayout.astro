@@ -30,6 +30,19 @@ const { frontmatter, readingTime, headings = [] as Heading[], relatedPosts = [],
 // hydration; this layout does not defer eager scripts or bundled component CSS.
 const richContentFirst = frontmatter.headerLayout === 'rich-content';
 const h2Headings = headings.filter((h: Heading) => h.depth === 2);
+const faqHeading: Heading = { depth: 2, slug: 'frequently-asked-questions', text: 'Frequently Asked Questions' };
+const pageAnchors = new Set(headings.map((heading: Heading) => heading.slug));
+const hasSeparateFaq = frontmatter.faq?.length && !pageAnchors.has(faqHeading.slug);
+if (hasSeparateFaq) h2Headings.push(faqHeading);
+
+// Keep heading links usable when an article moves its questions into the standard accordion.
+const faqItems = frontmatter.faq?.map((faq: { question: string; answer: string }) => {
+  if (!hasSeparateFaq) return faq;
+  const id = faq.question.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-');
+  if (!id || pageAnchors.has(id)) return faq;
+  pageAnchors.add(id);
+  return { ...faq, id };
+});
 
 // 2. Date Formatting
 const formattedDate = getFriendlyDate(frontmatter.pubDate);
@@ -267,31 +280,12 @@ if (priorityImgMatch) {
       <slot name="top-interactive" />
       
       {/*
-        `lg:grid` with explicit tracks replaces what used to be `lg:flex`.
-
-        This row has three children in DOM order: the TOC aside, the content
-        column, then #blog-right-sidebar (which lives AFTER the article, ~40KB
-        of HTML later). Under flex, the content column is `flex-grow` capped by
-        `xl:max-w-3xl`, so while the browser is still streaming the article the
-        sidebar does not exist yet and the column grows to its 768px cap. When
-        the sidebar finally parses it claims its 16rem, and the column reflows
-        768px -> 608px — every paragraph in the article re-wraps and moves. That
-        was a 0.05 desktop CLS on long posts, the single largest shift left on
-        the site.
-
-        Grid fixes it because track sizes come from the CONTAINER, not from the
-        children: all three columns are sized at the first layout whether or not
-        the third child has been parsed, so the content column is 608px from the
-        very first paint and never moves. The rendered result is identical to
-        the old settled state — the `max-w-2xl xl:max-w-3xl` on the column is
-        now inert (the track is always narrower) and is kept only as a guard.
-        Track widths must stay in sync with the asides' own `w-48 xl:w-56` and
-        `w-60 xl:w-64`, and with the `lg:gap-8 xl:gap-12` here.
+        Reserve the resources column before its HTML arrives to avoid reflow.
+        On small laptops keep the contents menu above the article. The third
+        column fits at xl, with 38rem left for the article at 1280px.
       */}
-      <div class="w-full max-w-7xl mx-auto px-4 md:px-12 pb-24 relative lg:grid lg:grid-cols-[12rem_minmax(0,1fr)_15rem] xl:grid-cols-[14rem_minmax(0,1fr)_16rem] lg:items-start lg:gap-8 xl:gap-12">
-        
-        {/* Desktop Side TOC (Visible on LG+) */}
-        <aside id="desktop-toc" class="desktop-toc-container hidden lg:block w-48 xl:w-56 flex-shrink-0 sticky bottom-12 self-end z-20 pr-4" aria-label="Table of Contents">
+      <div class="w-full max-w-7xl mx-auto px-4 md:px-12 pb-24 relative lg:grid lg:max-w-[65rem] xl:max-w-7xl lg:grid-cols-[minmax(0,1fr)_15rem] xl:grid-cols-[14rem_minmax(0,1fr)_16rem] lg:items-start lg:gap-8 xl:gap-12">
+        <aside id="desktop-toc" class="desktop-toc-container hidden xl:block w-56 flex-shrink-0 sticky bottom-12 self-end z-20 pr-4" aria-label="Table of Contents">
           {h2Headings.length > 0 && (
             <div class="space-y-6">
               <div class="space-y-2">
@@ -317,13 +311,13 @@ if (priorityImgMatch) {
         </aside>
 
         {/* Main Content Area */}
-        <div class="w-full min-w-0 max-w-2xl xl:max-w-3xl lg:mx-0 flex-grow relative">
+        <div class="w-full min-w-0 max-w-2xl mx-auto xl:max-w-3xl lg:mx-0 flex-grow relative">
           {/* Top Intro Slot (e.g. At A Glance summary & Note) rendered before mobile TOC */}
           <slot name="intro" />
 
           {/* Static TOC for Mobile — renders BELOW intro slot on mobile viewports */}
           {h2Headings.length > 0 && (
-            <div class="lg:hidden relative z-40 mb-12">
+            <div class="xl:hidden relative z-40 mb-12">
               <details class="group bg-[#F8EDD9] dark:bg-[var(--blog-surface)] rounded-xl border border-[#E5D3B3] dark:border-[var(--blog-control)] transition-colors duration-300 mobile-toc-details">
                 <summary class="list-none cursor-pointer p-4 flex items-center justify-between outline-none">
                   <span class="font-bruta uppercase text-[#fd4f00] dark:text-[var(--blog-link)] font-bold tracking-wider text-sm">Table of Contents</span>
@@ -413,7 +407,7 @@ if (priorityImgMatch) {
     {/* Automatic FAQ Rendering (Full Width) if frontmatter.faq exists */}
     {frontmatter.faq && frontmatter.faq.length > 0 && (
       <div class="w-full max-w-7xl mx-auto px-4 md:px-12 pb-12">
-        <FAQ content={{ faqs: frontmatter.faq }} />
+        <FAQ sectionId={hasSeparateFaq ? faqHeading.slug : undefined} faqs={faqItems} />
       </div>
     )}
 

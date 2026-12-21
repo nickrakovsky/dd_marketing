@@ -1,0 +1,35 @@
+---
+import FigureStyle from './operations/FigureStyle.astro';
+import dwellValue from './dwell-value.css?inline';
+---
+<FigureStyle name="dwell-value" css={dwellValue} />
+<ul class="dv-clocks not-prose">
+  <li>
+    <div class="dv-clock">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h15v11H1zM16 8h4l3 4v3h-7M7 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0m14 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0"></path></svg>
+      <b>Truck or trailer at a dock</b><span>Gate arrival<span class="dv-to"> to </span>gate exit</span>
+    </div>
+    <div>At a warehouse, distribution center or <a href="/posts/retail-case-studies">retail receiving site</a>, track each vehicle or trailer from arrival to exit. A trailer can have more than one tractor during a stay.</div>
+  </li>
+  <li>
+    <div class="dv-clock">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2zM6 8v8M10 8v8M14 8v8M18 8v8"></path></svg>
+      <b>Container at a terminal</b><span>Vessel discharge<span class="dv-to"> to </span>terminal pickup</span>
+    </div>
+    <div>For an import, one useful interval is discharge from the vessel to pickup at the terminal gate. Customs holds, paperwork, rail transfers and pickup availability can all affect it.</div>
+  </li>
+  <li>
+    <div class="dv-clock">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20l-4 6H5zM5 12V8h13v4M8 8V4h6v4M2 21q3-2 5 0t5 0t5 0t5 0"></path></svg>
+      <b>Vessel at a port</b><span>Port arrival<span class="dv-to"> to </span>port departure</span>
+    </div>
+    <div>A port call can include waiting for a berth, cargo work and departure. Time alongside the berth covers only part of that call. Weather or berth availability can add hours before work starts.</div>
+  </li>
+  <li>
+    <div class="dv-clock">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V5h13l6 7 1 4h-3M8 16h7M13 5v7h8M8 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0m11 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0"></path></svg>
+      <b>Last-mile vehicle at a delivery stop</b><span>Parking<span class="dv-to"> to </span>pulling away</span>
+    </div>
+    <div>A curbside measure can run from parking to pulling away. Walking to an apartment, getting access and collecting proof of delivery all take time. Circling the block looking for parking falls outside that particular measure.</div>
+  </li>
+</ul>

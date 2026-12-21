@@ -1,0 +1,77 @@
+---
+import FigureStyle from './operations/FigureStyle.astro';
+import dwellValue from './dwell-value.css?inline';
+---
+<FigureStyle name="dwell-value" css={dwellValue} />
+<div class="dv-fixes" id="dwell-reductions">
+  <details class="dv-fix" name="dwell-reductions" open>
+    <summary class="not-prose"><h3 id="1-match-appointment-slots-to-the-work">
+      <span class="dv-num">1</span>
+      <span>Match appointment slots to the work<small>The first rush spills into the next slot</small></span>
+    </h3></summary>
+    <p>Measure the time each load type actually uses a door and a crew. Reserve longer blocks for work that needs them. Give carriers a choice of quieter slots, explain how you treat early or missed appointments and tell dispatch when the plan changes. For a site that still takes walk-ins, leave room for their observed volume.</p>
+  </details>
+  <details class="dv-fix" name="dwell-reductions">
+    <summary class="not-prose"><h3 id="2-get-the-missing-paperwork-before-arrival">
+      <span class="dv-num">2</span>
+      <span>Get the missing paperwork before arrival<small>Gate staff have to chase an order number</small></span>
+    </h3></summary>
+    <p>Ask carriers to submit the booking number and required documents in advance. Route a missing order number to purchasing while the truck is still on the road. If an electronic bill of lading changes, make sure receiving can see the same version as the gatehouse.</p>
+  </details>
+  <details class="dv-fix" name="dwell-reductions">
+    <summary class="not-prose"><h3 id="3-make-the-next-action-visible">
+      <span class="dv-num">3</span>
+      <span>Make the next action visible<small>A driver checks in and then disappears from view</small></span>
+    </h3></summary>
+    <p>A scan can record a visit quickly, but someone has to act on a stalled load. With <a href="/benefits/digitize-operations">digital check-in and shared records</a>, give the yard lead a view of trucks still waiting, what each needs and who can clear the issue. Keep a fallback for a failed reader or network outage.</p>
+  </details>
+  <details class="dv-fix" name="dwell-reductions">
+    <summary class="not-prose"><h3 id="4-cover-the-gaps-between-teams">
+      <span class="dv-num">4</span>
+      <span>Cover the gaps between teams<small>The person who signs releases is on break</small></span>
+    </h3></summary>
+    <p>If a single clerk issues all the release documents, train an authorized backup for breaks. If you reward shorter visits, track errors, damage and missed checks alongside speed. A driver returning for corrected paperwork is a poor trade for a shorter recorded visit.</p>
+  </details>
+  <details class="dv-fix" name="dwell-reductions">
+    <summary class="not-prose"><h3 id="5-prepare-staging-space-and-freight">
+      <span class="dv-num">5</span>
+      <span>Prepare staging space and freight<small>The door is clear but the load can’t move</small></span>
+    </h3></summary>
+    <p>Give arriving drivers a clear waiting location and call them forward when the crew and staging lane are ready. For <a href="/posts/inbound-vs-outbound-logistics">outbound freight</a>, compare the time the order was picked and staged with the time the truck reached the door. If the order was still being picked, investigate the warehouse cutoff.</p>
+  </details>
+  <details class="dv-fix" name="dwell-reductions">
+    <summary class="not-prose"><h3 id="6-track-dropped-trailers-separately">
+      <span class="dv-num">6</span>
+      <span>Track dropped trailers separately<small>The driver has left and the yard is full</small></span>
+    </h3></summary>
+    <p>Suppose a driver drops a trailer at 08:00 and leaves at 08:12. The trailer leaves at 16:00. That visit used 12 minutes of the driver’s time on site and eight hours of trailer space. Both numbers matter when deciding how many yard positions and spare trailers you need.</p>
+    <p>A <a href="/posts/drop-trailer-vs-live-unload">drop trailer program</a> can free a driver while moving the delay into the yard. Keep a trailer ID, location, loaded or empty status and pickup commitment until the equipment actually leaves.</p>
+  </details>
+  <details class="dv-fix" name="dwell-reductions">
+    <summary class="not-prose"><h3 id="7-check-what-improved-downstream">
+      <span class="dv-num">7</span>
+      <span>Check what improved downstream<small>The gate is faster but departures are still late</small></span>
+    </h3></summary>
+    <p>Review a small set of <a href="/posts/warehouse-kpis">warehouse KPIs</a> together. Pair dwell by stage with loads completed, open visits, errors and on-time departure. Compare a change across similar shifts before applying it to every carrier.</p>
+  </details>
+</div>
+
+<script>
+  import { onArticle } from './calculator-controls';
+
+  function revealFix() {
+    const row = document.getElementById(location.hash.slice(1))?.closest<HTMLDetailsElement>('details.dv-fix');
+    if (row) row.open = true;
+  }
+  onArticle('dwell-reductions', group => {
+    // Older browsers don't support the native details name group yet.
+    if (!('name' in document.createElement('details'))) {
+      const rows = group.querySelectorAll('details');
+      for (const row of rows) row.addEventListener('toggle', () => {
+        if (row.open) for (const other of rows) if (other !== row) other.open = false;
+      });
+    }
+    revealFix();
+  });
+  window.addEventListener('hashchange', revealFix);
+</script>

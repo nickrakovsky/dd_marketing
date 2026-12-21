@@ -1,0 +1,47 @@
+<figure class="twin-replay not-prose" id="door-release-check">
+  <figcaption>Shift log for Door&nbsp;2 and Lane&nbsp;B</figcaption>
+  <div class="key" aria-hidden="true">
+    <span>Occupied</span>
+    <span>Blocking the next load</span>
+  </div>
+  <div class="scale" aria-hidden="true">
+    <span>3:25</span><strong>Booked for 3:40</strong><span>3:50</span>
+  </div>
+  <div class="track door" aria-hidden="true"></div>
+  <p><strong>Door 2</strong> <span>Free at 3:35 p.m.</span></p>
+  <div class="track lane" aria-hidden="true"><span></span></div>
+  <p><strong>Lane B</strong> <span>Free at 3:47 p.m.</span></p>
+</figure>
+
+<style>
+  .twin-replay {
+    /* 25 minutes from 3:25. The booking falls 15 minutes into the chart. */
+    --booking: 60%;
+    --late: repeating-linear-gradient(-45deg, #fe5000 0 5px, var(--blog-canvas, #fff8ee) 5px 8px);
+    margin: 1.65rem 0;
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    break-inside: avoid;
+  }
+  figcaption { font: 600 1.45rem/1.2 'DD-Recoleta', Georgia, serif; text-wrap: balance; }
+  .key { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .9rem 0 1.2rem; font-size: .9rem; }
+  .key span { display: flex; align-items: center; gap: .4rem; }
+  .key span::before { content: ''; width: 1rem; height: 1rem; background: currentColor; }
+  .key span:last-child::before { background: var(--late); }
+  p, .scale { display: flex; justify-content: space-between; gap: .25rem .75rem; flex-wrap: wrap; margin: .35rem 0 0; }
+  .scale { position: relative; font-size: .9rem; margin-bottom: .6rem; }
+  .scale strong { position: absolute; left: var(--booking); transform: translateX(-50%); white-space: nowrap; }
+  .track { position: relative; height: 1.7rem; background: var(--blog-surface, #efe2d2); }
+  .track::before { content: ''; display: block; height: 100%; background: currentColor; }
+  .door::before { width: 40%; }
+  .lane { margin-top: 1.15rem; }
+  .lane::before { width: var(--booking); }
+  .lane span { position: absolute; inset: 0 12% 0 var(--booking); background: var(--late); }
+  .track::after { content: ''; position: absolute; left: var(--booking); top: -.25rem; bottom: -.25rem; border-left: 2px solid #fe5000; }
+  @media (forced-colors: active) {
+    .twin-replay { --late: linear-gradient(Highlight, Highlight); }
+    .track::before, .lane span, .key span::before { forced-color-adjust: none; color: CanvasText; }
+    .track::after { border-color: Highlight; }
+  }
+</style>

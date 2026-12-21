@@ -1,0 +1,303 @@
+/* One ink and paper fleet from the tractor's trip to the equipment record. */
+#content .dv {
+  --dv-ink: #000;
+  --dv-muted: rgb(0 0 0 / 0.73);
+  --dv-paper: #fff5e1;
+  --dv-beige: #efe2d2;
+  --dv-rule: rgb(0 0 0 / 0.24);
+  --dv-accent: #fd4f00;
+  container: drop-figure / inline-size;
+  break-inside: avoid;
+  border-block: 1px solid var(--dv-rule);
+  padding: 1.25em 0;
+  margin: 1.55em 0;
+  color: var(--dv-ink);
+  text-align: center;
+}
+@media screen {
+  .dark #content .dv {
+    --dv-ink: #fff5e1;
+    --dv-muted: rgb(255 245 225 / 0.8);
+    --dv-paper: #181818;
+    --dv-beige: #303030;
+    --dv-rule: rgb(255 245 225 / 0.32);
+  }
+}
+#content .dv :where(ol, li, dl, dt, dd, div, p, span, figcaption) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: inherit;
+  font: 500 0.92rem/1.45 var(--cold-sans);
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+#content .dv figcaption {
+  font: 650 1.24em/1.2 var(--cold-serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin-bottom: 1.2rem;
+}
+#content .dv b {
+  color: var(--dv-ink);
+  font-weight: 700;
+}
+#content .dv svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  color: var(--dv-ink);
+}
+#content .dv .dv-beige {
+  fill: var(--dv-beige);
+}
+#content .dv .dv-paper {
+  fill: var(--dv-paper);
+}
+#content .dv .dv-accent {
+  fill: var(--dv-accent);
+}
+#content .dv .dv-route {
+  stroke: var(--dv-accent);
+}
+#content .dv p {
+  margin: 1.2rem auto 0;
+  padding: 0.75rem 1rem;
+  background: var(--dv-beige);
+  color: var(--dv-ink);
+  border-radius: 0.33rem;
+  text-wrap: balance;
+}
+#content .dv-power ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+}
+#content .dv-power li div {
+  color: var(--dv-muted);
+  text-wrap: balance;
+}
+#content .dv-power b {
+  display: block;
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+  font-size: 1rem;
+}
+#content .dv-power svg {
+  max-width: 14rem;
+  margin: 0 auto 0.65rem;
+}
+#content .dv-balance {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+#content .dv-balance svg {
+  max-width: 19rem;
+  margin: auto;
+}
+#content .dv-balance dl div {
+  padding: 0.48rem 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+}
+#content .dv-balance dd {
+  font-size: 1.02rem;
+  line-height: 1.2;
+  font-weight: 650;
+  flex: none;
+}
+#content .dv-balance dl div:last-child {
+  border-top: 1px solid var(--dv-rule);
+}
+#content .dv-balance dl div:last-child :is(dt, dd) {
+  font-weight: 750;
+}
+#content .dv-moves ol {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 35rem;
+  margin: auto;
+}
+#content .dv-moves li {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 7%;
+  align-items: center;
+  text-align: left;
+}
+#content .dv-moves li + li {
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--dv-rule);
+}
+#content .dv-moves b {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.36;
+}
+#content .dv-moves span {
+  color: var(--dv-muted);
+}
+#content .dv-journey {
+  max-width: 37rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3%;
+  align-items: center;
+}
+#content .dv-journey svg {
+  margin: 0 auto 0.55rem;
+  max-width: 10rem;
+}
+#content .dv-journey :is(time, b) {
+  display: block;
+  font: 700 1rem/1.3 var(--cold-sans);
+  text-wrap: balance;
+}
+#content .dv-arrows span {
+  display: block;
+  color: var(--dv-muted);
+}
+#content .dv .dv-arrows svg {
+  margin: 0.3rem auto;
+}
+#content .dv-bookings svg {
+  max-width: 6.25rem;
+}
+#content .dv-bookings time {
+  color: var(--dv-ink);
+  font-size: 1.15rem;
+  margin-bottom: 0.26rem;
+  white-space: nowrap;
+}
+#content .dv-bookings .dv-journey > div {
+  color: var(--dv-muted);
+}
+#content .dv-bookings .dv-gap {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.4rem;
+}
+#content .dv-gap span {
+  position: relative;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--dv-ink);
+}
+#content .dv-gap span::before,
+#content .dv-gap span::after {
+  content: '';
+  position: absolute;
+  top: -4.5px;
+  height: 8px;
+  width: 8px;
+  background: var(--dv-ink);
+  border-radius: 50%;
+}
+#content .dv-gap span::before {
+  left: 0;
+}
+#content .dv-gap span::after {
+  right: 0;
+}
+#content .dv-clocks dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 32rem;
+  margin: auto;
+}
+#content .dv-clocks dl div + div {
+  border-left: 1px solid var(--dv-rule);
+}
+#content .dv-clocks svg {
+  margin: 0 auto 0.68rem;
+  width: auto;
+  max-width: 95%;
+  height: clamp(2.6rem, 15cqi, 4.2rem);
+}
+#content .dv-clocks dt {
+  color: var(--dv-muted);
+}
+#content .dv-clocks dd {
+  font: 700 clamp(1.7rem, 7cqi, 2.4rem)/1.22 var(--cold-sans);
+  letter-spacing: -0.04em;
+}
+@container drop-figure (max-width:34rem) {
+  #content .dv-power ol {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  #content .dv-power li {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    gap: 4%;
+    align-items: center;
+    text-align: left;
+  }
+  #content .dv-power li div {
+    text-wrap: pretty;
+  }
+  #content .dv-power svg {
+    margin: 0;
+  }
+  #content .dv-balance {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+  #content .dv-balance svg {
+    width: 86%;
+    max-width: 15rem;
+  }
+  #content .dv-balance dl {
+    max-width: 20rem;
+    margin: auto;
+    width: 100%;
+  }
+  #content .dv-journey {
+    grid-template-columns: 1fr 1.1fr 1fr;
+    gap: 2%;
+  }
+  #content .dv .dv-arrows span,
+  #content .dv .dv-gap span {
+    font-size: 0.84rem;
+    line-height: 1.33;
+    text-wrap: balance;
+  }
+  #content .dv .dv-journey :is(b, time) {
+    font-size: 0.95rem;
+  }
+}
+@container drop-figure (max-width:22rem) {
+  #content .dv-power li {
+    grid-template-columns: 35% 1fr;
+  }
+  #content .dv-moves li {
+    grid-template-columns: 37% 1fr;
+    gap: 4%;
+  }
+  #content .dv-power b,
+  #content .dv-moves b {
+    font-size: 0.94rem;
+  }
+  #content .dv-bookings .dv-journey {
+    grid-template-columns: 1fr 0.85fr 1fr;
+  }
+  #content .dv-bookings .dv-journey > div {
+    font-size: 0.86rem;
+  }
+  #content .dv p {
+    padding: 0.72rem;
+  }
+}
+@media print {
+  #content .dv {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

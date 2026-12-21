@@ -1,0 +1,159 @@
+---
+import styles from './congestion.css?inline';
+import FigureStyle from './FigureStyle.astro';
+
+interface Props { section: 'arrivals' | 'transfer' | 'visit' }
+const { section = 'arrivals' } = Astro.props;
+---
+<FigureStyle name="congestion" css={styles} />
+
+{section === 'arrivals' && (
+  <>
+    <figure class="cg-panel cg-plan not-prose" id="arrival-pattern" aria-labelledby="cg-title">
+          <figcaption id="cg-title">Twelve trucks, two doors</figcaption>
+          <p>Both doors open at 7 a.m. Each truck needs one hour at a door. What happens if you stagger arrivals?</p>
+          <div class="cg-schedules" role="group" aria-label="Choose an arrival schedule" hidden>
+            <button type="button" aria-pressed="true" data-batch="12">All at 7 am</button>
+            <button type="button" aria-pressed="false" data-batch="4">4 per hour</button>
+            <button type="button" aria-pressed="false" data-batch="2">2 per hour</button>
+          </div>
+          <noscript><p>All 12 trucks arrive at 7 a.m.</p></noscript>
+          <div class="cg-plot" aria-hidden="true">
+            <svg width="0" height="0" style="position:absolute"><defs>
+              <g id="cg-hauler" stroke="#181713" stroke-linejoin="round" stroke-width="1.7" fill="#fff5e1">
+                <path d="M1 5h13v12H1zM14 9h5l4 5v3h-9z" />
+                <path d="M17 10v3h4" fill="none" />
+                <circle cx="6" cy="18" r="2.35" /><circle cx="18.5" cy="18" r="2.35" />
+              </g>
+            </defs></svg>
+            <div class="cg-row cg-ruler"><span>Trucks</span><div>
+              <span>7 am</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>1 pm</span>
+            </div></div>
+            <div class="cg-row">
+              <span>1 &amp; 2</span>
+              <div class="cg-axis">
+                <span class="cg-wait" style="--duration:0;--end:0"></span>
+                <span class="cg-service" style="--start:0">
+                  <svg viewBox="0 0 52 24" width="52" height="24">
+                    <use href="#cg-hauler" x="0" /><use href="#cg-hauler" x="28" />
+                  </svg>
+                </span>
+              </div>
+            </div><div class="cg-row">
+              <span>3 &amp; 4</span>
+              <div class="cg-axis">
+                <span class="cg-wait" style="--duration:1;--end:1"></span>
+                <span class="cg-service" style="--start:1">
+                  <svg viewBox="0 0 52 24" width="52" height="24">
+                    <use href="#cg-hauler" x="0" /><use href="#cg-hauler" x="28" />
+                  </svg>
+                </span>
+              </div>
+            </div><div class="cg-row">
+              <span>5 &amp; 6</span>
+              <div class="cg-axis">
+                <span class="cg-wait" style="--duration:2;--end:2"></span>
+                <span class="cg-service" style="--start:2">
+                  <svg viewBox="0 0 52 24" width="52" height="24">
+                    <use href="#cg-hauler" x="0" /><use href="#cg-hauler" x="28" />
+                  </svg>
+                </span>
+              </div>
+            </div><div class="cg-row">
+              <span>7 &amp; 8</span>
+              <div class="cg-axis">
+                <span class="cg-wait" style="--duration:3;--end:3"></span>
+                <span class="cg-service" style="--start:3">
+                  <svg viewBox="0 0 52 24" width="52" height="24">
+                    <use href="#cg-hauler" x="0" /><use href="#cg-hauler" x="28" />
+                  </svg>
+                </span>
+              </div>
+            </div><div class="cg-row">
+              <span>9 &amp; 10</span>
+              <div class="cg-axis">
+                <span class="cg-wait" style="--duration:4;--end:4"></span>
+                <span class="cg-service" style="--start:4">
+                  <svg viewBox="0 0 52 24" width="52" height="24">
+                    <use href="#cg-hauler" x="0" /><use href="#cg-hauler" x="28" />
+                  </svg>
+                </span>
+              </div>
+            </div><div class="cg-row">
+              <span>11 &amp; 12</span>
+              <div class="cg-axis">
+                <span class="cg-wait" style="--duration:5;--end:5"></span>
+                <span class="cg-service" style="--start:5">
+                  <svg viewBox="0 0 52 24" width="52" height="24">
+                    <use href="#cg-hauler" x="0" /><use href="#cg-hauler" x="28" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="cg-legend"><span>Waiting</span><span>At a door</span></div>
+          </div>
+          <output aria-live="polite" aria-atomic="true">
+            <span><strong>10</strong>trucks waiting at peak</span>
+            <span><strong>30 hrs</strong>total driver wait</span>
+            <span><strong>1 pm</strong>last trucks out</span>
+          </output>
+          <p class="cg-explanation">The first two trucks go straight to a door. The last two wait five hours to start unloading.</p>
+        </figure>
+  </>
+)}
+
+{section === 'transfer' && (
+  <>
+    <figure class="cg-transfer not-prose">
+          <figcaption>One trailer, four updates</figcaption>
+          <ol><li>
+              <svg width="56" height="56" viewBox="0 0 56 56" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="11" width="42" height="38" rx="4" fill="var(--field)" />
+               <path d="M7 20h42V14q0-3-3-3H10q-3 0-3 3Z" fill="var(--cold-accent)" />
+               <path d="M16 7v8M40 7v8M14 26h3m5 0h3m5 0h3m5 0h3M14 34h3m5 0h3m-11 8h3m5 0h3" />
+               <circle cx="40" cy="40" r="11.5" fill="var(--cold-accent)" />
+               <path d="m35 40 4 4 6-8" stroke="#24211d" /></svg>
+              <div><b>Book the visit</b>The booking reaches the WMS. Receiving assigns a crew.</div>
+            </li><li>
+              <svg width="56" height="56" viewBox="0 0 56 56" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 28h40v17H6z" fill="var(--field)" />
+               <path d="M11 45v5m7-5v5m21-5v5" stroke-width="3" />
+               <path d="M8 40h36" stroke="var(--cold-accent)" stroke-dasharray="6 4" />
+               <path d="M29 5c8 0 13 5 13 12 0 9-13 18-13 18S16 26 16 17C16 10 21 5 29 5Z" fill="var(--cold-accent)" />
+               <circle cx="29" cy="17" r="4.5" fill="var(--field)" /><path d="M3 51h49" /></svg>
+              <div><b>Stage the trailer</b>The spotter parks in lane B and confirms the location in the YMS.</div>
+            </li><li>
+              <svg width="56" height="56" viewBox="0 0 56 56" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 49V9h46v40M2 9h52V5H2zm0 40h52" fill="var(--field)" />
+               <path d="M12 49V15h32v34M12 21h32m-32 6h32" />
+               <path d="M16 46V30h24v16Z" fill="var(--cold-accent)" />
+               <path d="M20 33h16v6H20Z" fill="var(--field)" />
+               <path d="M16 46h24m-15-4h6M19 48v2m18-2v2" /></svg>
+              <div><b>Move to Door 3</b>Receiving calls for the trailer. The YMS sends the spotter to lane B.</div>
+            </li><li>
+              <svg width="56" height="56" viewBox="0 0 56 56" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 24h21v20H7zm21 0h21v20H28z" fill="var(--field)" />
+               <path d="M17 4h22v20H17z" fill="var(--cold-accent)" />
+               <path d="M26 4v7h4V4M15 24v7h5v-7m16 0v7h5v-7M3 44h50v4H3zm5 4v4m20-4v4m20-4v4" /></svg>
+              <div><b>Finish unloading</b>Receiving updates the WMS. The spotter moves the empty trailer to pickup.</div>
+            </li></ol>
+        </figure>
+  </>
+)}
+
+{section === 'visit' && (
+  <>
+    <span id="shift-log" aria-hidden="true"></span>
+    <aside class="dd-example cg-sheet not-prose"><h3 id="shift-observation-sheet">Shift observation sheet</h3><p>This example follows a 7 a.m. appointment at Door 3. Use the same sequence of events on each shift.</p><div class="cg-visit">
+          <dl><div><dt>Gate arrival</dt><dd>6:55</dd></div><div><dt>Check-in</dt><dd>7:00</dd></div><div><dt>At Door 3</dt><dd>7:15</dd></div><div><dt>Unload starts</dt><dd>7:20</dd></div><div><dt>Unload ends</dt><dd>7:55</dd></div><div><dt>Paperwork signed</dt><dd>8:20</dd></div><div><dt>Door clear</dt><dd>8:25</dd></div><div><dt>Gate exit</dt><dd>8:30</dd></div></dl>
+          <div class="cg-split">
+            <strong>90 minutes from check-in to exit</strong>
+            <div aria-hidden="true"></div>
+            <ul>
+              <li>Before unloading<b>20 min</b></li>
+              <li>Unloading<b>35 min</b></li>
+              <li>Waiting for paperwork<b>25 min</b></li>
+              <li>Clearing the door and exiting<b>10 min</b></li>
+            </ul>
+          </div>
+        </div><p>The driver waited five minutes before check-in. At Door 3, the truck took <strong>35 minutes to unload</strong> and held the door for <strong>another 30 minutes</strong> after the last pallet came off. Paperwork accounted for 25 of those minutes.</p></aside>
+  </>
+)}
+
+<script src="./congestion.js"></script>

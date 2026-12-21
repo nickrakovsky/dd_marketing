@@ -1,0 +1,129 @@
+---
+import { compareDoors } from './warehouse-twin-schedule';
+const initial = compareDoors(45, 2);
+---
+
+<figure class="twin-schedule not-prose" id="compare-dock-assignments">
+  <figcaption>Which door should take the inbound trailer?</figcaption>
+  <fieldset class="inputs" disabled>
+    <div>
+      <div class="duration">
+        <label for="twin-unload">Unloading time</label>
+        <strong data-duration>45 min</strong>
+      </div>
+      <input id="twin-unload" type="range" min="10" max="70" step="5" value="45" aria-valuetext="45 minutes" />
+    </div>
+    <fieldset>
+      <legend>Crews available</legend>
+      <div class="crew">
+        <label><input type="radio" name="twin-crews" value="1" />One</label>
+        <label><input type="radio" name="twin-crews" value="2" checked />Two</label>
+      </div>
+    </fieldset>
+  </fieldset>
+  <div class="key" aria-hidden="true">
+    <span><i class="busy"></i>Unload and clear</span>
+    <span><i class="delay"></i>Pickup wait</span>
+  </div>
+  {initial.assignments.map(plan => (
+    <div class="assignment" style={`--start:${plan.start};--end:${plan.free};--wait:${plan.late}`}>
+      <p class="plan"><strong>Use Door {plan.door}</strong> <span data-interval>{plan.interval}</span></p>
+      <div class="chart" aria-hidden="true">
+        <div class="busy"></div>
+        <div class="delay"></div>
+        <span class="appointment"></span>
+      </div>
+      <div class="scale" aria-hidden="true"><span>2:30</span><strong>3:00</strong><span>3:30</span><span>4:00</span></div>
+      <p data-result>{plan.result}</p>
+    </div>
+  ))}
+  <div class="choice" role="status" aria-atomic="true">
+    <strong>Send the trailer to Door <span data-door>{initial.preferred}</span>.</strong>
+    <p data-why>{initial.why}</p>
+  </div>
+</figure>
+
+<script>
+  import { compareDoors } from './warehouse-twin-schedule';
+
+  function initializeSchedule() {
+    const figure = document.getElementById('compare-dock-assignments');
+    const inputs = figure?.querySelector<HTMLFieldSetElement>('.inputs');
+    if (!figure || !inputs?.disabled) return;
+
+    const duration = inputs.querySelector<HTMLInputElement>('[type="range"]')!;
+    const shared = inputs.querySelector<HTMLInputElement>('[value="1"]')!;
+    const rows = figure.querySelectorAll<HTMLElement>('.assignment');
+    const update = () => {
+      const minutes = duration.valueAsNumber;
+      const plan = compareDoors(minutes, shared.checked ? 1 : 2);
+      duration.setAttribute('aria-valuetext', minutes + ' minutes');
+      figure.querySelector('[data-duration]')!.textContent = minutes + ' min';
+      plan.assignments.forEach((assignment, i) => {
+        const row = rows[i];
+        row.style.setProperty('--end', String(assignment.free));
+        row.style.setProperty('--wait', String(assignment.late));
+        row.querySelector('[data-interval]')!.textContent = assignment.interval;
+        row.querySelector('[data-result]')!.textContent = assignment.result;
+      });
+      figure.querySelector('[data-door]')!.textContent = String(plan.preferred);
+      figure.querySelector('[data-why]')!.textContent = plan.why;
+    };
+    inputs.addEventListener('input', update);
+    update();
+    inputs.disabled = false;
+  }
+  initializeSchedule();
+  document.addEventListener('astro:page-load', initializeSchedule);
+</script>
+
+<style>
+  .twin-schedule {
+    margin: 1.75rem 0;
+    background: var(--blog-surface, #efe2d2);
+    padding: clamp(1rem, 4%, 1.75rem);
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    container-type: inline-size;
+  }
+  figcaption, .choice strong { font: 600 1.5rem/1.15 'DD-Recoleta', Georgia, serif; }
+  p, fieldset, legend { margin: 0; padding: 0; min-width: 0; border: 0; }
+  .inputs { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: 1.5rem; margin: 1.2rem 0; }
+  .duration { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .75rem; }
+  legend, label { font-weight: 600; }
+  input[type=range] { width: 100%; height: 44px; margin: .35rem 0 0; display: block; cursor: pointer; accent-color: var(--blog-ink, #000); }
+  .crew { display: grid; grid-template-columns: 1fr 1fr; margin-top: .35rem; }
+  .crew label { display: grid; place-items: center; position: relative; min-height: 44px; border: 1px solid currentColor; }
+  .crew label:has(:checked) { background: var(--blog-ink, #000); color: var(--blog-canvas, #fff8ee); border-color: var(--blog-ink, #000); }
+  .crew input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  .crew label:has(:focus-visible), input[type=range]:focus-visible { outline: 2px solid currentColor; outline-color: var(--blog-ink, #000); outline-offset: 3px; }
+  .key { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1.25rem; font-size: .925rem; }
+  .key span { display: flex; gap: .45rem; align-items: center; }
+  .key i { width: 1.4rem; height: 1rem; }
+  .busy { background: var(--blog-ink, #000); }
+  .delay { background: repeating-linear-gradient(-45deg, #fe5000 0 4px, var(--blog-canvas, #fff8ee) 4px 7px); }
+  .assignment { margin: 1.15rem 0; }
+  .plan { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; }
+  /* 90 minutes from 2:30 to 4:00, with the pickup due 30 minutes in. */
+  .chart { position: relative; margin: .55rem 0 .25rem; background: var(--blog-canvas, #fff8ee); height: 2.45rem; }
+  .chart .busy, .chart .delay { position: absolute; }
+  .chart .busy { top: 0; height: 58%; left: calc(var(--start) * 100% / 90); width: calc((var(--end) - var(--start)) * 100% / 90); }
+  .chart .delay { bottom: 0; height: 42%; left: calc(100% / 3); width: calc(var(--wait) * 100% / 90); }
+  .appointment { position: absolute; left: calc(100% / 3); top: -.25rem; bottom: -.25rem; border-left: 2px solid #fe5000; }
+  .scale { display: flex; justify-content: space-between; font-size: .9rem; position: relative; margin-bottom: .35rem; }
+  .scale strong, .scale span:nth-child(3) { position: absolute; left: calc(100% / 3); transform: translateX(-50%); }
+  .scale span:nth-child(3) { left: calc(200% / 3); }
+  .choice { margin-top: 1.4rem; }
+  .choice p { margin-top: .45rem; }
+  @container (max-width: 29rem) {
+    .inputs { grid-template-columns: 1fr; gap: .35rem; }
+    .key { gap: .4rem .8rem; }
+    .plan, [data-result] { font-size: .95rem; }
+  }
+  @media (forced-colors: active) {
+    .busy { background: CanvasText; forced-color-adjust: none; }
+    .delay { background: Highlight; forced-color-adjust: none; }
+    .crew label:has(:checked) { text-decoration: underline; }
+  }
+</style>
