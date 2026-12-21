@@ -1,0 +1,43 @@
+---
+title: "Why I don’t want a carrier waiting on your ERP"
+description: "A carrier enters a purchase order number. Do you really want them waiting for your ERP to send the order back every time they book a truck?"
+author: "Nick Rakovsky"
+category: "Facility Operations"
+showToc: false
+pubDate: "2026-12-24T06:30:00-08:00"
+cardImage: "../../assets/blog-images/what-is-a-freight-management-system-cover.png"
+cardAlt: "A worker checking a handheld device as freight moves through the yard."
+postType:
+  discriminant: article
+  value: {}
+---
+
+“Oh, so you’re pulling that order live from our ERP?”
+
+I get that quite a bit when I’m doing DataDocks demos. I’ll be showing somebody how a carrier books an appointment. I put in a purchase order number and up comes the order.
+
+My answer is no. I think that’s a terrible idea.
+
+If we did that, we’d be relying 100% on the speed of whatever platform you’re using. Your ERP could be running perfectly fine all day and hit a slowdown right when the carrier goes in to book.
+
+Let’s say it takes five seconds to get the order back. In the meantime, the carrier’s started filling everything in. Now we get the order and find out, “Oh, for this type of load, this field’s required.” We’ve got to go back and change the form on them.
+
+You don’t want somebody saying, “I hate booking with these guys. I put an order number in, it takes five seconds, then everything changes and I’ve got to go back and re-enter half the stuff I just put in.”
+
+That reflects on your company.
+
+## So is it real time?
+
+Yeah, it is. With a lot of our integrations, as soon as somebody on your team makes a change to that PO, your system <SmartLink href="https://martinfowler.com/articles/201701-event-driven.html" anchorText="pushes the update into DataDocks" title="What do you mean by “Event-Driven”?" snippet="Martin Fowler · 2017" />.
+
+By the time the carrier goes in to book, we’ve already got the order. We know what they’re allowed to do and what information you need from them. We don’t have to go back to your ERP while the carrier’s sitting there.
+
+## How about going the other way?
+
+Once the appointment’s booked, we push that information back to your system. Say we lose the connection. Okay, we’ll retry it.
+
+In one case, a customer’s login credentials had changed on the other platform. We could’ve kept trying with the old credentials all day.
+
+Our team monitors those updates, so we were able to get ahold of the customer and say, “Hey, just so you know, these aren’t going through. You’ve got to update your credentials.”
+
+They didn’t even know they had an issue.

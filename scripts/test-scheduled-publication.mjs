@@ -33,7 +33,10 @@ const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 await access(originalWorker).catch(() => {
   throw new Error(`No production Worker at ${originalWorker}. Run npm run build first.`);
 });
-assert.equal(slots.length, 66, 'The six YouTube companions extend the daily queue through December 18');
+assert.equal(slots.length, 72, 'Recording 39 extends the weekday queue through December 29');
+assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 66))),
+  'af3e50fd8c3eeea7edc8e4daf89807de16530a896a469304d0f05f00904c2609',
+  'Appending Recording 39 must preserve the first 66 schedule records');
 assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 61))),
   'ee421a55be15f8412ea333ddd6e6f51e6d7a563ed9e8d1e40bf44f9fd09cbef5',
   'Appending the five companions must preserve the first 61 schedule records');
@@ -78,7 +81,7 @@ assert.deepEqual(slots.slice(26, 27).map(slot => [slot.slot, slot.slug, new Date
   'The approved missing-stock article must use the next weekday slot at the existing publication time');
 assert.equal(manifest.timezone, 'UTC-08:00');
 assert.equal(manifest.localPublicationTime, '06:30:00');
-assert.equal(Date.parse(manifest.previewAsOf), Date.parse('2026-12-19T00:00:00Z'));
+assert.equal(Date.parse(manifest.previewAsOf), Date.parse('2026-12-30T00:00:00Z'));
 assert.deepEqual(manifest.rotation, ['A', 'B', 'C'], 'The historical rotation must retain its original meanings');
 const queueBatch = [
   ['early-arrival-patterns', '2026-10-27', 'A', 'training-session'],
@@ -140,10 +143,25 @@ const mixedQueue = [
   ['test-receiving-accuracy', '2026-12-17', 'B', 'youtube-video'],
   ['testing-dock-appointments', '2026-12-18', 'B', 'youtube-video'],
 ];
-assert.deepEqual(slots.slice(49).map(slot => [slot.slot, slot.slug, slot.pubDate, slot.rotationGroup, slot.provenance]),
+assert.deepEqual(slots.slice(49, 66).map(slot => [slot.slot, slot.slug, slot.pubDate, slot.rotationGroup, slot.provenance]),
   mixedQueue.map(([slug, date, rotationGroup, provenance], index) =>
     [50 + index, slug, `${date}T14:30:00.000Z`, rotationGroup, provenance]),
   'Publish the shared queue on consecutive weekdays through December 18 at the regular cutoff');
+const recording39 = [
+  ['carrier-appointment-changes', '2026-12-21'],
+  ['hidden-cost-of-driver-wait-time', '2026-12-22'],
+  ['procurement-delivery-calendar', '2026-12-23'],
+  ['erp-delays-and-dock-bookings', '2026-12-24'],
+  ['wms-appointment-scheduling', '2026-12-28'],
+  ['dock-scheduling-before-integration', '2026-12-29'],
+];
+assert.deepEqual(slots.slice(66).map(slot => [slot.slot, slot.slug, slot.pubDate, slot.rotationGroup, slot.provenance]),
+  recording39.map(([slug, date], index) => [67 + index, slug, `${date}T14:30:00.000Z`, 'C', 'nick-audio']),
+  'Publish the six Recording 39 articles in review order, skipping December 25');
+const recording39Sources = new Map([
+  ['hidden-cost-of-driver-wait-time', 'https://www.oig.dot.gov/sites/default/files/library-items/40_FMCSA%20Driver%20Detention%20Final%20Report_R.pdf#page=14'],
+  ['erp-delays-and-dock-bookings', 'https://martinfowler.com/articles/201701-event-driven.html'],
+]);
 assert.ok(!slots.some(slot => slot.slug === 'warehouse-setup-checklist'), 'The evergreen checklist must not occupy a daily slot');
 assert.equal(manifest.queueRotation.effectiveFromSlot, 28);
 assert.deepEqual(manifest.queueRotation.activePattern, ['A', 'B']);
@@ -200,7 +218,13 @@ for (const slot of [...slots.slice(27), evergreenChecklist]) {
 
   const components = [...new Set([...body.matchAll(/<([A-Z][A-Za-z\d]*)\b/g)].map(match => match[1]))]
     .filter(name => !['SmartLink', 'DemoCapture', 'Cite', 'BibliographyItem'].includes(name));
-  assert.ok(components.length, `${label}: the accepted illustration must remain in the body`);
+  // Recording 39 was reviewed as prose with inline citations, without custom figures.
+  const proseOnly = recording39.some(([slug]) => slug === slot.slug);
+  if (proseOnly) {
+    assert.equal(components.length, 0, `${label}: keep the reviewed prose-only layout`);
+  } else {
+    assert.ok(components.length, `${label}: the accepted illustration must remain in the body`);
+  }
   const markers = [];
   for (const name of components) {
     const component = await readFile(join(root, `src/components/blog/${name}.astro`), 'utf8');
@@ -215,12 +239,28 @@ for (const slot of [...slots.slice(27), evergreenChecklist]) {
   assert.equal(videoIds.length, slot.provenance === 'youtube-video' ? 1 : 0,
     `${label}: video embeds must agree with the source provenance`);
   const checkReferences = slot.slot >= 50 && slot.provenance === 'training-session';
-  queueRenderExpectations.set(slot.slug, { markers, videoIds, checkReferences });
+  queueRenderExpectations.set(slot.slug, { markers, videoIds, checkReferences, prose: proseOnly ? body : null });
 }
 function assertIntegratedContent(text, slot, label) {
   const expected = queueRenderExpectations.get(slot.slug);
   if (!expected) return;
   const document = JSDOM.fragment(text);
+  if (expected.prose) {
+    const article = document.querySelector('article#content');
+    assert.ok(article, `${label}: render the article in the standard layout`);
+    const blocks = expected.prose.trim().split(/\r?\n\r?\n/).map(block =>
+      block.replace(/^## /, '').replace(/<SmartLink\b[^>]*\banchorText="([^"]+)"[^>]*\/>/g, '$1'));
+    assert.deepEqual([...article.querySelectorAll(':is(p, h2)')].map(el => el.textContent.trim()), blocks,
+      `${label}: render every reviewed paragraph and heading in order`);
+    const source = recording39Sources.get(slot.slug);
+    const citations = [...article.querySelectorAll('a[data-smartlink-manual="true"]')];
+    assert.deepEqual(citations.map(link => link.getAttribute('href')), source ? [source] : [],
+      `${label}: preserve the reviewed external citation destination`);
+    for (const link of citations) {
+      assert.ok(link.dataset.smartlinkTitle?.trim() && link.dataset.smartlinkSnippet?.trim(),
+        `${label}: display the source title and attribution`);
+    }
+  }
   if (slot.slug === 'judging-unload-times') {
     assert.equal(document.querySelector('.article-read-time')?.textContent.trim(), '2 min read',
       'The unloading article should show the reading time for its prose');
