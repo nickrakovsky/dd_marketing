@@ -31,28 +31,15 @@
 #content .cg-schedules:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.15rem;
-  padding: 0.2rem;
-  background: var(--field);
-  border-radius: 0.47rem;
-  border: 1px solid var(--rule);
+  gap: 0.4rem;
   margin: 1.08rem 0 0;
 }
 #content .cg-schedules button {
   min-height: 2.75rem;
   padding: 0.42rem 0.25rem;
   font: 650 0.96rem/1.22 var(--cold-sans);
-  border-radius: 0.3rem;
   cursor: pointer;
   text-wrap: balance;
-  color: inherit;
-}
-#content .cg-schedules button[aria-pressed='true'] {
-  background: var(--cold-action);
-  color: var(--cold-action-ink);
-}
-#content .cg-schedules button[aria-pressed='false']:hover {
-  background: var(--tint);
 }
 #content .cg-plot {
   margin: 1rem 0;

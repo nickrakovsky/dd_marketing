@@ -1,4 +1,5 @@
 ---
+import EmailFields from '@/components/EmailFields.astro';
 import FacilityBookingBanner from '../../components/demo/FacilityBookingBanner.astro';
 import { demoQualificationEnabled, facilityBannerPaths } from '../../lib/demo-rollout';
 export const prerender = true;
@@ -10,7 +11,6 @@ import Layout from '../../layouts/Layout.astro';
 import Navigation from '../../components/Navigation.astro';
 import Footer from '../../components/Footer.astro';
 import CTA from '../../components/home/CTA.astro';
-// import { FAQAccordion } from '../../components/solid/FAQAccordion';
 import FeatureRelatedPosts from '../../components/FeatureRelatedPosts.astro';
 import { ytThumb } from '../../lib/yt-thumb';
 
@@ -151,22 +151,9 @@ const youtubeId = feature.data.videoUrl?.match(/(?:youtu\.be\/|v=|embed\/)([A-Za
             <form
               id="feature-hero-form"
               data-lead-capture data-cta-id="feature-hero" data-cta-placement="hero"
-              class="flex flex-col sm:flex-row items-stretch gap-0"
+              class="w-full"
             >
-              <input
-                type="email"
-                name="email"
-                placeholder="Enter your email"
-                style="outline: none !important; box-shadow: none !important; -webkit-appearance: none;"
-                class="!h-12 sm:!h-14 w-full px-4 text-center sm:text-left transition-all duration-300 bg-[#faf8f5] text-black placeholder:text-[#9c806d] text-lg border border-[#9c806d] sm:border-r-0 font-recoleta focus:ring-0 focus:outline-none rounded-none"
-                required
-              />
-              <button
-                type="submit"
-                class="!h-12 sm:!h-14 w-full sm:w-auto px-8 bg-[#FE5000] hover:bg-[#000000] text-white font-normal transition-colors duration-500 whitespace-nowrap tracking-wide text-[1.2rem] flex items-center justify-center font-recoleta rounded-none border border-[#FE5000] hover:border-[#000000]"
-              >
-                Book a Demo
-              </button>
+              <EmailFields id="feature-hero-email" />
             </form>
           </div>
 
@@ -336,16 +323,6 @@ const youtubeId = feature.data.videoUrl?.match(/(?:youtu\.be\/|v=|embed\/)([A-Za
         </div>
       </div>
     )}
-
-    {/* FAQ Block - Commented out because we do not have content for this section yet and the SolidJS Accordion doesn't work/mount properly on this page type yet */}
-    {/*
-    {feature.data.faq && feature.data.faq.length > 0 && (
-      <div class="max-w-4xl mx-auto px-6 lg:px-8 mb-8">
-         <FAQAccordion faqs={feature.data.faq} client:only="solid" />
-      </div>
-    )}
-    */}
-
 
   </main>
 

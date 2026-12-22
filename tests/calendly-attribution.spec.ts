@@ -103,7 +103,7 @@ test.describe('Calendly entry points (mocked)', () => {
     await page.setViewportSize(VIEWPORTS.desktop);
     await page.goto('/');
 
-    await page.locator('nav').getByRole('link', { name: 'Schedule a Demo', exact: true }).click();
+    await page.locator('nav').getByRole('link', { name: 'Get a Demo', exact: true }).click();
     await submitNavigationCapture(page);
 
     await expect.poll(() => getCalendlyCalls(page)).toHaveLength(1);
@@ -122,7 +122,7 @@ test.describe('Calendly entry points (mocked)', () => {
     // The mobile menu closes before the email-capture dialog opens.
     const mobileMenu = page.locator('[data-mobile-menu]');
     await expect(mobileMenu).toBeVisible();
-    await mobileMenu.getByRole('link', { name: 'Schedule a Demo', exact: true }).click();
+    await mobileMenu.getByRole('link', { name: 'Get a Demo', exact: true }).click();
     await expect(mobileMenu).toBeHidden();
     await submitNavigationCapture(page);
 
@@ -217,7 +217,9 @@ test.describe('Calendly entry points (mocked)', () => {
     await page.setViewportSize(VIEWPORTS.desktop);
     await page.goto('/about');
 
-    await page.locator(`a[href*="${BOOKING_URL_FRAGMENT}"]`).first().click();
+    const form = page.locator('#cta-bento-form');
+    await form.getByLabel('Email address').fill('about-cta@example.com');
+    await form.getByRole('button', { name: 'Get a Demo' }).click();
 
     await expect.poll(() => getCalendlyCalls(page)).toHaveLength(1);
   });
@@ -227,7 +229,7 @@ test.describe('Calendly entry points (mocked)', () => {
     // Use a known integration slug from src/content/integrations/
     await page.goto('/integrations/microsoft-power-bi');
 
-    await page.locator(`a[href*="${BOOKING_URL_FRAGMENT}"]`).first().click();
+    await page.locator('main').getByRole('link', { name: 'Get a Demo', exact: true }).click();
 
     await expect.poll(() => getCalendlyCalls(page)).toHaveLength(1);
   });
@@ -236,7 +238,7 @@ test.describe('Calendly entry points (mocked)', () => {
     await page.setViewportSize(VIEWPORTS.desktop);
     await page.goto('/?utm_source=google&utm_medium=cpc&utm_campaign=q4_demo');
 
-    await page.locator('nav').getByRole('link', { name: 'Schedule a Demo', exact: true }).click();
+    await page.locator('nav').getByRole('link', { name: 'Get a Demo', exact: true }).click();
     await submitNavigationCapture(page);
 
     await expect.poll(() => getCalendlyCalls(page)).toHaveLength(1);
@@ -254,7 +256,7 @@ test.describe('Calendly entry points (mocked)', () => {
     // Direct return visit
     await page.goto('/');
 
-    await page.locator('nav').getByRole('link', { name: 'Schedule a Demo', exact: true }).click();
+    await page.locator('nav').getByRole('link', { name: 'Get a Demo', exact: true }).click();
     await submitNavigationCapture(page);
 
     await expect.poll(() => getCalendlyCalls(page)).toHaveLength(1);

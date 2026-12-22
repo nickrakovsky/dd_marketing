@@ -117,7 +117,7 @@ const scenarios = [
     <legend class="team-sr-only">Compare packing cover during the same inbound surge</legend>
     <div class="team-controls">
       {scenarios.map((scenario, index) => (
-        <div class="team-option">
+        <div class="team-option dd-options dd-options--external">
           <input type="radio" name={instanceId} id={`${instanceId}-${scenario.id}`} value={scenario.id} checked={index === 0} aria-controls={`${instanceId}-${scenario.id}-panel`} />
           <label id={`${instanceId}-${scenario.id}-label`} for={`${instanceId}-${scenario.id}`}>{scenario.label}</label>
         </div>
@@ -128,7 +128,7 @@ const scenarios = [
       <legend>During this inbound surge, where should Ren work?</legend>
       <div class="team-assignment-controls">
         {assignments.map(assignment => (
-          <div class="team-option">
+          <div class="team-option dd-options dd-options--external">
             <input type="radio" name={`${instanceId}-assignment`} id={`${instanceId}-assignment-${assignment.id}`} value={assignment.id} checked={assignment.id === 'receiving'} aria-controls={scenarios.map(scenario => `${instanceId}-${scenario.id}-${assignment.id}-response`).join(' ')} />
             <label for={`${instanceId}-assignment-${assignment.id}`}>{assignment.label}</label>
           </div>
@@ -258,9 +258,7 @@ const scenarios = [
   .team-assignment-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; }
   .team-option { position: relative; display: flex; min-width: 0; }
   .team-option input, .team-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; clip: rect(0, 0, 0, 0); overflow: hidden; white-space: nowrap; }
-  .team-option label { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 44px; padding: .5rem .375rem; border: 1px solid var(--team-rule); border-radius: 3px; background: var(--team-panel); font-size: .75rem; font-weight: 600; line-height: 1.4; text-align: center; cursor: pointer; }
-  .team-option label:hover { border-color: var(--team-muted); }
-  .team-option input:checked + label { background: var(--team-ink); color: var(--team-paper); border-color: var(--team-ink); }
+  .team-option label { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 44px; padding: .5rem .375rem; font-size: .75rem; font-weight: 600; line-height: 1.4; text-align: center; cursor: pointer; }
   .team-option input:focus-visible + label { outline: 2px solid var(--team-brand-orange); outline-offset: 3px; }
   .team-scenario { display: none; }
   .team-comparison:has(input[value='covered']:checked) .team-scenario-covered,
@@ -298,9 +296,9 @@ const scenarios = [
   .team-chain-arrow { position: absolute; left: calc(100% + .375rem); top: 50%; width: 1rem; height: 1rem; transform: translateY(-50%); fill: none; stroke: var(--team-brand-orange); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   @container (max-width: 450px) {
     .team-heading { padding: 1.125rem 1rem 1rem; }
-    .team-controls { padding: 0 1rem; gap: .25rem; }
+    .team-controls { grid-template-columns: 1fr; padding: 0 1rem; gap: .25rem; }
     .team-reassignment { margin: .875rem 1rem 0; }
-    .team-option label { font-size: .6875rem; }
+    .team-controls .team-option label { justify-content: flex-start; padding-inline: .75rem; }
     .team-variable { padding: 1rem 1rem .375rem; }
     .team-floor { grid-template-columns: 1fr; gap: 0; padding: 0 1rem 1rem; }
     .team-movement { height: auto; margin: .375rem 0 .75rem; }

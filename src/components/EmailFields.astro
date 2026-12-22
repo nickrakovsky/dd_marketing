@@ -1,0 +1,18 @@
+---
+import { emailInput, demoAction } from './email-fields';
+
+interface Props {
+  id: string;
+  action?: string;
+  describedBy?: string;
+  disabled?: boolean;
+  pattern?: string;
+  label?: string;
+}
+const { id, action = demoAction, describedBy, disabled, pattern, label = 'Email address' } = Astro.props;
+---
+<div class="dd-email-fields">
+  <label class="sr-only" for={id} data-demo-label>{label}</label>
+  <input {...emailInput} {id} aria-describedby={describedBy} {pattern} {disabled} maxlength="254" />
+  <button type="submit" class="dd-action" disabled={disabled}>{action}</button>
+</div>

@@ -43,7 +43,7 @@ const histories = [
 <figure class="drev arrival-history not-prose" aria-labelledby={`${id}-title`}>
   <h3 id={`${id}-title`}>Was this truck five hours early?</h3>
   <p class="premise">The truck arrives at 09:00 in all three cases. What changes is whether its 14:00 appointment was moved before or after arrival.</p>
-  <fieldset>
+  <fieldset class="dd-options">
     <legend>Compare three appointment histories</legend>
     {histories.map((history, index) => <label><input type="radio" name={`${id}-history`} value={history.key} checked={index === 0} /><span>{history.label}</span></label>)}
   </fieldset>

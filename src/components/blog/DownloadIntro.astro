@@ -1,0 +1,60 @@
+---
+import type { Preview } from './article-resources';
+
+interface Props {
+  headingId: string;
+  title: string;
+  description?: string;
+  format?: string;
+  covers?: Preview[];
+  file?: { name: string; label: string };
+}
+
+const { headingId, title, description, format, covers, file } = Astro.props;
+---
+<div class:list={['intro', { medium: covers?.length }]} data-file-url={file && '/downloads/' + file.name}>
+  {covers?.length ? (
+    <div class:list={['pages', { pair: covers.length > 1 }]}>
+      {covers.map(({ src, width, height, alt }) =>
+        <img {src} {width} {height} alt={alt ?? ''} loading="lazy" decoding="async" />
+      )}
+    </div>
+  ) : (
+    <svg class="sheet" width="56" height="64" viewBox="0 0 56 64" fill="none" stroke="#000" stroke-width="2" aria-hidden="true">
+      <path d="M5 2h33l13 13v47H5Z" fill="#fff8ee" />
+      <path d="M38 2v13h13" fill="#fe5000" />
+      <path d="M12 12h18" stroke-width="3" />
+      <path d="M12 21h32v8H12Z" fill="#fe5000" />
+      <path d="M12 29v24h32V29M12 37h32M12 45h32M28 29v24M36 29v24" stroke-width="1.5" />
+    </svg>
+  )}
+  <div class="copy">
+    <h3 id={headingId} tabindex="-1">{title}</h3>
+    {description && <p>{description}</p>}
+    {format && <span>{format}</span>}
+    {file && <strong data-file-title>{file.label}</strong>}
+  </div>
+</div>
+
+<style>
+  .intro { display: flex; align-items: center; gap: 1.25rem; }
+  .sheet { flex: 0 0 3.5rem; width: 100%; max-width: 3.5rem; height: auto; }
+  .copy { display: grid; gap: .45rem; }
+  h3 { margin: 0; font: 700 clamp(1.35rem, 4.5cqi, 1.75rem)/1.15 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; color: inherit; text-wrap: pretty; overflow-wrap: anywhere; }
+  .copy p { margin: 0; font-size: 1.06rem; line-height: 1.45; text-wrap: pretty; }
+  span { color: var(--blog-muted, #57493d); font-size: .95rem; }
+  [data-file-title]:not(:has(a)) { display: none; }
+  [data-file-title] :global(a) { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  .pages { flex: 0 0 25%; max-width: 9.5rem; display: grid; }
+  .pages img { display: block; grid-area: 1/1; margin: 0; width: 84%; height: auto; border-radius: 0; justify-self: center; }
+  .pages img:not([src$=".svg"]) { box-shadow: 0 2px 6px #32150030; }
+  .pages:not(.pair) img:not([src$=".svg"]) { transform: rotate(-4deg); box-shadow: 4px 4px #fff8ee, 7px 7px #cdbda8; }
+  .pair img:first-child { transform: rotate(-6deg); justify-self: start; }
+  .pair img:last-child { transform: rotate(4deg); justify-self: end; }
+  @container (max-width: 29rem) {
+    .intro { display: grid; grid-template-columns: 2.5rem 1fr; gap: .6rem .9rem; }
+    .medium { grid-template-columns: 27% 1fr; }
+    .copy { display: contents; }
+    .copy > :not(h3) { grid-column: 1/-1; }
+  }
+</style>

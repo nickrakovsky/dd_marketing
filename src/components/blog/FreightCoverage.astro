@@ -1,3 +1,7 @@
+---
+import Range from '../ui/Range.astro';
+---
+
 <figure class="dd-figure not-prose freight-coverage" data-freight-coverage>
   <figcaption>
     <h3 class="dd-figure-title">Cover this run. What happens to the next?</h3>
@@ -28,16 +32,16 @@
     <fieldset disabled data-enable>
       <legend>Choose the replacement</legend>
       <div class="fc-controls">
-        <label class="fc-select-label">
+        <label class="fc-select-label dd-select-field">
           Vehicle source
-          <select name="vehicle-source">
+          <select class="dd-select" name="vehicle-source">
             <option value="borrowed">Borrow the next run’s vehicle</option>
             <option value="dedicated">Use a dedicated spare</option>
           </select>
         </label>
         <label class="fc-range-label">
           <span class="fc-range-heading">Replacement ready to depart <output data-ready-time>08:45</output></span>
-          <input name="vehicle-ready" type="range" min="510" max="630" step="15" value="525" aria-valuetext="08:45" />
+          <Range name="vehicle-ready" tickEvery={15} min={510} max={630} step={15} value="525" aria-valuetext="08:45" />
           <span class="fc-range-ends" aria-hidden="true"><span>08:30</span><span>10:30</span></span>
         </label>
       </div>
@@ -195,12 +199,10 @@
   .freight-coverage legend { padding: 0; margin: 0 0 .8rem; font-size: 1rem; line-height: 1.4; font-weight: 600; }
   .fc-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
   .fc-select-label, .fc-range-label { display: block; min-width: 0; font-size: .95rem; line-height: 1.5; }
-  .freight-coverage select { display: block; width: 100%; min-width: 0; max-width: 100%; margin-top: .45rem; padding: .7rem .45rem; border: 1px solid var(--dd-figure-line); border-radius: .35rem; color: var(--dd-figure-ink); background: var(--dd-figure-paper); font-family: var(--dd-figure-font); font-size: .95rem; line-height: 1.4; }
+  .freight-coverage select { display: block; margin-top: .45rem; }
   .fc-range-heading { display: flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: baseline; justify-content: space-between; }
   .fc-range-heading output { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .freight-coverage input[type="range"] { display: block; width: 100%; margin: .7rem 0 .2rem; accent-color: var(--dd-figure-ink); cursor: pointer; min-height: 1.5rem; }
   .fc-range-ends { display: flex; justify-content: space-between; font-size: .875rem; color: var(--dd-figure-muted); }
-  .freight-coverage :where(input, select):focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
   .fc-result { min-width: 0; padding: clamp(.85rem, 2.5vw, 1.25rem); border-radius: .5rem; background: var(--dd-figure-surface); }
   .freight-coverage .fc-status { margin: 0 0 1.4rem; font-family: var(--dd-figure-heading-font); font-size: 1.35rem; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; }
   .fc-run + .fc-run { margin-top: 1.2rem; }

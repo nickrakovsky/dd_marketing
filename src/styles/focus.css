@@ -1,0 +1,76 @@
+/* One edge marks keyboard focus. Let the control's ink supply the contrast
+   on light, dark and orange surfaces. Keep range feedback on the grip. */
+:root {
+  --dd-focus-edge: inset 0 -3px currentColor;
+  --dd-focus-field: inset 0 -2px currentColor;
+}
+
+/* Include the visible proxy when keyboard input goes to a concealed control.
+   The shared rules take precedence over utility rings and scoped widgets. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  :is(a[href], button, select, summary, [tabindex], [role="button"], [role="tab"], [contenteditable="true"]):focus-visible:where(:not(input, textarea, dialog, main, [tabindex="-1"]:not(a, button, select, summary, [role]))),
+  label:has(input:is([type=checkbox], [type=radio]):focus-visible),
+  input:is([type=checkbox], [type=radio]):focus-visible + label,
+  .dd-select-proxy:has(> select:focus-visible) {
+    outline: none !important;
+    box-shadow: var(--dd-focus-edge) !important;
+    transition-property: background-color, color, transform !important;
+  }
+
+  /* Follow wrapped text instead of drawing a rectangle around every line. */
+  a[href]:focus-visible:not(.dd-action, [role=button], :has(img, picture, video, h2, h3, h4, .sr-only), [aria-label]:has(svg)) {
+    box-shadow: none !important;
+    text-decoration: underline 2px currentColor !important;
+    text-underline-offset: .2em;
+  }
+
+  /* An inset indicator would disappear behind an edge-to-edge picture. */
+  a[href]:focus-visible:has(img, picture, video) {
+    box-shadow: 0 3px currentColor !important;
+  }
+
+  /* Some choices put their text in a separate span inside the label. */
+  label input:is([type=radio], [type=checkbox]):focus-visible,
+  label input:is([type=radio], [type=checkbox]):focus-visible + span,
+  .dd-select-proxy > select:focus-visible,
+  .hub-shorts-media:has(.lty-playbtn:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* A control without a wrapping label still needs its own indicator. */
+  input:is([type=radio], [type=checkbox]):focus-visible:not(label input, :has(+ label), .scenario-input) {
+    outline: none !important;
+    box-shadow: 0 3px currentColor !important;
+  }
+
+  input:not([type=range], [type=checkbox], [type=radio], .dd-exact *):focus,
+  textarea:focus,
+  .dd-exact:focus-within {
+    outline: none !important;
+    box-shadow: var(--dd-focus-field) !important;
+  }
+
+  .dd-exact input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* On touch screens a flush button can hide the bottom edge of the field. */
+  @media (max-width: 600px), (pointer: coarse) {
+    .dd-email-fields input[type=email]:focus {
+      box-shadow: inset 3px 0 #fe5000 !important;
+    }
+  }
+}
+
+/* In contrast modes shadows can be suppressed by the system. */
+@media (forced-colors: active), (prefers-contrast: more) {
+  :focus-visible:not(input[type=range]),
+  label:has(input:is([type=checkbox], [type=radio]):focus-visible),
+  input:is([type=checkbox], [type=radio]):focus-visible + label,
+  .dd-select-proxy:has(> select:focus-visible) {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+}

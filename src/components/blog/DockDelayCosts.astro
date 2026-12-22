@@ -1,5 +1,4 @@
 ---
-import './warehouse-range.css';
 import { compareDelayCosts } from './dock-delay-costs';
 
 const regular = { weeks: 1, loads: 100, minutes: 30, rate: 75 };
@@ -39,7 +38,7 @@ const groups = [
       <strong id="cost-horizon">Estimate costs for</strong>
       <button type="button" data-reset>Reset example</button>
     </div>
-    <div class="horizon" role="radiogroup" aria-labelledby="cost-horizon">
+    <div class="horizon dd-options dd-options--joined" role="radiogroup" aria-labelledby="cost-horizon">
       {[1, 4, 13, 52].map(weeks => (
         <label><input type="radio" name="horizon" value={weeks} checked={weeks === 1} />
           <span>{weeks} {weeks === 1 ? 'week' : 'weeks'}</span>
@@ -49,9 +48,9 @@ const groups = [
     </div>
     <fieldset class="field duration" hidden disabled>
       <label>Total weeks
-        <input type="number" name="weeks" inputmode="numeric" min="1" max="520" required value="1" />
+        <input class="dd-exact" type="number" name="weeks" inputmode="numeric" min="1" max="520" required value="1" />
       </label>
-      <input class="warehouse-range" type="range" min="1" max="52" data-range="52" value="1" aria-label="Adjust total weeks" />
+      <input type="range" min="1" max="52" data-range="52" value="1" aria-label="Adjust total weeks" />
     </fieldset>
     <p class="projection" role="status" aria-atomic="true">
       <b data-loads>{regular.loads} billed loads</b> in <span data-period>{initial.period}</span>.
@@ -60,9 +59,9 @@ const groups = [
     <label class="seasonal" hidden><input type="checkbox" name="include-peak" /> Include peak weeks</label>
     <fieldset class="field split" hidden disabled>
       <label><span>Peak weeks out of <span data-weeks></span></span>
-        <input type="number" name="peak-weeks" inputmode="numeric" min="1" max="12" required value="1" />
+        <input class="dd-exact" type="number" name="peak-weeks" inputmode="numeric" min="1" max="12" required value="1" />
       </label>
-      <input class="warehouse-range" type="range" min="1" max="12" data-range="12" value="1" aria-label="Adjust peak weeks" />
+      <input type="range" min="1" max="12" data-range="12" value="1" aria-label="Adjust peak weeks" />
     </fieldset>
     {groups.map((group, i) => (
       <fieldset class={i === 2 ? 'charges' : 'period'} hidden={i === 1} disabled={i === 1}>
@@ -71,10 +70,10 @@ const groups = [
           {group.fields.map(field => (
             <div class="field">
               <label><span>{field.label}</span>
-                <input type="number" name={field.name} inputmode={field.step === 1 ? 'numeric' : 'decimal'}
+                <input class="dd-exact" type="number" name={field.name} inputmode={field.step === 1 ? 'numeric' : 'decimal'}
                   min={field.min} max={field.max} step={field.step} required value={field.amount} />
               </label>
-              <input class="warehouse-range" type="range" min={field.min} max={field.range} data-range={field.range} value={field.amount}
+              <input type="range" min={field.min} max={field.range} data-range={field.range} value={field.amount}
                 aria-label={'Adjust ' + field.label} />
             </div>
           ))}
@@ -83,20 +82,20 @@ const groups = [
     ))}
 
     <p class="error" role="alert" hidden></p>
-    <div class="estimate">
+    <div class="estimate dd-on-beige">
       <p class="headline"><strong data-total>{initial.total}</strong> over <span data-period>{initial.period}</span></p>
       <p><b data-detention>{initial.detention}</b> in detention for <span data-hours>{initial.hours}</span>, plus <b data-extra>{initial.extra}</b> in other charges.</p>
 
       <label class="reduction">
         <span>Cut billed time per load by up to <b aria-hidden="true" data-minutes>{reduction} min</b></span>
-        <input class="warehouse-range" type="range" min="0" max={regular.minutes} step="1" value={reduction} />
+        <input type="range" min="0" max={regular.minutes} step="1" value={reduction} />
       </label>
       <div class="avoided">
         <label>Other charges avoided ($)
-          <input type="number" name="avoided" inputmode="decimal" min="0" step="0.01" value="0" aria-describedby="avoided-error" />
+          <input class="dd-exact" type="number" name="avoided" inputmode="decimal" min="0" step="0.01" value="0" aria-describedby="avoided-error" />
         </label>
-        <input class="warehouse-range" type="range" min="0" max={totalCharges} value="0" aria-label="Adjust other charges avoided" />
-        <div class="presets" role="group" aria-label="Other charges avoided">
+        <input type="range" min="0" max={totalCharges} value="0" aria-label="Adjust other charges avoided" />
+        <div class="presets dd-options dd-options--joined" role="group" aria-label="Other charges avoided">
           <button type="button" value="0" aria-pressed="true">None</button>
           <button type="button" value="500" aria-pressed="false">$500</button>
           <button type="button" value={totalCharges} aria-pressed="false">All</button>
@@ -152,11 +151,6 @@ const groups = [
       range: field.querySelector<HTMLInputElement>('[type=range]')!,
     }));
     const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0 });
-    const paint = (input: HTMLInputElement) => {
-      const min = Number(input.min);
-      const ratio = (input.valueAsNumber - min) / (Number(input.max) - min || 1);
-      input.style.setProperty('--progress', ratio * 100 + '%');
-    };
 
     const update = () => {
       const horizon = inputs.querySelector<HTMLInputElement>('[name="horizon"]:checked')!.value;
@@ -180,7 +174,6 @@ const groups = [
           range.step = Number.isInteger(exact.valueAsNumber) ? '1' : exact.step;
           range.value = exact.value;
         }
-        paint(range);
       }
       const invalid = inputs.querySelector<HTMLInputElement>('.field input:invalid');
       estimate.hidden = projection.hidden = !!invalid;
@@ -217,8 +210,6 @@ const groups = [
       avoidedSlider.step = Number.isInteger(limit) && limit >= 10 && Number.isInteger(avoided.valueAsNumber) ? '1' : '0.01';
       avoidedSlider.value = avoided.value || '0';
       avoidedSlider.setAttribute('aria-valuetext', currency.format(avoidedSlider.valueAsNumber));
-      paint(avoidedSlider);
-      paint(slider);
       example.hidden = limit <= Number(example.value);
       presets.hidden = limit === 0;
       for (const button of choices) {
@@ -297,23 +288,21 @@ const groups = [
   .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .75rem; margin-top: .3rem; }
   .seasonal, .actions button { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
   .actions button { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
-  .horizon { display: flex; border: 1px solid currentColor; }
+  .horizon { display: flex; }
   .horizon label {
     display: grid; place-items: center; position: relative; flex: 1; cursor: pointer;
     min-height: 44px; font-weight: 600; text-align: center;
   }
-  .horizon label + label { border-left: 1px solid var(--blog-ink, #000); }
   .horizon input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .horizon label:has(:checked) { color: var(--blog-canvas, #fff8ee); background: var(--blog-ink, #000); }
   .horizon label:has(:focus-visible) { outline: 3px solid #fe5000; outline-offset: 2px; z-index: 1; }
   .projection { margin: .8rem 0; border-left: 3px solid #fe5000; padding-left: .7rem; }
   .duration, .split { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; margin-top: .5rem; }
   .duration label, .split label { display: flex; align-items: center; gap: .5rem; }
   .duration input[type=number], .split input[type=number] { width: 4.5rem; }
   .seasonal[hidden], .duration[hidden], .split[hidden] { display: none; }
-  input { font: inherit; color: inherit; accent-color: var(--blog-ink, #000); }
+  input:where(:not(.dd-exact)) { font: inherit; color: inherit; accent-color: var(--blog-ink, #000); }
   input[type=checkbox] { margin: 0; width: 1.15rem; height: 1.15rem; cursor: pointer; }
-  input:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  input:not([type=range]):focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .period, .charges { margin: .6rem 0; }
   .period + .period { border-top: 1px solid var(--blog-rule, #c9b8a2); padding-top: .8rem; }
   legend { margin-bottom: .45rem; font-weight: 700; }
@@ -323,7 +312,6 @@ const groups = [
   input[type=number] {
     display: block; width: 100%; min-width: 0; min-height: 44px; padding: .25rem .4rem; appearance: textfield;
     font-size: 1rem; font-weight: 600;
-    background: var(--blog-canvas, #fff8ee); border: 1px solid var(--blog-rule, #c9b8a2); border-radius: 0;
   }
   input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { appearance: none; margin: 0; }
   input:invalid { outline: 2px solid #fe5000; }
@@ -336,10 +324,8 @@ const groups = [
   .avoided { margin: .35rem 0 1.1rem; font-weight: 600; }
   .avoided label { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
   .avoided input[type=number] { width: min(42%, 9rem); text-align: right; }
-  .presets { display: flex; border: 1px solid currentColor; }
-  .presets button { cursor: pointer; flex: 1; min-height: 44px; font-weight: 600; color: inherit; }
-  .presets button + button { border-left: 1px solid var(--blog-ink, #000); }
-  .presets button[aria-pressed=true] { color: var(--blog-canvas, #fff8ee); background: var(--blog-ink, #000); }
+  .presets { display: flex; }
+  .presets button { cursor: pointer; flex: 1; min-height: 44px; font-weight: 600; }
   .presets button:focus-visible { outline: 3px solid #fe5000; outline-offset: 2px; z-index: 1; }
   .presets[hidden], button[hidden] { display: none; }
   .comparison[hidden] { display: none; }

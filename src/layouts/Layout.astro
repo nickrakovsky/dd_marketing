@@ -1,6 +1,10 @@
 ---
 
 import '../styles/global.css';
+import '../styles/email.css';
+import '../styles/ranges.css';
+import '../styles/choices.css';
+import '../styles/focus.css';
 import DemoBookingDialog from '../components/demo/DemoBookingDialog.astro';
 import { demoQualificationEnabled as globalDemoQualification } from '../lib/demo-rollout';
 import brutaFont from '../assets/fonts/BrutaGlbCompressed-ExtraBold.woff2';
@@ -924,6 +928,19 @@ const jsonLd = {
           import { demoQualificationActive } from '../lib/demo-rollout';
           import { installDemoSite } from '../lib/demo-site';
           installLeadCapture();
+          // Programmatic focus when a dialog opens should leave the hint visible.
+          // Delegate so the same behavior covers forms mounted by interactive tools.
+          document.addEventListener('pointerdown', ({ target }) => {
+            if (target instanceof HTMLInputElement && target.matches('.dd-email-fields input')) {
+              target.dataset.engaged = '';
+            }
+          });
+          document.addEventListener('focusout', ({ target }) => {
+            if (target instanceof HTMLInputElement && target.matches('.dd-email-fields input')) {
+              delete target.dataset.engaged;
+            }
+          });
+
           if (demoQualificationActive()) installDemoSite();
         </script>
     </body>

@@ -107,15 +107,18 @@ const selectionStyles = deskLoads.map(load =>
   .calendar-label { padding: 0 0 6px; text-align: center; font-size: clamp(11px,2.8vw,12px); font-weight: 600; color: #554d43; }
   .calendar-row { display: grid; grid-template-columns: clamp(26px,7vw,32px) minmax(0,1fr); }
   .hour { align-self: center; text-align: right; padding-right: 4px; white-space: nowrap; font-size: clamp(8px,2.35vw,10px); color: #655b4e; }
-  .calendar-row:has(:checked) .hour { font-weight: 700; color: #953709; }
+  .calendar-row:has(:checked) .hour { font-weight: 700; color: #000; }
   .tiles { display: flex; gap: 2px; padding-block: 1px; }
-  .tile { display: grid; position: relative; flex: 1 1 0; min-width: 0; min-height: clamp(32px,8.5vw,39px); border-radius: 2px; background: var(--tile-color); isolation: isolate; cursor: pointer; }
+  .tile { display: grid; position: relative; flex: 1 1 0; min-width: 0; min-height: clamp(32px,8.5vw,39px); background: var(--tile-color); isolation: isolate; cursor: pointer; }
   .tile svg { display: block; width: 100%; height: auto; align-self: start; border-radius: inherit; }
   .tile input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .tile:has(:checked)::after, .tile:has(:focus-visible)::after { content: ''; position: absolute; pointer-events: none; z-index: 2; inset: -1px; border: 2px solid #d64600; border-radius: 3px; box-shadow: inset 0 0 0 1px white; }
-  .tile:has(:focus-visible)::after { outline: 2px solid #27231d; outline-offset: 1px; }
+  .tile:has(:checked)::after { content: ''; position: absolute; pointer-events: none; z-index: 2; inset: -1px; border: 2px solid #fe5000; box-shadow: inset 0 0 0 1px white; }
+  /* Paint the edge over the picture in place of the ordinary selection frame. */
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    .tile:has(:focus-visible)::after { content: ''; position: absolute; pointer-events: none; z-index: 2; inset: 0; border: 0; color: #fe5000; box-shadow: var(--dd-focus-edge); }
+  }
   .selected-shipment { min-width: 0; display: grid; padding: clamp(13px,3.8vw,18px) clamp(9px,3.5vw,15px) 11px; }
-  .slot { display: flex; align-items: center; color: #9a370c; font-size: clamp(12px,3.3vw,14px); }
+  .slot { display: flex; align-items: center; color: #000; font-size: clamp(12px,3.3vw,14px); }
   .slot strong, .slot span { font-weight: 650; }
   .slot span { margin-left: .55em; padding-left: .55em; border-left: 1px solid #c99d83; line-height: 1; }
   .summary h3 { margin: 6px 0 2px; font: 650 clamp(18px,4.8vw,22px)/1.13 Inter,Arial,sans-serif; letter-spacing: -.04em; }
@@ -132,7 +135,6 @@ const selectionStyles = deskLoads.map(load =>
   .order-disclosure { border-top: 1px solid #ded7cf; }
   .order-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; list-style: none; cursor: pointer; font-size: 13px; font-weight: 600; }
   .order-disclosure summary::-webkit-details-marker { display: none; }
-  .order-disclosure summary:focus-visible { outline: 2px solid #9a370c; outline-offset: -2px; }
   .chevron { width: 8px; height: 8px; margin-right: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
   .order-disclosure[open] .chevron { transform: translateY(2px) rotate(225deg); }
   .manifest { margin-bottom: 12px; overflow: hidden; border: 1px solid #ded6ca; border-radius: 4px; background: white; }

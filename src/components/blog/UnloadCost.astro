@@ -1,7 +1,6 @@
 ---
 import FigureStyle from './operations/FigureStyle.astro';
 import unloadCost from './unload-cost.css?inline';
-import './calculator-range.css';
 const fields = [
   { name: 'quote', label: 'Contractor quote ($)', min: 0, max: 100000, value: 168, delta: 10 },
   { name: 'people', label: 'People unloading', min: 1, max: 100, value: 2, delta: 1 },
@@ -24,7 +23,7 @@ const fields = [
   <div class="st-overtime">
     <label for="crew-ot">Extra cost to cover other work</label><strong data-shift>$65</strong>
     <input type="range" min="0" max="200" value="65" step="1" name="extra" id="crew-ot" style="--fraction:.325" />
-    <div class="st-presets">
+    <div class="st-presets dd-options dd-on-beige">
       <button type="button" data-prem="0">No extra cost</button>
       <button type="button" data-prem="65" aria-pressed="true">$65 overtime</button>
       <button type="button" data-prem="equal">Break even</button>

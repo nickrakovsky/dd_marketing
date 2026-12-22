@@ -13,7 +13,7 @@ const stages = [
   <header><h3>When a delivery arrives one pallet short</h3></header>
   <fieldset>
     <legend class="sr-only">Choose a stage of the load</legend>
-    <div class="controls">{stages.map((stage, i) => <label><input type="radio" name={id} value={stage.key} checked={i === 0} /><span>{stage.label}</span></label>)}</div>
+    <div class="controls dd-options">{stages.map((stage, i) => <label><input type="radio" name={id} value={stage.key} checked={i === 0} /><span>{stage.label}</span></label>)}</div>
     {stages.map(stage => <section class={`stage stage-${stage.key}`} aria-label={stage.label}>
       <div class="load-work">
         <div class="record">
@@ -38,10 +38,8 @@ const stages = [
   header { padding:24px 24px 18px; }
   h3 { margin:0; font:600 27px/1.18 'DD-Recoleta',Georgia,serif; text-wrap:balance; }
   fieldset { border:0; padding:0; margin:0; min-width:0; } .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
-  .controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:0 24px 20px; } .controls label { position:relative; }
-  .controls input { position:absolute; width:1px; height:1px; clip:rect(0,0,0,0); overflow:hidden; }
-  .controls span { display:flex; justify-content:center; align-items:center; min-height:44px; padding:6px; font-size:12px; font-weight:600; border:1px solid var(--tech-rule); border-radius:3px; background:var(--tech-panel); cursor:pointer; }
-  .controls input:checked + span { background:var(--tech-ink); color:var(--tech-paper); border-color:var(--tech-ink); } .controls input:focus-visible + span { outline:2px solid var(--tech-brand-orange); outline-offset:3px; }
+  .controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:0 24px 20px; } .controls label { display:flex; align-items:center; padding-inline-start:6px; }
+  .controls span { display:flex; justify-content:center; align-items:center; min-height:44px; padding:6px; font-size:12px; font-weight:600; cursor:pointer; } .controls input:focus-visible + span { outline:2px solid var(--tech-brand-orange); outline-offset:3px; }
   .stage { display:none; } fieldset:has(input[value='prepare']:checked) .stage-prepare, fieldset:has(input[value='check']:checked) .stage-check, fieldset:has(input[value='resolve']:checked) .stage-resolve { display:block; }
   .load-work { display:grid; grid-template-columns:1.12fr 1fr; gap:24px; padding:0 24px 24px; align-items:center; } .record { padding:16px; border:1px solid var(--tech-rule); background:var(--tech-panel); box-shadow:4px 4px 0 var(--tech-soft); }
   .record-heading { display:flex; align-items:center; gap:6px; color:var(--tech-muted); font-size:11px; } .record-heading svg { width:20px; height:20px; fill:none; stroke:var(--tech-muted); stroke-width:1.2; }

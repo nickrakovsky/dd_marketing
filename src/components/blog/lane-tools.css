@@ -6,11 +6,9 @@
 #content .lt-tool fieldset{margin:0;padding:0;border:0;min-width:0}
 #content .lt-tool fieldset+fieldset{margin-top:1rem}
 #content .lt-tool legend{font:700 1.16rem/1.4 var(--cold-serif);padding:0 0 .45rem}
-#content .lt-tool button:not([type=reset]){padding:.52rem .68rem;min-height:44px;background:var(--lt-paper);color:var(--cold-ink);border:1px solid var(--rule);border-radius:.32rem;font:600 .9rem/1.25 var(--cold-sans);cursor:pointer}
+#content .lt-tool button:not([type=reset]){padding:.52rem .68rem;min-height:44px;font:600 .9rem/1.25 var(--cold-sans);cursor:pointer}
 #content .lt-tool .lt-options{display:flex;flex-wrap:wrap;gap:.32rem}
 #content .lt-tool .lt-options button{flex:1 1 auto}
-#content .lt-tool button[aria-pressed=true]{background:var(--cold-action);color:var(--cold-action-ink);border-color:transparent}
-#content .lt-tool button:not([type=reset]):hover{border-color:var(--cold-ink)}
 #content .lt-tool output{font-variant-numeric:tabular-nums;margin:1.1rem 0 .85rem}
 #content #drop-calculator output{margin:.75rem 0 1.25rem;background:var(--lt-paper);border:1px solid var(--rule);border-radius:.4rem;padding:1rem}
 #content .lt-bar{display:grid;grid-template-columns:6.25rem 1fr minmax(5rem,auto);gap:.65rem;align-items:center;margin-top:.36rem;font-size:.92rem}
@@ -20,9 +18,8 @@
 #content .lt-bar+.lt-bar i>i{background:var(--cold-accent)}
 #content .lt-row{display:grid;align-items:center;grid-template-columns:10.4rem minmax(0,1fr) 6.6rem;gap:1.2rem;border-top:1px solid var(--rule);padding:.3rem 0}
 #content .lt-row label{font-weight:550;display:block}
-#content .lt-tool .lt-exact{display:flex;align-items:center;justify-content:center;gap:.2rem;padding:0 .55rem;background:var(--lt-paper);border:1px solid var(--rule);border-radius:.36rem;font:550 .85rem/1 var(--cold-sans);color:var(--cold-muted)}
-#content .lt-tool .lt-exact:focus-within{outline:2px solid var(--cold-ink);outline-offset:1px}
-#content .lt-tool .lt-exact input{appearance:textfield;border:0;padding:0;outline:0;background:transparent;height:42px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
+#content .lt-tool .lt-exact{display:flex;align-items:center;justify-content:center;gap:.2rem;padding:0 .55rem;font:550 .85rem/1 var(--cold-sans)}
+#content .lt-tool .lt-exact input{appearance:textfield;border:0;padding:0;color:inherit;background:transparent;height:42px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
 #content .lt-tool input[type=number]::-webkit-inner-spin-button,#content .lt-tool input[type=number]::-webkit-outer-spin-button{appearance:none;display:none}
 #content .lt-slide{position:relative;display:block;min-width:0;flex:1}
 #content .lt-clocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:.75rem}

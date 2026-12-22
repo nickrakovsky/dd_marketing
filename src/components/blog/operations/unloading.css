@@ -89,18 +89,7 @@
   min-height: 46px;
   padding: 0.62rem 0.12rem;
   cursor: pointer;
-  border: 1px solid var(--cold-ink);
-  border-radius: 0.34rem;
-  color: var(--cold-ink);
-  background: var(--ps-card);
   font: 650 clamp(0.87rem, 2.65cqi, 1.06rem)/1.24 var(--cold-sans);
-}
-#content .ps-bay button[aria-pressed='true'] {
-  color: var(--cold-action-ink);
-  background: var(--cold-action);
-}
-#content .ps-bay button:hover {
-  box-shadow: 0 0 0 2px var(--cold-accent);
 }
 #content #ps-fee {
   padding: 1.05rem var(--ps-pad) var(--ps-pad);

@@ -2,10 +2,8 @@
 .dd-notification-route *{box-sizing:border-box}
 .dd-notification-route .ddnr-heading h3{margin:0;color:var(--nr-ink);font:800 42px/1.02 Bruta,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
 .dd-notification-route .ddnr-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.dd-notification-route .ddnr-controls{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:24px 0 18px;padding:0;border:1px solid var(--nr-ink);border-radius:3px}
+.dd-notification-route .ddnr-controls{display:grid;grid-template-columns:1fr 1fr;margin:24px 0 18px}
 .dd-notification-route .ddnr-controls label{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin:0;padding:11px 9px;cursor:pointer}
-.dd-notification-route .ddnr-controls label+label{border-left:1px solid var(--nr-ink)}
-.dd-notification-route .ddnr-controls label:has(:checked){background:var(--nr-ink);color:var(--nr-paper)}
 .dd-notification-route .ddnr-controls label:has(:focus-visible){outline:2px solid var(--nr-accent);outline-offset:4px;z-index:1}
 .dd-notification-route .ddnr-controls input{appearance:auto;flex:0 0 16px;width:16px;height:16px;margin:0;accent-color:var(--nr-ink);cursor:pointer}
 .dd-notification-route .ddnr-controls label:has(:checked) input{accent-color:var(--nr-paper);color-scheme:dark}

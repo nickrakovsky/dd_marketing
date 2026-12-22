@@ -1,27 +1,13 @@
-<section class="setup-download not-prose" id="warehouse-setup-download" aria-labelledby="setup-download-title">
-  <div class="worksheet" data-file-url="/downloads/warehouse-setup-checklist.csv">
-    <svg class="sheet" width="56" height="64" viewBox="0 0 56 64" fill="none" stroke="#000" stroke-width="2" aria-hidden="true">
-      <path d="M5 2h33l13 13v47H5Z" fill="#fff8e9" />
-      <path d="M38 2v13h13" fill="#fe5000" />
-      <path d="M12 12h18" stroke-width="3" />
-      <path d="M12 21h32v8H12Z" fill="#fe5000" />
-      <path d="M12 29v24h32V29M12 37h32M12 45h32M28 29v24M36 29v24" stroke-width="1.5" />
-    </svg>
-    <h3 id="setup-download-title" tabindex="-1">Warehouse setup checklist</h3>
-    <p>Assign owners and due dates for all 18 checks in Excel or Google Sheets.</p>
-    <strong data-file-title>the checklist (CSV)</strong>
-  </div>
-  <form method="post" action="/api/bento-track" data-newsletter-signup>
-    <label for="setup-download-email">Email address</label>
-    <div class="fields">
-      <input id="setup-download-email" type="email" name="email" required autocomplete="email" aria-describedby="setup-download-note setup-download-status" disabled />
-      <button type="submit" disabled>Subscribe &amp; get the CSV</button>
-    </div>
-    <p id="setup-download-note">Subscribe to the DataDocks email newsletter to download the checklist. Unsubscribe at any time. <a href="/privacy-policy">Privacy policy</a></p>
-    <p id="setup-download-status" role="status" aria-live="polite"></p>
-    <noscript><p>Enable JavaScript to subscribe and download the checklist.</p></noscript>
-  </form>
-</section>
+---
+import DownloadOffer from './DownloadOffer.astro';
+---
+<DownloadOffer id="warehouse-setup-download" prefix="setup-download" offer={{
+  size: 'small',
+  title: 'Warehouse setup checklist',
+  description: 'Assign owners and due dates for all 18 checks in Excel or Google Sheets.',
+  action: 'Subscribe & get the CSV',
+  files: [{ name: 'warehouse-setup-checklist.csv', label: 'the checklist (CSV)' }],
+}} />
 <script>
   import { initResourceDownload } from '../../lib/resource-download';
   const init = () => {
@@ -31,48 +17,3 @@
   init();
   document.addEventListener('astro:page-load', init);
 </script>
-<style>
-  .setup-download {
-    margin: 2rem 0;
-    padding: clamp(1rem, 3.5%, 1.5rem);
-    background: var(--blog-surface, #efe2d2);
-    color: var(--blog-ink, #000);
-    font: 400 1rem/1.45 'DD-Recoleta', Georgia, serif;
-    container-type: inline-size;
-    scroll-margin-top: 2rem;
-  }
-  .worksheet {
-    display: grid;
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-    gap: .3rem 1rem;
-    align-items: center;
-  }
-  .sheet { grid-row: span 2; width: 100%; height: auto; }
-  h3 {
-    margin: 0;
-    font: 600 clamp(1.35rem, 4.5cqi, 1.75rem)/1.15 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif;
-    text-wrap: balance;
-  }
-  p { margin: 0; }
-  [data-file-title] { grid-column: 2; }
-  [data-file-title]:not(:has(a)), form[hidden], [role="status"]:empty { display: none; }
-  form { margin-top: 1rem; }
-  label { display: block; font: 600 .94rem/1.4 Inter, sans-serif; }
-  form p { margin-top: .65rem; font: 400 .875rem/1.45 Inter, sans-serif; }
-  form a { white-space: nowrap; }
-  .fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: .35rem; }
-  input { min-height: 54px; min-width: 0; width: 100%; padding: .6rem .8rem; color: inherit; background: var(--blog-canvas, #fff8ee); border: 1px solid currentColor; border-right: 0; border-radius: 0; font-size: 1.125rem; }
-  button { min-height: 54px; padding: .6rem 1rem; color: #fff; background: #fe5000; border: 0; border-radius: 0; font: 700 1.25rem/1.25 'DD-Recoleta', Georgia, serif; cursor: pointer; }
-  button:hover:enabled { color: #fff; background: #000; }
-  button:disabled { opacity: .7; cursor: wait; }
-  .setup-download :global(a) { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
-  .setup-download :global(:focus-visible) { outline: 2px solid var(--blog-ink, #000); outline-offset: 3px; }
-  @container (max-width: 430px) {
-    .worksheet { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .6rem .75rem; }
-    .sheet { grid-row: auto; }
-    .worksheet p, [data-file-title] { grid-column: 1 / -1; }
-    .fields { grid-template-columns: 1fr; }
-    input { border-right: 1px solid currentColor; border-bottom: 0; }
-  }
-  @media print { .setup-download { display: none; } }
-</style>

@@ -51,13 +51,16 @@ describe('article resource signups', () => {
   });
 
   it('keeps the worksheets, workbooks, log and thumbnail files available', () => {
-    for (const { files, covers } of Object.values(articleResources)) {
-      for (const { name } of files) {
+    for (const offer of Object.values(articleResources)) {
+      for (const { name } of offer.files) {
         const bytes = readFileSync('public/files/' + name);
         if (name.endsWith('.csv')) expect(bytes.toString()).toContain('Gate arrival');
         else expect(bytes.subarray(0, 2).toString()).toBe(name.endsWith('.pdf') ? '%P' : 'PK');
       }
-      for (const { name } of covers) expect(readFileSync('public/images/article-resources/' + name).length).toBeGreaterThan(0);
+      if (offer.size === 'small') continue;
+      const previews = offer.size === 'big' ? offer.files.map(file => file.preview) : offer.covers;
+      expect(previews.length).toBeGreaterThan(0);
+      for (const { src } of previews) expect(readFileSync('public' + src).length).toBeGreaterThan(0);
     }
   });
 });

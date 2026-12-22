@@ -232,6 +232,8 @@ for (const slot of [...slots.slice(27), evergreenChecklist]) {
     assert.ok(renderer.includes(`import ${name} from `) && renderer.includes(`\n  ${name},`),
       `${label}: ${name} must be imported and registered in the article renderer`);
     assert.match(cms, new RegExp(`\\b${name}:\\s*block\\(`), `${label}: ${name} must be editable in Keystatic`);
+    // DownloadOffer renders this section dynamically. Check the published form and file below.
+    if (slot === evergreenChecklist && name === 'SetupChecklistDownload') continue;
     const marker = slot === evergreenChecklist
       ? component.match(/<(nav|section)\b[^>]*class="([^"]+)"/)
       : component.match(/<(figure|nav|[a-z][a-z\d]*(?:-[a-z\d]+)+)\b[^>]*class="([^"]+)"/);
@@ -267,6 +269,16 @@ function assertIntegratedContent(text, slot, label) {
   if (slot.slug === 'judging-unload-times') {
     assert.equal(document.querySelector('.article-read-time')?.textContent.trim(), '2 min read',
       'The unloading article should show the reading time for its prose');
+  }
+  if (slot === evergreenChecklist) {
+    const download = document.querySelector('article#content section#warehouse-setup-download');
+    assert.ok(download && document.querySelector('article#content nav a[href="#warehouse-setup-download"]'),
+      `${label}: the article navigation must link to the checklist download section`);
+    const form = download.querySelector('form[data-newsletter-signup]');
+    assert.ok(form?.querySelector('input[type="email"]') && form.querySelector('button[type="submit"]'),
+      `${label}: the checklist must render its email signup form`);
+    assert.ok(download.querySelector('[data-file-url="/downloads/warehouse-setup-checklist.csv"] [data-file-title]'),
+      `${label}: the signup must offer the warehouse setup CSV`);
   }
   for (const { tag, classes } of expected.markers) {
     const requiredClasses = classes.split(/\s+/);

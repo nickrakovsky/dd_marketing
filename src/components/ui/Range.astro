@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'min' | 'max' | 'step'> {
+  min: number;
+  max: number;
+  step?: number;
+  /** Space between tick marks, in the same units as the value. Omit for a plain track. */
+  tickEvery?: number;
+  /** Values to emphasize on the scale, e.g. a threshold or comparison point. */
+  marks?: number[];
+}
+
+const { min, max, step = 1, tickEvery, marks = [], ...attributes } = Astro.props;
+const intervals = tickEvery && tickEvery > 0 ? (max - min) / tickEvery : 0;
+---
+<input type="range" {min} {max} {step} {...attributes} />
+{tickEvery && Number.isInteger(intervals) && intervals > 0 && (
+  <span class="dd-range-ticks" aria-hidden="true">
+    {Array.from({ length: intervals + 1 }, (_, index) =>
+      <i class:list={{ 'is-marked': marks.includes(min + index * tickEvery) }} />
+    )}
+  </span>
+)}

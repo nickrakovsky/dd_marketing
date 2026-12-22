@@ -21,14 +21,14 @@ const groups = [
       <h2 class="c-display" id="operation-explorer-title">How would it work <span>at your dock?</span></h2>
       <p>Choose your type of operation or the work you want to improve.</p>
     </header>
-    <div class="ex-modes" role="group" aria-label="Browse examples by">
+    <div class="ex-modes dd-options dd-options--joined" role="group" aria-label="Browse examples by">
       {groups.map(group => <button type="button" data-ex-mode={group.id} aria-pressed={group.id === 'industry'} aria-controls={`ex-${group.id}`}>{group.name}</button>)}
     </div>
     <div class="ex-index">
       {groups.map(group => (
         <section id={`ex-${group.id}`} data-ex-group={group.id} aria-label={group.name}>
           <h3 class="editorial-signpost">{group.name}</h3>
-          <div>
+          <div class="dd-options">
             {examples.filter(example => example.group === group.id).map(example => (
               <button type="button" data-ex-pick={example.key} aria-controls="ex-result" aria-pressed="false">{example.label}</button>
             ))}
@@ -204,11 +204,10 @@ const groups = [
 
   .operation-explorer[data-ready] .ex-index{display:grid;grid-template-columns:minmax(210px,1fr) 2fr;gap:clamp(30px,5vw,80px)}
   .ex-index h3{font:500 23px/1.2 'DD-Recoleta',Georgia,serif;padding-bottom:12px;border-bottom:2px solid #24221f}
-  .ex-index section>div{display:grid;grid-template-columns:1fr}
+  .ex-index section>div{display:grid;grid-template-columns:1fr;gap:6px}
   .ex-index section:nth-child(2)>div{grid-template-columns:1fr 1fr;column-gap:22px}
-  .ex-index button{display:block;text-align:left;padding:13px 4px;min-height:48px;border-bottom:1px solid #b8ad99;line-height:1.35;font-size:16px}
-  .ex-index button[aria-pressed="true"]{font-weight:700;box-shadow:inset 0 -2px var(--orange)}
-  .ex-index button:hover{background:#efe2d2}
+  .ex-index button{display:block;text-align:left;padding:13px 10px;min-height:48px;line-height:1.35;font-size:16px}
+  .ex-index button[aria-pressed="true"]{font-weight:700}
   .operation-explorer[data-ready] .ex-index-close{display:block;margin:0 0 22px auto;padding:10px 0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
   .operation-explorer[data-ready] .ex-index-close-bottom{margin:18px 0 0 auto}
   @media(max-width:720px){
@@ -336,11 +335,11 @@ const groups = [
   .ex-arrival-table{display:block;width:100%;height:auto;max-width:480px}
   .operation-explorer :is(button,summary):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   @media(max-width:720px){
-    .operation-explorer[data-ready] .ex-modes{display:flex;border-bottom:1px solid #b8ad99;margin-bottom:4px;gap:18px}
-    .ex-modes button{font-weight:600;color:#554e44;min-height:44px;padding:8px 0}.ex-modes button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
+    .operation-explorer[data-ready] .ex-modes{display:flex;margin-bottom:4px}
+    .ex-modes button{font-weight:600;min-height:44px;padding:8px 14px}
     .ex-index h3{display:none}
-    .ex-index section>div,.ex-index section:nth-child(2)>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
-    .ex-index button{font-size:14px;line-height:1.3;padding:9px 1px}
+    .ex-index section>div,.ex-index section:nth-child(2)>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .ex-index button{font-size:14px;line-height:1.3;padding:9px 8px}
     [data-group="industry"] [data-ex-group="challenge"],[data-group="challenge"] [data-ex-group="industry"]{display:none}
     .operation-explorer .ex-result{padding:17px;margin-top:16px}
     .operation-explorer .ex-detail-heading{padding:0}

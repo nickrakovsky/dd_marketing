@@ -13,7 +13,7 @@ import FeatureGrid from '../components/home/FeatureGrid.astro';
 import WhatIsDockScheduling from '../components/home/WhatIsDockScheduling.astro';
 import Testimonials from '../components/home/Testimonials.tsx';
 import Resources from '../components/home/Resources.astro';
-import FAQ from '../components/FAQ';
+import FAQ from '../components/FAQ.astro';
 import CTA from '../components/home/CTA.astro';
 import Footer from '../components/Footer.astro';
 
@@ -71,7 +71,7 @@ const optimizedTestimonials = await getOptimizedTestimonials();
 
     <Resources />
 
-    <FAQ client:visible content={{ faqs: homepageFaqs }} />
+    <FAQ content={{ faqs: homepageFaqs }} />
 
     <CTA />
 

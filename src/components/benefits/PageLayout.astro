@@ -1,7 +1,7 @@
 ---
 // 1. Interactive Components
 import Navigation from "../Navigation.astro";
-import FAQ from "../FAQ";
+import FAQ from "../FAQ.astro";
 import { Toaster } from "@/components/ui/sonner";
 
 // 2. Static-Capable Components
@@ -107,8 +107,7 @@ const optimizedG2 = await getImage({ src: g2Src, format: 'webp', width: 100 });
   {/* Static HTML */}
   <Integrations />
   
-  {/* Needs client:idle for Accordion open/close state */}
-  <FAQ client:idle content={content.faq} />
+  <FAQ content={content.faq} />
 
   <Footer />
 

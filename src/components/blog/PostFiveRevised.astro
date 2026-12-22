@@ -70,7 +70,7 @@ const decisions = [
       </g>
     </svg>
   </div>
-  <fieldset class="p5r-controls">
+  <fieldset class="p5r-controls dd-options">
     <legend>Choose a driver’s question to locate it on the route</legend>
     {decisions.map((decision,index) => <label>
       <input type="radio" name={`${id}-step`} value={decision.key} checked={index===0} aria-labelledby={`${id}-${decision.key}-question`} aria-describedby={`${id}-${decision.key}-instruction`} />
@@ -98,10 +98,9 @@ const decisions = [
   .p5r-marker text { fill:var(--ink); font:650 19px Inter,Arial,sans-serif; }
   .p5r-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; min-width:0; margin:0; padding:0; border:0; }
   .p5r-controls legend { position:absolute; width:1px; height:1px; padding:0; margin:-1px; clip-path:inset(50%); overflow:hidden; }
-  .p5r-controls label { display:grid; grid-template-columns:17px minmax(0,1fr); align-content:start; align-items:start; gap:9px; min-height:44px; margin:0; padding:12px 10px; border:1px solid var(--rule); border-radius:3px; cursor:pointer; font:inherit; }
+  .p5r-controls label { display:grid; grid-template-columns:17px minmax(0,1fr); align-content:start; align-items:start; gap:9px; min-height:44px; margin:0; padding:12px 10px; cursor:pointer; font:inherit; }
   .p5r-controls input { appearance:auto; width:17px; height:17px; margin:3px 0 0; accent-color:var(--accent); }
   .p5r-controls strong { display:block; margin:0 0 6px; font-family:'DD-Recoleta',Recoleta-Fallback,Georgia,serif; font-size:16px; font-weight:600; }
-  .p5r-controls label:has(:checked) { border-color:var(--accent); background:var(--soft); }
   .p5r-controls label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
   .p5r:has(input[value='entrance']:checked) .p5r-location-entrance, .p5r:has(input[value='waiting']:checked) .p5r-location-waiting, .p5r:has(input[value='doors']:checked) .p5r-location-doors { fill:var(--soft); stroke:var(--accent); }
   .p5r:has(input[value='entrance']:checked) .p5r-marker-entrance circle, .p5r:has(input[value='waiting']:checked) .p5r-marker-waiting circle, .p5r:has(input[value='doors']:checked) .p5r-marker-doors circle { fill:var(--soft); stroke:var(--accent); stroke-width:2; }

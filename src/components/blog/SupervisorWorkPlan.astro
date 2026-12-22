@@ -1,4 +1,5 @@
 ---
+import Range from '../ui/Range.astro';
 import './supervisor-work-plan.css';
 const id = `supervisor-plan-${crypto.randomUUID()}`;
 ---
@@ -9,18 +10,18 @@ const id = `supervisor-plan-${crypto.randomUUID()}`;
     <p>One operator is available from 14:00 to 16:00. Preparing the overflow bay takes 30 minutes. Stock-location checks are due by 16:00.</p>
   </header>
 
-  <fieldset class="swp-controls" disabled data-controls>
+  <fieldset class="swp-controls dd-on-beige" disabled data-controls>
     <legend>Plan the afternoon</legend>
     <div class="swp-selects">
       <label for={`${id}-deadline`}>Bay needed for delivery
-        <select id={`${id}-deadline`} name="deadline"><option value="60" selected>15:00</option><option value="120">16:00</option></select>
+        <select class="dd-select" id={`${id}-deadline`} name="deadline"><option value="60" selected>15:00</option><option value="120">16:00</option></select>
       </label>
       <label for={`${id}-order`}>Which job goes first?
-        <select id={`${id}-order`} name="order"><option value="checks" selected>Stock-location checks</option><option value="bay">Prepare the bay</option></select>
+        <select class="dd-select" id={`${id}-order`} name="order"><option value="checks" selected>Stock-location checks</option><option value="bay">Prepare the bay</option></select>
       </label>
     </div>
     <div class="swp-range-heading"><label for={`${id}-duration`}>Time needed for stock checks</label><output for={`${id}-duration`} data-duration>60 minutes</output></div>
-    <input id={`${id}-duration`} type="range" name="duration" min="30" max="120" step="15" value="60" aria-valuetext="60 minutes" aria-controls={`${id}-chart ${id}-result`} />
+    <Range id={`${id}-duration`} tickEvery={15} name="duration" min={30} max={120} step={15} value="60" aria-valuetext="60 minutes" aria-controls={`${id}-chart ${id}-result`} />
     <div class="swp-range-ticks" aria-hidden="true"><span>30 min</span><span>120 min</span></div>
   </fieldset>
 

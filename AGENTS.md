@@ -1,3 +1,7 @@
+# Brand guidelines
+
+- Read [COLORS.md](./COLORS.md) and [BRAND_ASSETS.md](./BRAND_ASSETS.md) before changing any UI. Never use black text on orange, including hover and focus states.
+
 # Publication boundary
 
 - Put wireframes, experiments, previews, collateral, and internal documents in `internal/`. Start there when publication intent is uncertain.

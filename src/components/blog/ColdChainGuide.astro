@@ -45,9 +45,9 @@ const { section = 'navigation' } = Astro.props;
   )}
   {section === 'requirements' && (
     <div class="cc-look not-prose">
-      <div class="cc-look-controls" hidden>
+      <div class="cc-look-controls dd-on-beige" hidden>
         <fieldset><legend class="sr-only">What are you receiving?</legend>
-          <div class="cc-look-segment">
+          <div class="cc-look-segment dd-options dd-options--joined">
             <label><input type="radio" name="cc-look-category" value="food" checked /><span>Food &amp; beverages<small>Food safety rules and plans</small></span></label>
             <label><input type="radio" name="cc-look-category" value="health" /><span>Pharma &amp; healthcare<small>Distribution and clinical protocols</small></span></label>
             <label><input type="radio" name="cc-look-category" value="goods" /><span>Other goods<small>Product specifications</small></span></label>
@@ -60,7 +60,7 @@ const { section = 'navigation' } = Astro.props;
           </dl>
           <div class="cc-look-field" hidden>
             <label for="cc-look-health">Product</label>
-            <select id="cc-look-health" data-category="health">
+            <select class="dd-select" id="cc-look-health" data-category="health">
               <option value="medicine">Medicines</option>
               <option value="vaccine">Vaccines</option>
               <option value="blood" data-document="Blood supplier’s packing slip">Blood components</option>
@@ -70,7 +70,7 @@ const { section = 'navigation' } = Astro.props;
           </div>
           <div class="cc-look-field" hidden>
             <label for="cc-look-goods">Product</label>
-            <select id="cc-look-goods" data-category="goods">
+            <select class="dd-select" id="cc-look-goods" data-category="goods">
               <option value="general" data-document="Order and product data sheet">General guidance</option>
               <option value="flowers" data-document="Grower’s storage instructions">Cut flowers</option>
               <option value="adhesive" data-document="Supplier’s indicator guide">Frozen adhesives</option>
@@ -79,7 +79,7 @@ const { section = 'navigation' } = Astro.props;
           </div>
           <div class="cc-look-field">
             <label for="cc-look-region">Receiving location</label>
-            <select id="cc-look-region">
+            <select class="dd-select" id="cc-look-region">
               <option value="us">United States</option>
               <option value="ca">Canada</option>
               <option value="uk">United Kingdom</option>
@@ -283,21 +283,17 @@ const { section = 'navigation' } = Astro.props;
 
   #content .cold-chain-guide .cc-look { margin: 1.05em 0; border: 1px solid var(--guide-line); border-radius: .45rem; background: var(--guide-paper); color: var(--guide-ink); container-type: inline-size; }
   #content .cold-chain-guide .cc-look [hidden] { display: none !important; }
-  #content .cold-chain-guide .cc-look-controls { display: grid; gap: .7rem; padding: .8rem 1rem; border-bottom: 1px solid var(--guide-line); background: var(--guide-wash); border-radius: .4rem .4rem 0 0; font-family: var(--guide-sans); }
+  #content .cold-chain-guide .cc-look-controls { display: grid; gap: .7rem; padding: .8rem 1rem; border-bottom: 1px solid var(--guide-line); background: var(--guide-wash); font-family: var(--guide-sans); }
   #content .cold-chain-guide .cc-look-controls fieldset, #content .cold-chain-guide .cc-look-controls legend { margin: 0; padding: 0; border: none; min-width: 0; }
-  #content .cold-chain-guide .cc-look-segment { display: grid; grid-template-columns: 1fr 1.17fr 1fr; gap: 2px; padding: 3px; border: 1px solid var(--guide-line); border-radius: .4rem; background: var(--guide-paper); }
+  #content .cold-chain-guide .cc-look-segment { display: grid; grid-template-columns: 1fr 1.17fr 1fr; }
   #content .cold-chain-guide .cc-look-segment label { display: flex; position: relative; margin: 0; min-width: 0; cursor: pointer; }
   #content .cold-chain-guide .cc-look-segment input { position: absolute; width: 1px; height: 1px; inset: 50% auto auto 50%; opacity: 0; }
-  #content .cold-chain-guide .cc-look-segment span { display: grid; width: 100%; align-content: center; min-height: 44px; text-align: center; border-radius: .25rem; padding: .56em .32em; color: var(--guide-ink); font: 670 .86em/1.25 var(--guide-sans); text-wrap: balance; }
-  #content .cold-chain-guide .cc-look-segment small { margin-top: .24rem; font: 450 .84em/1.28 var(--guide-sans); color: var(--guide-muted); }
-  #content .cold-chain-guide .cc-look-segment label:hover span { background: var(--guide-wash); }
-  #content .cold-chain-guide .cc-look-segment input:checked + span { background: var(--guide-action); color: var(--guide-action-ink); }
-  #content .cold-chain-guide .cc-look-segment input:checked + span small { color: inherit; }
-  #content .cold-chain-guide .cc-look-segment input:focus-visible + span, #content .cold-chain-guide .cc-look select:focus-visible, #content .cold-chain-guide .cc-bib summary:focus-visible { outline: 2px solid var(--guide-ink); outline-offset: 3px; }
+  #content .cold-chain-guide .cc-look-segment span { display: grid; width: 100%; align-content: center; min-height: 44px; text-align: center; padding: .56em .32em; font: 670 .86em/1.25 var(--guide-sans); text-wrap: balance; }
+  #content .cold-chain-guide .cc-look-segment small { margin-top: .24rem; font: 450 .84em/1.28 var(--guide-sans); }
+  #content .cold-chain-guide .cc-look-segment input:focus-visible + span, #content .cold-chain-guide .cc-bib summary:focus-visible { outline: 2px solid var(--guide-ink); outline-offset: 3px; }
   #content .cold-chain-guide .cc-look-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; }
   #content .cold-chain-guide .cc-look-field { display: grid; grid-template-rows: auto 1fr; min-width: 0; gap: .35rem; }
   #content .cold-chain-guide .cc-look-field :is(label,dt) { color: var(--guide-muted); font: 650 .78em/1.32 var(--guide-sans); }
-  #content .cold-chain-guide .cc-look select { width: 100%; min-width: 0; min-height: max(44px, 2.7em); margin: 0; padding: .3em .55em; border: 1px solid var(--blog-control,#8d8171); border-radius: .35rem; appearance: auto; color: var(--guide-ink); background: var(--guide-paper); font: 500 max(1rem,.86em)/1.35 var(--guide-sans); }
   #content .cold-chain-guide .cc-look-field :is(dt,dd), #content .cold-chain-guide dl.cc-look-field { margin: 0; }
   #content .cold-chain-guide .cc-look-field dd { display: flex; align-items: center; min-height: max(44px, 2.7em); color: var(--guide-body); font: 500 max(1rem,.86em)/1.32 var(--guide-sans); }
   #content .cold-chain-guide .cc-look { scroll-margin-block-start: 5.25rem; }

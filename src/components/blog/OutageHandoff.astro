@@ -65,19 +65,19 @@ for (const time of recoveryTimes) {
   <form class="oh-controls">
     <fieldset>
       <legend>WMS comes back</legend>
-      <div class="oh-options">
+      <div class="oh-options dd-options">
         {recoveryTimes.map(time => <label><input class={`oh-time-${time}`} type="radio" name="outage-restore" value={time} checked={time === 105} /><span>{clock(time)}</span></label>)}
       </div>
     </fieldset>
     <fieldset>
       <legend>Release documents at the dock</legend>
-      <div class="oh-options">
+      <div class="oh-options dd-options">
         {releases.map(option => <label><input class={`oh-release-${option.value}`} type="radio" name="outage-release" value={option.value} checked={option.value === 'list'} /><span>{option.label}</span></label>)}
       </div>
     </fieldset>
     <fieldset>
       <legend>Send slips to the office</legend>
-      <div class="oh-options">
+      <div class="oh-options dd-options">
         {copies.map(option => <label><input class={`oh-copy-${option.interval}`} type="radio" name="outage-copies" value={option.interval} checked={option.interval === 60} /><span>{option.label}</span></label>)}
       </div>
     </fieldset>
@@ -136,11 +136,9 @@ for (const time of recoveryTimes) {
   .oh-controls fieldset { min-inline-size: 0; padding: 0; border: 0; }
   .oh-controls legend { font-size: .9375rem; font-weight: 650; padding: 0; margin-bottom: .25rem; }
   .oh-options { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .oh-options label { position: relative; cursor: pointer; }
-  .oh-options input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-  .oh-options span { display: block; border: 1px solid var(--dd-figure-line); border-radius: .375rem;
-    padding: .45rem .65rem; font-size: .9375rem; font-weight: 550; line-height: 1.35; }
-  .oh-options input:checked + span { background: var(--dd-figure-selected-surface); color: var(--dd-figure-selected-ink); border-color: var(--dd-figure-selected-surface); }
+  .oh-options label { display: flex; align-items: center; padding-inline-start: .65rem; }
+  .oh-options span { display: block;
+    padding: .45rem .65rem .45rem .4rem; font-size: .9375rem; font-weight: 550; line-height: 1.35; }
   .oh-options input:focus-visible + span { outline: 2px solid var(--dd-figure-ink); outline-offset: 2px; }
   .oh-ledger { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; font-size: .9375rem; line-height: 1.35; }
   .oh-ledger th, .oh-ledger td { text-align: start; padding: .5rem .6rem; border: 0; border-bottom: 1px solid var(--dd-figure-line); vertical-align: middle; }

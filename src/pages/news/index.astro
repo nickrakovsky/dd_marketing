@@ -77,7 +77,7 @@ const artworkVariants = ['orange', 'paper', 'ink'] as const;
         </div>
 
         <form class="news-filters" data-news-filters hidden aria-label="Filter news and updates">
-          <fieldset class="news-filter-kinds">
+          <fieldset class="news-filter-kinds dd-options">
             <legend class="news-sr-only">Filter by update type</legend>
             <button type="button" class="news-filter-pill" data-news-kind="all" aria-pressed="true">All updates</button>
             {kinds.map(([kind, label]) => (
@@ -86,7 +86,7 @@ const artworkVariants = ['orange', 'paper', 'ink'] as const;
           </fieldset>
           <div class="news-filter-year">
             <label for="news-year">Year</label>
-            <select id="news-year" name="year" data-news-year>
+            <select class="dd-select dd-select--inline" id="news-year" name="year" data-news-year>
               <option value="all">All years</option>
               {years.map((year) => <option value={year}>{year === 'undated' ? 'Date not listed' : year}</option>)}
             </select>
@@ -129,8 +129,8 @@ const artworkVariants = ['orange', 'paper', 'ink'] as const;
       </div>
     </section>
   </main>
-  <CTA captureFirst tabletInline microcopyFont="inter" />
-  <DemoCapture standalone microcopyFont="inter" />
+  <CTA />
+  <DemoCapture standalone />
   <Footer />
 </Layout>
 

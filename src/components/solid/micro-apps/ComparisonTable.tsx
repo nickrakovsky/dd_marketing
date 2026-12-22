@@ -228,7 +228,7 @@ const CompetitorSelector: Component<{
 }> = (props) => {
   const taglineId = createUniqueId();
   return (
-    <div class={cn("relative w-full flex items-center gap-2 min-[900px]:gap-1 rounded-xl border border-[#9c806d] min-[900px]:border-[#ad9686]/60 min-[900px]:hover:border-[#5f483a] px-4 min-[900px]:px-3 py-2 shadow-sm min-h-[58px] focus-within:ring-2 focus-within:ring-[#5f483a] focus-within:ring-offset-2", props.selected ? "bg-white" : "border-dashed bg-[#faf8f5]")}>
+    <div class={cn("dd-select-proxy relative w-full flex items-center gap-2 min-[900px]:gap-1 rounded-xl border border-[#9c806d] min-[900px]:border-[#ad9686]/60 min-[900px]:hover:border-[#5f483a] px-4 min-[900px]:px-3 py-2 shadow-sm min-h-[58px]", props.selected ? "bg-white" : "border-dashed bg-[#faf8f5]")}>
       {/* The native control supplies touch, keyboard, and popup positioning behavior. */}
       <select
         ref={props.selectRef}

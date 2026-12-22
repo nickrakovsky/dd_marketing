@@ -1,4 +1,5 @@
 ---
+import Range from '../ui/Range.astro';
 import forkliftStyles from './forklift-downtime-impact.css?inline';
 import workingForklift from '../../assets/blog-images/forklift-downtime-working.webp';
 import repairForklift from '../../assets/blog-images/forklift-downtime-repair.webp';
@@ -23,17 +24,15 @@ const id = `forklift-impact-${crypto.randomUUID()}`;
   <fieldset class="fdi-controls" disabled data-controls aria-label="Adjust workload and repair time">
     <div class="fdi-slider-control">
       <div class="fdi-range-heading"><label for={`${id}-demand`}>Incoming work</label><output for={`${id}-demand`} data-demand-output>25 <span class="fdi-units-full">pallets per hour</span><span class="fdi-units-short">pallets/h</span></output></div>
-      <div class="fdi-slider" style="--fdi-progress:66.666667%">
-        <input id={`${id}-demand`} name="demand" type="range" min="15" max="30" step="1" value="25" aria-valuetext="25 pallets per hour" aria-controls={`${id}-result`} />
-        <div class="fdi-ticks" aria-hidden="true">{Array.from({ length: 16 }, (_, index) => <span class:list={{ 'fdi-tick-threshold': index === 5 || index === 15 }} />)}</div>
+      <div class="fdi-slider">
+        <Range id={`${id}-demand`} name="demand" tickEvery={1} marks={[20, 30]} min={15} max={30} step={1} value="25" aria-valuetext="25 pallets per hour" aria-controls={`${id}-result`} />
       </div>
       <div class="fdi-range-labels fdi-demand-labels" aria-hidden="true"><span>15</span><span>20</span><span>30</span></div>
     </div>
     <div class="fdi-slider-control">
       <div class="fdi-range-heading"><label for={`${id}-duration`}>Repair time</label><output for={`${id}-duration`} data-duration>2 hours</output></div>
-      <div class="fdi-slider" style="--fdi-progress:42.857143%">
-        <input id={`${id}-duration`} name="duration" type="range" min="30" max="240" step="15" value="120" aria-valuetext="2 hours" aria-controls={`${id}-result`} />
-        <div class="fdi-ticks" aria-hidden="true">{Array.from({ length: 15 }, () => <span />)}</div>
+      <div class="fdi-slider">
+        <Range id={`${id}-duration`} name="duration" tickEvery={15} min={30} max={240} step={15} value="120" aria-valuetext="2 hours" aria-controls={`${id}-result`} />
       </div>
       <div class="fdi-range-labels" aria-hidden="true"><span>30 min</span><span>4 hours</span></div>
     </div>
@@ -62,8 +61,6 @@ const id = `forklift-impact-${crypto.randomUUID()}`;
       const controls = figure.querySelector<HTMLFieldSetElement>('[data-controls]')!;
       const demandInput = figure.querySelector<HTMLInputElement>('[name="demand"]')!;
       const durationInput = figure.querySelector<HTMLInputElement>('[name="duration"]')!;
-      const demandSlider = demandInput.closest<HTMLElement>('.fdi-slider')!;
-      const durationSlider = durationInput.closest<HTMLElement>('.fdi-slider')!;
       const demandText = figure.querySelector<HTMLOutputElement>('[data-demand-output]')!.firstChild!;
       const write = (selector: string, value: string) => {
         const target = figure.querySelector<HTMLElement>(selector)!;
@@ -94,8 +91,6 @@ const id = `forklift-impact-${crypto.randomUUID()}`;
         durationInput.setAttribute('aria-valuetext', repairTime);
         demandInput.setAttribute('aria-valuetext', `${demand} pallets per hour`);
         demandText.textContent = `${demand} `;
-        demandSlider.style.setProperty('--fdi-progress', `${(demand - 15) / 15 * 100}%`);
-        durationSlider.style.setProperty('--fdi-progress', `${(minutes - 30) / 210 * 100}%`);
         write('[data-waiting]', `${number(waiting)} ${waiting === 1 ? 'pallet' : 'pallets'}`);
         write('[data-catchup-label]', 'catch-up time');
         if (waiting === 0) {

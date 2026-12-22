@@ -18,7 +18,7 @@ const { section = 'guide' } = Astro.props;
     <figure class="mb-board not-prose" data-mb-state="early" aria-labelledby="mb-title">
           <figcaption id="mb-title">When should the receiver call putaway?</figcaption>
           <p class="mb-intro">Compare two sample Friday shifts, before and after a week of earlier calls.</p>
-          <div class="mb-switch" role="group" aria-label="When the receiver calls putaway" hidden>
+          <div class="mb-switch dd-options dd-options--joined dd-on-beige" role="group" aria-label="When the receiver calls putaway" hidden>
             <button type="button" aria-pressed="false" data-mb-call="late">After the full load</button>
             <button type="button" aria-pressed="true" data-mb-call="early">After the first row</button>
           </div>
@@ -186,7 +186,7 @@ const { section = 'guide' } = Astro.props;
          <path class="st-correct" d="m34.5 39.5 4 4 7.5-9" stroke-width="2.7" stroke-linecap="round" />
          <path class="st-error" d="m36.5 35.5 7 7m0-7-7 7" stroke-width="2.4" stroke-linecap="round" /></svg></span></div>
         <div class="st-key"><span>Cleared on review</span><span>Counted as errors</span></div>
-        <div class="st-controls" role="group" aria-labelledby="st-clear"><b id="st-clear">How many of the three were right all along?</b><div><button type="button" aria-pressed="false" data-cleared="0">None</button><button type="button" aria-pressed="false" data-cleared="1">One</button><button type="button" aria-pressed="true" data-cleared="2">Two</button><button type="button" aria-pressed="false" data-cleared="3">Three</button></div></div>
+        <div class="st-controls" role="group" aria-labelledby="st-clear"><b id="st-clear">How many of the three were right all along?</b><div class="dd-options dd-on-beige"><button type="button" aria-pressed="false" data-cleared="0">None</button><button type="button" aria-pressed="false" data-cleared="1">One</button><button type="button" aria-pressed="true" data-cleared="2">Two</button><button type="button" aria-pressed="false" data-cleared="3">Three</button></div></div>
         <output class="st-award" aria-live="polite" aria-atomic="true">
         <span><small>Correct cases</small><strong data-b-cases>994 of 1,000</strong></span>
         <span><small>Accuracy</small><strong data-b-rate>99.4%</strong></span>

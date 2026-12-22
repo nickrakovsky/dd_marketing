@@ -61,7 +61,7 @@
 .dd-figure .dd-disclosure:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 4px; }
 /* Reuse the existing approved charcoal blog theme, not new brown fallbacks. */
 html.dark .dd-figure {
-  --dd-figure-ink: #FFF5E1;
+  --dd-figure-ink: var(--blog-ink, #FFF5E1);
   --dd-figure-muted: rgb(255 245 225 / .76);
   --dd-figure-paper: #181818;
   --dd-figure-surface: #262626;

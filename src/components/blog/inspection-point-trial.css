@@ -35,12 +35,6 @@
 .ipt-figure .ipt-control-help{margin:.35rem 0 1rem;font:400 1rem/1.6 var(--dd-figure-font);color:var(--dd-figure-muted)}
 .ipt-figure .ipt-range-label{display:flex;justify-content:space-between;gap:1rem;align-items:center;font:500 .875rem/1.5 var(--dd-figure-font)}
 .ipt-figure .ipt-range-label output{flex:none;font:600 1rem/1.5 var(--dd-figure-font);font-variant-numeric:tabular-nums}
-.ipt-figure .ipt-range{appearance:none;-webkit-appearance:none;display:block;width:100%;height:2rem;margin:.5rem 0 0;background:transparent;cursor:ew-resize;touch-action:pan-y}
-.ipt-figure .ipt-range::-webkit-slider-runnable-track{height:6px;border:1px solid var(--dd-figure-line);border-radius:3px;background:var(--dd-figure-surface)}
-.ipt-figure .ipt-range::-moz-range-track{height:6px;border:1px solid var(--dd-figure-line);border-radius:3px;background:var(--dd-figure-surface)}
-.ipt-figure .ipt-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--dd-figure-selected-surface);border-radius:50%;background:var(--dd-figure-selected-surface);margin-top:-10px}
-.ipt-figure .ipt-range::-moz-range-thumb{width:20px;height:20px;border:2px solid var(--dd-figure-selected-surface);border-radius:50%;background:var(--dd-figure-selected-surface)}
-.ipt-figure .ipt-range:focus-visible{outline:2px solid var(--dd-figure-ink);outline-offset:3px;border-radius:3px}
 .ipt-figure .ipt-range-ticks{display:flex;justify-content:space-between;gap:.5rem;font:400 .875rem/1.5 var(--dd-figure-font);color:var(--dd-figure-muted)}
 .ipt-figure .ipt-match{display:block;min-height:44px;margin:1rem 0 0;padding:.65rem 1rem;border:1px solid var(--dd-figure-selected-surface);border-radius:.3rem;background:var(--dd-figure-selected-surface);color:var(--dd-figure-selected-ink);font:600 .875rem/1.5 var(--dd-figure-font);cursor:pointer}
 .ipt-figure .ipt-match:focus-visible{outline:2px solid var(--dd-figure-ink);outline-offset:4px}

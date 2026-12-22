@@ -1,4 +1,5 @@
 ---
+import EmailFields from '@/components/EmailFields.astro';
 /*
   Props-driven copy of home/Hero.astro used by the noindexed keyword landing
   pages. Structurally identical to the homepage hero; only the H1 lines and the
@@ -83,23 +84,10 @@ const mobileFit = `calc((100vw - 2rem) / ${longest(mobileLines)} / ${CHAR_WIDTH_
       <div class="w-full max-w-[95%] md:max-w-2xl mx-auto mb-12 px-0">
         <form
           id="hero-bento-form"
-              data-lead-capture data-cta-id="keyword-hero" data-cta-placement="hero"
-          class="flex flex-col sm:flex-row items-stretch justify-center gap-0 bg-[#EFE2D2] sm:bg-transparent"
+          data-lead-capture data-cta-id="keyword-hero" data-cta-placement="hero"
+          class="max-w-lg mx-auto"
         >
-          <input
-            type="email"
-            name="email"
-            placeholder="Enter your email"
-            style="outline: none !important; box-shadow: none !important; -webkit-appearance: none;"
-            class="!h-12 sm:!h-14 w-full sm:w-[22rem] px-4 text-center sm:text-left sm:hover:pl-5 sm:focus:pl-5 transition-all duration-300 bg-[#EFE2D2] text-black placeholder:text-[#8D785C] text-lg border-none font-recoleta focus:ring-0 focus:outline-none"
-            required
-          />
-          <button
-            type="submit"
-            class="!h-12 sm:!h-14 w-full sm:w-auto px-8 bg-[#FE5000] hover:bg-black text-white font-normal transition-colors duration-500 whitespace-nowrap tracking-wide text-[1.2rem] flex items-center justify-center font-recoleta [text-shadow:0px_1px_2px_rgba(0,0,0,0.4)] hover:[text-shadow:none]"
-          >
-            Book a Demo
-          </button>
+          <EmailFields id="keyword-hero-email" />
         </form>
       </div>
     </div>

@@ -1,115 +1,67 @@
 ---
+import DownloadFields from './blog/DownloadFields.astro';
+import DownloadIntro from './blog/DownloadIntro.astro';
+import type { Preview } from './blog/article-resources';
+
 export interface Props {
   headline: string;
   buttonText?: string;
   eventName: string;
   ctaId?: string;
   redirectUrl: string;
+  placement?: 'inline' | 'sidebar';
+  covers?: Preview[];
+  emailLabel?: string;
 }
 
 const {
-  headline,
-  buttonText = "Download",
-  eventName,
-  ctaId = "resource-inline",
-  redirectUrl,
+  headline, buttonText = 'Download', eventName, redirectUrl, covers, emailLabel,
+  placement = 'inline', ctaId = 'resource-' + placement,
 } = Astro.props;
 
-const BENTO_UUID = "b4cb9a34a989bcc643714151df7b7154";
-const uid = Math.random().toString(36).slice(2, 9);
+const BENTO_UUID = 'b4cb9a34a989bcc643714151df7b7154';
+const uid = 'lmf-' + Math.random().toString(36).slice(2, 9);
+const sidebar = placement === 'sidebar';
 ---
 
-<div class="blog-inline-lead my-8 not-prose lead-magnet-container" id={`lmf-${uid}`}>
-  <div class="success-message hidden w-full bg-[#FFF8EE] border-2 border-black/15 p-6 text-center">
-    <div class="flex items-center justify-center gap-2 text-green-700 font-bold font-recoleta text-lg">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-      </svg>
-      Check your email for the download!
-    </div>
-    <p class="text-sm text-gray-500 mt-2 font-recoleta">
-      Didn't get it? Check your spam folder or{" "}
-      <a href={redirectUrl} target="_blank" rel="noreferrer" class="underline text-[#fd4f00]">
-        download directly
-      </a>.
-    </p>
+<div
+  id={uid}
+  class:list={['lead-magnet-container', 'not-prose', sidebar ? 'blog-lead-widget sidebar-card mb-4' : 'blog-inline-lead my-8']}
+>
+  <div class="success-message hidden">
+    <strong>{sidebar ? 'Check your email!' : 'Check your email for the download!'}</strong>
+    <p>Didn't get it? <a href={redirectUrl} target="_blank" rel="noreferrer">Download directly</a>.</p>
   </div>
-
   <form
-    class="lead-magnet-form block w-full bg-[#FFF8EE] border-2 border-black/15 shadow-sm p-5 sm:p-6"
+    class="lead-magnet-form dd-download-form block"
     data-event={eventName}
     data-lead-capture data-capture-kind="resource"
-    data-lead-event={eventName} data-cta-id={ctaId} data-cta-placement="inline"
-    data-redirect={redirectUrl}
-    data-uuid={BENTO_UUID}
+    data-lead-event={eventName} data-cta-id={ctaId} data-cta-placement={placement}
+    data-redirect={redirectUrl} data-uuid={BENTO_UUID}
+    data-capture-status-id={uid + '-status'}
   >
-    <div class="font-recoleta font-bold text-gray-800 text-lg sm:text-xl mb-4">
-      {headline}
-    </div>
-
-    <div class="flex flex-col sm:flex-row gap-3">
-      <input
-        type="email"
-        name="email"
-        placeholder="Enter your email"
-        required
-        class="w-full sm:flex-1 h-12 px-4 bg-white border-2 border-gray-300 text-gray-800 text-base font-recoleta placeholder:text-gray-400 focus:border-[#fd4f00] focus:outline-none transition-colors"
-      />
-      <button
-        type="submit"
-        class="w-full sm:w-auto h-12 px-8 bg-[#FE5000] hover:bg-[#e54700] text-white font-recoleta font-bold text-base shadow-sm transition-colors cursor-pointer whitespace-nowrap"
-      >
-        {buttonText}
-      </button>
+    <DownloadIntro headingId={uid + '-title'} title={headline} {covers} />
+    <div class="signup">
+      <DownloadFields emailId={uid + '-email'} noticeId={uid + '-notice'} statusId={uid + '-status'} action={buttonText} label={emailLabel}>
+        <slot>You'll also receive occasional updates from us. You can unsubscribe at any time.</slot>
+      </DownloadFields>
     </div>
   </form>
-
-  <p class="disclaimer-message block text-center text-sm text-gray-400 mt-3 font-recoleta">
-    You'll also receive occasional updates from us. You can unsubscribe at any time.
-  </p>
+  <p id={uid + '-status'} role="status" aria-live="polite"></p>
 </div>
 
 <style>
-  :global(html.dark[data-blog-theme]) .blog-inline-lead .lead-magnet-form,
-  :global(html.dark[data-blog-theme]) .blog-inline-lead .success-message {
-    background: var(--blog-surface);
-    border-color: var(--blog-rule);
-    color: var(--blog-ink);
+  .lead-magnet-container {
+    container-type: inline-size;
+    padding: clamp(1rem, 4%, 1.65rem);
+    background: var(--blog-surface, #efe2d2);
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.45 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif;
   }
-
-  :global(html.dark[data-blog-theme]) .blog-inline-lead .lead-magnet-form > div:first-child,
-  :global(html.dark[data-blog-theme]) .blog-inline-lead .success-message > div {
-    color: var(--blog-ink);
-  }
-
-  :global(html.dark[data-blog-theme]) .blog-inline-lead .disclaimer-message,
-  :global(html.dark[data-blog-theme]) .blog-inline-lead .success-message p,
-  :global(html.dark[data-blog-theme]) .blog-inline-lead input::placeholder {
-    color: var(--blog-muted);
-  }
-
-  :global(html.dark[data-blog-theme]) .blog-inline-lead .success-message a {
-    color: var(--blog-link);
-  }
-
-  :global(html.dark[data-blog-theme]) .blog-inline-lead input {
-    background: var(--blog-canvas);
-    border-color: var(--blog-control);
-    color: var(--blog-ink);
-  }
-
-  :global(html.dark[data-blog-theme]) .blog-inline-lead input:focus {
-    border-color: var(--blog-link);
-  }
-
-  :global(html.dark[data-blog-theme]) .blog-inline-lead button[type="submit"] {
-    background: var(--blog-canvas);
-    border: 1px solid var(--blog-orange);
-    color: var(--blog-ink);
-  }
-
-  :global(html.dark[data-blog-theme]) .blog-inline-lead button[type="submit"]:hover {
-    background: var(--blog-surface);
-    border-color: var(--blog-link);
-  }
+  .lead-magnet-container.sidebar-card { opacity: 1; filter: none; border: 0; border-radius: 0; box-shadow: none; }
+  .signup { margin-top: 1.25rem; }
+  .success-message { text-align: center; }
+  .success-message a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  p { margin: .75rem 0 0; }
+  p:empty { display: none; }
 </style>

@@ -15,8 +15,8 @@ export const defaultContent: PageContent = {
   hero: {
     badgeText: "More Than 1,000,000 Appointments Booked Annually!",
     headline: "GET ACTIONABLE DATA ABOUT EVERYTHING THAT COMES THROUGH YOUR DOCKS",
-    emailPlaceholder: "Enter your work email",
-    buttonText: "Book a Demo",
+    emailPlaceholder: "Enter your email",
+    buttonText: "Get a Demo",
     dashboardAlt: "Dashboard showing appointment analytics, dock statistics, and peak booking times",
     desktopImage: dashboardPreview,
   },

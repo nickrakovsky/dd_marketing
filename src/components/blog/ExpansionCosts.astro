@@ -28,7 +28,7 @@ import './expansion.css';
         <rect class="dd-growth-volume" data-volume x="0" y="18" width="40%" height="8" rx="4"/>
         <line class="dd-growth-needed" data-needed x1="30%" x2="30%" y1="3" y2="41"/>
       </svg>
-      <input id="dd-growth-orders" data-orders type="range" min="0" max="500" step="1" value="200" aria-describedby="dd-growth-threshold" aria-valuetext="200 orders; $1,500 left after the shown costs" disabled>
+      <input id="dd-growth-orders" data-range-overlay data-orders type="range" min="0" max="500" step="1" value="200" aria-describedby="dd-growth-threshold" aria-valuetext="200 orders; $1,500 left after the shown costs" disabled>
     </div>
     <p class="dd-growth-threshold" id="dd-growth-threshold"><i data-needed-key aria-hidden="true"></i><span data-threshold>150 orders cover the added costs.</span></p>
   </div>

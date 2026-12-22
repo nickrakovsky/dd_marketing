@@ -27,10 +27,8 @@
 .dd-backup-prep .p5-controls { border: 0; padding: 0; margin: 24px 0 28px; min-width: 0; }
 .dd-backup-prep legend { font-size: 14px; line-height: 1.45; color: var(--p5-muted); padding: 0; margin-bottom: 10px; }
 .dd-backup-prep .p5-choices { display: flex; flex-wrap: wrap; gap: 8px; }
-.dd-backup-prep .p5-choices label { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 10px 13px; font-size: 14px; line-height: 1.45; font-weight: 500; border: 1px solid var(--blog-control, var(--p5-line)); border-radius: 4px; background: var(--p5-surface); cursor: pointer; transition: background-color 180ms, color 180ms, border-color 180ms; }
-.dd-backup-prep .p5-choices label:hover { border-color: var(--p5-ink); }
+.dd-backup-prep .p5-choices label { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 10px 13px; font-size: 14px; line-height: 1.45; font-weight: 500; cursor: pointer; transition: background-color 180ms, color 180ms, border-color 180ms; }
 .dd-backup-prep input { margin: 0; width: 16px; height: 16px; flex: 0 0 16px; accent-color: var(--p5-orange); cursor: pointer; }
-.dd-backup-prep .p5-choices label:has(input:checked) { color: var(--p5-on-selected); background: var(--p5-selected); border-color: var(--p5-selected); }
 .dd-backup-prep .p5-choices label:has(input:focus-visible) { outline: 3px solid var(--p5-orange); outline-offset: 4px; }
 .dd-backup-prep .p5-comparison { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 30px; align-items: start; padding-top: 24px; border-top: 1px solid var(--p5-line); }
 .dd-backup-prep .p5-metric-label { font-size: 14px; line-height: 1.45; margin: 0; }

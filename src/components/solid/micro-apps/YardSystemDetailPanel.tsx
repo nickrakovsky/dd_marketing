@@ -1,4 +1,5 @@
 /** @jsxImportSource solid-js */
+import { EmailFields } from "../EmailFields";
 import { Show } from "solid-js";
 import type { SubCategory, SystemMatch } from "./YardTypeEngine";
 
@@ -22,7 +23,7 @@ function NextStepsCard(props: {
         <span
           class={`yard-nextsteps-label text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full border ${
             props.isDataDocks
-              ? "bg-[#fd4f00]/10 text-[#fd4f00] dark:text-[color:var(--blog-link,#ff7635)] border-[#fd4f00]/20 dark:border-[#fd4f00]/30"
+              ? "bg-[#fd4f00]/10 text-black dark:text-[color:var(--blog-link,#ff7635)] border-[#fd4f00]/20 dark:border-[#fd4f00]/30"
               : "bg-neutral-800 text-neutral-300 border-neutral-700"
           }`}
         >
@@ -63,27 +64,9 @@ function NextStepsCard(props: {
               subCategory: props.subCategoryTitle,
               integrationEcosystem: props.integrationEcosystem,
             })}
-            class="flex flex-col sm:flex-row gap-2"
-          >
-            <input
-              type="email"
-              placeholder="Enter your work email"
-              name="email"
-              aria-label="Email address"
-              autocomplete="email"
-              required
-              class="yard-email-input flex-1 px-3.5 py-2.5 text-xs sm:text-sm rounded-lg border focus:outline-none focus:ring-2 bg-white dark:bg-[var(--blog-canvas,#0a0a0a)] text-neutral-900 dark:text-[color:var(--blog-ink,#f5f5f5)] border-neutral-300 dark:border-[var(--blog-rule,#404040)] focus:ring-[#fd4f00] placeholder:text-neutral-400 dark:placeholder:text-[color:var(--blog-muted,#737373)]"
-            />
-            <button
-              type="submit"
-              class="yard-demo-cta px-4 py-2.5 text-xs sm:text-sm font-bold rounded-lg flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap bg-[#fd4f00] hover:bg-[#e04600] text-white shadow-xs"
             >
-              <span>Book a Demo</span>
-              <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </button>
-          </form>
+              <EmailFields />
+            </form>
         </div>
       </Show>
     </div>
@@ -109,7 +92,7 @@ export default function SystemDetailPanel(props: {
         {/* Panel Header */}
         <div class="flex items-start justify-between gap-3 pb-3 border-b border-neutral-200/80 dark:border-[var(--blog-rule,#262626)]">
           <div>
-            <span class="text-[10px] font-bold tracking-widest text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)] uppercase">
+            <span class="text-[10px] font-bold tracking-widest text-black dark:text-[color:var(--blog-muted,#d4a276)] uppercase">
               System Details
             </span>
             <h3
@@ -135,7 +118,7 @@ export default function SystemDetailPanel(props: {
         {/* Who Is It For */}
         <Show when={props.item.whoIsItFor}>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)] block mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-black dark:text-[color:var(--blog-muted,#d4a276)] block mb-1">
               Who is it for?
             </span>
             <p class="text-sm text-neutral-800 dark:text-[color:var(--blog-ink,#e5e5e5)] leading-relaxed font-medium">
@@ -147,7 +130,7 @@ export default function SystemDetailPanel(props: {
         {/* Architecture & Capabilities (Side-by-Side 2-Column Grid) */}
         <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-neutral-200/70 dark:border-[var(--blog-rule,#262626)] text-xs">
           <div>
-            <span class="font-bold text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)] uppercase tracking-wider block mb-1">
+            <span class="font-bold text-black dark:text-[color:var(--blog-muted,#d4a276)] uppercase tracking-wider block mb-1">
               Software Architecture
             </span>
             <p class="font-bold text-neutral-950 dark:text-[color:var(--blog-ink,#fff)] leading-snug">
@@ -155,7 +138,7 @@ export default function SystemDetailPanel(props: {
             </p>
           </div>
           <div>
-            <span class="font-bold text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)] uppercase tracking-wider block mb-1">
+            <span class="font-bold text-black dark:text-[color:var(--blog-muted,#d4a276)] uppercase tracking-wider block mb-1">
               Key Capabilities
             </span>
             <p class="text-neutral-700 dark:text-[color:var(--blog-muted,#d4d4d4)] leading-relaxed">
@@ -164,7 +147,7 @@ export default function SystemDetailPanel(props: {
           </div>
         </div>
 
-        <p class="text-[11px] text-neutral-500 dark:text-[color:var(--blog-muted,#a3a3a3)] pt-2 border-t border-neutral-200/60 dark:border-[var(--blog-rule,#262626)] italic">
+        <p class="text-[11px] text-neutral-700 dark:text-[color:var(--blog-muted,#a3a3a3)] pt-2 border-t border-neutral-200/60 dark:border-[var(--blog-rule,#262626)] italic">
           Note: Scores indicate category functional fit index, not a product review or quality rating.
         </p>
       </div>

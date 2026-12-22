@@ -21,8 +21,8 @@ describe('benefit CTAForm with the shared capture handler', () => {
   it('preserves immediate legacy booking while the rollout is off', async () => {
     vi.mocked(fetch).mockImplementationOnce(() => new Promise(() => {}));
     render(<CTAForm />);
-    fireEvent.change(screen.getByPlaceholderText(/enter your work email/i), { target: { value: 'test@example.com' } });
-    fireEvent.click(screen.getByRole('button', { name: /book a demo/i }));
+    fireEvent.change(screen.getByPlaceholderText(/enter your email/i), { target: { value: 'test@example.com' } });
+    fireEvent.click(screen.getByRole('button', { name: /get a demo/i }));
     expect(window.open).toHaveBeenCalledOnce();
     expect(screen.getByRole('button')).not.toBeDisabled();
     expect(JSON.parse(String(vi.mocked(fetch).mock.calls[0][1]?.body))).toMatchObject({ event: 'Demo Subscriber', ctaId: 'benefit-hero', ctaPlacement: 'hero' });

@@ -8,7 +8,7 @@ const { id = 'post-three-work-plan' } = Astro.props;
     <p>The inbound truck is unloaded, but its pallets are still on the receiving floor. In this example, putaway and outbound loading need the same crew and forklift.</p>
   </header>
 
-  <fieldset class="controls">
+  <fieldset class="controls dd-options">
     <legend>Compare three work plans</legend>
     <label><input class="overlap" type="radio" name={`${id}-plan`} value="overlap" checked /><span>Putaway left unscheduled</span></label>
     <label><input class="separate" type="radio" name={`${id}-plan`} value="separate" /><span>Putaway before loading</span></label>
@@ -132,8 +132,7 @@ const { id = 'post-three-work-plan' } = Astro.props;
   .workplan strong{font-weight:650;}
   .workplan .controls{display:flex;flex-wrap:wrap;gap:8px;min-width:0;border:0;padding:0;margin:0 0 20px;}
   .workplan .controls legend{padding:0;margin-bottom:8px;font-family:'DD-Recoleta',Recoleta-Fallback,Georgia,serif;font-size:16px;font-weight:600;}
-  .workplan .controls label{display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 11px;border:1px solid var(--rule);border-radius:3px;cursor:pointer;}
-  .workplan .controls label:has(:checked){background:var(--soft);color:var(--ink);border-color:var(--accent);}
+  .workplan .controls label{display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 11px;cursor:pointer;}
   .workplan .controls label:has(:focus-visible){outline:2px solid var(--orange);outline-offset:3px;}
   .workplan input{appearance:auto;width:17px;height:17px;flex:0 0 17px;margin:0;accent-color:var(--orange);cursor:pointer;}
   .workplan .schedule-legend{display:flex;flex-wrap:wrap;gap:8px 24px;}

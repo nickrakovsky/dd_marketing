@@ -72,8 +72,44 @@ test('drop monthly comparison handles preset, break-even and the shared slider d
   await expect(slider).toHaveValue('36');
   await expect(slider).toHaveCSS('height', '44px');
   await expect(slider).toHaveCSS('clip-path', /polygon/);
+  await expect(form.locator('.dd-range-ticks')).toHaveCount(0);
+  await expect(form.locator('.lt-exact').first()).toHaveCSS('box-shadow', /inset/);
   await slider.press('ArrowRight');
+  await expect(slider).toHaveCSS('outline-style', 'none');
+  await expect(slider).toHaveCSS('box-shadow', 'none');
+  await expect(form.locator('#lt-x0')).toHaveValue('37');
   await expect(total).toContainText('Drop trailer costs $25 less');
+
+  // The precision field can extend the slider scale without rounding a price.
+  await form.locator('#lt-x3').fill('240.25');
+  await expect(form.locator('.lt-row input[type="range"]').nth(3)).toHaveValue('240.25');
+});
+
+test('a labelled scale keeps the same grip and keyboard feedback as a plain slider', async ({ page }) => {
+  await page.goto('/datadocks-vs-opendock', { waitUntil: 'domcontentloaded' });
+  const plain = page.locator('#daily-loads');
+  await plain.press('ArrowRight');
+  await expect(page.locator('#load-output')).toHaveText('35');
+  await expect(plain).toHaveCSS('outline-style', 'none');
+  const grip = await plain.evaluate(input => getComputedStyle(input).getPropertyValue('--range-grip'));
+  expect(grip).toContain('repeating-linear-gradient');
+
+  await page.goto('/posts/forklift-breakdowns-beyond-repair-bill', { waitUntil: 'domcontentloaded' });
+  const demand = page.locator('.fdi-controls input[name=demand]');
+  await expect(page.locator('.fdi-controls input[name=demand] + .dd-range-ticks > i')).toHaveCount(16);
+  await expect(page.locator('.fdi-controls .is-marked')).toHaveCount(2);
+  await demand.press('ArrowRight');
+  await expect(demand).toHaveAttribute('aria-valuetext', '26 pallets per hour');
+  await expect(demand).toHaveCSS('height', '44px');
+  expect(await demand.evaluate(input => getComputedStyle(input).getPropertyValue('--range-grip'))).toBe(grip);
+
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await expect(demand).toHaveCSS('outline-style', 'none');
+  await expect(demand).toHaveCSS('box-shadow', 'none');
+  const focusFace = await demand.evaluate(input => getComputedStyle(input).getPropertyValue('--range-face'));
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.fdi-controls input[name=duration]')).toBeFocused();
+  expect(await demand.evaluate(input => getComputedStyle(input).getPropertyValue('--range-face'))).not.toBe(focusFace);
 });
 
 test('detention clock, rounding, validation and reset reflect the selected invoice', async ({ page }) => {

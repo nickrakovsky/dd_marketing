@@ -14,7 +14,7 @@ const feet = (value: number) => value.toLocaleString('en-US') + ' ft';
   <figcaption>How much walking does the move save?</figcaption>
   <fieldset disabled>
     <legend>What else is on the pick list?</legend>
-    <div class="items">
+    <div class="items dd-options dd-options--joined">
       {items.map((item, index) => (
         <label>
           <input type="radio" name="other-pick" value={index} checked={index === 0}/>
@@ -166,7 +166,7 @@ const feet = (value: number) => value.toLocaleString('en-US') + ' ft';
   fieldset { margin: 1rem 0 0; padding: 0; border: 0; min-width: 0; }
   legend { padding: 0; font-weight: 550; }
   .items, .totals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .items { border: 1px solid currentColor; margin-top: .5rem; }
+  .items { margin-top: .5rem; }
   label {
     display: flex; justify-content: center; align-items: center; gap: .55rem;
     cursor: pointer; position: relative; font-weight: 650; padding: .5rem .3rem;
@@ -177,14 +177,11 @@ const feet = (value: number) => value.toLocaleString('en-US') + ' ft';
     stroke-linejoin: round; stroke-linecap: round; color: var(--line);
   }
   label svg { width: 2.1rem; height: 2.1rem; flex-shrink: 0; }
-  label + label { border-left: 1px solid var(--blog-ink,#000); }
   input { margin: 0; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-  label:has(:checked) { background: var(--blog-ink,#000); color: var(--blog-canvas,#fff8e9); }
   label:has(:checked) svg { stroke: var(--paper); fill: var(--line); }
   :global(html.dark) label svg { stroke: var(--paper); fill: var(--line); }
   :global(html.dark) label:has(:checked) svg { stroke: var(--line); fill: var(--paper); }
   label:has(input:focus-visible) { outline: 3px solid #fe5000; outline-offset: -3px; z-index: 1; }
-  @media (hover:hover) { label:hover { box-shadow: inset 0 -4px #fe5000; } }
   .key { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin: .75rem 0 1.2rem; font-size: .9rem; }
   .key span { display: flex; align-items: center; gap: .4rem; }
   .key span::before { content: ''; width: 2rem; height: 5px; background: currentColor; }

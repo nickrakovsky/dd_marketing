@@ -52,29 +52,19 @@
   height: 1px;
 }
 #content .ns-trade label {
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
   text-align: center;
-  background: var(--ns-light);
-  border: 1px solid var(--rule);
   min-height: 44px;
   padding: 0.5rem 0.3rem;
-  border-radius: 0.32rem;
   font: 600 0.85rem/1.3 var(--cold-sans);
   flex: 1 1 auto;
 }
 #content .ns-trade input:focus-visible + label {
   outline: 2px solid currentColor;
   outline-offset: 2px;
-}
-#content .ns-trade input:checked + label {
-  background: var(--cold-action);
-  color: var(--cold-action-ink);
-  border-color: transparent;
-}
-#content .ns-trade label:hover {
-  border-color: var(--cold-ink);
 }
 #content .ns-plot {
   display: none;

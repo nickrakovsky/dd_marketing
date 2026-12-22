@@ -1,0 +1,157 @@
+/*
+ * Native range inputs share a 44px touch target and a ridged grip. Use
+ * ui/Range.astro for a labelled scale with ticks. A data-range-overlay input
+ * can slide over an existing chart, which supplies its own rail.
+ */
+:root {
+  --range-grip-width: 30px;
+  --range-grip-height: 24px;
+}
+
+/* Feedback stays on the grip, including on pages with a site-wide focus style. */
+input[type="range"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+input[type="range"] {
+  --range-ink: var(--blog-ink, #181818);
+  --range-paper: var(--blog-canvas, #fff5e1);
+  --range-unfilled: color-mix(in srgb, var(--range-ink) 32%, transparent);
+  --range-filled: var(--range-ink);
+  --range-face: var(--range-ink);
+  --range-ridge: var(--range-paper);
+  --range-grip: repeating-linear-gradient(to right, var(--range-ridge) 0 2px, transparent 2px 5px)
+    center / 12px var(--range-ridge-height, 10px) no-repeat, var(--range-face);
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--range-unfilled), var(--range-unfilled)) center / 100% 4px no-repeat;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+input[type="range"][data-range-overlay] {
+  --range-unfilled: transparent;
+  --range-filled: transparent;
+  position: relative;
+}
+
+input[type="range"]:enabled:active { cursor: grabbing; }
+input[type="range"]:disabled { opacity: .5; cursor: default; }
+input[type="range"]:enabled:is(:hover, :active, :focus-visible) {
+  --range-face: #fe5000;
+  --range-ridge: #181818;
+}
+input[type="range"]:focus-visible {
+  --range-ridge-height: 12px;
+}
+
+/* WebKit has no separate progress pseudo-element. Clip a thumb shadow to
+   the 4px rail, so the fill follows the actual value even after a form reset. */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: var(--range-grip-height);
+  background: transparent;
+  border: 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: var(--range-grip-width);
+  height: var(--range-grip-height);
+  margin: 0;
+  background: var(--range-grip);
+  border: 2px solid var(--range-ink);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 2px var(--range-paper), -100vw 0 0 calc(100vw - var(--range-grip-width)) var(--range-filled);
+  clip-path: polygon(-100vw 10px, 0 10px, 0 7px, 4px 0, 100% 0, 100% 100%,
+    4px 100%, 0 17px, 0 14px, -100vw 14px);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: transparent;
+  border: 0;
+}
+input[type="range"]::-moz-range-progress {
+  height: 4px;
+  background: var(--range-filled);
+}
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--range-grip-width);
+  height: var(--range-grip-height);
+  background: var(--range-grip);
+  border: 2px solid var(--range-ink);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 2px var(--range-paper);
+}
+
+.dd-range-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: -7px calc(var(--range-grip-width) / 2) 3px;
+  pointer-events: none;
+}
+.dd-range-ticks > i {
+  width: 0;
+  height: 4px;
+  border-inline-start: 1px solid currentColor;
+  opacity: .5;
+}
+.dd-range-ticks > .is-marked { height: 6px; border-inline-start-width: 2px; opacity: 1; }
+
+@media (forced-colors: active) {
+  input[type="range"] {
+    forced-color-adjust: none;
+    --range-ink: CanvasText;
+    --range-paper: Canvas;
+  }
+  input[type="range"]:enabled:is(:hover, :active, :focus-visible) {
+    --range-face: Highlight;
+    --range-ridge: HighlightText;
+  }
+}
+
+/* On dense calculator rows keep the fine-pointer grab area tight to the
+   current thumb and rail. Other pointers retain the whole 44px target. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  #content :is(.dd-calc, .st-cost, .ss-range, .sc-field) input[type="range"] {
+    --grip-left: calc((100% - var(--range-grip-width)) * var(--fraction, 0));
+    --grip-right: calc(var(--grip-left) + var(--range-grip-width));
+    --rail-y: 22px;
+    --rail-top: calc(var(--rail-y) - 6px);
+    --rail-bottom: calc(var(--rail-y) + 6px);
+    --grip-top: calc(22px - var(--range-grip-height) / 2);
+    --grip-bottom: calc(22px + var(--range-grip-height) / 2);
+    clip-path: polygon(0 var(--rail-top),var(--grip-left) var(--rail-top),
+      var(--grip-left) var(--grip-top),var(--grip-right) var(--grip-top),
+      var(--grip-right) var(--rail-top),100% var(--rail-top),
+      100% var(--rail-bottom),var(--grip-right) var(--rail-bottom),
+      var(--grip-right) var(--grip-bottom),var(--grip-left) var(--grip-bottom),
+      var(--grip-left) var(--rail-bottom),0 var(--rail-bottom));
+  }
+}
+
+/* Exact numeric entry can include a currency or duration unit. Keep time
+   inputs and paired stepper buttons independent of the field treatment. */
+.dd-exact {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 0;
+  border: 1px solid var(--choice-rule);
+  border-radius: 0;
+  background: var(--choice-fill);
+  color: var(--choice-text);
+  color-scheme: light;
+  font-variant-numeric: tabular-nums;
+}

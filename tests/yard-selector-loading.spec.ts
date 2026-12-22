@@ -140,7 +140,7 @@ for (const moduleName of ['YardTypeMatches', 'YardSystemDetailPanel']) {
       await expect(subtype).toBeDisabled();
       release();
       await expect(selector.getByRole('heading', { name: 'DataDocks', exact: true })).toBeVisible();
-      await expect(selector.getByRole('button', { name: 'Book a Demo', exact: true })).toBeVisible();
+      await expect(selector.getByRole('button', { name: 'Get a Demo', exact: true })).toBeVisible();
       await expect(selector.getByRole('alert')).toHaveCount(0);
     } finally {
       release();

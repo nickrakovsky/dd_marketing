@@ -5,9 +5,7 @@
 #content .st-track+small{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;font:550 .77em/1.35 var(--st-int);color:var(--cold-muted)}
 #content .st-chart small>span{display:flex;align-items:center;gap:.45em}
 #content .st-chart small>span::before{content:'';display:inline-block;width:.78em;height:.78em;border:1px solid #362316;border-radius:2px}
-#content .st-presets button{font:650 .96em/1.25 var(--st-int);color:var(--cold-ink);border:1px solid var(--cold-muted);border-radius:.26rem;min-height:44px;background:var(--field);padding:.52rem .3rem}
-#content .st-presets button[aria-pressed=true]{color:var(--cold-action-ink);background:var(--cold-action);border-color:var(--cold-action)}
-#content .st-presets button:enabled:hover{box-shadow:0 0 0 2px var(--cold-accent)}
+#content .st-presets button{font:650 .96em/1.25 var(--st-int);min-height:44px;padding:.52rem .3rem}
 #content .st-cost output{display:block;background:var(--field);border-inline-start:4px solid var(--cold-accent);padding:1rem 1.1rem;border-radius:.18rem}
 #content .st-cost output strong{font:700 1.28em/1.2 var(--cold-serif);letter-spacing:-.018em;display:block}
 #content .st-chart{font:650 .9em/1.35 var(--st-int);margin:1.55rem 0 1.15rem}

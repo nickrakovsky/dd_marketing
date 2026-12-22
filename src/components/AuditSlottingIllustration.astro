@@ -33,7 +33,7 @@ const hotspots = [
 
   <div class="task-controls" data-slotting-controls hidden>
     <p id={`${instanceId}-task-label`}>Examine the work</p>
-    <div class="task-buttons" role="group" aria-labelledby={`${instanceId}-task-label`}>
+    <div class="task-buttons dd-options" role="group" aria-labelledby={`${instanceId}-task-label`}>
       {tasks.map(({ key, label }) => <button type="button" data-slotting-task={key} aria-pressed="false" aria-controls={`${instanceId}-scene`}>{label}</button>)}
     </div>
   </div>
@@ -97,8 +97,8 @@ const hotspots = [
   .task-controls[hidden], .slotting-hotspots[hidden] { display: none; }
   .task-controls p { margin: 0; font-size: .75rem; font-weight: 600; line-height: 1.5; }
   .task-buttons { display: flex; flex-wrap: wrap; gap: .375rem; }
-  .task-buttons button { min-height: 2.5rem; padding: .5rem .75rem; border: 1px solid var(--slotting-rule); border-radius: 2px; background: transparent; color: var(--slotting-ink); font-family: Inter, Arial, sans-serif; font-size: .8125rem; line-height: 1.4; cursor: pointer; }
-  .task-buttons button[aria-pressed="true"] { border-color: var(--slotting-focus); background: var(--slotting-sand); font-weight: 600; }
+  .task-buttons button { min-height: 2.5rem; padding: .5rem .75rem; font-family: Inter, Arial, sans-serif; font-size: .8125rem; line-height: 1.4; cursor: pointer; }
+  .task-buttons button[aria-pressed="true"] { font-weight: 600; }
   button:focus-visible { outline: 2px solid var(--slotting-focus); outline-offset: 3px; }
   .slotting-composition { display: grid; grid-template-columns: 27% minmax(0,1fr) 27%; }
   .slotting-artwork { grid-column: 1 / -1; grid-row: 1; position: relative; min-width: 0; }
@@ -133,7 +133,6 @@ const hotspots = [
   .slotting-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   figcaption { margin: 1rem 0 0; font-family: Inter, Arial, sans-serif; font-size: .75rem; line-height: 1.5; color: var(--slotting-secondary); }
   @media (hover: hover) {
-    .task-buttons button:hover { background: var(--slotting-sand); }
     .slotting-marker:not(:disabled):hover { border-color: #fd4f00; color: #fd4f00; }
   }
   @container (max-width: 30rem) {

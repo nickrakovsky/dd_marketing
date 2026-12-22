@@ -41,7 +41,8 @@ export function mountDemoCapture(
       const input = form.querySelector<HTMLInputElement>('input[name="email"]');
       if (!input) return;
       const status = statusFor(form);
-      input.setAttribute('aria-describedby', status.id);
+      const notice = form.querySelector<HTMLElement>('.dd-demo-notice');
+      input.setAttribute('aria-describedby', notice ? notice.id + ' ' + status.id : status.id);
       input.autocomplete = 'email';
       form.dataset.step = state.step;
       // CRM state never disables booking. Preserve existing CTA labels/icons.

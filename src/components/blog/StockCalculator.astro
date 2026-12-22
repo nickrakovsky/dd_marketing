@@ -1,7 +1,6 @@
 ---
 import FigureStyle from './operations/FigureStyle.astro';
 import articleCalculators from './article-calculators.css?inline';
-import './calculator-range.css';
 const fields = [
   { label: 'Time of count', max: 1439, value: '08:00', start: 480, nudge: 15, units: 'minutes' },
   { label: 'Parts on hand', max: 300, start: 120, nudge: 10, units: 'parts' },
@@ -14,10 +13,10 @@ const fields = [
 <form id="stock-calculator" class="dd-calc not-prose" data-calc="STOCK" aria-label="Will the parts arrive in time?" autocomplete="off">
   <h3>Will the parts arrive in time?</h3>
   <p>Try a delivery from the example or drag the sliders to match your shift. Count usable stock only. Assume steady demand and times on the same day.</p>
-  <div class="stock-options" role="group" aria-label="Try a delivery scenario">
-    <button type="button" data-load="0">On schedule</button>
+  <div class="stock-options dd-options dd-on-beige" role="group" aria-label="Try a delivery scenario">
+    <button type="button" data-load="0" aria-pressed="false">On schedule</button>
     <button type="button" data-load="1" aria-pressed="true">50 min late</button>
-    <button type="button" data-load="2">Use 20 spare parts</button>
+    <button type="button" data-load="2" aria-pressed="false">Use 20 spare parts</button>
   </div>
   <div class="dd-fields">
     {fields.map(({ label, max, value, start, nudge, units }, i) => (

@@ -3,7 +3,6 @@ import FigureStyle from './operations/FigureStyle.astro';
 import LaneInput from './LaneInput.astro';
 import articleCalculators from './article-calculators.css?inline';
 import laneTools from './lane-tools.css?inline';
-import './calculator-range.css';
 const times = [['Appointment', '09:00'], ['Gate check-in', '08:55'], ['Release', '11:40']];
 ---
 <FigureStyle name="article-calculators" css={articleCalculators} />
@@ -14,7 +13,7 @@ const times = [['Appointment', '09:00'], ['Gate check-in', '08:55'], ['Release',
   <div class="dd-fields">
     <div class="lt-clocks">
       {times.map(([label, time], i) => (
-        <div class="lt-time">
+        <div class="lt-time dd-options dd-options--detail dd-on-beige">
           <input type="time" hidden name={'x' + i} value={time} aria-label={label} required />
           <button type="button" data-clock={i} aria-pressed={i === 0} aria-controls="lt-face">
             <span>{label}</span>
@@ -33,7 +32,7 @@ const times = [['Appointment', '09:00'], ['Gate check-in', '08:55'], ['Release',
     <div class="lt-picker" id="lt-face" role="group" aria-label="Adjust time">
       <div><label for="lt-hour">Hour</label><input id="lt-hour" type="range" min="1" max="12" step="1" value="9" /></div>
       <div><label for="lt-minute">Minute</label><input id="lt-minute" type="range" min="0" max="59" step="1" value="0" /></div>
-      <div class="lt-options" role="group" aria-label="Time of day">
+      <div class="lt-options dd-options dd-on-beige" role="group" aria-label="Time of day">
         <button type="button" data-period="0">AM</button>
         <button type="button" data-period="1">PM</button>
       </div>
@@ -42,7 +41,7 @@ const times = [['Appointment', '09:00'], ['Gate check-in', '08:55'], ['Release',
     <LaneInput index={4} label="Hourly rate" limit={200} step={5} value={80} unit="$" />
     <div class="lt-increment">
       <span>Bill in blocks of</span>
-      <div class="lt-options" role="group" aria-label="Billing increment">
+      <div class="lt-options dd-options dd-on-beige" role="group" aria-label="Billing increment">
         <button type="button" data-block="1">Per minute</button>
         <button type="button" data-block="15" aria-pressed="true">15 min</button>
         <button type="button" data-block="30">30 min</button>

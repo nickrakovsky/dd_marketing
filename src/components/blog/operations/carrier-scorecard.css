@@ -23,30 +23,16 @@
 #content .sc-modes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.25rem;
-  background: var(--field);
-  border: 1px solid var(--rule);
-  padding: 0.2rem;
-  border-radius: 0.5rem;
   margin-bottom: 1.1rem;
 }
 #content .sc-modes button {
   min-height: 2.8rem;
-  border-radius: 0.32rem;
-  color: inherit;
   font: 650 0.96rem/1.22 var(--cold-sans);
   padding: 0.55rem 0.4rem;
   cursor: pointer;
   text-wrap: balance;
 }
-#content .sc-modes button[aria-pressed='true'] {
-  color: var(--cold-action-ink);
-  background: var(--cold-action);
-}
-#content .sc-modes button:hover:not([aria-pressed='true']) {
-  background: var(--tint);
-}
-#content .sc-board :is(input, button):focus-visible {
+#content .sc-board :is(input:not([type=range]), button):focus-visible {
   outline: 2px solid var(--cold-ink);
   outline-offset: 3px;
 }
@@ -167,10 +153,6 @@
   width: 100%;
   font: 600 1rem/1.25 var(--cold-sans);
   text-align: center;
-  color: var(--cold-ink);
-  background: var(--field);
-  border: 1px solid var(--cold-muted);
-  border-radius: 0.32rem;
   padding: 0.6rem 0.25rem;
   margin: 0;
 }
@@ -181,120 +163,6 @@
   font: 500 0.9rem/1.45 var(--cold-sans);
   color: var(--cold-muted);
   margin-top: 0.55rem;
-}
-/* Let the platform handle input and keyboard controls. The truck tracks the center of the native thumb. */
-#content .sc-route {
-  position: relative;
-  min-width: 0;
-  --cab: 44px;
-  --pos: calc(var(--fraction, 0) * 100%);
-}
-#content .sc-drag {
-  display: block;
-  appearance: none;
-  -webkit-appearance: none;
-  min-width: 0;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  height: var(--cab);
-  background: transparent;
-  cursor: grab;
-  touch-action: pan-y;
-}
-#content .sc-drag:disabled {
-  cursor: default;
-}
-#content .sc-drag:active:not(:disabled) {
-  cursor: grabbing;
-}
-#content .sc-drag::-webkit-slider-runnable-track {
-  height: var(--cab);
-  background: transparent;
-}
-#content .sc-drag::-moz-range-track {
-  height: var(--cab);
-  background: transparent;
-}
-#content .sc-drag::-webkit-slider-thumb {
-  appearance: none;
-  -webkit-appearance: none;
-  width: var(--cab);
-  height: var(--cab);
-  background: transparent;
-  border: none;
-}
-#content .sc-drag::-moz-range-thumb {
-  width: var(--cab);
-  height: var(--cab);
-  background: transparent;
-  border: none;
-}
-#content .sc-road {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-}
-#content .sc-road::before,
-#content .sc-road::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 6px;
-  height: 5px;
-  border-radius: 2px;
-}
-#content .sc-road::before {
-  right: 0;
-  background: var(--rule);
-}
-#content .sc-road::after {
-  width: var(--pos);
-  background:
-    repeating-linear-gradient(90deg, transparent 0 5px, var(--field) 5px 12px) 0 center / 100% 1px no-repeat,
-    var(--cold-ink);
-}
-#content .sc-road svg {
-  display: block;
-  position: absolute;
-  bottom: 11px;
-  left: var(--pos);
-  transform: translateX(calc(-1 * var(--pos)));
-  width: var(--cab);
-  height: auto;
-  max-width: none;
-}
-#content .sc-drag:disabled + .sc-road {
-  opacity: 0.43;
-  filter: grayscale(1);
-}
-#content .sc-drag:is(:hover, :focus-visible):enabled + .sc-road::before {
-  background: var(--cold-muted);
-}
-#content .sc-drag:is(:hover, :focus-visible):enabled + .sc-road svg {
-  transform: translateX(calc(-1 * var(--pos))) scale(1.09);
-  transform-origin: center bottom;
-}
-@media (prefers-reduced-motion: no-preference) {
-  #content .sc-road svg {
-    transition: transform 0.15s ease;
-  }
-}
-@media (forced-colors: active) {
-  #content .sc-road {
-    display: none;
-  }
-  #content .sc-drag {
-    appearance: auto;
-  }
-  #content .sc-drag::-webkit-slider-thumb {
-    appearance: auto;
-  }
-  #content .sc-drag::-moz-range-thumb {
-    background: ButtonText;
-    width: 1.2rem;
-    height: 1.2rem;
-  }
 }
 #content .sc-board output {
   display: block;
@@ -452,7 +320,7 @@
   }
 }
 @media print {
-  #content .sc-board :is(.sc-modes, .sc-route, #sc-help) {
+  #content .sc-board :is(.sc-modes, .sc-drag, #sc-help) {
     display: none;
   }
   #content .sc-field {

@@ -1,0 +1,199 @@
+/* Alternating paper and beige keep form controls distinct on both surfaces. */
+:root {
+  --choice-fill: #efe2d2;
+  --choice-text: #181818;
+  --radio-orange: #fd4f00;
+  --choice-active: #181818;
+  --choice-active-text: #fff5e1;
+  --choice-rule: rgb(24 24 24 / 50%);
+}
+.dd-on-beige {
+  --choice-fill: #fff5e1;
+}
+.dd-on-charcoal,
+html.dark[data-blog-theme],
+html.dark[data-blog-theme] .dd-on-beige {
+  --choice-fill: #fff8ee;
+  --choice-active: #181818;
+  --choice-active-text: #fff5e1;
+  --choice-rule: #99866f;
+}
+
+/* This is the downward LinkIcon chevron. Keep native menus, form submission,
+   keyboard behaviour and the browser's own indicator in forced colours. */
+select.dd-select,
+button.dd-select-trigger,
+input.dd-select-other {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--choice-rule);
+  border-radius: 0;
+  background-color: var(--choice-fill);
+  color: var(--choice-text);
+  color-scheme: light;
+  font: 500 1rem/1.35 Inter, system-ui, sans-serif;
+}
+select.dd-select,
+button.dd-select-trigger {
+  padding-inline: .625rem 2.5rem;
+  --choice-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23181818' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  cursor: pointer;
+}
+select.dd-select {
+  appearance: none;
+  background-image: var(--choice-chevron);
+  background-repeat: no-repeat;
+  background-position: right .65rem center;
+  background-size: 1.5rem;
+  text-overflow: ellipsis;
+}
+button.dd-select-trigger {
+  width: auto;
+  padding-inline-end: .625rem;
+}
+button.dd-select-trigger::after {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--choice-chevron) center / contain no-repeat;
+}
+button.dd-select-trigger[aria-expanded="true"]::after { transform: rotate(180deg); }
+
+/* Size longer values to the space left by the chevron in narrow columns. */
+.dd-select-field { container-type: inline-size; }
+@container (width < 18rem) {
+  .dd-select-field > select.dd-select {
+    font-size: .875rem;
+    padding-inline: .5rem 2.25rem;
+  }
+}
+@container (width < 21rem) {
+  .dd-select-field > select.dd-select--long {
+    padding-inline: .5rem 2.25rem;
+    font-size: clamp(.75rem, 4.75cqi, 1rem);
+    letter-spacing: -.02em;
+  }
+}
+select.dd-select:dir(rtl) { background-position: left .65rem center; }
+select.dd-select--inline { width: auto; }
+select.dd-select:disabled { cursor: default; }
+button.dd-select-trigger:hover,
+select.dd-select:enabled:hover,
+input.dd-select-other:hover { border-color: var(--blog-ink, #181818); }
+@media (forced-colors: active) {
+  select.dd-select {
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: .75rem;
+  }
+}
+
+/* The comparison questionnaire keeps native checkbox keyboard behaviour. */
+input.dd-check {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--choice-rule);
+  border-radius: 0;
+  background: var(--choice-fill);
+  cursor: pointer;
+}
+input.dd-check:checked {
+  background: var(--choice-active);
+  color: var(--choice-active-text);
+}
+input.dd-check:checked::after {
+  content: "";
+  width: .32rem;
+  height: .62rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* Each widget owns its layout. A label with a native control, a label
+   following its control and a toggle button share the same visual states. */
+.dd-options > :is(button, label),
+button.dd-option {
+  background: var(--choice-fill);
+  color: var(--choice-text);
+  border: 1px solid var(--choice-rule);
+  border-radius: 0;
+  cursor: pointer;
+}
+.dd-options--joined {
+  gap: 0;
+  padding: 0;
+  border: 0;
+}
+.dd-options--joined > :is(button, label) {
+  border: 0;
+}
+.dd-options > :is(button, label):hover,
+button.dd-option:hover {
+  background: color-mix(in srgb, var(--choice-fill) 90%, var(--choice-text));
+}
+.dd-options > :is(button[aria-pressed="true"], label:has(input:checked), input:checked + label),
+button.dd-option:is([aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--choice-active);
+  color: var(--choice-active-text);
+  border-color: var(--choice-active);
+  --radio-center: var(--radio-orange);
+  --dd-focus-edge: inset 0 -3px #fe5000;
+}
+/* A native radio draws its own marker. Standalone buttons and labels with
+   an external input use the same marker without a second focus target. */
+.dd-options:not(.dd-options--joined, .dd-options--detail) > button:not([hidden]),
+button.dd-option:not(.dd-option--multiple, .dd-option--detail) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+}
+.dd-options--external > label { gap: .45rem; }
+.dd-options:not(.dd-options--joined) > label > input[type="radio"],
+.dd-options--external > label::before,
+.dd-options:not(.dd-options--joined, .dd-options--detail) > button::before,
+button.dd-option:not(.dd-option--multiple, .dd-option--detail)::before,
+.dd-options--detail > button > :first-child::before,
+button.dd-option--detail > :first-child::before {
+  content: "";
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: 0 0 .9375rem;
+  width: .9375rem;
+  height: .9375rem;
+  margin: 0;
+  border: 2px solid var(--radio-orange);
+  border-radius: 50%;
+  background: var(--radio-center, transparent);
+  padding: 2px;
+  background-clip: content-box;
+  cursor: pointer;
+}
+.dd-options--detail > button > :first-child,
+button.dd-option--detail > :first-child {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+@media (forced-colors: active) {
+  .dd-options:not(.dd-options--joined) > label > input[type="radio"] { appearance: auto; }
+  input.dd-check { appearance: auto; }
+  input.dd-check:checked::after { content: none; }
+  .dd-options > :is(button[aria-pressed="true"], label:has(input:checked), input:checked + label),
+  button.dd-option:is([aria-pressed="true"], [aria-selected="true"]) {
+    outline: 3px solid Highlight;
+    outline-offset: -4px;
+    text-decoration: underline;
+  }
+}
