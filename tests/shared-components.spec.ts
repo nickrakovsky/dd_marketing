@@ -116,13 +116,15 @@ test('navigation and hero labels fit the surrounding type and reverse on orange'
 
 test('homepage demo form aligns with the paragraph and stacks in a narrow tablet column', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('link[data-dd-async-css]')).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
+  const submit = page.locator('#book-demo button');
   for (const width of [320, 390, 600, 601, 713, 768, 1034, 1440, 1920]) {
     await page.setViewportSize({ width, height: 744 });
     const paragraph = await page.locator('.hero-description').boundingBox();
     const form = await page.locator('#book-demo').boundingBox();
     const email = await page.locator('#hero-email').boundingBox();
-    const button = await page.locator('#book-demo button').boundingBox();
+    const button = await submit.boundingBox();
     expect(form!.width).toBeCloseTo(paragraph!.width, 0);
     expect(form!.width).toBeLessThanOrEqual(470);
     expect(email!.x).toBeCloseTo(paragraph!.x, 0);
@@ -134,9 +136,15 @@ test('homepage demo form aligns with the paragraph and stacks in a narrow tablet
       expect(button!.y).toBeCloseTo(email!.y, 0);
       expect(button!.x).toBeCloseTo(email!.x + email!.width, 0);
       expect(button!.width + email!.width).toBeCloseTo(form!.width, 0);
-      // Allow the label and its padding to set a minimum on the smallest phones.
-      const ideal = Math.max(form!.width / 3, 102);
-      expect(Math.abs(button!.width - ideal)).toBeLessThan(1);
+      // The label sets the minimum width on small phones. Font metrics vary by platform.
+      const minimum = await submit.evaluate(element => {
+        const label = document.createRange();
+        label.selectNodeContents(element);
+        const style = getComputedStyle(element);
+        return label.getBoundingClientRect().width + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      });
+      const ideal = Math.max(form!.width / 3, minimum);
+      expect(Math.abs(button!.width - ideal), `Button width at ${width}px`).toBeLessThan(1);
     }
   }
 });

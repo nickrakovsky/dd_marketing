@@ -30,7 +30,9 @@ for (const width of [390, 1360]) {
   test('freight instructions, units and results stay readable at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/micro-apps/ltl-freight-class-calculator');
-    const calculator = page.locator('article .not-prose').filter({ has: page.locator('#ltl-length') });
+    const calculator = page.locator('article astro-island').filter({ has: page.locator('#ltl-length') });
+    // The server-rendered fields are visible before React can receive input.
+    await expect(calculator).not.toHaveAttribute('ssr', '');
     const toggle = calculator.getByRole('button', { name: /metric/i });
     const reset = calculator.getByRole('button', { name: /clear all values/i });
     await readable(page.locator('main header p'));
@@ -65,9 +67,12 @@ test('the requirements tool keeps instructions legible before and after a match'
   await page.goto('/comparison');
   const tool = page.locator('#requirements-tool');
   await tool.scrollIntoViewIfNeeded();
+  await expect(tool.locator('astro-island')).not.toHaveAttribute('ssr', '');
   await readable(tool.getByText(/Share what's relevant/));
   for (const name of ['50–250', '5–15', '5 Days']) {
-    await tool.getByRole('button', { name, exact: true }).click();
+    const option = tool.getByRole('button', { name, exact: true });
+    await option.click();
+    await expect(option).toHaveAttribute('aria-pressed', 'true');
   }
   await readable(tool.getByText(/The more detail you add/));
   await tool.getByRole('button', { name: 'View Recommended Tools' }).click();
@@ -78,6 +83,7 @@ test('yard match guidance stays readable as the visitor selects a facility', asy
   await page.goto('/posts/best-yard-management-options');
   const tool = page.locator('.yard-selector');
   await tool.scrollIntoViewIfNeeded();
+  await expect(page.locator('astro-island').filter({ has: tool })).not.toHaveAttribute('ssr', '');
   await readable(tool.getByText('YMS Requirements Explorer', { exact: true }));
   await tool.getByRole('button', { name: /^Select Road Freight/ }).click();
   await tool.getByRole('button', { name: /^Select Warehouse & Distribution/ }).click();
