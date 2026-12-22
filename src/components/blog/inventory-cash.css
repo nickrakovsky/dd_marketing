@@ -41,10 +41,8 @@
 #dd-payment-timing .payment-controls{border:0;padding:0;margin:0 0 18px;min-width:0}
 #dd-payment-timing legend{padding:0;font-size:12px;line-height:1.5;margin-bottom:9px;color:var(--muted)}
 #dd-payment-timing .choices{display:flex;gap:8px;flex-wrap:wrap}
-#dd-payment-timing .choices label{display:flex;align-items:center;gap:9px;min-height:46px;padding:10px 15px;border:1px solid var(--blog-control, var(--line));border-radius:3px;font-size:14px;font-weight:500;background:var(--surface);cursor:pointer;transition:background-color .16s,color .16s}
-#dd-payment-timing .choices label:has(input:checked){background:var(--active);color:var(--on-active);border-color:var(--active)}
-#dd-payment-timing .choices label:hover{border-color:var(--ink)}
-#dd-payment-timing input{accent-color:var(--orange);margin:0;width:16px;height:16px;cursor:pointer;flex:none}
+#dd-payment-timing .choices label{display:flex;align-items:center;gap:9px;min-height:46px;padding:10px 15px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .16s,color .16s}
+#dd-payment-timing input{margin:0}
 #dd-payment-timing .choices label:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:3px}
 #dd-payment-timing .scenario{display:none}
 #dd-payment-timing:has(#terms-delivery:checked) .scenario.delivery,#dd-payment-timing:has(#terms-30:checked) .scenario.credit{display:block}

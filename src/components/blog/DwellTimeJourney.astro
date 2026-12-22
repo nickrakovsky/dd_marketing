@@ -102,7 +102,7 @@ const instanceId = `dwell-journey-${crypto.randomUUID()}`;
       </div>
     </div>
 
-    <div class="journey-stage-controls" role="group" aria-label="Explore a stage of the visit">
+    <div class="journey-stage-controls dd-options dd-options--joined" role="group" aria-label="Explore a stage of the visit">
       {stages.map((stage, index) => (
         <button
           type="button"
@@ -201,7 +201,7 @@ const instanceId = `dwell-journey-${crypto.randomUUID()}`;
   .journey-truck { position: absolute; top: 0; left: var(--truck-position); width: 38px; height: 25px; transform: translateX(-50%); }
   .journey-total { position: absolute; right: 0; bottom: 0; left: 0; color: #fff0dc; text-align: center; font-size: 0.6875rem; line-height: 1.5; letter-spacing: 0.025em; }
 
-  .journey-stage-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--journey-rule); }
+  .journey-stage-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .journey-stage {
     position: relative;
     display: flex;
@@ -211,23 +211,16 @@ const instanceId = `dwell-journey-${crypto.randomUUID()}`;
     min-height: 48px;
     margin: 0;
     padding: 0.75rem 0.5rem;
-    border: 0;
-    border-radius: 0;
-    color: var(--journey-muted);
-    background: transparent;
     text-align: center;
     font: inherit;
     font-size: 0.75rem;
     line-height: 1.3;
     cursor: pointer;
   }
-
-  .journey-stage + .journey-stage { border-left: 1px solid var(--journey-rule); }
-  .journey-stage[aria-pressed='true'] { color: var(--journey-ink); background: var(--journey-active); font-weight: 600; }
+  .journey-stage[aria-pressed='true'] { font-weight: 600; }
   .journey-stage[aria-pressed='true']::after { position: absolute; inset: auto 0 0; height: 3px; background: var(--journey-orange); content: ''; }
   .journey-stage:focus-visible { z-index: 1; outline: 2px solid var(--journey-orange); outline-offset: -4px; }
   .journey-stage:disabled { cursor: default; }
-  .journey-stage[data-loading='true'] { background: var(--journey-active); }
   .journey-load-status { margin: 0; padding: 0.75rem 1.25rem 0; color: var(--journey-muted); font-size: 0.75rem; line-height: 1.5; }
   .journey-load-status:not([data-error]) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .journey-caption { min-height: 103px; padding: 1.125rem 1.25rem; }
@@ -235,10 +228,6 @@ const instanceId = `dwell-journey-${crypto.randomUUID()}`;
   .journey-insight-copy { margin: 0; color: var(--journey-muted); font-size: 0.8125rem; line-height: 1.55; }
   .journey-static-stages { margin: 0 1.25rem 1rem; padding-left: 1rem; color: var(--journey-muted); font-size: 0.8125rem; line-height: 1.55; }
   .journey-static-stages li + li { margin-top: 0.5rem; }
-
-  @media (hover: hover) {
-    .journey-stage:not(:disabled):hover { background: var(--journey-active); color: var(--journey-ink); }
-  }
 
   @container (max-width: 400px) {
     .journey-scene { aspect-ratio: 4 / 3; }

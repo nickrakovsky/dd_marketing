@@ -19,14 +19,14 @@ const routes = [
   <form class="pd-form">
     <div class="pd-controls">
       <label for={`${instance}-change`}>What changed?
-        <select id={`${instance}-change`} data-change disabled>
+        <select class="dd-select" id={`${instance}-change`} data-change disabled>
           <option value="contents">Shipment contents</option>
           <option value="timing">Ready time</option>
           <option value="both" selected>Contents and ready time</option>
         </select>
       </label>
-      <label for={`${instance}-return`}>Your team is free to follow up from
-        <select id={`${instance}-return`} data-return disabled>
+      <label class="dd-select-field" for={`${instance}-return`}>Your team is free to follow up from
+        <select class="dd-select" id={`${instance}-return`} data-return disabled>
           <option value="0">09:00 — available throughout</option>
           <option value="15">09:15</option>
           <option value="20">09:20</option>
@@ -173,8 +173,6 @@ const routes = [
   .pd-form { margin-top: 1.5rem; }
   .pd-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
   .pd-controls label { display: grid; gap: .55rem; align-content: end; min-width: 0; font: 600 1rem/1.45 var(--dd-figure-font); }
-  .pd-controls select { width: 100%; min-width: 0; border: 1px solid var(--dd-figure-line); border-radius: .3rem; padding: .7rem .5rem; background: var(--dd-figure-paper); color: var(--dd-figure-ink); font: 400 .875rem/1.4 var(--dd-figure-font); }
-  .pd-controls select:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
   .pd-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .pd-arrangement { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--dd-figure-line); border-radius: .4rem; padding: 1rem; }
   .pd-arrangement h4 { font: 600 1.25rem/1.35 var(--dd-figure-heading-font); }

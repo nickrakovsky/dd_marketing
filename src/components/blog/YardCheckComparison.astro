@@ -1,4 +1,5 @@
 ---
+import Range from '../ui/Range.astro';
 type Row = 'A' | 'B';
 const group = 'yard-route-' + crypto.randomUUID();
 const rows = { A: ['A1', 'A2', 'A3'], B: ['B1', 'B2'] };
@@ -56,7 +57,7 @@ const initial = walks.A540;
     <div class="yw-controls" data-controls hidden>
       <fieldset class="yw-order">
         <legend>Check first</legend>
-        <div class="yw-switch">
+        <div class="yw-switch dd-options dd-options--joined">
           {(['A', 'B'] as const).map(row => (
             <label>
               <input type="radio" name={group} value={row} data-first checked={row === 'A'} />
@@ -65,9 +66,9 @@ const initial = walks.A540;
           ))}
         </div>
       </fieldset>
-      <label class="yw-start">
+      <label class="yw-start" for={`${group}-start`}>
         <span class="yw-start-label">Start time <span data-start-label>{initial.start}</span></span>
-        <input type="range" min="530" max="550" step="5" value="540" aria-label="Start time" aria-valuetext={initial.start} data-start />
+        <Range id={`${group}-start`} tickEvery={5} min={530} max={550} step={5} value="540" aria-label="Start time" aria-valuetext={initial.start} data-start />
         <span class="yw-limits" aria-hidden="true"><span>08:50</span><span>09:10</span></span>
       </label>
     </div>
@@ -180,17 +181,13 @@ const initial = walks.A540;
   .yw-controls { display: grid; grid-template-columns: auto minmax(0, 17rem); align-items: start; gap: .55rem 2rem; margin: 1.15rem 0 .8rem; }
   .yw-order { border: 0; min-width: 0; }
   .yw-order legend, .yw-start-label { font-size: .9375rem; font-weight: 600; }
-  .yw-switch { display: flex; width: fit-content; margin-top: .4rem; border: 1px solid var(--dd-figure-line); border-radius: .4rem; overflow: hidden; }
+  .yw-switch { display: flex; width: fit-content; margin-top: .4rem; overflow: hidden; }
   .yw-switch label { position: relative; }
-  .yw-switch label + label { border-left: 1px solid var(--dd-figure-line); }
   .yw-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .yw-switch label span { display: grid; place-items: center; padding: .35rem .85rem; min-height: 44px; cursor: pointer; font-size: .9375rem; font-weight: 600; }
-  .yw-switch input:checked + span { background: var(--dd-figure-selected-surface); color: var(--dd-figure-selected-ink); }
   .yw-switch input:focus-visible + span { outline: 2px solid currentColor; outline-offset: -5px; }
   .yw-start { display: block; }
   .yw-start-label, .yw-limits { display: flex; justify-content: space-between; gap: .5rem; }
-  .yw-start input { display: block; width: 100%; margin: 0; height: 32px; accent-color: var(--dd-figure-ink); cursor: pointer; }
-  .yw-start input:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 1px; }
   .yw-limits { font-size: .875rem; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--dd-figure-muted); }
   .yw-yard { display: grid; grid-template-columns: 3fr 2fr; gap: .75rem; margin: .85rem 0; }
   .yw-row { min-width: 0; border: 1px solid var(--dd-figure-line); border-radius: .45rem; padding: .6rem .65rem .5rem; background: var(--dd-figure-surface); }

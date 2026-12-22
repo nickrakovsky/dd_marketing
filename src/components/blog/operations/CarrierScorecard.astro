@@ -1,7 +1,7 @@
 ---
+import Range from '../../ui/Range.astro';
 import styles from './carrier-scorecard.css?inline';
 import FigureStyle from './FigureStyle.astro';
-import '../calculator-range.css';
 
 interface Props { section: 'calculator' | 'booking' | 'overlap' | 'savings' | 'dispatch' }
 const { section = 'calculator' } = Astro.props;
@@ -11,7 +11,7 @@ const { section = 'calculator' } = Astro.props;
 {section === 'calculator' && (
   <>
     <div id="score-calculator" class="not-prose sc-board" role="region" aria-label="Carrier scorecard">
-          <div class="sc-modes" role="group" aria-label="Choose a scorecard" hidden>
+          <div class="sc-modes dd-options dd-options--joined dd-on-beige" role="group" aria-label="Choose a scorecard" hidden>
             <button type="button" aria-controls="sc-samples" aria-pressed="true">Compare examples</button>
             <button type="button" aria-controls="sc-personal" aria-pressed="false">Score my carrier</button>
           </div>
@@ -68,68 +68,16 @@ const { section = 'calculator' } = Astro.props;
           </div>
           <div id="sc-personal" hidden>
             <p id="sc-terms">For one lane and period, count each load you offered this carrier under the agreed terms, including loads they declined.</p>
-            <p id="sc-help">Drag a truck, type a count or paste five cells into the first field.</p>
-            <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-              <defs>
-                <g id="sc-truck" stroke="#24211d" stroke-width="1.5" stroke-linejoin="round">
-                  <path d="M3 16h37v4H3z" fill="#24211d" />
-                  <path d="M1 1h25v16H1z" fill="#fff8ee" />
-                  <path d="M5 4v7m4-7v7m4-7v7m4-7v7m4-7v7" stroke="#d7c6ae" />
-                  <path d="M3 14h21" stroke="#fe5000" stroke-dasharray="5 2" />
-                  <path d="M27 4h8l5 8 3 2v6H27z" fill="#fe5000" />
-                  <path d="M31 7h4l3 5h-7z" fill="#fff8ee" stroke-width="1.2" />
-                  <path d="M31 15h3M40 17h2" stroke="#fff8ee" />
-                  <g fill="#24211d"><circle cx="7" cy="20" r="3.2" /><circle cx="16" cy="20" r="3.2" /><circle cx="36" cy="20" r="3.2" /></g>
-                  <path d="M7 20h.1m8.9 0h.1m19.9 0h.1" stroke="#fff8ee" stroke-width="2.8" stroke-linecap="round" />
-                </g>
-              </defs>
-            </svg>
-            <div class="sc-entries"><div class="sc-field">
-          <label id="sc-name-0" for="sc-input-0">Loads offered</label>
-          <div class="sc-route">
-            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-0" aria-valuetext="No count entered">
-            <span class="sc-road" aria-hidden="true">
-              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
-            </span>
-          </div>
-          <input class="sc-value" id="sc-input-0" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
-        </div><div class="sc-field">
-          <label id="sc-name-1" for="sc-input-1">Loads accepted</label>
-          <div class="sc-route">
-            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-1" aria-valuetext="No count entered">
-            <span class="sc-road" aria-hidden="true">
-              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
-            </span>
-          </div>
-          <input class="sc-value" id="sc-input-1" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
-        </div><div class="sc-field">
-          <label id="sc-name-2" for="sc-input-2">Loads delivered</label>
-          <div class="sc-route">
-            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-2" aria-valuetext="No count entered">
-            <span class="sc-road" aria-hidden="true">
-              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
-            </span>
-          </div>
-          <input class="sc-value" id="sc-input-2" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
-        </div><div class="sc-field">
-          <label id="sc-name-3" for="sc-input-3">Arrived on time</label>
-          <div class="sc-route">
-            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-3" aria-valuetext="No count entered">
-            <span class="sc-road" aria-hidden="true">
-              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
-            </span>
-          </div>
-          <input class="sc-value" id="sc-input-3" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
-        </div><div class="sc-field">
-          <label id="sc-name-4" for="sc-input-4">Error-free</label>
-          <div class="sc-route">
-            <input class="sc-drag" type="range" min="0" max="100" step="1" value="0" aria-labelledby="sc-name-4" aria-valuetext="No count entered">
-            <span class="sc-road" aria-hidden="true">
-              <svg width="44" height="24" viewBox="0 0 44 24" focusable="false"><use href="#sc-truck" /></svg>
-            </span>
-          </div>
-          <input class="sc-value" id="sc-input-4" type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice">
-        </div></div>
+            <p id="sc-help">Move a slider, type a count or paste five cells into the first field.</p>
+            <div class="sc-entries">
+              {['Loads offered', 'Loads accepted', 'Loads delivered', 'Arrived on time', 'Error-free'].map((label, index) => (
+                <div class="sc-field">
+                  <label id={`sc-name-${index}`} for={`sc-input-${index}`}>{label}</label>
+                  <Range class="sc-drag" min={0} max={100} value="0" aria-labelledby={`sc-name-${index}`} aria-valuetext="No count entered" />
+                  <input class="sc-value dd-exact dd-on-beige" id={`sc-input-${index}`} type="text" inputmode="numeric" autocomplete="off" placeholder="–" aria-describedby="sc-advice" />
+                </div>
+              ))}
+            </div>
             <output for="sc-input-0 sc-input-1 sc-input-2 sc-input-3 sc-input-4" aria-live="polite" aria-atomic="true">
               <span class="sc-result"><span>Overall<strong>Pending</strong></span><span>Acceptance<b>–</b></span><span>On time<b>–</b></span><span>Error-free<b>–</b></span></span>
               <span id="sc-advice">How many loads did you offer this carrier?</span>

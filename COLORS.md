@@ -12,9 +12,15 @@ The primary identity colors for DataDocks marketing and brand recognition.
 | Dark Beige | `#EFE2D2` | Secondary marketing surfaces and section backgrounds |
 | Solid Black | `#000000` | Primary typography |
 
+### Text, accents and keyboard focus
+
+Use solid black for small labels and links on light surfaces and Paper White on dark surfaces. Use Brave Orange (`#FE5000`) for graphic accents, chart markers and hover underlines. Keep rust and burnt orange out of marketing labels, controls and focus states.
+
+Use the shared styles in `src/styles/focus.css`. Keyboard focus adds one line under a control or its link text. Fields use a finer inset line. Touch email fields use a leading edge so it stays visible beside the submit button. Sliders show focus on the grip alone. Keep the system indicator in high contrast modes. Check focus on the visible control when a hidden input handles the interaction.
+
 ### Orange surface text rule
 
-Black text on an orange background must never be an element's default appearance. Use white or the approved light paper colour for text and inherited icons on orange surfaces, including buttons, cards, banners, and navigation controls. Black text on orange is permitted only for special or temporary states, such as mouseover. Check child elements as well as the surface itself; they must not override this default with black text.
+**Never use black text on an orange background.** This rule covers all states, including default, hover, keyboard focus, active, selected, disabled and loading. Use white or Paper White for text and inherited icons on orange surfaces. Check nested elements, links, chevrons, SVGs and theme overrides on buttons, cards, banners and navigation controls.
 
 White or paper text on Official Orange needs large-text sizing to meet AA contrast: at least 24px regular or 18.67px bold. Use 20px bold or larger for orange CTA labels; use a black surface with light text when smaller labels are necessary. Dark Beige is a background colour, not a substitute for light text on orange.
 

@@ -90,7 +90,7 @@
         'aria-valuetext',
         invalid ? 'Check count' : n === null ? 'No count entered' : count(n),
       );
-      slider.parentElement.style.setProperty('--fraction', slider.valueAsNumber / Number(slider.max));
+      slider.style.setProperty('--fraction', slider.valueAsNumber / Number(slider.max));
     }
     const { rates, total } = score(data);
     overall.textContent = error || total === null ? 'Pending' : percent(total);

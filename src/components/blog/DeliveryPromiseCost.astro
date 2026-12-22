@@ -32,13 +32,13 @@ function timing(arrival: number, deadline: number) {
     <div class="dc-controls">
       <fieldset>
         <legend>Customer needs the freight by</legend>
-        <div class="dc-options">
+        <div class="dc-options dd-options">
           {deadlines.map(hour => <label><input type="radio" name="delivery-deadline" value={hour} checked={hour === 14} />{hour}:00</label>)}
         </div>
       </fieldset>
       <fieldset>
         <legend>Expected missed pickups out of ten</legend>
-        <div class="dc-options">
+        <div class="dc-options dd-options">
           {misses.map(count => <label><input type="radio" name="delivery-misses" value={count} checked={count === 1} />{count}</label>)}
         </div>
       </fieldset>
@@ -108,15 +108,9 @@ function timing(arrival: number, deadline: number) {
   .dc-controls legend { font-size: 1rem; font-weight: 600; line-height: 1.4; padding: 0; margin: 0 0 .4rem; }
   .dc-options { display: flex; flex-wrap: wrap; gap: .3rem; }
   .dc-options label {
-    position: relative; display: grid; place-items: center; box-sizing: border-box;
-    min-height: 2.5rem; min-width: 2.65rem; padding: .4rem .7rem; cursor: pointer;
-    border: 1px solid var(--dd-figure-line); border-radius: .3rem; font-size: .9375rem;
+    display: flex; align-items: center; justify-content: center; gap: .45rem; box-sizing: border-box;
+    min-height: 2.5rem; min-width: 2.65rem; padding: .4rem .7rem; cursor: pointer; font-size: .9375rem;
     font-variant-numeric: tabular-nums;
-  }
-  .dc-options input { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); }
-  .dc-options label:has(:checked) {
-    color: var(--dd-figure-selected-ink); background: var(--dd-figure-selected-surface);
-    border-color: var(--dd-figure-selected-surface);
   }
   .dc-options label:has(:focus-visible) { outline: 2px solid var(--dd-figure-ink); outline-offset: 2px; }
   .dc-columns { display: grid; grid-template-columns: 1fr 1.35fr 1.15fr; column-gap: 1.25rem; }

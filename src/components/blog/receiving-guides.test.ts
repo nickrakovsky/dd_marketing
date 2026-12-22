@@ -24,7 +24,7 @@ describe('Cold chain receiving guide', () => {
 
   it('matches exactly one answer to each choice and supports product and citation links', () => {
     const view = readFileSync('src/components/blog/ColdChainGuide.astro', 'utf8');
-    const controls = view.slice(view.indexOf('<div class="cc-look-controls"'), view.indexOf('<div class="cc-look-results"'));
+    const controls = view.slice(view.indexOf('<div class="cc-look-controls'), view.indexOf('<div class="cc-look-results"'));
     const cards = requirements.map(({ id, product, region, title, summary }) =>
       `<details class="cc-look-result" id="${id ?? ''}" data-product="${product}" data-region="${region ?? ''}">
         <summary>${summary}</summary><h3>${title}</h3>

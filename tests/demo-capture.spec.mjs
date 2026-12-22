@@ -91,7 +91,7 @@ for(const path of ['/news','/posts']) {
     const menu=page.locator('[data-mobile-menu]'),toggle=page.locator('[data-mobile-toggle]'),dialog=page.locator('#demo-capture-dialog');
     for(const closeMethod of ['Escape','button']) {
       await toggle.click();
-      await menu.getByRole('link',{name:'Schedule a Demo',exact:true}).click();
+      await menu.getByRole('link',{name:'Get a Demo',exact:true}).click();
       await expect(menu).toBeHidden();
       await expect(page.locator('[data-icon-menu]')).toBeVisible();
       await expect(page.locator('[data-icon-close]')).toBeHidden();
@@ -112,7 +112,7 @@ for(const path of ['/news','/posts']) {
     await page.setViewportSize({width:1280,height:900});
     const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
     expect(response?.status(), `Page response: ${response?.url() ?? page.url()}`).toBe(200);
-    const link=page.locator('nav').getByRole('link',{name:'Schedule a Demo',exact:true});
+    const link=page.locator('nav').getByRole('link',{name:'Get a Demo',exact:true});
     await expect(link).toHaveAttribute('href','#book-demo');
     await link.click();
     await expect(page.locator('#demo-capture-dialog')).toBeVisible();
@@ -141,7 +141,7 @@ for(const path of ['/news','/posts']) {
       await page.setViewportSize({width:1280,height:900});
       const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
       expect(response?.status(), `Page response: ${response?.url() ?? page.url()}`).toBe(200);
-      if(formId==='dialog') await page.locator('nav').getByRole('link',{name:'Schedule a Demo',exact:true}).click();
+      if(formId==='dialog') await page.locator('nav').getByRole('link',{name:'Get a Demo',exact:true}).click();
       const form=page.locator(formId==='dialog'?'#demo-capture-dialog form':`#${formId}`);
       await checkForm(page,state,form,`${formId}@example.com`);
     });

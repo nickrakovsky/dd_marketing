@@ -14,22 +14,22 @@ const policies = [
     <fieldset disabled data-enable>
       <legend>Change the working conditions</legend>
       <div class="ac-controls">
-        <label>Agency continuity
-          <select name="continuity">
+        <label class="dd-select-field">Agency continuity
+          <select class="dd-select dd-select--long" name="continuity">
             <option value="0">The same people return</option>
             <option value="0.5" selected>Half the positions change each week</option>
             <option value="1">All positions change each week</option>
           </select>
         </label>
         <label>First-day support per new person
-          <select name="support">
+          <select class="dd-select" name="support">
             <option value="1">1 hour</option>
             <option value="3" selected>3 hours</option>
             <option value="6">6 hours</option>
           </select>
         </label>
         <label>Positions required from week 4
-          <select name="demand">
+          <select class="dd-select" name="demand">
             <option value="6">Stays at six positions</option>
             <option value="3">Falls to three positions</option>
           </select>
@@ -158,7 +158,6 @@ const policies = [
   .ac-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
   .ac-controls label:first-child { grid-column: 1/-1; }
   .ac-controls label { display: flex; flex-direction: column; gap: .4rem; font: 550 .875rem/1.4 var(--dd-figure-font); min-width: 0; }
-  .agency-continuity select { width: 100%; min-width: 0; white-space: normal; padding: .65rem .5rem; border: 1px solid var(--dd-figure-line); border-radius: .3rem; font: 400 .875rem/1.4 var(--dd-figure-font); background: var(--dd-figure-surface); color: var(--dd-figure-ink); }
   .ac-legend { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 1.25rem 0; }
   .ac-legend > span { display: inline-flex; align-items: center; gap: .4rem; font: 400 .875rem/1.4 var(--dd-figure-font); }
   .ac-legend b { display: inline-grid; place-items: center; width: 1.55rem; height: 1.55rem; font: 600 .875rem/1 var(--dd-figure-font); border-radius: .2rem; }
@@ -178,7 +177,6 @@ const policies = [
   .ac-totals dt { font: 400 .875rem/1.4 var(--dd-figure-font); }
   .ac-totals dd { font: 650 1rem/1.4 var(--dd-figure-font); margin: .1rem 0 0; }
   .agency-continuity .ac-result { padding: 1rem; background: var(--dd-figure-surface); border-left: 3px solid var(--dd-figure-accent); font: 400 1.125rem/1.6 var(--dd-figure-heading-font); }
-  .agency-continuity select:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
   .agency-continuity details { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--dd-figure-line); }
   .ac-assumptions { display: grid; gap: .8rem; margin: 1rem 0 0; }
   .agency-continuity .ac-assumptions dt { font: 600 1.125rem/1.4 var(--dd-figure-heading-font); }

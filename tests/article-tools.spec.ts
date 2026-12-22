@@ -16,6 +16,26 @@ test('the scorecard separates sample data and manual entry', async ({ page }) =>
   await expect(box.locator('#sc-samples')).toBeHidden();
   await expect(box.locator('#sc-personal')).toBeVisible();
   await expect(box.locator('#sc-input-0')).toHaveValue('');
+  const counts = box.getByRole('slider');
+  await expect(counts).toHaveCount(5);
+  await expect(box.locator('.dd-range-ticks')).toHaveCount(0);
+  await expect(counts.nth(1)).toBeDisabled();
+  await box.locator('#sc-input-0').fill('140');
+  await expect(counts.first()).toHaveValue('140');
+  await expect(counts.first()).toHaveAttribute('max', '200');
+  await counts.first().press('ArrowRight');
+  await expect(counts.first()).toHaveCSS('outline-style', 'none');
+  await expect(box.locator('#sc-input-0')).toHaveValue('141');
+  await expect(counts.nth(1)).toHaveAttribute('max', '141');
+  await counts.nth(1).press('End');
+  await expect(box.locator('#sc-input-1')).toHaveValue('141');
+  await box.locator('#sc-input-0').evaluate(input => {
+    const data = new DataTransfer();
+    data.setData('text/plain', '50\t45\t40\t35\t30');
+    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, cancelable: true }));
+  });
+  expect(await counts.evaluateAll(sliders => sliders.map(input => (input as HTMLInputElement).value)))
+    .toEqual(['50', '45', '40', '35', '30']);
   await box.getByRole('button', { name: 'Compare examples' }).click();
   await expect(box.locator('#sc-samples')).toBeVisible();
 });

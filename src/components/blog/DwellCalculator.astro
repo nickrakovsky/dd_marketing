@@ -2,7 +2,6 @@
 import FigureStyle from './operations/FigureStyle.astro';
 import articleCalculators from './article-calculators.css?inline';
 import dwellValue from './dwell-value.css?inline';
-import './calculator-range.css';
 const times = [
   ['Gate arrival', '08:00'], ['Check-in complete', '08:15'], ['Unloading starts', '08:45'],
   ['Unloading ends', '09:35'], ['Gate departure', '09:45'],
@@ -33,7 +32,7 @@ const labels = ['Check-in', 'Waiting', 'Unloading', 'Release'];
       {labels.map((_, i) => <i class={'dv-stage-' + i}></i>)}
     </span>
     <span class="dv-choose">Pick a stage to test a shorter visit</span>
-    <span class="dv-stages" role="group" aria-label="Select a stage to test a shorter visit">
+    <span class="dv-stages dd-options dd-options--detail" role="group" aria-label="Select a stage to test a shorter visit">
       {labels.map((label, i) => (
         <button type="button" class={'dv-stage-' + i} data-phase={i} aria-pressed={i === 1}>
           <span><i></i>{label}</span>

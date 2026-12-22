@@ -55,7 +55,7 @@ const formats = [
 
   <fieldset class="load-switcher">
     <legend class="load-visually-hidden">Choose a delivery scenario</legend>
-    <div class="load-choices">
+    <div class="load-choices dd-options">
       {formats.map((format, index) => (
         <label class="load-choice">
           <input
@@ -141,17 +141,9 @@ const formats = [
   .load-heading h3 { margin: 0; color: var(--load-ink); font: 500 clamp(1.5rem, 4.5cqi, 1.875rem)/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; text-wrap: balance; }
   .load-switcher { min-width: 0; margin: 0; padding: 0; border: 0; }
   .load-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.625rem; margin: 1.25rem 1.5rem 0; }
-  .load-choice { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem; border: 1px solid var(--load-line); border-radius: 4px; color: var(--load-ink); font-size: 0.8125rem; font-weight: 500; line-height: 1.4; cursor: pointer; }
-  .load-choice:has(input:checked) { border-color: var(--load-accent); background: var(--load-accent-wash); font-weight: 600; }
+  .load-choice { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.4; cursor: pointer; }
+  .load-choice:has(input:checked) { font-weight: 600; }
   .load-choice:has(input:focus-visible) { outline: 2px solid var(--load-accent); outline-offset: 3px; }
-  .load-choice input { appearance: none; display: grid; place-content: center; width: 14px; height: 14px; margin: 0; flex-shrink: 0; border: 1px solid var(--load-muted); border-radius: 50%; background: transparent; cursor: pointer; }
-  .load-choice input::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--load-accent); transform: scale(0); }
-  .load-choice input:checked { border-color: var(--load-accent); }
-  .load-choice input:checked::before { transform: scale(1); }
-  @media (forced-colors: active) {
-    .load-choice input { appearance: auto; }
-    .load-choice input::before { display: none; }
-  }
   .load-panels { display: grid; }
   .load-panel { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
   .load-switcher:has(input[value='palletized-ftl']:checked) .load-panel[data-format='palletized-ftl'],

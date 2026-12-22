@@ -1,4 +1,5 @@
 /** @jsxImportSource solid-js */
+import { EmailFields } from "../EmailFields";
 import { For, Show, createSignal, createMemo } from "solid-js";
 import type { Component } from "solid-js";
 import { cn } from "@/components/solid/lib/utils";
@@ -65,14 +66,11 @@ const RadioGroup: Component<{
               type="button"
               onClick={() => props.onChange(opt.value)}
               class={cn(
-                "rounded-full border text-xs sm:text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fd4f00] font-recoleta font-medium tracking-wide cursor-pointer select-none truncate text-center",
+                "dd-option text-xs sm:text-sm transition-colors font-recoleta font-medium tracking-wide cursor-pointer select-none text-center whitespace-normal leading-snug",
                 props.gridCols ? "px-1 py-1.5 w-full" : props.compact ? "px-3 py-1" : "px-4 py-1.5",
                 props.vertical ? "text-left" : ""
               )}
-              classList={{
-                "border-[#fd4f00] bg-[#fd4f00] text-white shadow-sm": isSelected(),
-                "border-[#ece6de] bg-white text-[#5f483a] hover:border-[#9c806d] hover:bg-[#faf8f5]": !isSelected()
-              }}
+              aria-pressed={isSelected()}
             >
               {opt.label}
             </button>
@@ -140,19 +138,16 @@ const MultiSelectGroup: Component<{
                         type="button"
                         onClick={toggle}
                         class={cn(
-                          "rounded-md border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fd4f00] font-recoleta font-medium tracking-wide cursor-pointer select-none text-center flex items-center justify-center leading-snug",
+                          "dd-option dd-option--multiple transition-colors font-recoleta font-medium tracking-wide cursor-pointer select-none text-center flex items-center justify-center leading-snug",
                           props.chipMosaic
                             ? "flex-[1_1_28%] px-2.5 py-1.5 min-h-[34px] text-[11px] sm:text-xs whitespace-normal"
                             : props.tieredCols
                             ? "w-full px-2 py-2 text-[11px] sm:text-xs min-h-[42px] whitespace-normal"
                             : props.gridCols
-                            ? "w-full px-2 py-1.5 text-xs sm:text-sm truncate min-h-[34px]"
+                            ? "w-full px-2 py-1.5 text-xs sm:text-sm whitespace-normal min-h-[34px]"
                             : "px-3 py-1.5 text-xs sm:text-sm min-h-[34px]"
                         )}
-                        classList={{
-                          "border-[#fd4f00] bg-[#fd4f00]/10 text-[#fd4f00] shadow-sm": isSelected(),
-                          "border-[#ece6de] bg-white text-[#5f483a] hover:border-[#9c806d] hover:bg-[#faf8f5]": !isSelected()
-                        }}
+                        aria-pressed={isSelected()}
                       >
                         {opt.label}
                       </button>
@@ -194,33 +189,12 @@ const CheckboxListGroup: Component<{
             else props.onChange([...props.values, opt.value]);
           };
           return (
-            <div
-              onClick={toggle}
-              class="inline-flex items-center gap-2.5 cursor-pointer group select-none w-max max-w-full"
-            >
-              <div
-                class={cn(
-                  "shrink-0 w-[18px] h-[18px] rounded border transition-all flex items-center justify-center cursor-pointer",
-                  isSelected()
-                    ? "border-[#fd4f00] bg-[#fd4f00] text-white"
-                    : "border-[#ece6de] bg-white group-hover:border-[#9c806d]"
-                )}
-              >
-                <Show when={isSelected()}>
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 6L5 9L10 3" />
-                  </svg>
-                </Show>
-              </div>
-              <span 
-                class={cn(
-                  "text-sm font-sans leading-none select-none font-normal transition-colors",
-                  isSelected() ? "text-black" : "text-[#5f483a]/80 group-hover:text-[#5f483a]"
-                )}
-              >
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none w-max max-w-full">
+              <input type="checkbox" class="dd-check" checked={isSelected()} onChange={toggle} />
+              <span class="text-sm font-sans leading-none font-normal text-[#5f483a]">
                 {opt.label}
               </span>
-            </div>
+            </label>
           );
         }}
       </For>
@@ -242,12 +216,12 @@ const SelectGroup: Component<{
     <Show when={props.label}>
       <p class="mb-2 text-sm font-medium text-[#5f483a] font-sans">{props.label}</p>
     </Show>
-    <div class="flex flex-col gap-2">
+    <div class="dd-select-field flex flex-col gap-2">
       <select
         aria-label={props.ariaLabel || props.label || "Select option"}
         value={props.value}
         onChange={(e) => props.onChange(e.currentTarget.value)}
-        class="w-full rounded-lg border border-[#ece6de] bg-white px-3 py-2 text-sm text-[#5f483a] font-recoleta focus:border-[#fd4f00] focus:outline-none focus:ring-1 focus:ring-[#fd4f00] hover:border-[#9c806d] cursor-pointer"
+        class={props.ariaLabel ? "dd-select dd-select--long" : "dd-select"}
       >
         <For each={props.options}>
           {(opt) => <option value={opt.value} disabled={opt.disabled}>{opt.label}</option>}
@@ -257,10 +231,11 @@ const SelectGroup: Component<{
         <input
           type="text"
           maxLength={512}
+          aria-label={"Other " + (props.ariaLabel || props.label || "option")}
           placeholder="Please specify..."
           value={props.otherValue || ""}
           onInput={(e) => props.onOtherChange!(e.currentTarget.value)}
-          class="w-full rounded-lg border border-[#ece6de] bg-white px-3 py-2 text-sm text-[#5f483a] font-sans focus:border-[#fd4f00] focus:outline-none focus:ring-1 focus:ring-[#fd4f00]"
+          class="dd-select-other"
         />
       </Show>
     </div>
@@ -310,31 +285,12 @@ const DataCaptureGrid: Component<{
             const isActive = () => !!props.value[doc.key];
             return (
               <div class="flex flex-wrap items-center gap-2.5">
-                <div
-                  onClick={() => toggleDoc(doc.key)}
-                  class="inline-flex items-center gap-2.5 cursor-pointer select-none group w-max max-w-full"
-                >
-                  <div
-                    class="shrink-0 w-[18px] h-[18px] rounded border transition-all flex items-center justify-center cursor-pointer select-none"
-                    classList={{
-                      "border-[#fd4f00] bg-[#fd4f00] text-white": isActive(),
-                      "border-[#ece6de] bg-white group-hover:border-[#9c806d]": !isActive()
-                    }}
-                  >
-                    <Show when={isActive()}>
-                      <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M2 6L5 9L10 3" />
-                      </svg>
-                    </Show>
-                  </div>
-                  <span 
-                    class="text-sm font-sans min-w-[110px] select-none font-normal transition-colors leading-none"
-                    classList={{
-                      "text-black": isActive(),
-                      "text-[#9c806d] group-hover:text-[#5f483a]": !isActive()
-                    }}
-                  >{doc.label}</span>
-                </div>
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none w-max max-w-full">
+                  <input type="checkbox" class="dd-check" checked={isActive()} onChange={() => toggleDoc(doc.key)} />
+                  <span class="text-sm font-sans min-w-[110px] font-normal leading-none text-[#5f483a]">
+                    {doc.label}
+                  </span>
+                </label>
                 <Show when={isActive()}>
                   <div class="flex gap-1.5">
                     <For each={timings}>
@@ -344,11 +300,8 @@ const DataCaptureGrid: Component<{
                           <button
                             type="button"
                             onClick={() => setTiming(doc.key, t.key)}
-                            class="rounded-full border px-2.5 py-0.5 text-[11px] transition-all font-recoleta font-medium cursor-pointer select-none"
-                            classList={{
-                              "border-[#fd4f00] bg-[#fd4f00]/10 text-[#fd4f00]": isTimingSelected(),
-                              "border-[#ece6de] bg-white text-[#9c806d] hover:border-[#9c806d]": !isTimingSelected()
-                            }}
+                            class="dd-option px-2.5 py-0.5 text-[11px] transition-colors font-recoleta font-medium cursor-pointer select-none"
+                            aria-pressed={isTimingSelected()}
                           >
                             {t.label}
                           </button>
@@ -885,28 +838,8 @@ const RequirementsExplorer: Component = () => {
                 data-lead-capture data-cta-id="requirements-result" data-cta-placement="micro-app"
                 data-booking-params="hide_gdpr_banner=1"
                 data-lead-metadata={JSON.stringify({ requirements: declaredRequirements() })}
-                class="flex flex-row items-stretch gap-0 w-full rounded-none shadow-none"
               >
-                <input
-                  type="email"
-                  name="email"
-                  aria-label="Work email address"
-                  placeholder="Enter your work email"
-                  required
-                  class="flex-1 h-12 md:h-16 px-4 md:px-6 font-recoleta font-normal text-sm md:text-xl bg-[#faf8f5] text-[#5f483a] outline-none placeholder:text-gray-400 border border-[#ece6de] border-r-0 focus:ring-0 focus:border-[#fd4f00] transition-colors duration-300"
-                  classList={{ "border-[#fd4f00]": hoverDD() }}
-                />
-                <button
-                  type="submit"
-                  class="whitespace-nowrap h-12 md:h-16 text-white font-recoleta font-normal transition-colors duration-300 px-6 md:px-8 text-sm md:text-xl border-0 flex items-center justify-center gap-2"
-                  classList={{
-                    "bg-[#fd4f00]": hoverDD(),
-                    "bg-black hover:bg-[#fd4f00]": !hoverDD()
-                  }}
-                >
-                  Book a Demo
-                  <svg aria-hidden="true" class="h-4 w-4 md:h-5 md:w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
+                <EmailFields />
               </form>
             </div>
           </div>

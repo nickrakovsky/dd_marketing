@@ -46,7 +46,7 @@ const transfers = [
       />
     ))}
 
-    <div class="choices">
+    <div class="choices dd-options dd-options--external dd-on-beige">
       {transfers.map((transfer) => (
         <label for={`nr-limits-${transfer.id}`}>{transfer.label}</label>
       ))}
@@ -100,14 +100,19 @@ const transfers = [
   .nr-limits fieldset { min-width: 0; margin: 1.25rem 0 0; padding: 0; border: 0; }
   .nr-limits .sr-only,
   .nr-limits .scenario-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  .nr-limits .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; padding: .3rem; background: var(--dd-figure-surface); border-radius: .55rem; margin: 0 0 1.35rem; }
-  .nr-limits .choices label { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .55rem .4rem; border-radius: .35rem; text-align: center; cursor: pointer; font-size: .875rem; font-weight: 600; line-height: 1.3; }
+  .nr-limits .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; padding: .3rem; margin: 0 0 1.35rem; }
+  .nr-limits .choices label { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .55rem .4rem; text-align: center; cursor: pointer; font-size: .875rem; font-weight: 600; line-height: 1.3; }
   #nr-limits-matching:checked ~ .choices label[for='nr-limits-matching'],
   #nr-limits-conflicting:checked ~ .choices label[for='nr-limits-conflicting'],
-  #nr-limits-missing:checked ~ .choices label[for='nr-limits-missing'] { color: var(--dd-figure-selected-ink); background: var(--dd-figure-selected-surface); }
+  #nr-limits-missing:checked ~ .choices label[for='nr-limits-missing'] { color: var(--choice-active-text); background: var(--choice-active); --radio-center: var(--radio-orange); }
   #nr-limits-matching:focus-visible ~ .choices label[for='nr-limits-matching'],
   #nr-limits-conflicting:focus-visible ~ .choices label[for='nr-limits-conflicting'],
-  #nr-limits-missing:focus-visible ~ .choices label[for='nr-limits-missing'] { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
+  #nr-limits-missing:focus-visible ~ .choices label[for='nr-limits-missing'] { box-shadow: var(--dd-focus-edge); }
+  @media (forced-colors: active), (prefers-contrast: more) {
+    #nr-limits-matching:focus-visible ~ .choices label[for='nr-limits-matching'],
+    #nr-limits-conflicting:focus-visible ~ .choices label[for='nr-limits-conflicting'],
+    #nr-limits-missing:focus-visible ~ .choices label[for='nr-limits-missing'] { outline: 2px solid Highlight; }
+  }
   .nr-limits .transfer { display: none; }
   #nr-limits-matching:checked ~ .transfer-matching,
   #nr-limits-conflicting:checked ~ .transfer-conflicting,
@@ -134,7 +139,8 @@ const transfers = [
     .nr-limits .transfer-arrow { width: 1.25rem; }
     .nr-limits .record h3 { padding: .6rem; }
     .nr-limits dl { padding: .8rem .6rem; }
-    .nr-limits .choices label { padding-inline: .25rem; }
+    .nr-limits .choices { grid-template-columns: 1fr; }
+    .nr-limits .choices label { justify-content: flex-start; padding-inline: .75rem; }
   }
   @media print {
     .nr-limits .choices { display: none; }

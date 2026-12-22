@@ -1,4 +1,5 @@
 ---
+import Range from '../ui/Range.astro';
 import './inspection-point-trial.css';
 
 interface Props { id?: string }
@@ -52,7 +53,7 @@ const inspections = Array.from({ length: 12 }, (_, index) => index);
     <p class="ipt-control-question">What if the trial handled the original mix?</p>
     <p class="ipt-control-help" id={`${id}-help`}>Change the mix below. Each type keeps its recorded trial time.</p>
     <label class="ipt-range-label" for={`${id}-mix`}><span>Inspections needing extra checks</span><output for={`${id}-mix`} data-mix-count aria-live="off">2 of 12</output></label>
-    <input class="ipt-range" type="range" id={`${id}-mix`} min="0" max="12" step="1" value="2" aria-valuetext="2 inspections needing extra checks and 10 routine inspections" aria-describedby={`${id}-help`} aria-controls={`${id}-chart ${id}-result`} />
+    <Range class="ipt-range" tickEvery={1} marks={[6]} id={`${id}-mix`} min={0} max={12} step={1} value="2" aria-valuetext="2 inspections needing extra checks and 10 routine inspections" aria-describedby={`${id}-help`} aria-controls={`${id}-chart ${id}-result`} />
     <div class="ipt-range-ticks" aria-hidden="true"><span>0</span><span>6 before the trial</span><span>12</span></div>
     <button class="ipt-match" type="button">Match the original mix</button>
   </div>

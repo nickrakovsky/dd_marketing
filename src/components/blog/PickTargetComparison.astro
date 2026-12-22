@@ -13,14 +13,14 @@ const pickers = [
     <form>
       <fieldset>
         <legend>Who rechecks the staged cartons?</legend>
-        <div class="choices">
+        <div class="choices dd-options">
           {[['alex', 'Alex'], ['both', 'Split evenly'], ['sam', 'Sam']].map(([value, name]) =>
             <label><input type="radio" name="check-assignment" value={value} checked={value === 'alex'} /><span>{name}</span></label>
           )}
         </div>
       </fieldset>
       <label class="effort">Time for one person to complete the recheck
-        <select data-effort>
+        <select class="dd-select dd-select--inline" data-effort>
           {[6, 12, 18].map(minutes => <option value={minutes} selected={minutes === 12}>{minutes} minutes</option>)}
         </select>
       </label>
@@ -49,14 +49,12 @@ const pickers = [
   legend, .effort { font-size: .9375rem; font-weight: 600; }
   legend { padding: 0; }
   .choices { margin-top: .35rem; display: flex; flex-wrap: wrap; gap: .45rem; }
-  .choices label { position: relative; }
-  .choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .choices span, select { font-size: .9375rem; color: var(--dd-figure-ink); border: 1px solid var(--dd-figure-muted); border-radius: .35rem; background: var(--dd-figure-paper); }
-  .choices span { display: block; padding: .55rem .85rem; cursor: pointer; }
-  .choices input:checked + span { background: var(--dd-figure-selected-surface); color: var(--dd-figure-selected-ink); font-weight: 650; }
-  .choices input:focus-visible + span, select:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
+  .choices label { display: flex; align-items: center; padding-inline-start: .65rem; }
+  .choices span { font-size: .9375rem; }
+  .choices span { display: block; padding: .55rem .65rem .55rem .4rem; cursor: pointer; }
+  .choices input:checked + span { font-weight: 650; }
+  .choices input:focus-visible + span { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
   .effort { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .7rem; }
-  select { padding: .45rem; }
   .results { margin-top: 1.3rem; }
   .picker + .picker { margin-top: .8rem; }
   .row-title, .row-title > span, .minutes { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .65rem; }

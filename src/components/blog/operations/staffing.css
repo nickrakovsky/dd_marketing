@@ -284,19 +284,7 @@
   cursor: pointer;
 }
 #content .pd-choices button {
-  border: 1px solid var(--rule);
-  border-radius: 0.32rem;
   padding: 0.65rem 0.84rem;
-  background: var(--pd-paper);
-  color: var(--cold-ink);
-}
-#content .pd-choices button[aria-pressed='true'] {
-  background: var(--cold-action);
-  color: var(--cold-action-ink);
-  border-color: transparent;
-}
-#content .pd-choices button:hover {
-  border-color: var(--cold-ink);
 }
 #content .pd-editor textarea {
   display: block;

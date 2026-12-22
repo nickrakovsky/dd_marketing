@@ -10,9 +10,7 @@
 .ddp7 .ddp7-controls{min-width:0;padding:0;margin:0 0 22px;border:0}
 .ddp7 legend{padding:0;margin:0 0 8px;font-size:14px;color:var(--p7-muted)}
 .ddp7 .ddp7-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ddp7 .ddp7-choices label{display:flex;align-items:center;gap:11px;padding:11px 13px;min-height:66px;border:1px solid var(--blog-control, var(--p7-rule));border-radius:3px;cursor:pointer;background:var(--p7-paper);transition:background-color .15s,color .15s}
-.ddp7 .ddp7-choices label:has(input:checked){background:var(--p7-active);color:var(--p7-active-text);border-color:var(--p7-active)}
-.ddp7 .ddp7-choices label:hover{border-color:var(--p7-ink)}
+.ddp7 .ddp7-choices label{display:flex;align-items:center;gap:11px;padding:11px 13px;min-height:66px;cursor:pointer;transition:background-color .15s,color .15s}
 .ddp7 .ddp7-choices label:has(input:focus-visible){outline:2px solid var(--p7-orange);outline-offset:4px}
 .ddp7 input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--p7-orange);margin:0;cursor:pointer}
 .ddp7 .ddp7-choices strong{display:block;font-size:15px;font-weight:650}

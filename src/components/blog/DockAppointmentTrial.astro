@@ -11,14 +11,14 @@ const clock = (minutes: number) => `${String(8 + Math.floor(minutes / 60)).padSt
     <p>Unloading starts as soon as the bay is free and the truck has arrived. The second and third trucks each take 30 minutes to unload. Drivers leave as soon as unloading ends.</p>
     <div class="trial-controls">
       <label>Time between bookings
-        <select data-spacing>
+        <select class="dd-select" data-spacing>
           <option value="20">20 minutes</option>
           <option value="30" selected>30 minutes</option>
           <option value="45">45 minutes</option>
         </select>
       </label>
       <label>First truck’s unload
-        <select data-first-unload>
+        <select class="dd-select" data-first-unload>
           <option value="20">20 minutes</option>
           <option value="40" selected>40 minutes</option>
           <option value="60">60 minutes</option>
@@ -109,8 +109,6 @@ const clock = (minutes: number) => `${String(8 + Math.floor(minutes / 60)).padSt
   .trial-controls, .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
   .trial-controls { margin-top: 1.15rem; }
   label { display: flex; flex-direction: column; justify-content: space-between; gap: .45rem; font-size: .9375rem; font-weight: 600; }
-  select { min-width: 0; padding: .5rem; border: 1px solid var(--dd-figure-line); border-radius: .25rem; font: 500 1rem/1.35 var(--dd-figure-font); color: var(--dd-figure-ink); background: var(--dd-figure-paper); }
-  select:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
   .legend, .legend span, .row-text, .axis { display: flex; align-items: center; }
   .legend { flex-wrap: wrap; gap: .25rem 1rem; margin: 1.15rem 0 .65rem; font-size: .875rem; }
   .legend span { gap: .4rem; }

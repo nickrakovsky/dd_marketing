@@ -3,14 +3,13 @@ import FigureStyle from './operations/FigureStyle.astro';
 import LaneInput from './LaneInput.astro';
 import articleCalculators from './article-calculators.css?inline';
 import laneTools from './lane-tools.css?inline';
-import './calculator-range.css';
 ---
 <FigureStyle name="article-calculators" css={articleCalculators} />
 <FigureStyle name="lane-tools" css={laneTools} />
 <form id="drop-calculator" class="dd-calc not-prose lt-tool" data-calc="DROP" aria-label="Compare monthly costs" autocomplete="off">
   <h3>Compare monthly costs</h3>
   <p>Choose an example, then drag to adjust the figures. Each example uses the same base freight rate and bills live visits by the minute after free time.</p>
-  <div class="lt-options" role="group" aria-label="Compare the worked examples">
+  <div class="lt-options dd-options dd-on-beige" role="group" aria-label="Compare the worked examples">
     <button type="button" data-scenario="0" aria-pressed="true">40 deliveries</button>
     <button type="button" data-scenario="1">30 deliveries</button>
     <button type="button" data-scenario="2">40 + $150 pickup fee</button>

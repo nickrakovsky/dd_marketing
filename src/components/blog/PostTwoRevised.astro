@@ -32,7 +32,7 @@ const scenarios = [
 <figure class="drev commitment-revision not-prose" aria-labelledby={`${id}-title`}>
   <h3 id={`${id}-title`}>A booking reserves receiving capacity.</h3>
   <p class="premise">The receiving team plans work around booked deliveries. A delay, no-show or rebooking changes how that reserved time can be used—and when the delivery can be unloaded.</p>
-  <fieldset>
+  <fieldset class="dd-options">
     <legend>Follow three changes to a booked delivery</legend>
     {scenarios.map((scenario, index) => <label><input type="radio" name={`${id}-scenario`} value={scenario.key} checked={index === 0} /><span>{scenario.label}</span></label>)}
   </fieldset>

@@ -1,0 +1,116 @@
+---
+import DownloadFields from './DownloadFields.astro';
+import DownloadIntro from './DownloadIntro.astro';
+import type { Offer } from './article-resources';
+
+// Article placements unlock together. The original standalone downloads keep
+// their own field IDs and replace file titles with links on success.
+type Props = { id: string; offer: Offer } & (
+  | { ctaId: string; prefix?: never }
+  | { ctaId?: never; prefix: 'receiving-kit' | 'setup-download' }
+);
+
+const { id, offer, ctaId, prefix = id } = Astro.props;
+const grouped = !!ctaId;
+const Container = grouped ? 'aside' : 'section';
+const noticeId = prefix + (grouped ? '-consent' : '-note');
+---
+
+<Container
+  {id}
+  class:list={['download-offer', 'not-prose', grouped ? 'article-resource' : prefix]}
+  data-download-size={offer.size}
+  data-article-resource={grouped || undefined}
+  data-receiving-kit={prefix === 'receiving-kit' || undefined}
+  aria-labelledby={prefix + '-title'}
+>
+  {offer.size === 'big' ? (
+    <>
+      <h3 id={prefix + '-title'} tabindex="-1">{offer.title}</h3>
+      <ul class="bundle" aria-label="Included files">
+        {offer.files.map(({ title, name, use, preview }) => (
+          <li data-file-url={grouped ? undefined : '/downloads/' + name}>
+            <img {...preview} alt="" loading="lazy" decoding="async" />
+            <div>
+              <strong data-file-title={!grouped || undefined}>{title}</strong>
+              <p>{use}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  ) : (
+    <DownloadIntro
+      headingId={prefix + '-title'}
+      title={offer.title}
+      description={offer.description}
+      format={offer.format}
+      covers={offer.size === 'medium' ? offer.covers : undefined}
+      file={grouped ? undefined : offer.files[0]}
+    />
+  )}
+  <form method="post" action="/api/bento-track" data-newsletter-signup data-cta-id={ctaId}>
+    <DownloadFields emailId={prefix + '-email'} {noticeId} statusId={prefix + '-status'} action={offer.action} disabled>
+      Subscribe to the DataDocks email newsletter to download {offer.files.length === 1 ? 'this file' : 'these files'}.
+      You can unsubscribe at any time.
+    </DownloadFields>
+    <p id={prefix + '-status'} role="status" aria-live="polite"></p>
+    <noscript>Enable JavaScript to subscribe and download.</noscript>
+  </form>
+  {grouped && (
+    <div data-downloads hidden>
+      {offer.files.map(({ name, label }) => <a href={'/files/' + name} download>{label}</a>)}
+    </div>
+  )}
+</Container>
+
+<style>
+  .download-offer {
+    --copy: 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif;
+    container-type: inline-size;
+    margin: 2rem 0;
+    padding: clamp(1rem, 4%, 1.65rem);
+    background: var(--blog-surface, #efe2d2);
+    color: var(--blog-ink, #000);
+    font: 400 1rem/1.45 var(--copy);
+    scroll-margin-top: 2rem;
+  }
+  .download-offer [hidden], [role="status"]:empty { display: none; }
+  h3, p, ul, li, img { margin: 0; padding: 0; }
+  p { text-wrap: pretty; }
+  img { display: block; width: 100%; height: auto; border-radius: 0; }
+  h3 {
+    color: inherit;
+    overflow-wrap: anywhere;
+    font: 800 clamp(1.85rem, 8.6cqi, 3.25rem)/1.02 Bruta, 'Bruta-Fallback', Impact, sans-serif;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .bundle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 3cqi, 1.4rem); margin-top: 1.25rem; list-style: none; }
+  .bundle img { aspect-ratio: 680/540; object-fit: cover; object-position: top; border: 1px solid #000; box-shadow: 2px 3px 0 #0002; }
+  .bundle strong { display: block; margin: .8rem 0 .35rem; font: 600 clamp(1.05rem, 3.3cqi, 1.25rem)/1.2 var(--copy); }
+  .bundle p { margin: 0; font-size: .95rem; line-height: 1.45; }
+
+  form, [data-downloads] { margin-top: 1.25rem; }
+  [data-file-title] :global(a) { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  [role="status"] { margin-top: .75rem; }
+  [data-downloads] { display: flex; gap: .6rem; flex-wrap: wrap; }
+  [data-downloads] a {
+    flex: 1 1 10rem;
+    padding: .75rem 1rem;
+    background: #000;
+    color: #fff;
+    font: 600 1rem/1.35 var(--copy);
+    text-align: center;
+    text-decoration: none;
+  }
+  [data-downloads] a:hover { background: #fe5000; color: #fff; }
+  .download-offer :global(a:focus-visible) { outline: 2px solid var(--blog-ink, #000); outline-offset: 3px; }
+
+  @container (max-width: 29rem) {
+    .bundle { grid-template-columns: 1fr; }
+    .bundle li { display: grid; grid-template-columns: 30% 1fr; gap: 1rem; align-items: center; }
+    .bundle strong { margin-top: 0; }
+  }
+  @media print { form, .setup-download { display: none; } }
+</style>

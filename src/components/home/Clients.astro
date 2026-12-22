@@ -98,13 +98,12 @@ const displayLogos = logos.map(logo => {
 
 <style>
   .clients-airy { background: #FFF8EE; border-block: 1px solid #EFE2D2; padding-block: 28px; }
-  .clients-airy .clients-heading { margin-bottom: 12px; color: #8b4a2c; font: 600 13px/1.6 Inter, sans-serif; letter-spacing: .09em; text-transform: uppercase; text-wrap: balance; }
+  .clients-airy .clients-heading { margin-bottom: 12px; color: #000; font: 600 13px/1.6 Inter, sans-serif; letter-spacing: .09em; text-transform: uppercase; text-wrap: balance; }
   .clients-lead, .clients-emphasis { color: inherit; font: inherit; }
   .clients-airy #clients-marquee { margin-bottom: 0; opacity: 1; }
   .clients-airy .client-slot { width: auto; padding-inline: 40px; height: 88px; justify-content: center; }
   .client-ink { position: relative; display: block; width: var(--ink-width); height: var(--ink-height); overflow: hidden; transform: translateY(var(--optical-y)); }
   .client-ink img { position: absolute; width: var(--image-width); height: var(--image-height); max-width: none; left: var(--image-left); top: var(--image-top); }
-  #clients-marquee:focus-visible { outline: 2px solid #000; outline-offset: -2px; }
   @media(max-width:600px) {
     .clients-airy .clients-heading { font-size: 12px; padding-inline: 24px; }
     .clients-airy .client-slot { padding-inline: 28px; }

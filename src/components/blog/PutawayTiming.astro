@@ -1,5 +1,4 @@
 ---
-import './warehouse-range.css';
 import { clockTime, putawaySchedule } from './warehouse-optimization';
 const initial = putawaySchedule(560);
 const deliveries = ['Wood screws', 'Drill bits', 'Work gloves'];
@@ -8,7 +7,7 @@ const deliveries = ['Wood screws', 'Drill bits', 'Work gloves'];
   <figcaption>Will the lane be clear for the 10 a.m. delivery?</figcaption>
   <label>
     <span>Operator available from <strong data-available aria-hidden="true">9:20 a.m.</strong></span>
-    <input class="warehouse-range" type="range" min="530" max="570" step="5" value="560" disabled aria-valuetext="9:20 a.m." />
+    <input type="range" min="530" max="570" step="5" value="560" disabled aria-valuetext="9:20 a.m." />
   </label>
   <div class="key" aria-hidden="true"><span>Waiting</span><span>Putaway</span></div>
   <div class="timeline">
@@ -37,11 +36,8 @@ const deliveries = ['Wood screws', 'Drill bits', 'Work gloves'];
     if (!figure || !control?.disabled) return;
 
     const rows = figure.querySelectorAll<HTMLElement>('.job');
-    const min = Number(control.min);
-    const span = Number(control.max) - min;
     const update = () => {
       const start = control.valueAsNumber;
-      control.style.setProperty('--progress', (start - min) / span * 100 + '%');
       const available = clockTime(start) + ' a.m.';
       control.setAttribute('aria-valuetext', available);
       figure.querySelector('[data-available]')!.textContent = available;

@@ -25,21 +25,14 @@ dd-growth-example { display: block; }
 .dd-growth-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.4; }
 .dd-growth-label label { font-weight: 500; }
 .dd-growth-label output { font: 600 20px/1.3 Inter, Arial, sans-serif; white-space: nowrap; }
-.dd-expansion-costs input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; padding: 0; accent-color: var(--growth-ink); cursor: ew-resize; }
-.dd-expansion-costs input:focus-visible, .dd-expansion-costs button:focus-visible, .dd-expansion-costs summary:focus-visible { outline: 2px solid var(--growth-orange); outline-offset: 3px; }
+.dd-expansion-costs button:focus-visible, .dd-expansion-costs summary:focus-visible { outline: 2px solid var(--growth-orange); outline-offset: 3px; }
 .dd-expansion-costs :disabled { cursor: default; opacity: .55; }
 .dd-growth-volume-control { padding-top: 23px; border-top: 1px solid var(--growth-line); }
 .dd-growth-volume-slider { position: relative; margin-top: 8px; }
-.dd-growth-bar { display: block; position: absolute; left: 11px; top: 0; width: calc(100% - 22px); height: 44px; overflow: visible; pointer-events: none; }
+.dd-growth-bar { display: block; position: absolute; left: calc(var(--range-grip-width) / 2); top: 0; width: calc(100% - var(--range-grip-width)); height: 44px; overflow: visible; pointer-events: none; }
 .dd-growth-track { fill: var(--growth-track); }
 .dd-growth-volume { fill: var(--growth-orange); }
 .dd-growth-needed { stroke: var(--growth-ink); stroke-width: 2; stroke-dasharray: 4 3; }
-.dd-growth-volume-slider input[type="range"] { position: relative; appearance: none; -webkit-appearance: none; background: transparent; }
-.dd-growth-volume-slider input::-webkit-slider-runnable-track { height: 8px; background: transparent; }
-.dd-growth-volume-slider input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin-top: -7px; border: 2px solid var(--growth-paper); border-radius: 50%; background: var(--growth-ink); }
-.dd-growth-volume-slider input::-moz-range-track { height: 8px; background: transparent; }
-.dd-growth-volume-slider input::-moz-range-progress { background: transparent; }
-.dd-growth-volume-slider input::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--growth-paper); border-radius: 50%; background: var(--growth-ink); }
 .dd-growth-threshold { display: flex; gap: 10px; align-items: center; margin: 15px 0 0; font: 500 16px/1.5 Inter, Arial, sans-serif; }
 .dd-growth-threshold i { flex: 0 0 0; height: 20px; margin: 0 3px; border-left: 2px dashed var(--growth-ink); }
 .dd-growth-outcome { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-top: 24px; }

@@ -35,7 +35,7 @@ const roles = [
 ---
 <figure class="p6r not-prose" aria-labelledby={`${id}-title`}>
   <h3 id={`${id}-title`}>Who decides what?</h3>
-  <fieldset class="p6r-controls">
+  <fieldset class="p6r-controls dd-options">
     <legend>Choose a situation</legend>
     {decisions.map((item,index) => <label><input type="radio" name={`${id}-decision`} value={item.key} checked={index===0} /><span>{item.label}</span></label>)}
   </fieldset>
@@ -87,9 +87,8 @@ const roles = [
   .p6r h3 { margin:0 0 18px; color:var(--ink); font:800 clamp(25px,3.8vw,32px)/1.15 Bruta,Inter,Arial,sans-serif; text-transform:uppercase; }
   .p6r-controls { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0 0 19px; border:0; min-width:0; }
   .p6r-controls legend { position:absolute; width:1px; height:1px; padding:0; margin:-1px; clip-path:inset(50%); overflow:hidden; }
-  .p6r-controls label { display:flex; align-items:center; gap:9px; min-height:44px; padding:9px 12px; border:1px solid var(--rule); border-radius:3px; cursor:pointer; font:inherit; }
+  .p6r-controls label { display:flex; align-items:center; gap:9px; min-height:44px; padding:9px 12px; cursor:pointer; font:inherit; }
   .p6r-controls input { appearance:auto; width:17px; height:17px; flex:0 0 17px; margin:0; accent-color:var(--accent); }
-  .p6r-controls label:has(:checked) { border-color:var(--accent); background:var(--soft); }
   .p6r-controls label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
   .p6r-situation { display:grid; }
   .p6r-situation p { grid-area:1/1; margin:0; color:var(--ink); font:inherit; }

@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Calculator, Info, RotateCcw, Package, Repeat } from 'lucide-react';
@@ -166,59 +166,63 @@ export default function LTLCalculator() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* Input Section */}
             <div className="space-y-8">
-              <div className="grid grid-cols-3 gap-6">
+              <div className="grid grid-cols-3 gap-2 sm:gap-6">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
+                  <label htmlFor="ltl-length" className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
                     Length <span className="text-primary/60 text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
                   </label>
                   <Input
+                    id="ltl-length"
                     type="number"
                     value={length}
                     onChange={(e) => setLength(e.target.value)}
                     onBlur={() => handleBlur(setLength, length, 'dim')}
                     placeholder={unitSystem === 'imperial' ? "48" : "120"}
-                    className="h-12 border-primary/10 focus:border-primary focus:ring-primary/20 transition-all rounded-md font-sans font-medium"
+                    className="dd-exact h-12 px-1 sm:px-3 font-sans font-medium"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
+                  <label htmlFor="ltl-width" className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
                     Width <span className="text-primary/60 text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
                   </label>
                   <Input
+                    id="ltl-width"
                     type="number"
                     value={width}
                     onChange={(e) => setWidth(e.target.value)}
                     onBlur={() => handleBlur(setWidth, width, 'dim')}
                     placeholder={unitSystem === 'imperial' ? "48" : "120"}
-                    className="h-12 border-primary/10 focus:border-primary focus:ring-primary/20 transition-all rounded-md font-sans font-medium"
+                    className="dd-exact h-12 px-1 sm:px-3 font-sans font-medium"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
+                  <label htmlFor="ltl-height" className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
                     Height <span className="text-primary/60 text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
                   </label>
                   <Input
+                    id="ltl-height"
                     type="number"
                     value={height}
                     onChange={(e) => setHeight(e.target.value)}
                     onBlur={() => handleBlur(setHeight, height, 'dim')}
                     placeholder={unitSystem === 'imperial' ? "48" : "120"}
-                    className="h-12 border-primary/10 focus:border-primary focus:ring-primary/20 transition-all rounded-md font-sans font-medium"
+                    className="dd-exact h-12 px-1 sm:px-3 font-sans font-medium"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight">
+                <label htmlFor="ltl-weight" className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight">
                   Weight <span className="text-primary/60">({unitSystem === 'imperial' ? 'lbs' : 'kg'})</span>
                 </label>
                 <Input
+                  id="ltl-weight"
                   type="number"
                   value={weight}
                   onChange={(e) => setWeight(e.target.value)}
                   onBlur={() => handleBlur(setWeight, weight, 'weight')}
                   placeholder={unitSystem === 'imperial' ? "500" : "225"}
-                  className="h-12 border-primary/10 focus:border-primary focus:ring-primary/20 transition-all rounded-md font-sans font-medium"
+                  className="dd-exact h-12 font-sans font-medium"
                 />
               </div>
 

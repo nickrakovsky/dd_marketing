@@ -5,9 +5,7 @@
 #dd-network-costs .ddnw-heading>p{font:400 18px/1.5 "DD-Recoleta",Georgia,serif;margin:0;max-width:285px;justify-self:end}
 #dd-network-costs .ddnw-controls{padding:0;border:0;margin:0 0 24px;min-width:0}
 #dd-network-costs .ddnw-choices{display:flex;flex-wrap:wrap;gap:8px}
-#dd-network-costs .ddnw-choices label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 14px;border:1px solid var(--blog-control, var(--ddnc-line));border-radius:3px;font-weight:600;font-size:14px;line-height:1.3;cursor:pointer;transition:background-color .15s,color .15s}
-#dd-network-costs .ddnw-choices label:has(input:checked){background:var(--ddnc-active);color:var(--ddnc-on-active);border-color:var(--ddnc-active)}
-#dd-network-costs .ddnw-choices label:hover{border-color:var(--ddnc-ink)}
+#dd-network-costs .ddnw-choices label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 14px;font-weight:600;font-size:14px;line-height:1.3;cursor:pointer;transition:background-color .15s,color .15s}
 #dd-network-costs input{width:16px;height:16px;margin:0;accent-color:var(--ddnc-orange);cursor:pointer;flex-shrink:0}
 #dd-network-costs .ddnw-choices label:has(input:focus-visible){outline:2px solid var(--ddnc-orange);outline-offset:3px}
 #dd-network-costs .ddnw-state{display:none}

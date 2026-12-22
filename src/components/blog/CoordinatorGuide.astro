@@ -126,11 +126,11 @@ const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'U
     <div id="offer" class="offer not-prose">
      <fieldset disabled>
        <legend>Compare base pay in U.S. dollars</legend>
-       <div class="payfields">
-         <label>Hourly rate ($)<input inputmode="decimal" id="rate" type="number" required step="0.01" value="24" min="0" /></label>
-         <label>Hours per week<input inputmode="decimal" id="hours" type="number" required step="any" min="1" max="168" value="40" /></label>
-         <label>Paid weeks<input inputmode="decimal" id="weeks" type="number" required step="any" min="1" max="52" value="52" /></label>
-         <label>Annual offer ($)<input inputmode="decimal" id="salary-offer" type="number" required step=".01" value="50000" min="0" /></label>
+       <div class="payfields dd-on-beige">
+         <label>Hourly rate ($)<input class="dd-exact" inputmode="decimal" id="rate" type="number" required step="0.01" value="24" min="0" /></label>
+         <label>Hours per week<input class="dd-exact" inputmode="decimal" id="hours" type="number" required step="any" min="1" max="168" value="40" /></label>
+         <label>Paid weeks<input class="dd-exact" inputmode="decimal" id="weeks" type="number" required step="any" min="1" max="52" value="52" /></label>
+         <label>Annual offer ($)<input class="dd-exact" inputmode="decimal" id="salary-offer" type="number" required step=".01" value="50000" min="0" /></label>
        </div>
      </fieldset>
      <noscript>Enable JavaScript to compare your own offers.</noscript>
@@ -185,7 +185,7 @@ const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'U
   #content .coordinator-guide .offer legend{margin-bottom:1em;font:700 1.15em/1.28 var(--guide-serif);color:var(--guide-ink)}
   #content .coordinator-guide .payfields{display:grid;grid-template-columns:1fr 1fr;gap:.85em}
   #content .coordinator-guide .payfields label{display:flex;flex-direction:column;justify-content:space-between;gap:.3em;min-width:0;color:var(--guide-muted);font:650 .83em/1.32 var(--guide-sans)}
-  #content .coordinator-guide .payfields input{width:100%;min-width:0;border:1px solid var(--guide-line);border-radius:.25em;background:var(--guide-paper);color:var(--guide-ink);padding:.5em .6em;font:520 max(16px,1.08em)/1.44 var(--guide-sans);min-height:44px}
+  #content .coordinator-guide .payfields input{width:100%;padding:.5em .6em;font:520 max(16px,1.08em)/1.44 var(--guide-sans);min-height:44px}
   #content .coordinator-guide .payfields input:focus-visible{outline:2px solid var(--guide-accent)}
   #content .coordinator-guide .payresult{display:grid;gap:.35em;border-block:1px solid var(--guide-line);margin:1.15em 0 .75em;padding:1em 0;color:var(--guide-body);font:400 1em/1.4 var(--guide-serif)}
   #content .coordinator-guide .payresult strong{color:var(--guide-ink);font:700 1.18em/1.2 var(--guide-serif)}

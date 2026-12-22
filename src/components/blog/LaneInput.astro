@@ -16,7 +16,7 @@ const key = 'x' + index;
     <input aria-labelledby={'lt-label-' + key} type="range" min="0" max={limit}
       data-limit={limit} step={step} value={value} data-unit={unit} style={'--fraction:' + value / limit} />
   </span>
-  <span class="lt-exact">
+  <span class="lt-exact dd-exact dd-on-beige">
     {unit === '$' && '$'}
     <input id={'lt-' + key} name={key} type="number" step={unit === '$' ? '0.01' : '1'} min="0"
       max="999999999" inputmode={unit === '$' ? 'decimal' : 'numeric'} value={value} required />

@@ -462,7 +462,7 @@ for (const model of timedPlans) {
 
   <div class="uc-plans">
     <fieldset class="uc-options"><legend>Receiving plan</legend>
-      <div class="uc-buttons">{plans.map(([key,label])=><label><input type="radio" name="unload-plan" value={key} checked={key==='defer'}/><span>{label}</span></label>)}</div>
+      <div class="uc-buttons dd-options">{plans.map(([key,label])=><label><input type="radio" name="unload-plan" value={key} checked={key==='defer'}/><span>{label}</span></label>)}</div>
     </fieldset>
     <div class="uc-model" style={'--uc-minutes:'+endOfWindow}>
       {models.map(model=><p class="uc-summary" data-for-plan={model.id}>{model.summary}</p>)}
@@ -477,7 +477,7 @@ for (const model of timedPlans) {
               {model.intervals.map(({phase,start,end})=><i data-kind={phase.kind} style={'width:'+100*(end-start)/endOfWindow+'%'}/>)}
             </div></div>)}
           </div>
-          <input id="uc-time" class="uc-range" type="range" min="0" max={endOfWindow} step="any" value="0" aria-label="Minutes since the trailer arrived at 08:00"/>
+          <input id="uc-time" class="uc-range" data-range-overlay type="range" min="0" max={endOfWindow} step="any" value="0" aria-label="Minutes since the trailer arrived at 08:00"/>
           {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex -- Keyboard focus lets readers scroll the timeline with the arrow keys when the range control is unavailable. */}
           <div class="uc-scroll" tabindex="0" role="region" aria-label="Scroll through the unload from 08:00 to 11:00"><span></span></div>
         </div>
@@ -561,10 +561,8 @@ for (const model of timedPlans) {
   .uc-figure fieldset { border:0;padding:0;min-inline-size:0;margin:.85rem 0; }
   .uc-figure legend { padding:0;font-size:.94rem;font-weight:650;margin:0 0 .35rem; }
   .uc-buttons { display:flex;flex-wrap:wrap;gap:.32rem; }
-  .uc-buttons label { position:relative;display:inline-flex;cursor:pointer; }
-  .uc-buttons input { position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0; }
-  .uc-buttons span { display:flex;align-items:center;min-height:2.5rem;box-sizing:border-box;border:1px solid var(--dd-figure-line);padding:.3rem .66rem;border-radius:.35rem;font-size:.94rem;line-height:1.22; }
-  .uc-buttons label:has(:checked) span {background:var(--dd-figure-selected-surface);color:var(--dd-figure-selected-ink);border-color:var(--dd-figure-selected-surface);}
+  .uc-buttons label { display:inline-flex;align-items:center;padding-inline-start:.66rem; }
+  .uc-buttons span { display:flex;align-items:center;min-height:2.5rem;box-sizing:border-box;padding:.3rem .66rem .3rem .4rem;font-size:.94rem;line-height:1.22; }
   .uc-buttons label:has(:focus-visible) { outline:2px solid var(--dd-figure-ink);outline-offset:2px;border-radius:.35rem; }
   .uc-figure svg :is(path,rect,polyline) {vector-effect:non-scaling-stroke;}
   .uc-floor,.uc-skid { fill:var(--dd-figure-paper); }
@@ -640,8 +638,8 @@ for (const model of timedPlans) {
   .uc-position {font-variant-numeric:tabular-nums;font-weight:700;font-size:1.04rem;}
   .uc-clock {--uc-m:round(down,calc(var(--uc-minutes) * var(--uc-fraction) + .001),1);counter-reset:uc-hour calc(8 + round(down,calc(var(--uc-m) / 60),1)) uc-minute mod(var(--uc-m),60);}
   .uc-clock::after {content:counter(uc-hour,decimal-leading-zero) ":" counter(uc-minute,decimal-leading-zero);}
-  .uc-control {position:relative;--uc-knob:22px;display:grid;align-items:center;}
-  .uc-phase-band {position:absolute;inset-inline:calc(var(--uc-knob)/2);top:5px;height:8px;display:flex;border-radius:99px;overflow:hidden;pointer-events:none;}
+  .uc-control {position:relative;display:grid;align-items:center;}
+  .uc-phase-band {position:absolute;inset-inline:calc(var(--range-grip-width)/2);top:5px;height:8px;display:flex;border-radius:99px;overflow:hidden;pointer-events:none;}
   .uc-phase-band>[data-for-plan] {width:100%;height:100%;}
   .uc-phase-segments {display:flex;height:100%;}
   .uc-phase-band i {flex:none;}
@@ -652,18 +650,15 @@ for (const model of timedPlans) {
   :where(.uc-figure) [data-kind="pallets"] {background:var(--dd-figure-muted);}
   :where(.uc-figure) [data-kind="equipment"] {background:repeating-linear-gradient(135deg,var(--dd-figure-accent) 0 3px,var(--dd-figure-surface) 3px 6px);}
   :where(.uc-figure) [data-kind="frame"] {background:var(--dd-figure-accent);}
-  .uc-range {visibility:hidden;position:relative;display:block;width:100%;height:40px;box-sizing:border-box;overflow:hidden;margin:0;padding:0;border:0;appearance:none;background:transparent;cursor:pointer;border-radius:0;touch-action:pan-y;}
+  .uc-range {visibility:hidden;}
   .uc-scroll {position:absolute;inset:0;overflow-x:scroll;overflow-y:hidden;scroll-timeline:--uc-scroll inline;overscroll-behavior-x:contain;}
   .uc-scroll>span {display:block;width:2800%;height:1px;}
   .uc-scroll::-webkit-scrollbar {height:22px;}
   .uc-scroll::-webkit-scrollbar-track {background:var(--dd-figure-surface);border-radius:12px;}
   .uc-scroll::-webkit-scrollbar-thumb {background:var(--dd-figure-ink);border:3px solid var(--dd-figure-paper);border-radius:12px;}
   .uc-scroll:focus-visible {outline:2px solid var(--dd-figure-ink);}
-  .uc-range::-webkit-slider-runnable-track {appearance:none;background:transparent;height:var(--uc-knob);}
-  .uc-range::-webkit-slider-thumb {appearance:none;box-sizing:border-box;width:var(--uc-knob);height:var(--uc-knob);border:3px solid var(--dd-figure-paper);border-radius:50%;background:var(--dd-figure-ink);box-shadow:0 0 0 1px var(--dd-figure-ink);cursor:grab;view-timeline:--uc-thumb inline;}
-  .uc-range:active::-webkit-slider-thumb {cursor:grabbing;}
-  .uc-range:focus-visible {outline:2px solid var(--dd-figure-ink);outline-offset:2px;}
-  .uc-axis {position:relative;margin:0 calc(var(--uc-knob,22px)/2);color:var(--dd-figure-muted);font-size:.875rem;font-variant-numeric:tabular-nums;}
+  .uc-range::-webkit-slider-thumb {view-timeline:--uc-thumb inline;}
+  .uc-axis {position:relative;margin:0 calc(var(--range-grip-width)/2);color:var(--dd-figure-muted);font-size:.875rem;font-variant-numeric:tabular-nums;}
   .uc-current {display:grid;margin:.7rem 0 .1rem;}
   .uc-figure .uc-current p {grid-area:1/1;margin:0;line-height:1.4;align-self:start;}
   .uc-current strong {display:flex;align-items:center;gap:.45rem;font-weight:650;margin-bottom:.15rem;}
@@ -693,7 +688,6 @@ for (const model of timedPlans) {
   }
   @media(forced-colors:active) {
     .uc-buttons label:has(:checked){outline:2px solid Highlight;}
-    .uc-range{forced-color-adjust:none;} .uc-range::-webkit-slider-thumb{background:Highlight;border-color:Canvas;box-shadow:0 0 0 1px CanvasText;}
     .uc-phase-band i,.uc-current i{background:CanvasText;} .uc-steel{fill:Highlight;} .uc-route-load,.uc-route-empty{stroke:CanvasText;}
   }
 </style>

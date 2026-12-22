@@ -43,9 +43,9 @@ const initial = results[0][0];
 <receiving-test-load class="dd-figure not-prose" data-results={JSON.stringify(results)} aria-labelledby="receiving-test-title" role="group">
   <h3 class="dd-figure-title" id="receiving-test-title">What will your receiving check catch?</h3>
   <p>The packing slip always lists six cases of apricot jam and six of plum. Change what the supplier sends and what the receiver checks.</p>
-  <label class="load-label">
+  <label class="load-label dd-select-field">
     Test delivery
-    <select data-scenario>
+    <select class="dd-select dd-select--long" data-scenario>
       {loads.map((load, index) => <option value={index}>{load.name}</option>)}
     </select>
   </label>
@@ -107,8 +107,7 @@ const initial = results[0][0];
   p { font: 400 1rem/1.55 var(--dd-figure-font); }
   h3 + p { margin-top: .5rem; }
   .load-label { display: grid; gap: .35rem; margin-top: 1.15rem; font-size: .95rem; font-weight: 650; }
-  select { width: 100%; padding: .6rem; font: 400 1rem/1.35 var(--dd-figure-font); color: var(--dd-figure-ink); background: var(--dd-figure-paper); border: 1px solid var(--dd-figure-muted); border-radius: .35rem; }
-  :is(input, select):focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
+  input:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 3px; }
   .delivery { padding: .9rem 1rem; margin: .85rem 0 1.15rem; border-radius: .5rem; background: var(--dd-figure-surface); }
   .delivery-head, .item-name { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
   .delivery-head { padding-bottom: .45rem; border-bottom: 1px solid var(--dd-figure-line); }

@@ -1,0 +1,29 @@
+---
+import EmailFields from '../EmailFields.astro';
+
+interface Props {
+  emailId: string;
+  noticeId: string;
+  statusId: string;
+  action: string;
+  label?: string;
+  disabled?: boolean;
+}
+
+const { emailId, noticeId, statusId, action, label, disabled } = Astro.props;
+---
+<p class="notice disclaimer-message" id={noticeId}>
+  <slot /> <a href="/privacy-policy">Privacy policy</a>
+</p>
+<EmailFields id={emailId} describedBy={noticeId + ' ' + statusId} {action} {label} {disabled} />
+
+<style>
+  .notice {
+    margin: 0 0 .75rem;
+    color: inherit;
+    font: 400 .96rem/1.45 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif;
+    text-wrap: pretty;
+  }
+  .notice a { color: inherit; text-decoration: underline; text-underline-offset: .15em; white-space: nowrap; }
+  .notice a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>

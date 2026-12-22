@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import CTA from '../components/home/CTA.astro';
-import FAQ from '../components/FAQ.tsx';
+import FAQ from '../components/FAQ.astro';
 
 const appFaqs = {
   frequentlyAskedQuestionsText: "Mobile App FAQ",
@@ -130,7 +130,7 @@ const appFaqs = {
 
     </div>
 
-    <FAQ content={appFaqs} client:visible />
+    <FAQ content={appFaqs} />
 
   </main>
 

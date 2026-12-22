@@ -1,4 +1,5 @@
 ---
+import Range from '../ui/Range.astro';
 const figureId = `incoming-load-${Math.random().toString(36).slice(2, 10)}`;
 const contaminationId = `${figureId}-contamination`;
 const processingId = `${figureId}-processing`;
@@ -16,7 +17,7 @@ const patternId = `${figureId}-processing-hatch`;
       <label for={contaminationId}>Unusable material on arrival</label>
       <output for={contaminationId} data-contamination-value>20%</output>
     </div>
-    <input id={contaminationId} data-contamination type="range" min="0" max="40" step="1" value="20" aria-valuetext="20 percent, 200 kilograms unusable on arrival" />
+    <Range id={contaminationId} data-contamination tickEvery={5} min={0} max={40} step={1} value="20" aria-valuetext="20 percent, 200 kilograms unusable on arrival" />
     <div class="il-range-ends" aria-hidden="true"><span>0%</span><span>40%</span></div>
   </div>
 
@@ -69,7 +70,7 @@ const patternId = `${figureId}-processing-hatch`;
         <label for={processingId}>Usable input recovered by processing</label>
         <output for={processingId} data-processing-value>90%</output>
       </div>
-      <input id={processingId} data-processing type="range" min="70" max="100" step="1" value="90" aria-valuetext="90 percent of usable input recovered by processing" />
+      <Range id={processingId} data-processing tickEvery={5} min={70} max={100} step={1} value="90" aria-valuetext="90 percent of usable input recovered by processing" />
       <div class="il-range-ends" aria-hidden="true"><span>70%</span><span>100% (no processing loss)</span></div>
     </div>
     <p>Change processing independently to compare the two effects. The 100% setting assumes no processing loss; it is an ideal scenario, not a typical operating rate.</p>
@@ -181,8 +182,6 @@ const patternId = `${figureId}-processing-hatch`;
   .il-control-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
   .il-control-heading label { font-size: 1rem; line-height: 1.45; font-weight: 600; }
   .il-control-heading output { flex: none; font-size: 1rem; line-height: 1.45; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .il-control input { display: block; width: 100%; height: 2rem; margin: .45rem 0 0; padding: 0; accent-color: var(--dd-figure-ink); cursor: pointer; }
-  .il-control input:focus-visible { outline: 2px solid var(--dd-figure-ink); outline-offset: 4px; }
   .il-range-ends { display: flex; justify-content: space-between; gap: 1rem; color: var(--dd-figure-muted); font-size: .875rem; }
   .il-processing-control .il-range-ends span:last-child { max-width: 75%; text-align: right; }
   .il-load-result { margin: 1.6rem 0 1rem; }

@@ -1,7 +1,7 @@
 #content .dd-calc{container-type:inline-size;display:block;background:var(--tint);border-radius:.65rem;border:1px solid var(--rule);padding:clamp(1rem,3vw,1.55rem);color:var(--cold-ink);margin:1.8em 0;line-height:1.47}
 #content .dd-calc h3{font:700 1.25em/1.2 var(--cold-serif);color:inherit;margin:0;text-wrap:pretty;letter-spacing:-.02em}
 #content .dd-calc p{font:400 .96em/1.48 var(--cold-serif);color:var(--cold-body);margin:.55em 0 1em}
-#content .dd-calc :is(input,select){border:1px solid var(--cold-muted);background:var(--field);color:var(--cold-ink);border-radius:5px;width:100%;min-width:0;max-width:100%;padding:.55rem .65rem;font:500 1rem/1.35 var(--cold-sans);height:45px}
+#content .dd-calc :is(input,select):where(:not([type=range])){border:1px solid var(--cold-muted);background:var(--field);color:var(--cold-ink);border-radius:5px;width:100%;min-width:0;max-width:100%;padding:.55rem .65rem;font:500 1rem/1.35 var(--cold-sans);height:45px}
 #content .dd-calc label{display:flex;flex-direction:column;justify-content:end;gap:.45rem;min-width:0;font:650 .9rem/1.25 var(--cold-sans);color:var(--cold-ink)}
 #content .dd-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem .95rem}
 #content .dd-calc output{display:block;margin:1.35rem 0 .5rem;border-block:1px solid var(--rule);padding:1.1rem 0;font:500 .97rem/1.5 var(--cold-sans)}
@@ -16,7 +16,7 @@
 #content .dd-calc output strong{font-variant-numeric:tabular-nums}
 #content #stock-calculator .dd-fields{display:flex;gap:0;flex-direction:column}
 #content #stock-calculator .dd-adjust{display:grid;grid-template-columns:9rem 1fr 11.6rem;gap:1rem;align-items:center;border-top:1px solid var(--cold-line);padding:.5rem 0}
-#content .dd-adjust :is(label,input){cursor:pointer}
+#content .dd-adjust label{cursor:pointer}
 #content .dd-adjust>div,#content .dd-time-pair{display:flex;align-items:center;background:var(--field);border:1px solid var(--cold-line);border-radius:5px;min-width:0}
 #content .dd-adjust>div button,#content .dd-time-pair button{flex:0 0 2.45rem;color:var(--cold-ink);font:500 1.28rem/1 var(--cold-sans);height:2.6rem;display:grid;place-items:center}
 #content .dd-adjust>div button:disabled{opacity:.35}
@@ -25,9 +25,10 @@
 #content :is(.dd-adjust>div,.dd-time-pair) input::-webkit-inner-spin-button,#content :is(.dd-adjust>div,.dd-time-pair) input::-webkit-calendar-picker-indicator{display:none}
 #content :is(.dd-adjust>div,.dd-time-pair) input::-webkit-datetime-edit{display:flex;justify-content:center;text-align:center}
 #content .stock-options{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.15rem}
-#content .stock-options button{background:var(--field);border:1px solid var(--cold-line);font:600 .88rem/1.3 var(--cold-sans);color:var(--cold-ink);border-radius:.32rem;padding:.57rem .7rem;min-height:42px}
-#content .stock-options button[aria-pressed=true]{background:var(--cold-action);color:var(--cold-action-ink);border-color:transparent}
-#content .stock-options button:hover{border-color:var(--cold-action)}
+#content .stock-options button{font:600 .88rem/1.3 var(--cold-sans);padding:.57rem .7rem;min-height:44px}
+@container(max-width:28rem){
+ #content .stock-options button{width:100%;justify-content:flex-start}
+}
 #content #stock-calculator output{margin-top:0}
 #content #dwell-calculator .dd-fields{grid-template-columns:repeat(auto-fit,minmax(min(11.25rem,100%),1fr));gap:.9rem}
 #content #dwell-calculator .dd-fields>div{display:flex;flex-direction:column;justify-content:end;gap:.4rem}

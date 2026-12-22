@@ -18,19 +18,15 @@ html.dark[data-blog-theme] body {
   background: var(--blog-canvas);
   color: var(--blog-ink);
 }
-/* The CTA's large, bold lettering is part of its accessible colour pairing.
-   Ship it with the initial theme so deferred CSS cannot animate it into place. */
+/* Keep white on orange legible on charcoal even before deferred CSS loads. */
 html.dark[data-blog-theme] [data-nav] .blog-nav-cta {
-  background: var(--blog-orange);
-  color: #fff;
-  font-family: Inter, sans-serif;
-  font-size: 20px;
-  font-weight: 700;
+  background: #fe5000;
+  color: white;
+  font: 700 19px/1.25 'DD-Recoleta', Georgia, serif;
 }
 html.dark[data-blog-theme] [data-nav] .blog-nav-cta:hover {
-  background: var(--blog-surface);
-  border-bottom-color: var(--blog-orange);
-  color: var(--blog-ink);
+  background: black;
+  box-shadow: inset 0 -4px #fe5000;
 }
 html.dark[data-blog-theme] .prose {
   --tw-prose-body: var(--blog-ink);
@@ -83,10 +79,6 @@ html.dark[data-blog-theme] .blog-editorial-callout {
 }
 html.dark[data-blog-theme] .blog-editorial-callout p { color: var(--blog-ink); }
 html.dark[data-blog-theme] .blog-editorial-callout > p:first-child { color: var(--blog-link); }
-html.dark[data-blog-theme] :is(a, button, input, select, summary):focus-visible {
-  outline: 2px solid var(--blog-link);
-  outline-offset: 4px;
-}
 html.dark[data-blog-theme] ::selection {
   background: var(--blog-selected-surface);
   color: var(--blog-selected-ink);

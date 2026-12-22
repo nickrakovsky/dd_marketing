@@ -22,5 +22,5 @@ This document tracks the official brand assets available for use in marketing, p
 
 ## Usage Guidelines
 1. **Logo**: The wordmark should always have sufficient clear space.
-2. **Colors**: Stick to the HSL values defined in the system.
+2. **Colors**: Follow [the orange surface rule](./COLORS.md#orange-surface-text-rule) in every state. Never use black text on orange, even on hover. Use white or Paper White for text and icons on orange.
 3. **Typography**: Always use Bruta (Headlines), Recoleta (Editorial), and Inter (UI/Body).

@@ -242,7 +242,7 @@ function CategoryCard(props: {
       style={delayStyle()}
       data-home-card={isHomeCard() ? "true" : undefined}
       aria-label={`Select ${props.title} category`}
-      class={`group relative w-full rounded-xl overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fd4f00] focus-visible:ring-offset-2 transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none ${
+      class={`group relative w-full overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fd4f00] focus-visible:ring-offset-2 transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg active:scale-[0.98] disabled:pointer-events-none ${
         isFlippingCard()
           ? "!opacity-0 !animation-none invisible"
           : props.isExitingCards
@@ -264,7 +264,7 @@ function CategoryCard(props: {
           alt={props.alt ?? props.title}
           width="508"
           height="276"
-          class="w-full block rounded-xl scale-100"
+          class="w-full block scale-100"
           style={{ "aspect-ratio": props.aspectRatio }}
           loading={props.index === 0 ? "eager" : "lazy"}
           decoding="async"
@@ -338,7 +338,7 @@ function SubCard(props: {
       style={delayStyle()}
       data-home-card={isHomeCard() ? "true" : undefined}
       aria-label={`Select ${props.title} sub-category`}
-      class={`group relative rounded-xl overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fd4f00] focus-visible:ring-offset-2 transition-[box-shadow,transform] duration-200 ease-out hover:shadow-md active:scale-[0.98] disabled:pointer-events-none ${
+      class={`group relative overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fd4f00] focus-visible:ring-offset-2 transition-[box-shadow,transform] duration-200 ease-out hover:shadow-md active:scale-[0.98] disabled:pointer-events-none ${
         isFlippingCard()
           ? "!opacity-0 !animation-none invisible"
           : props.isExitingCards
@@ -366,7 +366,7 @@ function SubCard(props: {
         alt={props.alt ?? props.title}
         width="508"
         height="276"
-        class={`w-full block rounded-xl scale-100 object-cover ${props.imgClass ?? ""}`}
+        class={`w-full block scale-100 object-cover ${props.imgClass ?? ""}`}
         style={props.aspectRatio ? { "aspect-ratio": props.aspectRatio } : {}}
         loading="lazy"
         decoding="async"
@@ -1484,7 +1484,7 @@ export default function YardTypeSelector() {
                                 Does your yard also connect to a facility where semi-trucks get loaded or unloaded?
                               </p>
                             </div>
-                            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                            <div class="dd-options dd-on-charcoal flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => {
@@ -1492,23 +1492,8 @@ export default function YardTypeSelector() {
                                   setSelectedSystemIndex(0);
                                 }}
                                 aria-pressed={facilityAdjoinsBuilding() === true}
-                                class={`yard-qualifier-answer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs transition-all duration-150 cursor-pointer text-left ${
-                                  facilityAdjoinsBuilding() === true
-                                    ? "bg-[#fd4f00] text-white border-2 border-[#fd4f00] shadow-sm font-bold scale-[1.01]"
-                                    : facilityAdjoinsBuilding() === null
-                                      ? "bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-600 hover:border-neutral-400 shadow-sm hover:shadow-md hover:scale-[1.01] font-semibold"
-                                      : "bg-neutral-800/60 text-neutral-400 border border-neutral-700/60 hover:bg-neutral-700 hover:border-neutral-500 hover:text-white font-medium"
-                                }`}
+                                class="yard-qualifier-answer inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold transition-colors text-left"
                               >
-                                <span
-                                  class={`yard-qualifier-indicator size-3.5 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0 transition-colors ${
-                                    facilityAdjoinsBuilding() === true
-                                      ? "bg-white text-[#fd4f00]"
-                                      : "border border-neutral-400"
-                                  }`}
-                                >
-                                  {facilityAdjoinsBuilding() === true ? "✓" : ""}
-                                </span>
                                 <span>Yes, freight moves into or out of the building</span>
                               </button>
                               <button
@@ -1518,23 +1503,8 @@ export default function YardTypeSelector() {
                                   setSelectedSystemIndex(0);
                                 }}
                                 aria-pressed={facilityAdjoinsBuilding() === false}
-                                class={`yard-qualifier-answer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs transition-all duration-150 cursor-pointer text-left ${
-                                  facilityAdjoinsBuilding() === false
-                                    ? "bg-white text-neutral-900 border-2 border-white shadow-sm font-bold scale-[1.01]"
-                                    : facilityAdjoinsBuilding() === null
-                                      ? "bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-600 hover:border-neutral-400 shadow-sm hover:shadow-md hover:scale-[1.01] font-semibold"
-                                      : "bg-neutral-800/60 text-neutral-400 border border-neutral-700/60 hover:bg-neutral-700 hover:border-neutral-500 hover:text-white font-medium"
-                                }`}
+                                class="yard-qualifier-answer inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold transition-colors text-left"
                               >
-                                <span
-                                  class={`yard-qualifier-indicator size-3.5 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0 transition-colors ${
-                                    facilityAdjoinsBuilding() === false
-                                      ? "bg-neutral-900 text-white"
-                                      : "border border-neutral-400"
-                                  }`}
-                                >
-                                  {facilityAdjoinsBuilding() === false ? "✓" : ""}
-                                </span>
                                 <span>No, yard moves only</span>
                               </button>
                             </div>
@@ -1581,51 +1551,25 @@ export default function YardTypeSelector() {
                                         aria-selected={isSelected()}
                                         onClick={() => setSelectedSystemIndex(idx())}
                                         ref={(el: HTMLElement) => { if (idx() === 0) focusTargetRef = el; }}
-                                        class={`yard-match w-full text-left p-3 rounded-xl border-2 transition-all duration-200 cursor-pointer block hover:scale-[1.01] hover:shadow-md ${
-                                          isSelected()
-                                            ? isDataDocks
-                                              ? "bg-[#F8EDD9] dark:bg-[#fd4f00]/15 border-[#fd4f00] shadow-md scale-[1.01]"
-                                              : "bg-white dark:bg-[var(--blog-canvas,#262626)] border-neutral-900 dark:border-[var(--blog-ink,#d4d4d4)] shadow-md scale-[1.01]"
-                                            : "bg-neutral-50/90 dark:bg-[var(--blog-surface,#171717)] border-neutral-200/80 dark:border-[var(--blog-rule,#262626)] hover:border-neutral-400 dark:hover:border-[var(--blog-link,#525252)]"
-                                        }`}
+                                        class="yard-match dd-option dd-option--detail w-full text-left p-3 transition-colors duration-200 block"
                                         aria-label={`${item.name}: ${item.score}% operational category match`}
                                         data-score-type="category-fit-percentage"
                                         data-brand-match={isDataDocks ? "true" : undefined}
                                       >
-                                        <div class="flex items-center justify-between text-xs font-semibold text-neutral-900 dark:text-[color:var(--blog-ink,#f5f5f5)] mb-2">
-                                          <span class="flex items-center gap-1.5 truncate pr-2">
-                                            <span class={isDataDocksSelected() ? "font-bold text-[#fd4f00] dark:text-[color:var(--blog-link,#ff7635)]" : "text-neutral-900 dark:text-[color:var(--blog-ink,#f5f5f5)]"}>
-                                              {item.name}
-                                            </span>
-                                          </span>
+                                        <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                                          <span class="truncate pr-2">{item.name}</span>
                                           <span class="flex items-center gap-1 shrink-0">
-                                            <span class={`font-mono text-xs font-bold transition-all duration-300 ${isDataDocksSelected() ? "text-[#fd4f00] dark:text-[color:var(--blog-link,#ff7635)]" : "text-neutral-700 dark:text-[color:var(--blog-muted,#d4d4d4)]"}`}>
-                                              {item.score}% Match
-                                            </span>
-                                            <svg class={`size-3.5 transition-colors ${
-                                              isSelected()
-                                                ? isDataDocks
-                                                  ? "text-[#fd4f00] dark:text-[color:var(--blog-link,#ff7635)]"
-                                                  : "text-neutral-900 dark:text-[color:var(--blog-ink,#f5f5f5)]"
-                                                : "text-neutral-400 dark:text-[color:var(--blog-muted,#525252)]"
-                                            }`} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                            <span class="font-mono text-xs font-bold">{item.score}% Match</span>
+                                            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                                             </svg>
                                           </span>
                                         </div>
-
-                                        <div class="h-2 w-full bg-neutral-200/70 dark:bg-[var(--blog-canvas,#262626)] rounded-full overflow-hidden">
+                                        <div class="h-2 w-full bg-current/20 overflow-hidden">
                                           <div
-                                            class={`h-full rounded-full transition-all duration-500 ease-out ${
-                                              isDataDocksSelected()
-                                                ? "bg-[#fd4f00]"
-                                                : item.score >= 80
-                                                ? "bg-neutral-800 dark:bg-[var(--blog-ink,#e5e5e5)]"
-                                                : item.score >= 50
-                                                ? "bg-neutral-600 dark:bg-[var(--blog-muted,#a3a3a3)]"
-                                                : "bg-neutral-400 dark:bg-[var(--blog-control,#525252)]"
-                                            }`}
-                                            style={{ width: `${item.score}%` }}
+                                            class="h-full transition-all duration-500 ease-out"
+                                            classList={{ "bg-[#fd4f00]": isDataDocksSelected(), "bg-current": !isDataDocksSelected() }}
+                                            style={{ width: item.score + "%" }}
                                           />
                                         </div>
                                       </button>

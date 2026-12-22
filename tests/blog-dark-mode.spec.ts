@@ -61,7 +61,7 @@ test.describe('Blog dark mode', () => {
         const { ratio } = await textContrast(text);
         expect(ratio, `${selector} needs contrast before deferred CSS arrives`).toBeGreaterThanOrEqual(4.5);
       }
-      const demo = page.locator('[data-nav] a').filter({ hasText: 'Schedule a Demo' }).filter({ visible: true });
+      const demo = page.locator('[data-nav] a').filter({ hasText: 'Get a Demo' }).filter({ visible: true });
       await expect(demo).toBeVisible();
       const cta = await textContrast(demo);
       const isLargeText = cta.fontSize >= 24 || (cta.fontSize >= 18.667 && cta.fontWeight >= 700);
@@ -92,7 +92,7 @@ test.describe('Blog dark mode', () => {
       expect(ratio, `${selector} needs normal-text contrast`).toBeGreaterThanOrEqual(4.5);
     }
 
-    const demo = page.locator('[data-nav] a').filter({ hasText: 'Schedule a Demo' }).filter({ visible: true });
+    const demo = page.locator('[data-nav] a').filter({ hasText: 'Get a Demo' }).filter({ visible: true });
     await expect(demo).toBeVisible();
     const cta = await textContrast(demo);
     const isLargeText = cta.fontSize >= 24 || (cta.fontSize >= 18.667 && cta.fontWeight >= 700);

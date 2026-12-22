@@ -1,5 +1,4 @@
 ---
-import './warehouse-range.css';
 import { compareSlots } from './warehouse-optimization';
 const initial = compareSlots(12, 3);
 ---
@@ -7,14 +6,14 @@ const initial = compareSlots(12, 3);
   <figcaption>Does the closer shelf save labor?</figcaption>
   <fieldset disabled>
     <legend>Boxes of wood screws on the closer shelf</legend>
-    <div class="choices">
+    <div class="choices dd-options dd-options--joined">
       {[6, 8, 12, 24].map(capacity => (
         <label><input type="radio" name="shelf-capacity" value={capacity} checked={capacity === 12} />{capacity}</label>
       ))}
     </div>
     <label class="duration">
       <span>Time per refill <strong data-duration aria-hidden="true">3 min</strong></span>
-      <input class="warehouse-range" style="--progress:45.45%" type="range" min="0.5" max="6" step="0.5" value="3" aria-valuetext="3 minutes" />
+      <input type="range" min="0.5" max="6" step="0.5" value="3" aria-valuetext="3 minutes" />
     </label>
   </fieldset>
   <div class="key" aria-hidden="true"><span>Walking</span><span>Refilling</span></div>
@@ -51,7 +50,6 @@ const initial = compareSlots(12, 3);
       const capacity = Number(form.querySelector<HTMLInputElement>(':checked')!.value);
       const time = duration.valueAsNumber;
       const { current, trial, refills, outcome, scale } = compareSlots(capacity, time);
-      duration.style.setProperty('--progress', (time - Number(duration.min)) / (Number(duration.max) - Number(duration.min)) * 100 + '%');
       duration.setAttribute('aria-valuetext', minutes(time));
       form.querySelector('[data-duration]')!.textContent = time + ' min';
       rows.forEach((row, i) => {
@@ -89,11 +87,9 @@ const initial = compareSlots(12, 3);
   figcaption, .verdict strong { display: block; font: 600 1.5rem/1.2 'DD-Recoleta', Georgia, serif; }
   fieldset { margin: 1rem 0 0; border: 0; padding: 0; min-width: 0; }
   legend { padding: 0; }
-  .choices { margin: .45rem 0 1rem; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid currentColor; }
+  .choices { margin: .45rem 0 1rem; display: grid; grid-template-columns: repeat(4, 1fr); }
   .choices label { display: grid; place-items: center; position: relative; font-weight: 700; min-height: 44px; cursor: pointer; }
-  .choices label + label { border-inline-start: 1px solid var(--blog-ink,#000); }
   .choices input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
-  .choices label:has(:checked) { background: var(--blog-ink,#000); color: var(--blog-canvas,#fff8e9); }
   .choices label:has(:focus-visible) { outline: 3px solid #fe5000; outline-offset: 3px; z-index: 1; }
   .duration { display: block; }
   .duration span, p { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; margin: 0; }

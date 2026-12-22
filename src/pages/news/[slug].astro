@@ -1,4 +1,5 @@
 ---
+import { demoAction } from '../../components/email-fields';
 export const prerender = true;
 
 import type { CollectionEntry } from 'astro:content';
@@ -78,7 +79,7 @@ const related = (await getNewsEntries())
           <h2>See DataDocks<br />at work</h2>
           <p>See how dock scheduling and yard management work together at your facility.</p>
           <ul>{data.relatedLinks.map(link => <li><a href={link.url}>{link.label} <LinkIcon /></a></li>)}</ul>
-          <a class="story-demo" data-cta-id="news-story-demo" href="#book-demo">Book a demo <LinkIcon /></a>
+          <a class="story-demo dd-action dd-action--wide" data-cta-id="news-story-demo" href="#book-demo">{demoAction} <LinkIcon /></a>
         </section>
       </aside>
     </div>
@@ -92,8 +93,8 @@ const related = (await getNewsEntries())
       </a>)}</div>
     </section>
   </main>
-  <CTA captureFirst tabletInline microcopyFont="inter" />
-  <DemoCapture standalone microcopyFont="inter" />
+  <CTA />
+  <DemoCapture standalone />
   <Footer />
 </Layout>
 
@@ -134,9 +135,6 @@ const related = (await getNewsEntries())
   .story-next ul { margin: 25px 0; }
   .story-next li { border-bottom: 1px solid #ffffff35; padding: 12px 0; font-size: 15px; }
   .story-next li a { display: flex; justify-content: space-between; gap: 12px; }
-  .story-demo { display: flex; gap: 20px; align-items: center; justify-content: space-between; background: #fe5000; color: #fff; padding: 14px 17px; font: 600 16px/1.4 Inter, system-ui, sans-serif; }
-  .story-demo:hover { background: #fff; color: #000; text-decoration: none; }
-  .story-demo:focus-visible { outline-color: #fff; }
   .story-related { margin-top: 88px; border-top: 2px solid #191919; padding-top: 28px; }
   .related-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
   .related-heading h2 { font-family: 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; font-size: 28px; }
@@ -145,8 +143,7 @@ const related = (await getNewsEntries())
   .related-card { padding: 24px 0; border-top: 1px solid #d2c9bb; }
   .related-card h3 { font-family: 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; font-size: 26px; line-height: 1.2; margin: 17px 0 26px; }
   .related-source { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 600; }
-  a:focus-visible { outline: 3px solid #a33400; outline-offset: 6px; }
-  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  a:not(.dd-action):hover { text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 900px) { .story-grid { gap: 36px; grid-template-columns: minmax(0, 1fr) 250px; } .story-container { width: calc(100% - 48px); } }
   @media (max-width: 680px) {
     .news-story { padding-top: 42px; padding-bottom: 48px; }

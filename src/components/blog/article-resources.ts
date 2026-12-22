@@ -1,31 +1,49 @@
 import type { ArticleResourceEvent } from '../../lib/article-resource-placements';
 
-interface Offer {
-  title: string;
-  description: string;
-  format: string;
-  action: string;
-  covers: { name: string; width: number; height: number; alt?: string }[];
-  files: { name: string; label: string }[];
+interface DownloadFile {
+  name: string;
+  label: string;
 }
+
+export interface Preview {
+  src: string;
+  width: number;
+  height: number;
+  alt?: string;
+}
+
+interface BundleFile extends DownloadFile {
+  preview: Preview;
+  title: string;
+  use: string;
+}
+
+export type Offer = {
+  title: string;
+  action: string;
+} & (
+  | { size: 'big'; files: BundleFile[] }
+  | { size: 'medium'; description: string; format: string; covers: Preview[]; files: DownloadFile[] }
+  | { size: 'small'; description: string; format?: string; files: [DownloadFile] }
+);
 
 function worksheet(key: string, title: string, description: string): Offer {
   return {
-    title, description, format: '1 page you can fill in or print', action: 'Subscribe & get the PDF',
-    covers: [{ name: key + '.png', width: 265, height: 343 }],
+    size: 'small', title, description, format: '1 page you can fill in or print', action: 'Subscribe & get the PDF',
     files: [{ name: key + '.pdf', label: 'Download fillable PDF' }],
   };
 }
 
 export const articleResources: Record<ArticleResourceEvent, Offer> = {
   $subscribeColdChain: {
+    size: 'medium',
     title: 'Cold chain receiving forms',
     description: 'Use the receiving checklist for each lot. Open the temperature exception record when a load goes on hold. Save blank copies for your team to print or fill in offline.',
     format: '2 fillable PDFs, 1 page each',
     action: 'Subscribe & get both forms',
     covers: [
-      { name: 'exception-sheet.png', width: 294, height: 380 },
-      { name: 'receiving-sheet.png', width: 294, height: 380 },
+      { src: '/images/article-resources/exception-sheet.png', width: 294, height: 380 },
+      { src: '/images/article-resources/receiving-sheet.png', width: 294, height: 380 },
     ],
     files: [
       { name: 'refrigerated-receiving-checklist.pdf', label: 'Receiving checklist (PDF)' },
@@ -33,39 +51,55 @@ export const articleResources: Record<ArticleResourceEvent, Offer> = {
     ],
   },
   $subscribeLCCP: {
+    size: 'medium',
     title: 'Acing Your Logistics Coordinator Interview',
     description: 'Practice answers to common interview questions, choose questions to ask the hiring manager and review the freight terms you’re likely to hear.',
     format: 'Free PDF, 22 pages',
     action: 'Subscribe & get the guide',
-    covers: [{ name: 'interview-cover.png', width: 254, height: 254 }],
+    covers: [{ src: '/images/article-resources/interview-cover.png', width: 254, height: 254 }],
     files: [{ name: 'Acing-Your-Logistics-Coordinator-Interview.pdf', label: 'Download the interview guide (PDF)' }],
   },
   $subscribeWarehouseAudit: {
+    size: 'big',
     title: 'Warehouse audit checklist and working pack',
-    description: 'For a quick walk-through, use the two-page checklist and action log. For a full audit, track all 28 checks in Excel or print the sheets your team needs.',
-    format: '2 fillable pages, an Excel workbook and 47 printable pages',
     action: 'Subscribe & get the audit pack',
-    covers: [{ name: 'warehouse-audit.png', width: 265, height: 343 }],
     files: [
-      { name: 'warehouse-audit.pdf', label: 'Fillable checklist and action log (2 pages)' },
-      { name: 'warehouse-audit-working-pack.xlsx', label: 'Excel workbook (28 checks)' },
-      { name: 'warehouse-audit-floor-pack.pdf', label: 'Printable floor sheets (47 pages)' },
+      {
+        name: 'warehouse-audit.pdf', label: 'Fillable checklist and action log (2 pages)',
+        title: 'Audit checklist', use: 'Log checks and actions on two fillable pages (PDF).',
+        preview: { src: '/images/article-resources/warehouse-audit.png', width: 265, height: 343 },
+      },
+      {
+        name: 'warehouse-audit-working-pack.xlsx', label: 'Excel workbook (28 checks)',
+        title: 'Excel workbook', use: 'Track all 28 checks and assign follow-up actions (XLSX).',
+        preview: { src: '/images/article-resources/warehouse-audit-workbook.png', width: 680, height: 540 },
+      },
+      {
+        name: 'warehouse-audit-floor-pack.pdf', label: 'Printable floor sheets (47 pages)',
+        title: 'Floor sheets', use: 'Print the sheets you need from the 47-page pack (PDF).',
+        preview: { src: '/images/article-resources/warehouse-audit-floor.png', width: 354, height: 500 },
+      },
     ],
   },
   $subscribescorecards: {
+    size: 'medium',
     title: 'Editable carrier scorecard',
     description: 'Keep the three worked examples and enter your own counts in the blank rows. Excel calculates all three rates and the combined score.',
     format: 'Excel workbook',
     action: 'Subscribe & get the workbook',
-    covers: [{ name: 'carrier-workbook.svg', width: 400, height: 376, alt: 'Excel scorecard with three example rows and space for your own figures' }],
+    // Two portrait excerpts from the same Scorecard worksheet.
+    covers: [
+      { src: '/images/article-resources/carrier-rates.png', width: 588, height: 760, alt: 'Calculated service rates and scores for three example carriers' },
+      { src: '/images/article-resources/carrier-counts.png', width: 588, height: 760, alt: 'Example offer and delivery counts above blank rows for your carriers' },
+    ],
     files: [{ name: 'Carrier_Scorecard_DataDocks.xlsx', label: 'Download the Excel workbook' }],
   },
   $subscribeDockShiftLog: {
+    size: 'small',
     title: 'Two-week dock shift log',
     description: 'Use one row per truck. Compare unloading time with the time spent waiting for a door or signed paperwork.',
     format: 'CSV for Excel or Google Sheets',
     action: 'Subscribe & get the shift log',
-    covers: [{ name: 'dock-shift-log.svg', width: 360, height: 320, alt: 'Blank dock shift log with one row per visit' }],
     files: [{ name: 'dock-shift-log.csv', label: 'Download the shift log (CSV)' }],
   },
   $subscribeManagerReadiness: worksheet('manager-readiness', 'Warehouse manager readiness worksheet',

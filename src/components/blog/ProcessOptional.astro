@@ -15,7 +15,7 @@ const cases = [
   </figcaption>
   <fieldset>
     <legend class="sr-only">Choose how the task was handled</legend>
-    <div class="choices">
+    <div class="choices dd-options">
       {cases.map((item, index) => <label>
         <input type="radio" name={`${id}-route`} value={item.key} checked={index === 0} />
         <span>{item.label}</span>
@@ -53,9 +53,9 @@ const cases = [
   fieldset { border:0; padding:0; margin:1.25rem 0 0; min-width:0; }
   legend { padding:0; margin-bottom:.55rem; font-size:.9rem; color:var(--muted); }
   .choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
-  label { display:flex; align-items:center; gap:.5rem; padding:.65rem; border:1px solid var(--rule); border-radius:.35rem; cursor:pointer; font-size:.95rem; }
+  label { display:flex; align-items:center; gap:.5rem; padding:.65rem; cursor:pointer; font-size:.95rem; }
   input { flex:none; width:1rem; height:1rem; margin:0; accent-color:var(--ink); }
-  label:has(input:checked) { background:var(--surface); border-color:var(--ink); font-weight:600; }
+  label:has(input:checked) { font-weight:600; }
   label:has(input:focus-visible) { outline:2px solid var(--ink); outline-offset:3px; }
   .outcome { padding-top:1.25rem; }
   .outcome + .outcome { border-top:1px solid var(--rule); margin-top:1.25rem; }

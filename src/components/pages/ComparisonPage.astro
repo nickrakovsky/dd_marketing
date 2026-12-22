@@ -1,4 +1,5 @@
 ---
+import FAQRows from '../FAQRows.astro';
 import Layout from '../../layouts/Layout.astro';
 import Navigation from '../Navigation.astro';
 import Footer from '../Footer.astro';
@@ -415,37 +416,7 @@ const description = "Compare dock scheduling methods side by side — from sprea
           Frequently Asked Questions
         </h2>
 
-        <div class="grid md:grid-cols-2 gap-6 items-start">
-          {/* Column 1 */}
-          <div class="space-y-4">
-            {comparisonFaqs.slice(0, Math.ceil(comparisonFaqs.length / 2)).map((faq) => (
-              <details class="group rounded-xl border border-[#ece6de] bg-white px-6 py-5 shadow-sm overflow-hidden">
-                <summary class="flex items-center justify-between font-recoleta font-semibold text-black text-lg cursor-pointer hover:text-[#fd4f00] list-none [&::-webkit-details-marker]:hidden transition-colors">
-                  <span>{faq.question}</span>
-                  <span class="ml-6 flex-shrink-0">
-                     <svg aria-hidden="true" class="h-5 w-5 transition-transform duration-200 group-open:rotate-180 text-gray-400 group-hover:text-[#fd4f00]" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                  </span>
-                </summary>
-                <div class="mt-4 prose prose-orange max-w-none text-gray-700" set:html={faq.answer} />
-              </details>
-            ))}
-          </div>
-
-          {/* Column 2 */}
-          <div class="space-y-4">
-            {comparisonFaqs.slice(Math.ceil(comparisonFaqs.length / 2)).map((faq) => (
-              <details class="group rounded-xl border border-[#ece6de] bg-white px-6 py-5 shadow-sm overflow-hidden">
-                <summary class="flex items-center justify-between font-recoleta font-semibold text-black text-lg cursor-pointer hover:text-[#fd4f00] list-none [&::-webkit-details-marker]:hidden transition-colors">
-                  <span>{faq.question}</span>
-                  <span class="ml-6 flex-shrink-0">
-                     <svg aria-hidden="true" class="h-5 w-5 transition-transform duration-200 group-open:rotate-180 text-gray-400 group-hover:text-[#fd4f00]" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                  </span>
-                </summary>
-                <div class="mt-4 prose prose-orange max-w-none text-gray-700" set:html={faq.answer} />
-              </details>
-            ))}
-          </div>
-        </div>
+        <FAQRows faqs={comparisonFaqs} format="html" />
       </div>
     </section>
 

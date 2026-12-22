@@ -8,11 +8,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { emailInput } from "./email-fields";
 import { Textarea } from "@/components/ui/textarea";
 import { Loader2 } from "lucide-react";
 
 export function ContactDialog() {
+  const { autocomplete, ...attributes } = emailInput;
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -52,7 +53,7 @@ export function ContactDialog() {
           Get in touch with our team
         </button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] sm:rounded-none">
+      <DialogContent className="sm:max-w-[425px] sm:rounded-none font-sans">
         <DialogHeader>
           <DialogTitle>Get in touch</DialogTitle>
           <DialogDescription>
@@ -75,37 +76,37 @@ export function ContactDialog() {
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 pt-4">
-            <div className="space-y-2">
-              <Input
-                type="email"
-                placeholder="work@email.com"
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <p id="contact-notice" className="dd-demo-notice">
+              By submitting this form, you agree to receive communications from DataDocks.
+              You can unsubscribe at any time. <a href="/privacy-policy">Privacy policy</a>.
+            </p>
+            <div className="dd-email-fields">
+              <input
+                {...attributes}
+                autoComplete={autocomplete}
+                aria-label="Email address"
+                aria-describedby="contact-notice"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                required
                 disabled={isLoading}
-                className="rounded-none"
               />
             </div>
             
             <div className="space-y-2">
               <Textarea
+                aria-label="Message"
                 placeholder="How can we help you?"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 disabled={isLoading}
-                className="resize-none rounded-none min-h-[100px]"
+                className="resize-none rounded-none min-h-[100px] font-recoleta text-base border-0 bg-[#efe2d2] text-black px-4"
               />
             </div>
             
-            <p className="text-[10px] text-muted-foreground leading-tight">
-              By submitting this form, you agree to receive communications from DataDocks. 
-              You can unsubscribe at any time.
-            </p>
-
             {error && <p className="text-sm text-red-500">{error}</p>}
             
-            <Button type="submit" className="w-full rounded-none" disabled={isLoading}>
+            <button type="submit" className="dd-action w-full" disabled={isLoading}>
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -114,7 +115,7 @@ export function ContactDialog() {
               ) : (
                 "Send Message"
               )}
-            </Button>
+            </button>
           </form>
         )}
       </DialogContent>

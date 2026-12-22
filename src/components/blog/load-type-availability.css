@@ -3,8 +3,8 @@
 .dd-load-availability .ddla-heading h3{margin:0;color:var(--la-ink);font:800 42px/1.02 Bruta,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
 .dd-load-availability .ddla-control{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0;margin:24px 0 16px;padding:0;border:0}
 .dd-load-availability .ddla-control legend{padding:0;margin-bottom:10px;color:var(--la-ink);font-size:14px;font-weight:600}
-.dd-load-availability .ddla-control label{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px;border:1px solid var(--la-rule);border-radius:3px;cursor:pointer;font-size:14px}
-.dd-load-availability .ddla-control label:has(:checked){border-color:var(--la-ink);background:var(--la-track);font-weight:650}
+.dd-load-availability .ddla-control label{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px;cursor:pointer;font-size:14px}
+.dd-load-availability .ddla-control label:has(:checked){font-weight:650}
 .dd-load-availability .ddla-control label:has(:focus-visible){outline:2px solid var(--la-accent);outline-offset:3px}
 .dd-load-availability .ddla-control input{appearance:auto;width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:var(--la-ink);cursor:pointer}
 .dd-load-availability .ddla-key{display:flex;gap:18px;margin:0 0 12px;color:var(--la-muted);font-size:12px}

@@ -16,8 +16,8 @@ export const yardappContent: PageContent = {
   hero: {
     ...defaultContent.hero,
     headline: "SEE WHAT’S AT YOUR DOCKS, ON THE WAY, OR IN YOUR YARD, AND MANAGE IT ALL FROM THE APP",
-    emailPlaceholder: "Enter your work email",
-    buttonText: "Book a Demo",
+    emailPlaceholder: "Enter your email",
+    buttonText: "Get a Demo",
     dashboardAlt: "Visibility Dashboard",
   },
   visibilityGallery: {
