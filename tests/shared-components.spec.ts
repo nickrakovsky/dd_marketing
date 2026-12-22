@@ -230,7 +230,16 @@ for (const [path, selector, expectedColumns] of [
       const layout = await section.evaluate(el => ({
         columns: getComputedStyle(el).gridTemplateColumns.split(' ').length,
         overflow: el.scrollWidth - el.clientWidth,
-        clipped: [...el.querySelectorAll('h3')].some(title => title.scrollHeight > title.clientHeight + 1),
+        // Recoleta extends a few pixels beyond its line box. Check the actual
+        // text against the card and reject hidden or line-clamped headlines.
+        clipped: [...el.querySelectorAll('h3')].some(title => {
+          const style = getComputedStyle(title);
+          const range = document.createRange();
+          range.selectNodeContents(title);
+          const card = title.closest('a')!.getBoundingClientRect();
+          return style.webkitLineClamp !== 'none' || style.overflowY !== 'visible' ||
+            range.getBoundingClientRect().bottom > card.bottom + 1;
+        }),
       }));
       expect(layout, 'at ' + width).toEqual({ columns: width === 1360 ? expectedColumns : 1, overflow: 0, clipped: false });
     }
