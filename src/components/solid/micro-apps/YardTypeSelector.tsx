@@ -1179,7 +1179,7 @@ export default function YardTypeSelector() {
                       <span class="hidden sm:inline">{old().backLabel}</span>
                     </span>
                   </Show>
-                  <span class="text-[10px] font-bold tracking-widest text-[#fd4f00] dark:text-[color:var(--blog-link,#ff7635)] uppercase bg-[#F8EDD9] dark:bg-[#fd4f00]/15 px-2 py-0.5 rounded border border-[#E5D3B3] dark:border-[#fd4f00]/30 truncate max-w-[130px] sm:max-w-none">
+                  <span class="text-[10px] font-bold tracking-widest text-black dark:text-[color:var(--blog-ink,#fff)] uppercase bg-[#F8EDD9] dark:bg-[#fd4f00]/15 px-2 py-0.5 rounded border border-[#E5D3B3] dark:border-[#fd4f00]/30 truncate max-w-[130px] sm:max-w-none">
                     {old().badge}
                   </span>
                 </div>
@@ -1217,7 +1217,7 @@ export default function YardTypeSelector() {
                   <span class="hidden sm:inline">{backButtonLabel()}</span>
                 </button>
               </Show>
-              <span class="text-[10px] font-bold tracking-widest text-[#fd4f00] dark:text-[color:var(--blog-link,#ff7635)] uppercase bg-[#F8EDD9] dark:bg-[#fd4f00]/15 px-2 py-0.5 rounded border border-[#E5D3B3] dark:border-[#fd4f00]/30 truncate max-w-[130px] sm:max-w-none">
+              <span class="text-[10px] font-bold tracking-widest text-black dark:text-[color:var(--blog-ink,#fff)] uppercase bg-[#F8EDD9] dark:bg-[#fd4f00]/15 px-2 py-0.5 rounded border border-[#E5D3B3] dark:border-[#fd4f00]/30 truncate max-w-[130px] sm:max-w-none">
                 {headerBadge()}
               </span>
             </div>
@@ -1528,7 +1528,7 @@ export default function YardTypeSelector() {
                             </Show>
 
                             <div class="flex items-center justify-between pt-1">
-                              <span class="text-xs font-bold uppercase tracking-wider text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)]" id="yt-match-list-label">
+                              <span class="text-xs font-bold uppercase tracking-wider text-black dark:text-[color:var(--blog-muted,#d4a276)]" id="yt-match-list-label">
                                 Category Match List
                               </span>
                               <span class="text-[10px] font-medium text-neutral-600 dark:text-[color:var(--blog-muted,#a3a3a3)]">
@@ -1614,13 +1614,13 @@ export default function YardTypeSelector() {
                       /* ── STANDARD SUMMARY FOR OTHER CATEGORIES ── */
                       <div class="grid sm:grid-cols-2 gap-4 pt-4">
                         <div>
-                          <span class="text-xs font-bold uppercase tracking-wider text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)]">
+                          <span class="text-xs font-bold uppercase tracking-wider text-black dark:text-[color:var(--blog-muted,#d4a276)]">
                             Recommended Architecture
                           </span>
                           <p class="text-sm font-bold text-neutral-950 dark:text-[color:var(--blog-ink,#fff)] mt-1">{sub.ymsFit}</p>
                         </div>
                         <div>
-                          <span class="text-xs font-bold uppercase tracking-wider text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)]">
+                          <span class="text-xs font-bold uppercase tracking-wider text-black dark:text-[color:var(--blog-muted,#d4a276)]">
                             Key Capability
                           </span>
                           <p class="text-sm text-neutral-800 dark:text-[color:var(--blog-ink,#e5e5e5)] mt-1 leading-relaxed">
@@ -1636,7 +1636,7 @@ export default function YardTypeSelector() {
                       type="button"
                       onClick={handleBackToCategories}
                       disabled={isNavigating()}
-                      class="text-xs font-semibold text-neutral-500 dark:text-[color:var(--blog-muted,#a3a3a3)] hover:text-black dark:hover:text-[color:var(--blog-ink,#fff)] transition-colors disabled:pointer-events-none"
+                      class="text-xs font-semibold text-neutral-700 dark:text-[color:var(--blog-muted,#a3a3a3)] hover:text-black dark:hover:text-[color:var(--blog-ink,#fff)] transition-colors disabled:pointer-events-none"
                     >
                       Start over
                     </button>

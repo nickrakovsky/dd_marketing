@@ -50,13 +50,13 @@ if (!(globalThis as any).mdxImageCounts) {
                     {app.data.title}
                 </h1>
                 {app.data.description && (
-                    <p class="text-xl md:text-2xl text-muted-foreground font-recoleta font-normal max-w-2xl mx-auto leading-relaxed">
+                    <p class="text-xl md:text-2xl text-[#5f483a] font-recoleta font-normal max-w-2xl mx-auto leading-relaxed">
                         {app.data.description}
                     </p>
                 )}
             </header>
 
-            <article class="prose prose-lg max-w-4xl mx-auto prose-headings:font-bruta prose-headings:uppercase prose-headings:tracking-tight prose-headings:font-normal prose-p:font-recoleta prose-p:font-normal prose-p:text-muted-foreground">
+            <article class="micro-app prose prose-lg max-w-4xl mx-auto prose-headings:font-bruta prose-headings:uppercase prose-headings:tracking-tight prose-headings:font-normal prose-p:font-recoleta prose-p:font-normal prose-p:text-[#5f483a]">
                 {/* The island lives here rather than in the MDX body: a `client:*`
                     directive only works on a component the MDX file imports itself,
                     and Keystatic's editor cannot parse ESM imports inside MDX. */}
@@ -70,9 +70,12 @@ if (!(globalThis as any).mdxImageCounts) {
 </Layout>
 
 <style is:global>
-    /* Add any custom micro-app specific global styles here */
+    /* A global .prose h2 colour would override the theme of embedded blog tools. */
+    .micro-app h2 {
+        @apply text-black;
+    }
     .prose h2 {
-        @apply text-3xl mt-12 mb-6 text-black;
+        @apply text-3xl mt-12 mb-6;
     }
     .prose p {
         @apply mb-6 leading-relaxed;

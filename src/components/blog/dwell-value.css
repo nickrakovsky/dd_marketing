@@ -110,6 +110,7 @@
 #content .dv-fix[open] h3 .dv-num{background:var(--cold-action);color:var(--cold-action-ink)}
 #content .dv-fix h3 small{display:block;color:var(--dv-dim);margin-top:.25em;font:500 .91rem/1.42 var(--cold-sans);letter-spacing:0}
 #content .dv-fix p{margin:0 0 1.3rem 3.12rem}
+#content .dv-fix p a{color:var(--blog-ink,#000);text-decoration:underline 2px var(--dv-orange);text-underline-offset:.18em}
 #content .dv-clocks{padding:0;margin:1.45em 0;list-style:none;container-type:inline-size}
 #content .dv-clocks li{padding:1em 0;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:1.1rem;border-top:1px solid var(--cold-line);margin:0}
 #content .dv-clocks li:last-child{border-bottom:1px solid var(--cold-line)}

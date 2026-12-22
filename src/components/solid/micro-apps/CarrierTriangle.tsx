@@ -119,7 +119,7 @@ export const CarrierTriangle: Component<CarrierTriangleProps> = (props) => {
       >
         <button
           onClick={() => setActiveTriangle("parent")}
-          class="text-[10px] font-bold font-recoleta bg-transparent border border-[#5f483a] text-[#5f483a] hover:bg-[#ece6de] hover:text-[#fd4f00] px-3 py-0.5 rounded-full transition-colors flex items-center gap-1 uppercase tracking-wider shadow-sm cursor-pointer"
+          class="text-[10px] font-bold font-recoleta bg-transparent border border-[#5f483a] text-[#5f483a] hover:bg-[#ece6de] hover:text-black px-3 py-0.5 rounded-full transition-colors flex items-center gap-1 uppercase tracking-wider shadow-sm cursor-pointer"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m15 18-6-6 6-6"/>

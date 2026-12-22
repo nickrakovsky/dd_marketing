@@ -23,7 +23,7 @@ function NextStepsCard(props: {
         <span
           class={`yard-nextsteps-label text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full border ${
             props.isDataDocks
-              ? "bg-[#fd4f00]/10 text-[#fd4f00] dark:text-[color:var(--blog-link,#ff7635)] border-[#fd4f00]/20 dark:border-[#fd4f00]/30"
+              ? "bg-[#fd4f00]/10 text-black dark:text-[color:var(--blog-link,#ff7635)] border-[#fd4f00]/20 dark:border-[#fd4f00]/30"
               : "bg-neutral-800 text-neutral-300 border-neutral-700"
           }`}
         >
@@ -92,7 +92,7 @@ export default function SystemDetailPanel(props: {
         {/* Panel Header */}
         <div class="flex items-start justify-between gap-3 pb-3 border-b border-neutral-200/80 dark:border-[var(--blog-rule,#262626)]">
           <div>
-            <span class="text-[10px] font-bold tracking-widest text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)] uppercase">
+            <span class="text-[10px] font-bold tracking-widest text-black dark:text-[color:var(--blog-muted,#d4a276)] uppercase">
               System Details
             </span>
             <h3
@@ -118,7 +118,7 @@ export default function SystemDetailPanel(props: {
         {/* Who Is It For */}
         <Show when={props.item.whoIsItFor}>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)] block mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-black dark:text-[color:var(--blog-muted,#d4a276)] block mb-1">
               Who is it for?
             </span>
             <p class="text-sm text-neutral-800 dark:text-[color:var(--blog-ink,#e5e5e5)] leading-relaxed font-medium">
@@ -130,7 +130,7 @@ export default function SystemDetailPanel(props: {
         {/* Architecture & Capabilities (Side-by-Side 2-Column Grid) */}
         <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-neutral-200/70 dark:border-[var(--blog-rule,#262626)] text-xs">
           <div>
-            <span class="font-bold text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)] uppercase tracking-wider block mb-1">
+            <span class="font-bold text-black dark:text-[color:var(--blog-muted,#d4a276)] uppercase tracking-wider block mb-1">
               Software Architecture
             </span>
             <p class="font-bold text-neutral-950 dark:text-[color:var(--blog-ink,#fff)] leading-snug">
@@ -138,7 +138,7 @@ export default function SystemDetailPanel(props: {
             </p>
           </div>
           <div>
-            <span class="font-bold text-[#9c806d] dark:text-[color:var(--blog-muted,#d4a276)] uppercase tracking-wider block mb-1">
+            <span class="font-bold text-black dark:text-[color:var(--blog-muted,#d4a276)] uppercase tracking-wider block mb-1">
               Key Capabilities
             </span>
             <p class="text-neutral-700 dark:text-[color:var(--blog-muted,#d4d4d4)] leading-relaxed">
@@ -147,7 +147,7 @@ export default function SystemDetailPanel(props: {
           </div>
         </div>
 
-        <p class="text-[11px] text-neutral-500 dark:text-[color:var(--blog-muted,#a3a3a3)] pt-2 border-t border-neutral-200/60 dark:border-[var(--blog-rule,#262626)] italic">
+        <p class="text-[11px] text-neutral-700 dark:text-[color:var(--blog-muted,#a3a3a3)] pt-2 border-t border-neutral-200/60 dark:border-[var(--blog-rule,#262626)] italic">
           Note: Scores indicate category functional fit index, not a product review or quality rating.
         </p>
       </div>

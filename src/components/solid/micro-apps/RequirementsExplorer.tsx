@@ -19,8 +19,8 @@ const SectionCard: Component<{ title: string; children: any; class?: string }> =
           onClick={() => setIsOpen(!isOpen())}
           class="w-full flex items-center justify-between p-4 sm:p-5 text-left md:pointer-events-none select-none focus:outline-none cursor-pointer md:cursor-default bg-[#faf8f5]"
         >
-          <span class="text-xs font-bold uppercase tracking-widest text-[#9c806d] font-sans">{props.title}</span>
-          <span class="md:hidden text-[#9c806d] text-xs font-sans font-medium flex items-center gap-1.5 bg-[#ece6de]/60 px-2.5 py-1 rounded-full">
+          <span class="text-xs font-bold uppercase tracking-widest text-black font-sans">{props.title}</span>
+          <span class="md:hidden text-black text-xs font-sans font-medium flex items-center gap-1.5 bg-[#ece6de]/60 px-2.5 py-1 rounded-full">
             <span>{isOpen() ? "Collapse" : "Tap to edit"}</span>
             <svg class={cn("w-3.5 h-3.5 transition-transform duration-200", isOpen() ? "rotate-180" : "rotate-0")} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M19 9l-7 7-7-7" />
@@ -402,7 +402,7 @@ const RequirementsExplorer: Component = () => {
       
       {/* Hours of Operation Grouping */}
       <div class="rounded-lg border border-[#ece6de] bg-white/60 p-3.5 space-y-3">
-        <p class="text-xs font-bold uppercase tracking-wider text-[#9c806d] font-sans">Hours of Operation</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-black font-sans">Hours of Operation</p>
         <RadioGroup 
           value={requirementsState().daysPerWeek}
           onChange={(v) => updateRequirementsState("daysPerWeek", v)}
@@ -768,7 +768,7 @@ const RequirementsExplorer: Component = () => {
           >
             View Recommended Tools
           </button>
-          <p class="mt-3 text-sm text-[#9c806d] font-sans max-w-md">
+          <p class="mt-3 text-sm text-[#5f483a] font-sans max-w-md">
             {completionScore() >= THRESHOLD
               ? "The more detail you add, the more accurate your match will be"
               : completionScore() > 0
@@ -825,7 +825,7 @@ const RequirementsExplorer: Component = () => {
               </For>
             </div>
 
-            <p class="mt-8 text-center text-sm md:text-base text-[#9c806d] font-sans max-w-4xl mx-auto">
+            <p class="mt-8 text-center text-sm md:text-base text-[#5f483a] font-sans max-w-4xl mx-auto">
               These results update as you go. The more you tell us about your operation, the more accurate the match.
             </p>
 

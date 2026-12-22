@@ -149,7 +149,7 @@ export default function LTLCalculator() {
                 variant="outline" 
                 size="sm" 
                 onClick={toggleUnits}
-                className="flex items-center gap-2 border-primary/20 hover:bg-primary/5 text-primary h-10 px-4 font-sans font-bold uppercase text-[10px] tracking-[0.1em] shrink-0"
+                className="flex items-center gap-2 border-primary/20 hover:bg-primary/5 text-black hover:text-black h-10 px-4 font-sans font-bold uppercase text-[10px] tracking-[0.1em] shrink-0"
               >
                 <Repeat className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{unitSystem === 'imperial' ? 'Switch to Metric' : 'Switch to Imperial'}</span>
@@ -157,7 +157,7 @@ export default function LTLCalculator() {
               </Button>
             </div>
           </div>
-          <CardDescription className="text-muted-foreground max-w-lg mt-4 font-recoleta text-base">
+          <CardDescription className="text-[#5f483a] max-w-lg mt-4 font-recoleta text-base">
             Estimate density and NMFC class using <span className="font-bold text-foreground underline decoration-primary/20">{unitSystem === 'imperial' ? 'inches/lbs' : 'cm/kg'}</span>.
           </CardDescription>
         </CardHeader>
@@ -168,8 +168,8 @@ export default function LTLCalculator() {
             <div className="space-y-8">
               <div className="grid grid-cols-3 gap-2 sm:gap-6">
                 <div className="space-y-1.5">
-                  <label htmlFor="ltl-length" className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
-                    Length <span className="text-primary/60 text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
+                  <label htmlFor="ltl-length" className="text-[10px] font-bold uppercase tracking-[0.15em] text-black block leading-tight min-h-[1.5rem]">
+                    Length <span className="text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
                   </label>
                   <Input
                     id="ltl-length"
@@ -178,12 +178,12 @@ export default function LTLCalculator() {
                     onChange={(e) => setLength(e.target.value)}
                     onBlur={() => handleBlur(setLength, length, 'dim')}
                     placeholder={unitSystem === 'imperial' ? "48" : "120"}
-                    className="dd-exact h-12 px-1 sm:px-3 font-sans font-medium"
+                    className="dd-exact placeholder:text-[#5f483a] h-12 px-1 sm:px-3 font-sans font-medium"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="ltl-width" className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
-                    Width <span className="text-primary/60 text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
+                  <label htmlFor="ltl-width" className="text-[10px] font-bold uppercase tracking-[0.15em] text-black block leading-tight min-h-[1.5rem]">
+                    Width <span className="text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
                   </label>
                   <Input
                     id="ltl-width"
@@ -192,12 +192,12 @@ export default function LTLCalculator() {
                     onChange={(e) => setWidth(e.target.value)}
                     onBlur={() => handleBlur(setWidth, width, 'dim')}
                     placeholder={unitSystem === 'imperial' ? "48" : "120"}
-                    className="dd-exact h-12 px-1 sm:px-3 font-sans font-medium"
+                    className="dd-exact placeholder:text-[#5f483a] h-12 px-1 sm:px-3 font-sans font-medium"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="ltl-height" className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight min-h-[1.5rem]">
-                    Height <span className="text-primary/60 text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
+                  <label htmlFor="ltl-height" className="text-[10px] font-bold uppercase tracking-[0.15em] text-black block leading-tight min-h-[1.5rem]">
+                    Height <span className="text-[9px] block sm:inline">({unitSystem === 'imperial' ? 'inches' : 'cm'})</span>
                   </label>
                   <Input
                     id="ltl-height"
@@ -206,14 +206,14 @@ export default function LTLCalculator() {
                     onChange={(e) => setHeight(e.target.value)}
                     onBlur={() => handleBlur(setHeight, height, 'dim')}
                     placeholder={unitSystem === 'imperial' ? "48" : "120"}
-                    className="dd-exact h-12 px-1 sm:px-3 font-sans font-medium"
+                    className="dd-exact placeholder:text-[#5f483a] h-12 px-1 sm:px-3 font-sans font-medium"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="ltl-weight" className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground block leading-tight">
-                  Weight <span className="text-primary/60">({unitSystem === 'imperial' ? 'lbs' : 'kg'})</span>
+                <label htmlFor="ltl-weight" className="text-[10px] font-bold uppercase tracking-[0.15em] text-black block leading-tight">
+                  Weight <span>({unitSystem === 'imperial' ? 'lbs' : 'kg'})</span>
                 </label>
                 <Input
                   id="ltl-weight"
@@ -222,14 +222,14 @@ export default function LTLCalculator() {
                   onChange={(e) => setWeight(e.target.value)}
                   onBlur={() => handleBlur(setWeight, weight, 'weight')}
                   placeholder={unitSystem === 'imperial' ? "500" : "225"}
-                  className="dd-exact h-12 font-sans font-medium"
+                  className="dd-exact placeholder:text-[#5f483a] h-12 font-sans font-medium"
                 />
               </div>
 
               <Button
                 variant="ghost"
                 onClick={handleReset}
-                className="w-full flex items-center justify-center gap-2 hover:bg-primary/5 text-primary/40 hover:text-primary h-12 rounded-md transition-colors font-bold uppercase text-[10px] tracking-[0.2em]"
+                className="w-full flex items-center justify-center gap-2 hover:bg-primary/5 text-black hover:text-black h-12 rounded-md transition-colors font-bold uppercase text-[10px] tracking-[0.2em]"
               >
                 <RotateCcw className="h-3 w-3" />
                 Clear All Values
@@ -242,22 +242,22 @@ export default function LTLCalculator() {
                 <div className="flex-1 flex flex-col justify-center animate-in fade-in zoom-in duration-500 bg-primary/5 rounded-2xl p-6 border border-primary/10">
                   <div className="space-y-8 text-center">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground block mb-2">Shipment Density</span>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-black block mb-2">Shipment Density</span>
                       <div className="flex items-baseline justify-center gap-1">
                         <span className="text-6xl font-recoleta font-bold text-primary tracking-tight">{results.density}</span>
-                        <span className="text-xs font-bold text-primary/60 uppercase">PCF</span>
+                        <span className="text-xs font-bold text-black uppercase">PCF</span>
                       </div>
                     </div>
 
                     <div className="py-6 border-y border-primary/10">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/60 block mb-3">Est. NMFC Class</span>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-black block mb-3">Est. NMFC Class</span>
                       <div className="flex items-center justify-center gap-3">
                         <Package className="h-8 w-8 text-primary" />
                         <span className="text-7xl font-recoleta font-bold text-primary tracking-tighter uppercase">{results.freightClass}</span>
                       </div>
                     </div>
 
-                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-black">
                       Total Volume: <span className="text-foreground">{results.cubicFeet} ft³</span>
                     </div>
                   </div>
@@ -265,8 +265,8 @@ export default function LTLCalculator() {
               ) : (
                 <div className="flex-1 flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-primary/10 rounded-2xl bg-primary/5 min-h-[300px]">
                   <Calculator className="h-16 w-16 text-primary/10 mb-6" />
-                  <p className="text-primary/40 font-recoleta text-2xl tracking-tight leading-none mb-2">Awaiting Data</p>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/40 max-w-[200px]">Results appear once all shipment details are entered.</p>
+                  <p className="text-black font-recoleta text-2xl tracking-tight leading-none mb-2">Awaiting Data</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#5f483a] max-w-[200px]">Results appear once all shipment details are entered.</p>
                 </div>
               )}
             </div>
@@ -274,12 +274,12 @@ export default function LTLCalculator() {
         </CardContent>
 
         <CardFooter className="bg-muted/10 border-t border-primary/10 p-6 px-8">
-          <div className="flex gap-4 items-start text-xs text-muted-foreground leading-relaxed">
+          <div className="flex gap-4 items-start text-xs text-[#5f483a] leading-relaxed">
             <div className="p-1.5 bg-primary/5 rounded-full mt-0.5">
               <Info className="h-3.5 w-3.5 text-primary flex-shrink-0" />
             </div>
             <p className="font-medium text-[11px] leading-relaxed">
-              <strong className="text-primary font-bold uppercase tracking-wider">Operational Note:</strong> Density is only one of four factors. Stowability, handling, and liability also impact your final class.
+              <strong className="text-black font-bold uppercase tracking-wider">Operational Note:</strong> Density is only one of four factors. Stowability, handling, and liability also impact your final class.
             </p>
           </div>
         </CardFooter>
