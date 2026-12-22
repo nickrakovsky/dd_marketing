@@ -14,6 +14,8 @@ must stay outside production imports and output.
 
 [PR #315](https://github.com/nickrakovsky/dd_marketing/pull/315) adds the six YouTube companions in slots 61–66, from December 11 through December 18 at the same release time. Their publication payloads and components live in the production folders.
 
+Nick Rakovsky’s six articles from Recording 39 follow in slots 67–72 on December 21–24, 28 and 29. The queue skips December 25. They use the standard article template and existing citation cards.
+
 | Schedule slot | Date | Source | Article |
 |---|---|---|---|
 | 50 | Thu 2026-11-26 | A | [Reporting carrier no-shows before they become client disputes](../../src/content/posts/3pl-carrier-no-shows.mdx) |
@@ -33,6 +35,12 @@ must stay outside production imports and output.
 | 64 | Wed 2026-12-16 | B | [When is a lower freight quote worth the extra work?](../../src/content/posts/compare-freight-quotes.mdx) |
 | 65 | Thu 2026-12-17 | B | [How to test what slips through warehouse receiving](../../src/content/posts/test-receiving-accuracy.mdx) |
 | 66 | Fri 2026-12-18 | B | [How to test dock appointments when leadership expects detention charges](../../src/content/posts/testing-dock-appointments.mdx) |
+| 67 | Mon 2026-12-21 | C | [When do you say no to a carrier?](../../src/content/posts/carrier-appointment-changes.mdx) |
+| 68 | Tue 2026-12-22 | C | [Keeping drivers waiting can cost you a better freight rate.](../../src/content/posts/hidden-cost-of-driver-wait-time.mdx) |
+| 69 | Wed 2026-12-23 | C | [Procurement placed the order. Who decides when it can come in?](../../src/content/posts/procurement-delivery-calendar.mdx) |
+| 70 | Thu 2026-12-24 | C | [Why I don’t want a carrier waiting on your ERP](../../src/content/posts/erp-delays-and-dock-bookings.mdx) |
+| 71 | Mon 2026-12-28 | C | [Why pay for dock scheduling if it’s already in your WMS?](../../src/content/posts/wms-appointment-scheduling.mdx) |
+| 72 | Tue 2026-12-29 | C | [What can you get out of dock scheduling before you connect it to your WMS or ERP?](../../src/content/posts/dock-scheduling-before-integration.mdx) |
 
 Read the [schedule](../../docs/daily-blog-schedule.json) before assigning a new date. The staging preview reads the scheduled production articles and components. Merge and deployment install this queue.
 
