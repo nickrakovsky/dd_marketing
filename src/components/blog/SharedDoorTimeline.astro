@@ -1,5 +1,5 @@
-<figure class="shared-door-timeline not-prose">
-  <figcaption>Door 4 on the afternoon shift</figcaption>
+<figure class="shared-door-timeline dd-figure not-prose">
+  <figcaption class="dd-figure-title">Door 4 on the afternoon shift</figcaption>
   <div class="lane">
     <strong>Inbound</strong>
     <p>The supplier checks in, waits in the yard and backs into Door 4. The crew unloads the trailer and clears the door for shipping by 1:25 p.m.</p>
@@ -23,10 +23,9 @@
 <style>
   .shared-door-timeline {
     container-type: inline-size;
-    margin: 1.75rem 0; color: var(--blog-ink, #000);
-    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
   }
-  figcaption { font: 650 1.4rem/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
   .lane { margin-top: 1.2rem; }
   .lane strong { font-weight: 700; }
   p { margin: .25rem 0 0; }
@@ -34,16 +33,16 @@
      and takes over the door after another 15 minutes. */
   .track {
     display: grid; grid-template-columns: 25fr 15fr 50fr; grid-template-rows: 2.4rem auto;
-    margin-top: .75rem; background: linear-gradient(var(--blog-surface, #efe2d2) 2.4rem, transparent 2.4rem);
+    margin-top: .75rem; background: linear-gradient(var(--dd-figure-surface) 2.4rem, transparent 2.4rem);
   }
   .work {
     display: grid; place-items: center;
-    font-weight: 650; color: var(--blog-canvas, #fff8ee); background: var(--blog-ink, #000);
+    font-weight: 650; color: var(--dd-figure-paper); background: var(--dd-figure-ink);
     grid-column: 1 / 3; text-align: center;
   }
   .wait {
     grid-column: 2;
-    background: repeating-linear-gradient(-45deg, #fe5000 0 5px, var(--blog-canvas, #fff8ee) 5px 8px);
+    background: repeating-linear-gradient(-45deg, var(--dd-figure-accent) 0 5px, var(--dd-figure-paper) 5px 8px);
   }
   .wait + .work { grid-column: 3; }
   .ticks {

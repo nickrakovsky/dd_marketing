@@ -31,12 +31,12 @@ const groups = [
 ];
 ---
 
-<figure class="dock-delay-costs not-prose" id="dock-delay-costs">
-  <figcaption>Dock delay calculator</figcaption>
+<figure class="dock-delay-costs dd-figure not-prose" id="dock-delay-costs">
+  <figcaption class="dd-figure-title">Dock delay calculator</figcaption>
   <fieldset class="inputs" disabled>
     <div class="actions">
       <strong id="cost-horizon">Estimate costs for</strong>
-      <button type="button" data-reset>Reset example</button>
+      <button type="button" data-reset>Reset calculator</button>
     </div>
     <div class="horizon dd-options dd-options--joined" role="radiogroup" aria-labelledby="cost-horizon">
       {[1, 4, 13, 52].map(weeks => (
@@ -56,7 +56,7 @@ const groups = [
       <b data-loads>{regular.loads} billed loads</b> in <span data-period>{initial.period}</span>.
       <span data-potential>Cutting {reduction} minutes per load could save {initial.savings}.</span>
     </p>
-    <label class="seasonal" hidden><input type="checkbox" name="include-peak" /> Include peak weeks</label>
+    <label class="seasonal" hidden><input class="dd-check" type="checkbox" name="include-peak" /> Include peak weeks</label>
     <fieldset class="field split" hidden disabled>
       <label><span>Peak weeks out of <span data-weeks></span></span>
         <input class="dd-exact" type="number" name="peak-weeks" inputmode="numeric" min="1" max="12" required value="1" />
@@ -190,7 +190,7 @@ const groups = [
         const count = index === 0 ? weeks - peak : peak;
         const type = index === 0 ? 'Regular volume' : 'Peak volume';
         p.querySelector('legend')!.textContent = showPeak
-          ? type + ' · ' + count + (count === 1 ? ' week' : ' weeks')
+          ? type + ' for ' + count + (count === 1 ? ' week' : ' weeks')
           : 'Detention';
         return { weeks: count, loads: value('loads'), minutes: value('minutes'), rate: value('rate') };
       });
@@ -278,12 +278,10 @@ const groups = [
 <style>
   .dock-delay-costs {
     container-type: inline-size;
-    margin: 1.75rem 0;
-    color: var(--blog-ink, #000);
-    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
     font-variant-numeric: tabular-nums;
   }
-  figcaption { font: 600 1.55rem/1.2 'DD-Recoleta', Georgia, serif; }
   p, fieldset, legend { margin: 0; padding: 0; min-width: 0; border: 0; }
   .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 .75rem; margin-top: .3rem; }
   .seasonal, .actions button { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; }
@@ -294,17 +292,14 @@ const groups = [
     min-height: 44px; font-weight: 600; text-align: center;
   }
   .horizon input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .horizon label:has(:focus-visible) { outline: 3px solid #fe5000; outline-offset: 2px; z-index: 1; }
-  .projection { margin: .8rem 0; border-left: 3px solid #fe5000; padding-left: .7rem; }
+  .projection { margin: .8rem 0; border-left: 3px solid var(--dd-figure-accent); padding-left: .7rem; }
   .duration, .split { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; margin-top: .5rem; }
   .duration label, .split label { display: flex; align-items: center; gap: .5rem; }
   .duration input[type=number], .split input[type=number] { width: 4.5rem; }
   .seasonal[hidden], .duration[hidden], .split[hidden] { display: none; }
-  input:where(:not(.dd-exact)) { font: inherit; color: inherit; accent-color: var(--blog-ink, #000); }
-  input[type=checkbox] { margin: 0; width: 1.15rem; height: 1.15rem; cursor: pointer; }
-  input:not([type=range]):focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  input:where(:not(.dd-exact, .dd-check)) { font: inherit; color: inherit; accent-color: var(--dd-figure-ink); }
   .period, .charges { margin: .6rem 0; }
-  .period + .period { border-top: 1px solid var(--blog-rule, #c9b8a2); padding-top: .8rem; }
+  .period + .period { border-top: 1px solid var(--dd-figure-line); padding-top: .8rem; }
   legend { margin-bottom: .45rem; font-weight: 700; }
   .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
   .field { min-width: 0; align-self: end; }
@@ -314,23 +309,22 @@ const groups = [
     font-size: 1rem; font-weight: 600;
   }
   input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { appearance: none; margin: 0; }
-  input:invalid { outline: 2px solid #fe5000; }
-  .estimate, .error { background: var(--blog-surface, #efe2d2); padding: clamp(1rem, 3.5cqi, 1.5rem); overflow-wrap: anywhere; }
+  input:invalid { outline: 2px solid var(--dd-figure-accent); }
+  .estimate, .error { background: var(--dd-figure-surface); padding: clamp(1rem, 3.5cqi, 1.5rem); overflow-wrap: anywhere; }
   .headline { margin-bottom: .35rem; }
-  .headline strong { margin-right: .25rem; font: 800 clamp(2.4rem, 8cqi, 3.1rem)/1 Bruta, 'Bruta-Fallback', Impact, sans-serif; }
+  .headline strong { margin-right: .25rem; font-size: clamp(1.75rem, 7cqi, 2.5rem); font-weight: 700; line-height: 1.15; }
   .reduction { display: block; margin-top: 1rem; font-weight: 600; }
   .reduction span, .comparison { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; }
-  .reduction b, .comparison b { font: 600 1.35rem/1.2 'DD-Recoleta', Georgia, serif; }
+  .reduction b, .comparison b { font-size: 1.25rem; font-weight: 650; }
   .avoided { margin: .35rem 0 1.1rem; font-weight: 600; }
   .avoided label { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
   .avoided input[type=number] { width: min(42%, 9rem); text-align: right; }
   .presets { display: flex; }
   .presets button { cursor: pointer; flex: 1; min-height: 44px; font-weight: 600; }
-  .presets button:focus-visible { outline: 3px solid #fe5000; outline-offset: 2px; z-index: 1; }
   .presets[hidden], button[hidden] { display: none; }
   .comparison[hidden] { display: none; }
   .bar { position: relative; margin: .5rem 0; height: 1.25rem; background: currentColor; }
-  .bar::after { content: ''; position: absolute; inset: 0 0 0 auto; width: var(--saved); background: repeating-linear-gradient(-45deg, #fe5000 0 4px, var(--blog-canvas, #fff8ee) 4px 7px); }
+  .bar::after { content: ''; position: absolute; inset: 0 0 0 auto; width: var(--saved); background: repeating-linear-gradient(-45deg, var(--dd-figure-accent) 0 4px, var(--dd-figure-paper) 4px 7px); }
   @container (max-width: 30rem) {
     .actions, .horizon { font-size: .875rem; }
     .fields, .duration, .split { grid-template-columns: 1fr; gap: 0; }

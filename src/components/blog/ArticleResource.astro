@@ -11,7 +11,7 @@ interface Props {
 const { id } = Astro.props;
 const { event, ctaId } = articlePlacements[id];
 ---
-<DownloadOffer {id} {ctaId} offer={articleResources[event]} />
+<DownloadOffer {id} {ctaId} offer={articleResources[id] ?? articleResources[event]} />
 <script>
   import { initArticleResources } from '../../lib/resource-download';
   initArticleResources();

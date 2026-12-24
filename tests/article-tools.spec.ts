@@ -61,3 +61,109 @@ test('the audit exposes 28 checks in eight areas and starts video only on reques
   await expect(clip.locator('iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/_Tzt10Q2yTA/);
   await expect(clip.locator('.clip-source')).toBeVisible();
 });
+
+test('one confirmed signup unlocks the dock sheet and the warehouse audit pack', async ({ page }) => {
+  const requests: unknown[] = [];
+  await page.route('**/api/bento-track', route => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({ json: { ok: requests.length > 1 } });
+  });
+  const source = '/posts/warehouse-audit-checklist';
+  await page.goto(source + '#dock-audit-sheet', { waitUntil: 'domcontentloaded' });
+  const sheet = page.locator('#dock-audit-sheet');
+  const link = sheet.locator('a[download]');
+  const pack = page.locator('#warehouse-audit-sheet');
+  await expect(sheet.locator('h3')).toHaveCSS('font-family', /Recoleta/);
+  await expect(sheet).not.toContainText(/worked example|[·•]/i);
+  await expect(page.locator('.article-example').filter({ hasText: 'A-17' }).getByRole('heading')).toHaveCount(0);
+  await expect(page.locator('#content')).toContainText('R-142');
+  const email = sheet.getByLabel('Email address');
+  await expect(email).toHaveAccessibleDescription(/newsletter.*unsubscribe/i);
+  await email.fill('reader@example.com');
+  const submit = sheet.getByRole('button', { name: /Subscribe/ });
+  await submit.click();
+  await expect(sheet.getByRole('status')).toContainText('try again');
+  await expect(link).toBeHidden();
+  await expect(pack.locator('a[download]:visible')).toHaveCount(0);
+  await submit.click();
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', '/files/dock-audit-sheet.pdf');
+  await expect(pack.locator('a[download]:visible')).toHaveCount(3);
+  expect(requests[1]).toMatchObject({
+    source, event: '$subscribeWarehouseAudit', ctaId: 'dock-audit-sheet', metadata: { newsletterConsent: true },
+  });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(sheet.locator('form')).toBeHidden();
+  await expect(link).toBeVisible();
+  expect(requests).toHaveLength(2);
+});
+
+test('portrait video adapts to the article width before and during playback', async ({ page }) => {
+  await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ contentType: 'text/html', body: '' }));
+  await page.route('https://i.ytimg.com/**', route => route.fulfill({
+    contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640"/>',
+  }));
+  await page.goto('/posts/warehouse-audit-checklist', { waitUntil: 'domcontentloaded' });
+  const clip = page.locator('.article-clip[data-portrait]');
+  await clip.scrollIntoViewIfNeeded();
+  await expect(clip.locator('img')).toBeVisible();
+  for (const playing of [false, true]) {
+    if (playing) await clip.locator('.clip-poster').click();
+    for (const width of [542, 375, 320]) {
+      await page.setViewportSize({ width, height: 744 });
+      const media = (await clip.locator(playing ? 'iframe' : 'img').boundingBox())!;
+      const text = (await clip.locator('figcaption').boundingBox())!;
+      expect(media.height / media.width).toBeCloseTo(16 / 9, 2);
+      if (width === 542) expect(media.x + media.width).toBeLessThan(text.x);
+      else {
+        expect(text.y + text.height).toBeLessThan(media.y);
+        expect(media.width).toBeGreaterThan(text.width * 0.85);
+      }
+      expect(await clip.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test('receiving times can be inspected without changing the shift totals', async ({ page }) => {
+  await page.goto('/posts/warehouse-kpis', { waitUntil: 'domcontentloaded' });
+  const board = page.locator('#warehouse-kpi-dashboard');
+  await expect(board.locator('figcaption')).toHaveCSS('font-family', /Recoleta/);
+  await expect(board).not.toContainText(/worked example|[·•]/i);
+  const door = board.locator('details').filter({ hasText: 'Door 1' });
+  await door.locator('summary').press('Enter');
+  await expect(door.getByText(/All 20 pallets cleared/)).toBeVisible();
+  await expect(board.locator('dd')).toHaveText(['2 of 3', '45 min', '80 min']);
+});
+
+test('the shipping dashboard separates a late door from a corrected pick', async ({ page }) => {
+  await page.goto('/posts/warehouse-kpis', { waitUntil: 'domcontentloaded' });
+  const board = page.locator('#outbound-logistics-dashboard');
+  const panel = board.locator('[data-scenario]:visible');
+  const baseline = ['49 of 50 (98%)', '9 of 10 (90%)', '2:15 p.m.'];
+  const recorded = board.getByRole('radio', { name: 'Recorded shift' });
+  await expect(recorded).toBeChecked();
+  await expect(panel.locator('dd')).toHaveText(baseline);
+  await expect(panel).toContainText('25 minutes in the lane');
+  await recorded.press('ArrowRight');
+  await expect(board.getByRole('radio', { name: 'Stage 15 minutes earlier' })).toBeChecked();
+  await expect(panel).toContainText('40 minutes in the lane');
+  await expect(panel.locator('dd')).toHaveText(baseline);
+  await board.getByRole('radio', { name: 'Free the door 15 minutes earlier' }).check();
+  await expect(panel.locator('dd')).toHaveText(['49 of 50 (98%)', '10 of 10 (100%)', '2:00 p.m.']);
+  await expect(panel).toContainText('Projected departure');
+  await recorded.check();
+  await expect(panel.locator('dd')).toHaveText(baseline);
+  await expect(panel).not.toContainText('Projected');
+});
+
+test('the recorded shipping results remain readable without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await page.goto('/posts/warehouse-kpis', { waitUntil: 'domcontentloaded' });
+    const board = page.locator('#outbound-logistics-dashboard');
+    await expect(board.locator('fieldset')).toBeHidden();
+    await expect(board.locator('dd:visible')).toHaveText(['49 of 50 (98%)', '9 of 10 (90%)', '2:15 p.m.']);
+  } finally {
+    await page.close();
+  }
+});

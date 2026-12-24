@@ -112,7 +112,8 @@ if (type === 'glossary' && id) {
   } else if (entry) {
     title = title || entry.data.title;
     snippet = snippet || entry.data.description;
-    href = `/posts/${entry.slug}`;
+    const fragment = parsedHref.includes('#') ? parsedHref.slice(parsedHref.indexOf('#')) : '';
+    href = `/posts/${entry.slug}${fragment}`;
   }
 } else if (type === 'video' && id) {
   const entry = await getEntryCaseInsensitive('videos', id);

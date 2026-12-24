@@ -3,8 +3,8 @@ title: Warehouse Audit Checklist with PDF and Excel Templates
 category: Facility Operations
 priority: High
 description: >-
-  Review warehouse inventory, operations and controls with 28 practical checks.
-  Get PDF floor sheets and an editable Excel audit workbook.
+  Get a warehouse audit checklist with 28 checks, an Excel workbook and printable
+  PDF sheets. Follow one inbound delivery through a dock audit.
 author: Tim Branch & Joe Fitzpatrick
 pubDate: 'Feb 6, 2024 5:00 AM'
 updatedDate: '2026-12-18T00:00:00Z'
@@ -27,7 +27,7 @@ Only if you know how many units were in each carton. A supplier who switches fro
 
 ## Warehouse audit checklist
 
-For a quick floor walk, use the two-page checklist and action log below. For a wider review, [choose from 28 checks across eight areas](#practical-checklist). Keep a separate record of each problem until someone has checked that the fix worked.
+For a quick floor walk, take the two-page checklist and action log. If several people will follow up on findings, [use the Excel template](#how-to-use-the-warehouse-checklist-template-for-excel) to keep their work together. For a single delivery, [get the dock audit sheet](#dock-audit-sheet) to take to receiving.
 
 <ArticleResource id="warehouse-audit-sheet" />
 
@@ -74,13 +74,47 @@ For powered industrial trucks covered by U.S. federal OSHA rules, examinations t
 
 A yellow safety binder might be the convention at your warehouse. Under the U.S. federal hazard communication standard, the important test is whether employees have immediate access to the required sheets in their work area on every shift. Electronic access can meet that test.
 
-## The full warehouse audit checklist
+<span id="the-full-warehouse-audit-checklist"></span>
 
-Open an area to see what to check, which records to pull and how to follow up. The codes match the Excel workbook. For each check you use, add the specific requirement that applies at your site, including the version in force on the day you’re reviewing.
+## Build a warehouse assessment checklist for your site
+
+Suppose a picker keeps coming up one case short on newly received stock. Start with three questions. Did the receiver record any damage? Where did the team put the damaged case? How many cases does the system let the picker reserve?
+
+There are 28 checks across eight areas below. Open **Receiving through dispatch** and **Inventory accuracy and storage** to find the records you’ll need.
 
 <AuditChecklist />
 
-For a closer look at equipment, training and emergency preparation, use the [warehouse safety checklist](/posts/warehouse-safety-checklist).
+### How to use the warehouse checklist template for Excel
+
+Open the workbook from the [warehouse audit pack](#warehouse-audit-sheet). The codes on the floor sheets match the rows in Excel, so the person following up can find the check that prompted a finding.
+
+1. In **Scope and criteria**, name the shift and the receipts you’ll trace. Include a delivery with reported damage and one that arrived intact so you can compare how the team released each one.
+2. In **Checklist and evidence**, mark FLOW01, FLOW02 and INV01 as **Selected**. These cover the receipt, the move into storage and the count. Enter the procedure and version that applied on that shift. Leave any check you haven’t made as **Not reviewed**.
+3. If the evidence shows a problem, choose **Concern found**. Use the first free finding ID in **Findings and actions**, such as F001. Enter F001 beside the check and on each action you assign for that finding. Give each action an owner, a target date and a way to verify the result.
+
+If you’re reviewing equipment, training or emergency preparation, use the [warehouse safety checklist](/posts/warehouse-safety-checklist) to plan that part of the walk.
+
+## How to run a dock audit on one inbound delivery
+
+Follow one delivery from the booking to the first pick. Write the same receipt number on the inbound delivery audit checklist, the evidence and the action log so the next shift can trace all three.
+
+<ArticleResource id="dock-audit-sheet" />
+
+### What goes on the inbound delivery audit checklist?
+
+Suppose the receiver counts all 24 cases on booking 518 at Door 2. One is crushed. On the sheet for receipt R-142, enter **23** under **Available to pick**, **1** under **On hold** and **24** under **Available in the WMS**. In the space for the condition of the goods, explain the difference.
+
+> At 12:10 p.m. I counted 23 cases in the pick lane and one crushed case in hold bay H2. The WMS still offered the crushed case for picking.
+
+All 24 cases are accounted for. Writing off one case would leave the warehouse with 24 on the floor and 23 on the books. The receiving lead puts one case on hold in the WMS at 12:11. A second person checks that the pick list now offers **23 from this receipt**. The quality lead still has until 3 p.m. to decide what to do with the damaged case.
+
+Attach the hold tag, damage photo and stock record to the finding under **FLOW01, Receipt identification and exceptions**. If the system showed the hold correctly but someone put the case in the pick lane, use **FLOW02** instead. The printable floor sheets cover those checks on pages 7 and 8.
+
+### When can you close the finding?
+
+Suppose the receiving lead adds a stock status check before releasing a receipt. In Excel, record **Work completed** when the lead puts that step in place. To decide whether it’s **Effective**, have a reviewer trace the next damaged delivery. Did the system block the case before a picker could reserve it? Record the new receipt number, the time of the hold and the time the rest of the stock became available. If no damaged delivery has arrived yet, leave verification open.
+
+The [store order for those 24 cases](/posts/inbound-vs-outbound-logistics#one-crushed-case-changes-the-pick-list) shows how the planner can still ship the full quantity.
 
 ## How to run a warehouse audit
 
@@ -106,13 +140,13 @@ Imagine a bill of lading lists eight pallets. On a selected check, the receiver 
 
 If the total differs, ask a second person to recount independently. Check for open picks, transfers and receipts posted during the count before you authorize an adjustment.
 
+<span id="finding-a-17-twice-as-many-units-as-expected"></span>
+
 ### Follow one finding all the way to closure
 
 <ArticleExample>
 
-#### Finding A-17. Twice as many units as expected
-
-This is a fictional example from bin **B-04** for item **BX-12**.
+Suppose you find twice as many units of **BX-12** in bin **B-04** as the WMS shows. You open finding **A-17** in the audit log.
 
 1. **Count and recount.** Both counters find four sealed cartons of 24 units each. That’s 96 units. The WMS shows 48. The variance is **+48 units**.
 2. **Contain the problem.** The inventory lead blocks the affected balance from allocation under the site procedure. She checks which other receipts used the same pack size.

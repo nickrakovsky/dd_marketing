@@ -70,6 +70,20 @@ html.dark .dd-figure {
   --dd-figure-selected-surface: #FFF5E1;
   color-scheme: dark;
 }
+/* In a dark figure only the selected scenario should stand out as paper. */
+@media screen and (forced-colors: none) {
+  html.dark .dd-figure .dd-options--scenario {
+    --choice-fill: var(--dd-figure-surface);
+    --choice-text: var(--dd-figure-ink);
+    --choice-rule: var(--blog-control);
+    --choice-active: var(--dd-figure-selected-surface);
+    --choice-active-text: var(--dd-figure-selected-ink);
+    --radio-orange: var(--blog-muted);
+  }
+  html.dark .dd-figure .dd-options--scenario > label:has(input:checked) {
+    --radio-orange: var(--choice-active-text);
+  }
+}
 @media (prefers-reduced-motion: reduce) { .dd-figure .dd-chevron { transition: none; } }
 @media print {
   .dd-figure, html.dark .dd-figure {

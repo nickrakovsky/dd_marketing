@@ -65,16 +65,26 @@ const url = short ? `https://www.youtube.com/shorts/${id}` :
   .clip-source { display:none; color:var(--cold-muted); font:550 .82em/1.35 var(--cold-sans); text-decoration:underline; text-underline-offset:.2em; }
   .clip-layout:has(iframe) .clip-source { display:inline-block; margin-top:.7rem; }
   .article-clip:not([data-portrait]) .clip-layout:has(iframe) { grid-template-columns:1fr; }
-  [data-portrait] .clip-layout { grid-template-columns:clamp(8.7rem,25%,10.5rem) minmax(0,1fr); }
-  [data-portrait] .clip-layout:has(iframe) { grid-template-columns:min(42%,17rem,38vh) minmax(0,1fr); }
+  [data-portrait] .clip-layout { grid-template-columns:min(34%,10.5rem) minmax(0,1fr); }
+  [data-portrait] .clip-layout:has(iframe) { grid-template-columns:clamp(12.5rem,42%,min(17rem,38svh)) minmax(0,1fr); }
+  [data-portrait] figcaption { min-width:0; overflow-wrap:anywhere; }
   [data-portrait] :global(iframe), [data-portrait] img { aspect-ratio:9/16; }
   [data-portrait] strong { font-size:clamp(1.38em,4.7cqi,1.82em); line-height:1.09; letter-spacing:-.032em; text-wrap:balance; }
   [data-portrait] strong::before { content:""; display:block; width:2.1em; height:4px; background:var(--cold-accent); margin-bottom:.49em; }
   @container (max-width:32rem) {
-    .article-clip .clip-layout, [data-portrait] .clip-layout:has(iframe) { grid-template-columns:1fr; gap:1rem; }
-    [data-portrait] .clip-media { width:min(11.5rem,100%); margin:auto; }
-    [data-portrait] .clip-media:has(iframe) { width:min(100%,36vh,16.5rem); }
+    .article-clip:not([data-portrait]) .clip-layout { grid-template-columns:minmax(0,1fr); }
+    [data-portrait] strong { font-size:1.375rem; line-height:1.16; }
+    [data-portrait] p { font-size:1.0625rem; }
     [data-portrait] strong::before { display:none; }
+  }
+  /* Keep the caption beside the Short while both columns have room. On
+     phones, put the context first and keep the same width during playback. */
+  @container (max-width:28rem) {
+    [data-portrait] .clip-layout, [data-portrait] .clip-layout:has(iframe) {
+      grid-template-columns:minmax(0,1fr);
+    }
+    [data-portrait] figcaption { grid-row:1; }
+    [data-portrait] .clip-media { width:min(100%,max(12.5rem,42svh)); justify-self:center; }
   }
   @media print { .clip-source { display:block; } .clip-media { display:none; } .clip-layout { display:block; } }
 </style>

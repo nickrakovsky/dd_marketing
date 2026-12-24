@@ -1,0 +1,55 @@
+<figure class="dd-figure not-prose slot-timeline">
+  <figcaption class="dd-figure-title">When can the next load use the clamp truck?</figcaption>
+  <p>The driver checks in at 8:15, inside the 8:00–8:15 window. Unloading takes 45 minutes.</p>
+  <div class="lane">
+    <strong>At the door at check-in</strong>
+    <div class="track" aria-hidden="true">
+      <span class="unload">45 min</span>
+      <span class="tick start">8:00</span><span class="tick check">8:15</span><span class="tick finish">9:00</span>
+    </div>
+    <p>Unloading runs from 8:15 to 9:00. The next load can start at <strong>9:00</strong>.</p>
+  </div>
+  <div class="lane transfer">
+    <strong>Ten minutes from gate to door</strong>
+    <div class="track" aria-hidden="true">
+      <span class="travel"></span><span class="unload">45 min</span>
+      <span class="tick start">8:00</span><span class="tick check">8:15</span>
+      <span class="tick door">8:25</span><span class="tick finish">9:10</span>
+    </div>
+    <p>Unloading runs from 8:25 to 9:10. The next load has to wait until <strong>9:10</strong>.</p>
+  </div>
+</figure>
+
+<style>
+  .slot-timeline { font: 1rem/1.5 var(--dd-figure-font); container-type: inline-size; }
+  p { margin: .5rem 0 0; }
+  .lane { margin-top: 1.25rem; border-top: 1px solid var(--dd-figure-line); padding-top: 1rem; }
+  /* Both tracks cover 70 minutes, split at 8:15, 8:25 and 9:00. */
+  .track {
+    display: grid; grid-template-columns: 15fr minmax(0, 10fr) 35fr minmax(0, 10fr); grid-template-rows: 2rem auto;
+    margin-top: .65rem; background: linear-gradient(var(--dd-figure-surface) 2rem, transparent 2rem);
+    font-variant-numeric: tabular-nums;
+  }
+  .unload {
+    display: grid; place-items: center; grid-column: 2 / 4; grid-row: 1;
+    color: var(--dd-figure-selected-ink); background: var(--dd-figure-selected-surface); font-weight: 650;
+  }
+  .travel {
+    grid-area: 1 / 2;
+    background: repeating-linear-gradient(-45deg, var(--dd-figure-accent) 0 4px, transparent 4px 8px);
+  }
+  .transfer .unload { grid-column: 3 / 5; }
+  .tick { grid-row: 2; width: fit-content; padding-top: .2rem; font-size: .9375rem; }
+  .start { grid-column: 1; }
+  .check { grid-column: 2; transform: translateX(-50%); }
+  .door { grid-column: 3; transform: translateX(-50%); }
+  .finish { grid-column: 4; transform: translateX(-50%); }
+  .transfer .finish { justify-self: end; transform: none; }
+  @container (max-width: 22rem) {
+    .start { display: none; }
+    .tick { font-size: .875rem; }
+    .transfer .check { align-self: start; transform: translateX(-100%); }
+    .door { transform: none; }
+  }
+  @media print { .slot-timeline { break-inside: avoid; } }
+</style>
