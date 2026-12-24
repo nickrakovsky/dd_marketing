@@ -1,0 +1,100 @@
+---
+const group = 'arrival-change-' + crypto.randomUUID();
+const changes = [
+  {
+    key: 'early',
+    label: 'Early',
+    update: 'The driver arrives at 8:30',
+    block: '8:30–9:15',
+    action: 'If the door, crew and equipment are ready, start at 8:30. The door clears at 9:15. Keep the original 9:00 appointment in the record.',
+  },
+  {
+    key: 'late',
+    label: 'Delayed',
+    update: 'The earliest start is 9:30',
+    block: '9:30–10:15',
+    action: 'A 9:30 start would delay the next truck by 15 minutes. Find another suitable door or offer the delayed carrier a later slot.',
+  },
+  {
+    key: 'cancelled',
+    label: 'Cancelled',
+    update: 'The carrier cancels before 9:00',
+    block: 'Released',
+    action: 'The door opens up from 9:00 to 9:45. Check that the crew and equipment are still available before offering those 45 minutes to another carrier.',
+  },
+];
+---
+
+<figure class="dd-figure not-prose slot-change">
+  <figcaption class="dd-figure-title">Can you keep the next truck on time?</figcaption>
+  <p>The 9:00 delivery needs 45 minutes at the door. Another driver has the same door booked from 10:00 to 10:30.</p>
+  <fieldset>
+    <legend>What happens to the 9:00 delivery?</legend>
+    <div class="dd-options dd-options--scenario">
+      {changes.map(({ key, label }, i) => (
+        <label><input type="radio" name={group} value={key} checked={i === 0} />{label}</label>
+      ))}
+    </div>
+    <div class="schedule" aria-hidden="true">
+      <div class="axis"><span>8:30</span><span>9:00</span><span>9:30</span><span>10:00</span><span>10:30</span></div>
+      <div class="lane"><span class="job">9:00–9:45</span><span class="next">Next</span></div>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {changes.map(({ key, update, block, action }) => (
+        <div class="outcome" data-change={key}>
+          <div class="lane" aria-hidden="true"><span class="job">{block}</span><span class="next">Next</span></div>
+          <strong>{update}</strong>
+          <p>{action}</p>
+        </div>
+      ))}
+    </div>
+  </fieldset>
+</figure>
+
+<style>
+  .slot-change { font: 1rem/1.5 var(--dd-figure-font); container-type: inline-size; }
+  p { margin: .45rem 0 0; }
+  fieldset { padding: 0; margin: 1rem 0 0; min-inline-size: 0; border: 0; }
+  legend { padding: 0; font-weight: 650; }
+  .dd-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+  label { display: flex; align-items: center; gap: .5rem; padding: .6rem .8rem; min-height: 44px; font-weight: 600; font-size: .9375rem; }
+  /* Eight quarter hours beginning at 8:30. The next booking starts at line 7. */
+  .axis, .lane { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); font-variant-numeric: tabular-nums; font-size: .875rem; }
+  .axis { margin: 1.25rem 0 .3rem; color: var(--dd-figure-muted); }
+  .axis span { grid-column: span 2; grid-row: 1; width: max-content; }
+  .axis span:nth-child(2) { grid-column: 3; transform: translateX(-50%); }
+  .axis span:nth-child(3) { grid-column: 5; transform: translateX(-50%); }
+  .axis span:nth-child(4) { grid-column: 7; transform: translateX(-50%); }
+  .axis span:last-child { grid-column: 8; justify-self: end; }
+  .lane {
+    background: repeating-linear-gradient(to right, var(--dd-figure-line) 0 1px, transparent 1px 25%), var(--dd-figure-surface);
+    margin-bottom: .4rem; font-weight: 650;
+  }
+  .lane span { grid-row: 1; display: grid; place-items: center; min-height: 2.3rem; }
+  .job { grid-column: 3 / 6; color: var(--dd-figure-selected-ink); background: var(--dd-figure-selected-surface); }
+  .next { grid-column: 7 / 9; border: 1px solid var(--dd-figure-ink); background: var(--dd-figure-paper); }
+  .outcome .lane { margin-bottom: 1rem; }
+  [data-change="early"] .job { grid-column: 1 / 4; }
+  [data-change="late"] .job { grid-column: 5 / 8; }
+  [data-change="late"] .next { font-size: 0; background: none; }
+  [data-change="late"] .lane::after {
+    content: ''; grid-area: 1 / 7 / 2 / 8; border-bottom: .3rem solid var(--dd-figure-accent);
+  }
+  [data-change="cancelled"] .job { background: var(--dd-figure-paper); color: var(--dd-figure-ink); border: 1px dashed currentColor; }
+  @container (max-width: 23rem) {
+    .dd-options { display: grid; }
+    .axis, .lane { font-size: .8125rem; }
+  }
+  @supports selector(:has(input:checked)) {
+    @media screen {
+      .outcome { display: none; }
+      fieldset:has([value="early"]:checked) [data-change="early"],
+      fieldset:has([value="late"]:checked) [data-change="late"],
+      fieldset:has([value="cancelled"]:checked) [data-change="cancelled"] { display: block; }
+    }
+  }
+  @media print {
+    .dd-options, legend, .schedule, .lane { display: none; }
+    .outcome { margin-top: .8rem; break-inside: avoid; }
+  }
+</style>

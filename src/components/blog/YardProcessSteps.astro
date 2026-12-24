@@ -1,0 +1,55 @@
+---
+const steps = [
+  ['1-schedule-the-arrival', 'Schedule the arrival', 'Appointment team', 'Record the load reference, arrival window and whether the driver will stay or drop the trailer.'],
+  ['2-check-in-at-the-gate', 'Check in at the gate', 'Gate attendant', 'Match the carrier and trailer number to the booking. Log the actual arrival.'],
+  ['3-confirm-where-the-driver-dropped-the-trailer', 'Confirm the yard spot', 'Yard dispatcher', 'Record where the driver parked and whether the trailer is loaded.'],
+  ['4-decide-which-trailer-gets-the-door', 'Assign a dock door', 'Receiving supervisor', 'Confirm the door and crew are ready and tell dispatch which load goes first.'],
+  ['5-complete-the-yard-move', 'Move and unload', 'Yard jockey and receiving crew', 'Confirm placement at the door. Record when unloading starts and finishes.'],
+  ['6-release-the-trailer-and-record-its-exit', 'Release and check out', 'Receiving lead and gate attendant', 'Match the pickup to the release record and log the trailer’s exit.'],
+  ['7-review-the-shift', 'Review the shift', 'Yard manager', 'Identify where trailers waited and why the order of work changed.'],
+];
+---
+
+<figure class="dd-figure not-prose yard-steps">
+  <figcaption class="dd-figure-title">Who handles each step?</figcaption>
+  <ol role="list">
+    {steps.map(([id, title, lead, task], i) => (
+      <li>
+        <span class="number" aria-hidden="true">{i + 1}</span>
+        <div>
+          <a href={'#' + id}>{title}</a>
+          <span class="lead">{lead}</span>
+        </div>
+        <p>{task}</p>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .yard-steps { container-type: inline-size; font: 1rem/1.45 var(--dd-figure-font); }
+  ol { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  li { position: relative; display: grid; grid-template-columns: 2rem 2fr 3fr; gap: .3rem 1rem; }
+  li:not(:last-child) { padding-bottom: 1.35rem; }
+  li:not(:last-child)::after {
+    content: ''; position: absolute; inset: 2rem auto 0 1rem;
+    border-inline-start: 1px solid var(--dd-figure-muted);
+  }
+  .number {
+    display: grid; place-items: center; height: 2rem; font-weight: 700;
+    color: var(--dd-figure-selected-ink); background: var(--dd-figure-selected-surface); border-radius: 50%;
+  }
+  a {
+    color: inherit; font: 650 1rem/1.45 var(--dd-figure-font);
+    text-decoration: underline; text-decoration-color: var(--dd-figure-accent);
+    text-underline-offset: .2em; text-decoration-thickness: 2px;
+  }
+  a:hover { text-decoration-color: currentColor; }
+  .lead { display: block; margin-top: .25rem; font-size: .9375rem; color: var(--dd-figure-muted); }
+  p { margin: 0; }
+  @container (max-width: 34rem) {
+    li { grid-template-columns: 2rem 1fr; column-gap: .75rem; }
+    p { grid-column: 2; }
+  }
+  @media print { li { break-inside: avoid; } }
+</style>

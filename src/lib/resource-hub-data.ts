@@ -392,9 +392,7 @@ export async function getModularHubData(asOf: Date = new Date()) {
 
     // Clean, robust descriptions (avoid grabbing raw markdown image alt text or JSX tags)
     let description = post.data.description || 'Comprehensive operational guide and industry best practices.';
-    if (slug === 'yard-management-process-flow') {
-      description = 'Managing a warehouse yard is ultimately about controlling the flow of trucks, trailers, and people so that inbound and outbound shipments move on schedule. When the yard isn’t running smoothly, detention fees increase, docks sit idle, and warehouse throughput slows down. A clear yard management process flow ensures drivers know where to go, teams know what to do next, and every trailer is visible and accounted for in real time.';
-    } else if (slug === 'warehouse-management-career') {
+    if (slug === 'warehouse-management-career') {
       description = 'A complete guide to Warehouse Management careers in 2026. Learn the skills, certifications, and strategies to advance from Supervisor to Director of Operations.';
     }
 

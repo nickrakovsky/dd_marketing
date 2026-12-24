@@ -67,6 +67,22 @@ const mdxComponents = {
         label: 'Yard check walkthrough',
         schema: {},
     }),
+    YardMoveDispatch: block({
+        label: 'Manual and rules-based yard dispatch',
+        schema: {},
+    }),
+    YardProcessSteps: block({
+        label: 'Seven yard management steps and responsibilities',
+        schema: {},
+    }),
+    TimeSlotTimeline: block({
+        label: 'Arrival window and clamp truck availability',
+        schema: {},
+    }),
+    AppointmentChange: block({
+        label: 'Effect of an early, delayed or cancelled delivery on the next booking',
+        schema: {},
+    }),
     PickTargetComparison: block({
         label: 'Pick targets and shared checking work',
         schema: {},

@@ -205,6 +205,9 @@ describe('scheduled blog articles in the Keystatic editor', () => {
 
 describe('revised logistics articles in the Keystatic editor', () => {
   it.each([
+    'yard-management-process-flow',
+    'automated-yard-operations',
+    'time-slot-management',
     'cold-chain-compliance',
     'logistics-coordinator-career-path',
     'warehouse-audit-checklist',
