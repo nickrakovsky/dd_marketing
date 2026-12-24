@@ -1,0 +1,73 @@
+---
+// Minutes after midnight. Stock release is the final pallet on the receipt.
+const receipts = [
+  { door: 1, booked: 480, arrival: 475, start: 485, finish: 505, exit: 515, release: 535, note: 'All 20 pallets cleared together at 8:55.' },
+  { door: 2, booked: 495, arrival: 495, start: 505, finish: 525, exit: 550, release: 615, note: 'The team released 19 pallets by 9:15. Quality held one for a label check until 10:15.' },
+  { door: 3, booked: 510, arrival: 530, start: 540, finish: 560, exit: 570, release: 590, note: 'The driver arrived 20 minutes late. All 20 pallets were available at 9:50.' },
+];
+const clock = (minutes: number) => Math.floor(minutes / 60) + ':' + String(minutes % 60).padStart(2, '0');
+const longest = Math.max(...receipts.map(r => r.release - r.arrival));
+const width = (minutes: number) => ({ width: (100 * minutes / longest) + '%' });
+const totalDwell = receipts.reduce((sum, r) => sum + r.exit - r.arrival, 0);
+const onTime = receipts.filter(r => Math.abs(r.arrival - r.booked) <= 10).length;
+const averageRelease = receipts.reduce((sum, r) => sum + r.release - r.arrival, 0) / receipts.length;
+---
+<figure class="dd-figure not-prose kpi-board" id="warehouse-kpi-dashboard">
+  <figcaption class="dd-figure-title">Three morning deliveries of 20 pallets each</figcaption>
+  <dl>
+    <div><dt>On time</dt><dd>{onTime} of {receipts.length}</dd></div>
+    <div><dt>Avg. truck dwell</dt><dd>{totalDwell / receipts.length} min</dd></div>
+    <div><dt>Avg. dock to stock</dt><dd>{averageRelease} min</dd></div>
+  </dl>
+  <div class="legend">
+    <span><i class="queue"></i>Before unloading</span>
+    <span><i class="unload"></i>Unloading</span>
+    <span><i class="release"></i>After unloading</span>
+  </div>
+  {receipts.map(r => (
+    <details open={r.door === 2}>
+      <summary class="dd-disclosure">
+        <span class="reading">
+          <span class="line"><span>Door {r.door}</span><span>{r.release - r.arrival} min</span></span>
+          <span class="track" aria-hidden="true">
+            <i class="queue" style={width(r.start - r.arrival)}></i>
+            <i class="unload" style={width(r.finish - r.start)}></i>
+            <i class="release" style={width(r.release - r.finish)}></i>
+          </span>
+        </span>
+        <svg class="dd-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </summary>
+      <div class="record">
+        <p>The driver checked in at {clock(r.arrival)} for the {clock(r.booked)} a.m. appointment. The crew unloaded the truck from {clock(r.start)} to {clock(r.finish)}. The truck left at {clock(r.exit)}.</p>
+        <p>{r.note}</p>
+      </div>
+    </details>
+  ))}
+</figure>
+<style>
+  .kpi-board { container-type: inline-size; font-variant-numeric: tabular-nums; line-height: 1.5; scroll-margin-top: 7rem; }
+  p { margin: .4rem 0 0; font-size: 1rem; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; background: var(--dd-figure-surface); padding: 1rem; border-radius: .4rem; margin: 1rem 0 1.5rem; }
+  dt, .legend { font-size: .925rem; }
+  dd { margin: 0; font-size: 1.25rem; font-weight: 650; }
+  .legend, .legend span, .line, .track { display: flex; align-items: center; }
+  .legend { flex-wrap: wrap; gap: .45rem 1rem; margin: .6rem 0; }
+  i { display: block; box-sizing: border-box; height: 1.125rem; }
+  .legend i { width: .9rem; height: .9rem; margin-right: .4rem; }
+  .queue { border: 1px solid var(--dd-figure-ink); }
+  .unload { background: var(--dd-figure-ink); }
+  .release { background: repeating-linear-gradient(120deg, var(--dd-figure-accent) 0 4px, var(--dd-figure-paper) 4px 7px); border: 1px solid var(--dd-figure-ink); }
+  details { margin-top: .6rem; border-top: 1px solid var(--dd-figure-line); }
+  summary { padding: .8rem .35rem .4rem 0; }
+  .reading { flex: 1; min-width: 0; }
+  .line { justify-content: space-between; margin-bottom: .35rem; }
+  .track { background: var(--dd-figure-surface); }
+  .record { padding: .3rem 0 .55rem; }
+  @container (max-width: 31rem) {
+    dl { display: block; }
+    dl div { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+    dd { font-size: 1rem; }
+    dl div + div { margin-top: .45rem; }
+  }
+  @media (forced-colors: active) { .track i { border: 1px solid CanvasText; } }
+</style>

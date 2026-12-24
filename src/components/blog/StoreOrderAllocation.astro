@@ -6,8 +6,8 @@ const rows = [
 ];
 ---
 
-<figure class="store-allocation not-prose">
-  <figcaption>How the warehouse fills the 24-case order</figcaption>
+<figure class="store-allocation dd-figure not-prose">
+  <figcaption class="dd-figure-title">How the warehouse fills the 24-case order</figcaption>
   {rows.map(({ title, standard, exception, state }) => (
     <div class="lot">
       <strong>{title}</strong>
@@ -26,12 +26,10 @@ const rows = [
 
 <style>
   .store-allocation {
-    color: var(--blog-ink, #000);
-    margin: 1.75rem 0;
-    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
     container-type: inline-size;
   }
-  figcaption { font: 600 1.4rem/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
   .lot { margin-top: 1.2rem; }
   .cases {
     display: grid;
@@ -45,13 +43,13 @@ const rows = [
     aspect-ratio: 1;
   }
   .carton { display: flex; justify-content: center; }
-  .carton::before { content: ''; width: 20%; height: 35%; background: var(--blog-canvas, #fff8ee); }
+  .carton::before { content: ''; width: 20%; height: 35%; background: var(--dd-figure-paper); }
   .held {
-    background: repeating-linear-gradient(-45deg, #fe5000 0 4px, var(--blog-canvas, #fff8ee) 4px 7px);
-    border-color: #fe5000;
+    background: repeating-linear-gradient(-45deg, var(--dd-figure-accent) 0 4px, var(--dd-figure-paper) 4px 7px);
+    border-color: var(--dd-figure-accent);
   }
   .held::before { display: none; }
-  .reserve { background: var(--blog-canvas, #fff8ee); border-width: 2px; }
+  .reserve { background: var(--dd-figure-paper); border-width: 2px; }
   .reserve::before { background: currentColor; }
   p { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; margin: 0; font-size: .94rem; }
   p > span { display: inline-flex; gap: .4rem; align-items: center; }

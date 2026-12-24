@@ -1,0 +1,89 @@
+---
+// Minutes after midnight. The other nine trucks left on time in every scenario.
+const cutoff = 14 * 60;
+const loading = 40;
+const checks = 10;
+const truckAndCrew = 13 * 60 + 10;
+const staged = 12 * 60 + 45;
+const door = 13 * 60 + 25;
+const transfer = 15;
+const clock = (time: number) => (Math.floor(time / 60) % 12 || 12) + ':' + String(time % 60).padStart(2, '0');
+const scenarios = [
+  { label: 'Recorded shift', staged, door },
+  { label: 'Stage 15 minutes earlier', staged: staged - 15, door },
+  { label: 'Free the door 15 minutes earlier', staged, door: door - 15 },
+].map(option => {
+  const lane = option.staged + transfer;
+  const start = Math.max(lane, truckAndCrew, option.door);
+  const departure = start + loading + checks;
+  const onTime = 9 + Number(departure <= cutoff);
+  return { ...option, lane, start, departure, onTime };
+});
+---
+<figure class="dd-figure not-prose shipping" id="outbound-logistics-dashboard">
+  <figcaption class="dd-figure-title">Can the store truck leave by 2 p.m.?</figcaption>
+  <p>The truck and crew are ready at {clock(truckAndCrew)} p.m. Allow {loading} minutes to load and {checks} minutes for final checks.</p>
+  <fieldset hidden>
+    <legend>Which change would save the pickup?</legend>
+    <div class="dd-options">
+      {scenarios.map(({ label }, i) => (
+        <label><input type="radio" name="store-departure" value={i} checked={i === 0} />{label}</label>
+      ))}
+    </div>
+  </fieldset>
+  <div aria-live="polite" aria-atomic="true">
+    {scenarios.map((s, i) => (
+      <div data-scenario={i} hidden={i !== 0}>
+        <dl>
+          <div><dt>Orders right on the first pick</dt><dd>49 of 50 (98%)</dd></div>
+          <div><dt>{i === 0 ? 'On-time departures' : 'Projected on-time departures'}</dt><dd>{s.onTime} of 10 ({s.onTime * 10}%)</dd></div>
+          <div><dt>{i === 0 ? 'Store truck departure' : 'Projected departure'}</dt><dd>{clock(s.departure)} p.m.</dd></div>
+        </dl>
+        <p>Staged at {clock(s.staged)}, the last pallet reaches the loading lane at {clock(s.lane)}. Door 4 clears at {clock(s.door)}.</p>
+        <p>
+          {s.departure > cutoff
+            ? <><strong>{s.departure - cutoff} minutes late.</strong> The crew waits for the door until {clock(s.start)}. The pallet spends {s.start - s.lane} minutes in the lane.</>
+            : <><strong>On time.</strong> The crew can start at {clock(s.start)}. All ten trucks make their cutoffs, with no spare time on the store run.</>}
+        </p>
+      </div>
+    ))}
+  </div>
+</figure>
+
+<script>
+  function setupShippingDashboard() {
+    const dashboard = document.getElementById('outbound-logistics-dashboard');
+    const controls = dashboard?.querySelector('fieldset');
+    if (!dashboard || !controls?.hidden) return;
+    const panels = dashboard.querySelectorAll<HTMLElement>('[data-scenario]');
+    const showSelection = () => {
+      const selected = controls.querySelector<HTMLInputElement>('input:checked')?.value ?? '0';
+      panels.forEach(panel => { panel.hidden = panel.dataset.scenario !== selected; });
+    };
+    controls.addEventListener('change', showSelection);
+    controls.hidden = false;
+    showSelection();
+  }
+  setupShippingDashboard();
+  document.addEventListener('astro:page-load', setupShippingDashboard);
+</script>
+
+<style>
+  .shipping {
+    container-type: inline-size;
+    scroll-margin-top: 7rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  p { margin: .65rem 0 0; }
+  fieldset { border: 0; margin: 1rem 0; padding: 0; min-width: 0; }
+  legend, dd { padding: 0; font-weight: 650; }
+  .dd-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .5rem; }
+  label { display: flex; align-items: center; gap: .55rem; min-height: 44px; padding: .55rem .75rem; line-height: 1.35; }
+  dl { background: var(--dd-figure-surface); padding: .5rem 1rem; border-radius: .4rem; margin: 1rem 0; }
+  dl div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .75rem; padding: .45rem 0; }
+  dl div + div { border-top: 1px solid var(--dd-figure-line); }
+  dd { margin: 0; }
+  @container (max-width: 34rem) { .dd-options { grid-template-columns: 1fr; } }
+</style>

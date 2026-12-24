@@ -405,6 +405,7 @@ const mdxComponents = {
                     { label: "Interview guide", value: 'interview-guide' },
                     { label: "Interview guide end", value: 'interview-guide-end' },
                     { label: "Warehouse audit sheet", value: 'warehouse-audit-sheet' },
+                    { label: "Dock audit sheet for one delivery", value: 'dock-audit-sheet' },
                     { label: "Manager readiness sheet", value: 'manager-readiness-sheet' },
                     { label: "Incentive pilot sheet", value: 'incentive-pilot-sheet' },
                     { label: "Scorecard 1", value: 'scorecard-1' },
@@ -480,6 +481,14 @@ const mdxComponents = {
     }),
     AuditChecklist: block({
         label: 'Audit Checklist',
+        schema: {},
+    }),
+    WarehouseKpiDashboard: block({
+        label: 'Warehouse KPI dashboard',
+        schema: {},
+    }),
+    OutboundLogisticsDashboard: block({
+        label: 'Outbound logistics dashboard',
         schema: {},
     }),
     ArticleExample: wrapper({

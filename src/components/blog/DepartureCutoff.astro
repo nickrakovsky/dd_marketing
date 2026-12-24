@@ -1,5 +1,5 @@
-<figure class="departure-cutoff not-prose">
-  <figcaption>When to start for a 2 p.m. departure</figcaption>
+<figure class="departure-cutoff dd-figure not-prose">
+  <figcaption class="dd-figure-title">When to start for a 2 p.m. departure</figcaption>
   <fieldset disabled>
     <legend>Choose a loading time in minutes</legend>
     <div class="durations dd-options dd-options--joined">
@@ -62,12 +62,10 @@
 <style>
   .departure-cutoff {
     container-type: inline-size;
-    margin: 1.75rem 0;
-    color: var(--blog-ink, #000);
-    font: 400 1rem/1.45 Inter, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
     font-variant-numeric: tabular-nums;
   }
-  figcaption { font: 600 1.4rem/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
   fieldset { border: 0; padding: 0; min-width: 0; margin: 1.15rem 0 1.5rem; }
   legend { padding: 0; font-weight: 600; }
   .durations {
@@ -84,7 +82,6 @@
     cursor: pointer;
   }
   input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
-  label:has(:focus-visible) { outline: 3px solid #fe5000; outline-offset: -3px; }
   @container (max-width: 30rem) {
     .durations { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
@@ -95,13 +92,13 @@
   li::before, li:not(:last-child)::after { content: ''; position: absolute; background: currentColor; left: 7.125rem; transform: translateX(-50%); top: .725em; }
   li::before { width: .68rem; height: .68rem; border-radius: 50%; margin-top: -.34rem; }
   li:not(:last-child)::after { height: 100%; width: 2px; }
-  li:last-child::before { background: #fe5000; z-index: 1; }
+  li:last-child::before { background: var(--dd-figure-accent); z-index: 1; }
   p {
     margin: 0; padding: 1rem 1.25rem;
-    background: var(--blog-surface, #efe2d2);
+    background: var(--dd-figure-surface);
   }
   p strong { white-space: nowrap; }
-  [data-impact] { display: block; margin-top: .5rem; font: 600 1.5rem/1.2 'DD-Recoleta', 'Recoleta-Fallback', Georgia, serif; }
+  [data-impact] { display: block; margin-top: .5rem; font-size: 1.25rem; font-weight: 650; }
   @container (max-width: 24rem) {
     li { font-size: .94rem; grid-template-columns: 5.4rem 1fr; gap: 1.8rem; }
     li::before, li:not(:last-child)::after { left: 6.3rem; }

@@ -1,4 +1,4 @@
-import type { ArticleResourceEvent } from '../../lib/article-resource-placements';
+import type { ArticlePlacement, ArticleResourceEvent } from '../../lib/article-resource-placements';
 
 interface DownloadFile {
   name: string;
@@ -34,7 +34,8 @@ function worksheet(key: string, title: string, description: string): Offer {
   };
 }
 
-export const articleResources: Record<ArticleResourceEvent, Offer> = {
+// A placement can offer its own file while sharing signup access with the rest of the pack.
+export const articleResources: Record<ArticleResourceEvent, Offer> & Partial<Record<ArticlePlacement, Offer>> = {
   $subscribeColdChain: {
     size: 'medium',
     title: 'Cold chain receiving forms',
@@ -59,6 +60,8 @@ export const articleResources: Record<ArticleResourceEvent, Offer> = {
     covers: [{ src: '/images/article-resources/interview-cover.png', width: 254, height: 254 }],
     files: [{ name: 'Acing-Your-Logistics-Coordinator-Interview.pdf', label: 'Download the interview guide (PDF)' }],
   },
+  'dock-audit-sheet': worksheet('dock-audit-sheet', 'Dock audit sheet for one delivery',
+    'Compare the booking with the count at the door. Record what can go to picking, what stays on hold and who will follow up.'),
   $subscribeWarehouseAudit: {
     size: 'big',
     title: 'Warehouse audit checklist and working pack',

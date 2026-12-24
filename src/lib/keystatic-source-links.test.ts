@@ -141,6 +141,7 @@ describe('scheduled blog articles in the Keystatic editor', () => {
     { slug: 'find-where-freight-slows-down', components: ['lite-youtube', 'WarehouseFlowBreakdown', 'DemoCapture'], videoId: 'ZXs0bX9jZxk', sources: 0 },
     { slug: 'warehouse-optimization-strategies', components: ['PickRouteMap', 'SlottingTrial', 'BatchPickingExample', 'RelatedFeatureCallout', 'PutawayTiming', 'OptimizationChecklist'], sources: 0 },
     { slug: 'inbound-vs-outbound-logistics', components: ['StoreOrderAllocation', 'SharedDoorTimeline', 'DockDelayCosts', 'DepartureCutoff', 'RelatedFeatureCallout', 'DemoCapture'], sources: 0 },
+    { slug: 'warehouse-kpis', components: ['WarehouseKpiDashboard', 'RelatedFeatureCallout', 'OutboundLogisticsDashboard'], sources: 0 },
     { slug: 'warehouse-setup-checklist', components: ['SetupArticleNavigation', 'SetupReadinessStages', 'SetupChecklistDownload', 'SetupHandoffRehearsal'], sources: 2 },
     { slug: 'set-appointment-limits-by-load-type', components: ['lite-youtube', 'LoadTypeAvailability', 'DemoCapture'], videoId: 'QksqjjFk7wE', sources: 0 },
     { slug: 'confirm-pickup-details-before-the-driver-arrives', components: ['lite-youtube', 'PickupDetailsHandoff', 'DemoCapture'], videoId: 'PV_GomSDXwM', sources: 0 },

@@ -4,6 +4,7 @@ import type { RESOURCE_NAMES } from './bento-profile-fields';
 // attribution and the proxy's opt-in allowlist tied to the same placements.
 const coldChain = { slug: 'cold-chain-compliance', event: '$subscribeColdChain', ctaId: 'cold-chain-dock-forms' } as const;
 const interview = { slug: 'logistics-coordinator-career-path', event: '$subscribeLCCP' } as const;
+const audit = { slug: 'warehouse-audit-checklist', event: '$subscribeWarehouseAudit' } as const;
 const scorecard = { slug: 'carrier-scorecards', event: '$subscribescorecards' } as const;
 
 export const articlePlacements = {
@@ -11,7 +12,8 @@ export const articlePlacements = {
   'receiving-download-end': coldChain,
   'interview-guide': { ...interview, ctaId: 'resource-top' },
   'interview-guide-end': { ...interview, ctaId: 'resource-bottom' },
-  'warehouse-audit-sheet': { slug: 'warehouse-audit-checklist', event: '$subscribeWarehouseAudit', ctaId: 'warehouse-audit' },
+  'warehouse-audit-sheet': { ...audit, ctaId: 'warehouse-audit' },
+  'dock-audit-sheet': { ...audit, ctaId: 'dock-audit-sheet' },
   'manager-readiness-sheet': { slug: 'warehouse-management-career', event: '$subscribeManagerReadiness', ctaId: 'manager-readiness' },
   'incentive-pilot-sheet': { slug: 'warehouse-motivation', event: '$subscribeIncentivePilot', ctaId: 'incentive-pilot' },
   'scorecard-1': { ...scorecard, ctaId: 'resource-top' },
