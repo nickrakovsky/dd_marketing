@@ -41,6 +41,11 @@ const groups = [
 ---
 
 <div class="partnership-board">
+  <aside class="comparison-note c-wrap" aria-labelledby="comparison-note-title">
+    <h2 id="comparison-note-title">Bring the same workflow to both demos.</h2>
+    <p>DataDocks publishes this comparison and is one of the products being evaluated. Ask both teams to demonstrate a routine booking, a load requiring approval, a late arrival and a trailer waiting for a dock. Confirm the current package, integration work and support included in each proposal.</p>
+    <p><a href="/comparison">Compare scheduling requirements</a> or <a href="/datadocks-features/yard-management">explore the DataDocks yard workflow</a> before your demo.</p>
+  </aside>
   <section class="buying-considerations c-wrap" aria-labelledby="considerations-title">
     <h2 class="c-display" id="considerations-title">What to consider when choosing a dock scheduling system?</h2>
     <div class="consideration-articles">
@@ -97,6 +102,11 @@ const groups = [
 </div>
 
 <style>
+  .comparison-note { padding-block: 30px; }
+  .comparison-note h2 { font: 650 21px/1.35 Inter,Arial,sans-serif; margin-bottom: 12px; }
+  .comparison-note p { max-width: 95ch; font: 400 16px/1.65 Inter,Arial,sans-serif; }
+  .comparison-note p + p { margin-top: 12px; }
+  .comparison-note a { text-decoration: underline; }
   .honeyville { padding-block: 44px; }
   .honeyville-inner { display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-items: center; gap: clamp(38px, 6vw, 78px); }
   .honeyville blockquote { max-width: 940px; font: 400 clamp(26px, 2.4vw, 34px)/1.28 'DD-Recoleta', Georgia, serif; }
