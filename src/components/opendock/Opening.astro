@@ -9,12 +9,20 @@ import RedditConversation from './RedditConversation.astro';
 import AtAGlance from './AtAGlance.astro';
 import TrustedTeams from './TrustedTeams.astro';
 import BookingComparison from './BookingComparison.astro';
+
+interface Props {
+  updatedDate: Date;
+}
+
+const { updatedDate } = Astro.props;
+const updatedLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(updatedDate);
 ---
 <Navigation demoHref="#book-demo" />
 <section class="opening-hero c-wrap" aria-labelledby="opening-title">
   <div class="opening-copy">
     <h1 id="opening-title" class="c-display"><span>DataDocks</span><br />{' '}<span class="versus">vs Opendock.</span></h1>
     <p class="opening-intro">This guide will help you compare how each system works for your team, the rules you can set, and what it means for your working day</p>
+    <p class="opening-updated">Last updated <time datetime={updatedDate.toISOString()}>{updatedLabel}</time></p>
   </div>
   <div class="opening-visual"><BookingComparison /></div>
   <div class="opening-conversion" id="workload-calculator" tabindex="-1"><OpeningForm /></div>
@@ -53,6 +61,7 @@ import BookingComparison from './BookingComparison.astro';
 :global(#comparison-content > nav[data-nav]),:global(#comparison-content > nav[data-nav] [data-mobile-menu]){background:var(--paper)}
 .opening-hero{grid-template-areas:"copy visual" "conversion visual";grid-template-rows:auto 1fr;row-gap:0!important}
 .opening-copy{grid-area:copy}
+.opening-updated{margin-top:12px;color:#625a4f;font-size:14px}
 .opening-visual{grid-area:visual;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .opening-conversion{grid-area:conversion;min-width:0}
 /* Stack before the booking illustration falls below roughly 470px in a column. */
