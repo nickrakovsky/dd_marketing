@@ -1,0 +1,197 @@
+---
+const orders = Array.from({ length: 10 }, (_, i) => i + 1);
+const layouts = [
+  { item: 'filters', skipped: [5, 6] },
+  { item: 'cups', skipped: [7, 8, 9, 10] },
+];
+---
+
+<pick-aisle-trial>
+  <figure class="dd-figure not-prose">
+    <figcaption class="dd-figure-title">One open slot beside the coffee</figcaption>
+    <p>Pick ten coffee orders separately. Orders 1–6 need filters and 7–10 need cups.
+      Both products sit with the stirrers at the end of a side aisle, a 30 m round trip.</p>
+
+    <label>
+      <span>Which four orders also need stirrers?</span>
+      <input type="range" min="0" max="4" step="1" value="4" data-mix
+        aria-label="Filter orders with stirrers" aria-valuetext="4 with filters and 0 with cups" />
+      <span class="dd-range-ticks" aria-hidden="true">{[0,1,2,3,4].map(() => <i />)}</span>
+      <span class="split" aria-hidden="true">
+        <span><b data-cups>0</b> with cups</span>
+        <span><b data-filters>4</b> with filters</span>
+      </span>
+    </label>
+
+    <div class="key" aria-hidden="true">
+      <span>
+        <svg viewBox="0 0 20 20"><path d="M4 3v8a6 6 0 0 0 12 0V3m-4 4 4-4 3 4" /></svg>
+        Walk 30 m
+      </span>
+      <span>
+        <svg viewBox="0 0 20 20" class="sticks"><path d="m4 17 5-14m2 14 5-14" /></svg>
+        Stirrers
+      </span>
+      <span>
+        <svg viewBox="0 0 20 20" class="skip"><path d="m4 10 4 4 8-8" /></svg>
+        Skip aisle
+      </span>
+    </div>
+
+    {layouts.map(({ item, skipped }) => (
+      <section data-move={item} aria-label={`Move ${item} beside the coffee`}>
+        <div class="heading">
+          <h3>
+            <svg viewBox="0 0 32 28" aria-hidden="true">
+              {item === 'filters' ? (
+                <>
+                  <path d="M2 7Q16 0 30 7L21 23Q16 26 11 23Z" />
+                  <path d="M2 7Q16 15 30 7M9 10l5 12m2-11v12m7-13-5 12" />
+                </>
+              ) : (
+                <>
+                  <path d="M6 6l3 18Q16 28 23 24l3-18M7 12q9 4 18 0m-17 6q8 4 16 0" />
+                  <ellipse cx="16" cy="6" rx="10" ry="3" />
+                </>
+              )}
+            </svg>
+            Move {item}
+          </h3>
+          <strong data-saved>{skipped.length * 30} m saved</strong>
+        </div>
+        <ol aria-label="Routes by order number">
+          {orders.map(order => (
+            <li data-order={order} data-skip={String(skipped.includes(order))} data-stir={String(order <= 4)}>
+              <span aria-hidden="true">{order}</span>
+              <svg viewBox="0 0 28 48" aria-hidden="true">
+                <g class="trip">
+                  <path d="M6 4v32a8 8 0 0 0 16 0V4m-5 5 5-5 5 5" />
+                  <path class="sticks" d="m10 34 4-14m0 14 4-14" />
+                </g>
+                <path class="check" d="m6 21 6 6 11-12" />
+              </svg>
+              <span class="sr-only" data-description>
+                Order {order}, {order <= 6 ? 'filters' : 'cups'}{order <= 4 ? ' and stirrers' : ''}.
+                {skipped.includes(order) ? 'Skip aisle.' : 'Walk 30 m.'}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p class="distance" data-distance>{orders.length - skipped.length} trips left · {(orders.length - skipped.length) * 30} m</p>
+      </section>
+    ))}
+    <p class="result" aria-live="polite" aria-atomic="true" data-result>
+      Moving cups saves 60 m more. Four filter orders still need stirrers.
+    </p>
+    <p class="note">This example assumes either product fits in the slot and the work to refill it stays the same.</p>
+  </figure>
+</pick-aisle-trial>
+
+<script>
+  class PickAisleTrial extends HTMLElement {
+    connectedCallback() {
+      const mix = this.querySelector<HTMLInputElement>('[data-mix]')!;
+      const update = () => {
+        const filters = mix.valueAsNumber;
+        const cups = 4 - filters;
+        this.querySelector('[data-filters]')!.textContent = String(filters);
+        this.querySelector('[data-cups]')!.textContent = String(cups);
+        mix.setAttribute('aria-valuetext', `${filters} with filters and ${cups} with cups`);
+
+        const savings: Map<string, number> = new Map();
+        for (const layout of this.querySelectorAll<HTMLElement>('[data-move]')) {
+          const move = layout.dataset.move!;
+          let skipped = 0;
+          const orders = layout.querySelectorAll<HTMLElement>('[data-order]');
+          orders.forEach(row => {
+            const order = Number(row.dataset.order);
+            const item = order <= 6 ? 'filters' : 'cups';
+            const stirrers = order <= 6 ? order <= filters : order - 6 <= cups;
+            const skip = item === move && !stirrers;
+            if (skip) skipped++;
+            row.dataset.stir = String(stirrers);
+            row.dataset.skip = String(skip);
+            row.querySelector('[data-description]')!.textContent =
+              `Order ${order}, ${item}${stirrers ? ' and stirrers' : ''}. ${skip ? 'Skip aisle.' : 'Walk 30 m.'}`;
+          });
+          const trips = orders.length - skipped;
+          savings.set(move, skipped * 30);
+          layout.querySelector('[data-saved]')!.textContent = `${skipped * 30} m saved`;
+          layout.querySelector('[data-distance]')!.textContent = `${trips} trips left · ${trips * 30} m`;
+        }
+        const difference = savings.get('filters')! - savings.get('cups')!;
+        let result = 'Either move saves 90 m. Each lets the picker skip the aisle on three orders.';
+        if (difference < 0) {
+          result = `Moving cups saves ${-difference} m more. Four filter orders still need stirrers.`;
+        } else if (difference > 0) {
+          const trips = ['All six filter orders', 'Five filter orders', 'Four filter orders'][filters];
+          result = `Moving filters saves ${difference} m more. ${trips} can skip the aisle.`;
+        }
+        this.querySelector('[data-result]')!.textContent = result;
+      };
+      mix.oninput = update;
+      update();
+    }
+  }
+  if (!customElements.get('pick-aisle-trial')) customElements.define('pick-aisle-trial', PickAisleTrial);
+</script>
+
+<style>
+  pick-aisle-trial { display: block; }
+  .dd-figure {
+    container-type: inline-size;
+    font: 400 1rem/1.5 var(--dd-figure-font);
+    font-variant-numeric: tabular-nums;
+  }
+  p { margin: .5rem 0 0; font-size: 1rem; line-height: 1.5; }
+  label { display: block; margin: 1rem 0; font-weight: 600; }
+  input { font-family: var(--dd-figure-font); }
+  .split, .key, .key span, .heading, h3 { display: flex; align-items: center; }
+  .split, .heading { flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; }
+  .split, .key, .distance { font-size: .875rem; }
+  .key { flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: .8rem; }
+  .key span, h3 { gap: .4rem; }
+  svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .key svg { width: 1.25rem; height: 1.25rem; }
+  .skip, [data-skip="true"] { background: var(--dd-figure-selected-surface); color: var(--dd-figure-selected-ink); }
+  .skip { border-radius: .2rem; }
+  .sticks { stroke: var(--dd-figure-accent); stroke-width: 3; }
+  section { border-top: 1px solid var(--dd-figure-line); padding-block: .8rem; }
+  h3 { margin: 0; font: 600 1rem/1.35 var(--dd-figure-font); }
+  h3 svg { width: 1.85rem; height: 1.65rem; }
+  strong { color: var(--dd-figure-ink); font-size: 1.0625rem; font-weight: 650; }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) .4fr repeat(4, minmax(0, 1fr));
+    gap: clamp(2px, .8cqi, .45rem);
+    margin: .6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    margin: 0;
+    padding: .25rem 0;
+    border-radius: .3rem;
+    background: var(--dd-figure-surface);
+    font: 600 .875rem/1.4 var(--dd-figure-font);
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  li:nth-child(7) { grid-column: 8; }
+  li svg { width: min(100%, 1.75rem); height: 3rem; }
+  .check { stroke-width: 2.5; }
+  [data-skip="false"] .check, [data-skip="true"] .trip, [data-stir="false"] .sticks { display: none; }
+  .distance { margin-top: .35rem; color: var(--dd-figure-muted); text-align: end; }
+  .result { margin: 0; padding: .85rem 0 0; font-weight: 600; border-top: 1px solid var(--dd-figure-line); }
+  .note { color: var(--dd-figure-muted); }
+  @container (max-width: 21rem) {
+    .key { gap: .4rem .65rem; }
+    .key span { gap: .25rem; }
+    h3 svg { width: 1.4rem; }
+    .heading { gap: .25rem .5rem; }
+    strong { font-size: 1rem; }
+  }
+</style>

@@ -23,6 +23,26 @@ const mdxImageOptions = {
 // bodies ("Unhandled type mdxjsEsm"), so components must be supplied via those
 // Astro render maps rather than imported in the MDX itself.
 const mdxComponents = {
+    DockBufferTrial: block({
+        label: 'Dock appointment buffers and driver wait times',
+        schema: {},
+    }),
+    PackingChangeTrial: block({
+        label: 'Delivery checks after a packing change',
+        schema: {},
+    }),
+    ReceivingDispatchCheck: block({
+        label: 'Pallets ordered, shipped and received',
+        schema: {},
+    }),
+    CheckInDeskInstructions: block({
+        label: 'Check-in instructions for a new coordinator',
+        schema: {},
+    }),
+    PickAisleTrial: block({
+        label: 'Picking distances for different order mixes',
+        schema: {},
+    }),
     NoShowRecoveryWindow: block({
         label: 'Replacement booking window after a no-show',
         schema: {},

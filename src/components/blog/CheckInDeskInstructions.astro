@@ -1,0 +1,108 @@
+---
+const arrivals = [
+  {time:'08:00', customer:'Oak Mill', free:true, answer:'Confirm the assigned door.'},
+  {time:'09:00', customer:'Oak Mill', free:false, answer:'Ask scheduling for another door.'},
+  {time:'10:00', customer:'Lakeview', free:false, answer:'Ask scheduling for another door.'},
+];
+---
+<check-in-desk-instructions>
+  <figure class="dd-figure not-prose">
+    <figcaption class="dd-figure-title">Could a new coordinator handle all three arrivals?</figcaption>
+    <p>In this example, Lakeview requires the account manager’s approval before a door change. Oak Mill leaves the decision to scheduling.</p>
+    <fieldset>
+      <legend>What’s available at check-in?</legend>
+      <label><input type="checkbox" class="dd-check" data-access checked />Keep a copy at the desk as well as in the office.</label>
+    </fieldset>
+    <fieldset class="ci-sheet">
+      <legend>Desk instructions</legend>
+      <div class="ci-line">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        <span>If the assigned door is free, confirm it with the driver.</span>
+      </div>
+      <label><input type="checkbox" class="dd-check" data-standard checked />If it’s occupied, ask scheduling for another door.</label>
+      <label><input type="checkbox" class="dd-check" data-special />For Lakeview, get the account manager’s approval first if the door is occupied.</label>
+    </fieldset>
+    <ol>
+      {arrivals.map(({time,customer,free,answer},index) => (
+        <li data-case data-warn={index===2?'yes':'no'}>
+          <div class="ci-arrival">
+            <svg viewBox="0 0 56 52" width="56" height="52" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M3 46V4H53V46M0 46H56M9 46V10H47V46" />
+                <path d="M9 16H47M9 22H47M9 28H47M9 34H47M9 40H47" opacity=".35" />
+                {!free && <g>
+                  <rect x="15" y="14" width="26" height="27" rx="1" fill="var(--dd-figure-paper)" />
+                  <path d="M28 14V41M20 19V35M36 19V35M18 41V48H22V41M34 41V48H38V41" />
+                  <path d="M15 38H41" stroke-width="3" stroke="var(--dd-figure-accent)" />
+                </g>}
+              </g>
+            </svg>
+            <div><strong>{time} · {customer}</strong><span>{free?'Door free':'Door occupied'}</span></div>
+          </div>
+          <div class="ci-action"><span data-action>{answer}</span><strong data-note>{index===2?'Approval missing':''}</strong></div>
+        </li>
+      ))}
+    </ol>
+    <p class="ci-result" data-feedback role="status" aria-atomic="true">The trainer still has to step in at 10:00. Following the general rule would skip Lakeview’s approval.</p>
+  </figure>
+</check-in-desk-instructions>
+<script>
+  class CheckInDeskInstructions extends HTMLElement {
+    connectedCallback() {
+      const option=(name:string)=>this.querySelector<HTMLInputElement>('[data-'+name+']')!.checked;
+      const refresh=()=>{
+        const here=option('access'), standard=option('standard'), special=option('special');
+        const cases=this.querySelectorAll<HTMLElement>('[data-case]');
+        cases.forEach((item,i)=>{
+          const missing=!here || (i===1 && !standard) || (i===2 && !special);
+          const action = !here ? 'Find the office copy.' :
+            i===0 ? 'Confirm the assigned door.' :
+            i===2 && special ? 'Get the account manager’s approval first.' :
+            standard ? 'Ask scheduling for another door.' : 'Ask the trainer what to do.';
+          const note = !here ? 'No desk copy' : !missing ? '' :
+            i===2 && standard ? 'Approval missing' : 'Step missing';
+          item.dataset.warn=missing?'yes':'no';
+          item.querySelector('[data-action]')!.textContent=action;
+          item.querySelector('[data-note]')!.textContent=note;
+        });
+        this.querySelector('[data-feedback]')!.textContent=!here
+          ? 'The coordinator has to leave check-in to look up any of these steps. Put the current copy where the question comes up.'
+          : !standard && !special
+          ? 'The instructions stop at the first occupied door. What should the coordinator do at 09:00?'
+          : !standard
+          ? 'The coordinator knows whom to call for Lakeview, but there’s no instruction for Oak Mill at 09:00.'
+          : !special
+          ? 'The trainer still has to step in at 10:00. Following the general rule would skip Lakeview’s approval.'
+          : 'The next step is clear for all three arrivals. At 10:00 the coordinator still makes a call, this time to the person who can approve the change.';
+      };
+      this.onchange=refresh;
+      refresh();
+    }
+  }
+  if (!customElements.get('check-in-desk-instructions')) customElements.define('check-in-desk-instructions',CheckInDeskInstructions);
+</script>
+<style>
+  check-in-desk-instructions { display:block; }
+  figure { display:grid; gap:1rem; container-type:inline-size; font:400 1rem/1.48 var(--dd-figure-font); }
+  p, ol, li, fieldset, legend { margin:0; padding:0; min-width:0; font-family:var(--dd-figure-font); }
+  fieldset { border:0; }
+  legend { font-size:1rem; font-weight:650; line-height:1.35; }
+  label,.ci-line { display:flex; align-items:flex-start; gap:.7rem; min-height:2.75rem; padding-block:.6rem; box-sizing:border-box; font:400 1rem/1.4 var(--dd-figure-font); }
+  label { cursor:pointer; }
+  input.dd-check,.ci-line svg { flex:none; margin:.12rem 0 0; width:1.125rem; height:1.125rem; }
+  .ci-sheet { padding:.4rem 1rem .6rem; border:1px solid var(--dd-figure-line); border-radius:.5rem; }
+  .ci-sheet legend { padding-inline:.4rem; margin-inline-start:-.4rem; }
+  .ci-sheet label { border-top:1px solid var(--dd-figure-line); }
+  ol { list-style:none; display:grid; gap:.5rem; }
+  li { display:grid; grid-template-columns: minmax(12rem, 1fr) 1.15fr; align-items:center; gap:.75rem; border-radius:.4rem; padding:.75rem; background:var(--dd-figure-surface); font:400 .9375rem/1.4 var(--dd-figure-font); }
+  .ci-arrival { display:flex; align-items:center; gap:.75rem; font-variant-numeric:tabular-nums; }
+  .ci-arrival svg { flex:none; width:3.1rem; height:auto; }
+  .ci-arrival span, .ci-action strong { display:block; }
+  [data-note]:not(:empty) { margin-top:.25rem; }
+  [data-warn="yes"] { box-shadow:inset 3px 0 var(--dd-figure-accent); }
+  .ci-result { font-weight:550; }
+  @container (width < 28rem) {
+    li { grid-template-columns:1fr; gap:.5rem; }
+    .ci-sheet { padding-inline:.75rem; }
+  }
+</style>

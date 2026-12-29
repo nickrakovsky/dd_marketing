@@ -1,0 +1,179 @@
+---
+// Minutes from 08:00. Trucks arrive at the booked times even if the door is busy.
+const clock = (minute: number) =>
+  String(8 + Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
+const trucks = [1, 2, 3, 4];
+const gaps = [1, 2, 3];
+const schedules = [
+  { title: 'One 15-minute gap', gap: (after: number, truck: number) => truck === after ? 15 : 0 },
+  { title: '5 minutes between trucks', gap: () => 5 },
+  { title: '15 minutes between trucks', gap: () => 15 },
+];
+function simulate(schedule: typeof schedules[number], long: number, after: number) {
+  let arrival = 0;
+  let free = 0;
+  const slots = trucks.map(truck => {
+    const booked = arrival;
+    const start = Math.max(free, booked);
+    const duration = truck === long ? 45 : 30;
+    free = start + duration;
+    arrival += 30 + schedule.gap(after, truck);
+    return { booked, start, duration };
+  });
+  const waiting = slots.reduce((sum, slot) => sum + slot.start - slot.booked, 0);
+  const timing = slots.map(({ booked, start }, i) =>
+    `Truck ${i + 1} booked for ${clock(booked)}, started at ${clock(start)}.`
+  ).join(' ');
+  return { slots, timing, waiting, finish: clock(free), late: free - 135 };
+}
+// Compute each distinct arrangement once for the initial render and the controls.
+const cases = schedules.map((schedule, index) =>
+  trucks.map(long => (index ? [0] : gaps).map(after => simulate(schedule, long, after)))
+);
+const initial = cases.map(plans => plans[1][1] ?? plans[1][0]);
+---
+<dock-buffer-trial data-cases={JSON.stringify(cases)}>
+  <figure class="dd-figure not-prose">
+    <figcaption class="dd-figure-title">Can the next crew take the door at 10:15?</figcaption>
+    <p>In this example, four trucks arrive on time starting at 08:00. Each has 30 minutes to unload and clear the door. One takes 45 minutes.</p>
+    <div class="db-controls">
+      <label>Which truck takes longer?
+        <select class="dd-select" data-long>
+          {trucks.map(truck => <option value={truck} selected={truck === 2}>Truck {truck}</option>)}
+        </select>
+      </label>
+      <label>Where does the single gap go?
+        <select class="dd-select" data-gap>
+          {gaps.map(truck => <option value={truck} selected={truck === 2}>After truck {truck}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="db-key">
+      <span>Numbers identify trucks.</span>
+      <span><i aria-hidden="true"></i>10:15 handoff</span>
+    </div>
+    <div class="db-results">
+      {initial.map((plan, index) => (
+        <section data-plan>
+          <h3>{schedules[index].title}</h3>
+          <div class="db-timeline" role="img" aria-label={plan.timing}>
+            <span>Booked</span>
+            <div class="db-lane">
+              {plan.slots.map((slot, i) => (
+                <span data-booked style={`left:${slot.booked / 1.8}%`}>{i + 1}</span>
+              ))}
+            </div>
+            <span>Actual</span>
+            <div class="db-lane db-actual">
+              {plan.slots.map((slot, i) => (
+                <span data-actual style={`left:${slot.start / 1.8}%;width:${slot.duration / 1.8}%`}><b>{i + 1}</b></span>
+              ))}
+            </div>
+          </div>
+          <div class="db-summary" aria-live="polite" aria-atomic="true">
+            <span class="sr-only">{schedules[index].title}.</span>
+            <span><b data-wait>{plan.waiting} min</b> total wait</span>
+            <span>Door free at <b data-finish>{plan.finish}</b></span>
+            <span data-late>{plan.late ? plan.late + ' min late' : 'On time'}</span>
+          </div>
+        </section>
+      ))}
+    </div>
+    <p class="db-note">Total wait adds up the minutes all four drivers spend waiting for the door.</p>
+  </figure>
+</dock-buffer-trial>
+
+<script>
+  type BufferPlan = {
+    slots: { booked: number; start: number; duration: number }[];
+    timing: string;
+    waiting: number;
+    finish: string;
+    late: number;
+  };
+  class DockBufferTrial extends HTMLElement {
+    connectedCallback() {
+      const cases: BufferPlan[][][] = JSON.parse(this.dataset.cases!);
+      const long = this.querySelector<HTMLSelectElement>('[data-long]')!;
+      const gap = this.querySelector<HTMLSelectElement>('[data-gap]')!;
+      const refresh = () => {
+        this.querySelectorAll('[data-plan]').forEach((row, i) => {
+          const options = cases[i][Number(long.value) - 1];
+          const plan = options[Number(gap.value) - 1] ?? options[0];
+          row.querySelector('.db-timeline')!.setAttribute('aria-label', plan.timing);
+          const bookedBars = row.querySelectorAll<HTMLElement>('[data-booked]');
+          const actualBars = row.querySelectorAll<HTMLElement>('[data-actual]');
+          bookedBars.forEach((bar, j) => {
+            bar.style.left = plan.slots[j].booked / 1.8 + '%';
+          });
+          actualBars.forEach((bar, j) => {
+            bar.style.left = plan.slots[j].start / 1.8 + '%';
+            bar.style.width = plan.slots[j].duration / 1.8 + '%';
+          });
+          row.querySelector('[data-wait]')!.textContent = plan.waiting + ' min';
+          row.querySelector('[data-finish]')!.textContent = plan.finish;
+          row.querySelector('[data-late]')!.textContent = plan.late ? plan.late + ' min late' : 'On time';
+        });
+      };
+      this.onchange = refresh;
+      refresh();
+    }
+  }
+  if (!customElements.get('dock-buffer-trial')) customElements.define('dock-buffer-trial', DockBufferTrial);
+</script>
+
+<style>
+  dock-buffer-trial { display: block; }
+  .dd-figure { font: 400 1rem/1.5 var(--dd-figure-font); container-type: inline-size; }
+  p { margin: .5rem 0 0; }
+  .db-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin: 1.15rem 0; }
+  label { display: flex; flex-direction: column; justify-content: space-between; gap: .4rem; font: 600 .9375rem/1.4 var(--dd-figure-font); }
+  select.dd-select { font-family: var(--dd-figure-font); }
+  .db-key, .db-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; font-variant-numeric: tabular-nums; }
+  .db-key { font-size: .875rem; color: var(--dd-figure-muted); padding-bottom: .55rem; }
+  .db-key i { display: inline-block; height: 1em; margin-right: .45rem; vertical-align: -.12em; border-left: 3px solid var(--dd-figure-accent); }
+  [data-plan] { border-top: 1px solid var(--dd-figure-line); padding: .9rem 0; }
+  h3 { margin: 0; font: 650 1rem/1.4 var(--dd-figure-font); }
+  .db-timeline {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .3rem .8rem;
+    align-items: center;
+    font-size: .875rem;
+    margin: .7rem 0;
+  }
+  .db-lane { height: 1.55rem; position: relative; }
+  .db-lane span {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: calc(100% / 6);
+    height: 100%;
+    box-sizing: border-box;
+    border-inline-end: 2px solid var(--dd-figure-paper);
+    background: var(--dd-figure-surface);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .db-actual span { background: var(--dd-figure-selected-surface); color: var(--dd-figure-selected-ink); }
+  .db-actual b { position: relative; z-index: 1; background: inherit; font-weight: 600; padding: .1rem .15rem; }
+  /* 10:15 falls 135 minutes into the 180-minute scale. Keep the marker clear of the truck numbers. */
+  .db-lane::after {
+    content: '';
+    position: absolute;
+    inset: -.28rem auto -.28rem 75%;
+    width: 3px;
+    transform: translateX(-50%);
+    background: var(--dd-figure-accent);
+  }
+  .db-summary { font-size: .9375rem; }
+  [data-late] { color: var(--dd-figure-muted); }
+  .db-note { margin: 0; padding-top: .8rem; border-top: 1px solid var(--dd-figure-line); color: var(--dd-figure-muted); }
+  @container (max-width: 31rem) {
+    .db-controls { grid-template-columns: 1fr; }
+    .db-summary { gap: .15rem .85rem; }
+  }
+  @container (max-width: 25rem) {
+    .db-timeline { column-gap: .45rem; }
+  }
+</style>
