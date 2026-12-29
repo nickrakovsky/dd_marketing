@@ -33,7 +33,10 @@ const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 await access(originalWorker).catch(() => {
   throw new Error(`No production Worker at ${originalWorker}. Run npm run build first.`);
 });
-assert.equal(slots.length, 72, 'Recording 39 extends the weekday queue through December 29');
+assert.equal(slots.length, 77, 'The YouTube companions extend the queue through January 6, 2027');
+assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 72))),
+  '42f0596dfcae900e3cc7be280e9c2c53efe6832ef700f9e71bf8051f568a096b',
+  'Appending YT16–YT20 must preserve all 72 existing schedule records');
 assert.equal(sha256(JSON.stringify(manifest.slots.slice(0, 66))),
   'af3e50fd8c3eeea7edc8e4daf89807de16530a896a469304d0f05f00904c2609',
   'Appending Recording 39 must preserve the first 66 schedule records');
@@ -81,7 +84,7 @@ assert.deepEqual(slots.slice(26, 27).map(slot => [slot.slot, slot.slug, new Date
   'The approved missing-stock article must use the next weekday slot at the existing publication time');
 assert.equal(manifest.timezone, 'UTC-08:00');
 assert.equal(manifest.localPublicationTime, '06:30:00');
-assert.equal(Date.parse(manifest.previewAsOf), Date.parse('2026-12-30T00:00:00Z'));
+assert.equal(Date.parse(manifest.previewAsOf), Date.parse('2027-01-07T00:00:00Z'));
 assert.deepEqual(manifest.rotation, ['A', 'B', 'C'], 'The historical rotation must retain its original meanings');
 const queueBatch = [
   ['early-arrival-patterns', '2026-10-27', 'A', 'training-session'],
@@ -155,9 +158,19 @@ const recording39 = [
   ['wms-appointment-scheduling', '2026-12-28'],
   ['dock-scheduling-before-integration', '2026-12-29'],
 ];
-assert.deepEqual(slots.slice(66).map(slot => [slot.slot, slot.slug, slot.pubDate, slot.rotationGroup, slot.provenance]),
+assert.deepEqual(slots.slice(66, 72).map(slot => [slot.slot, slot.slug, slot.pubDate, slot.rotationGroup, slot.provenance]),
   recording39.map(([slug, date], index) => [67 + index, slug, `${date}T14:30:00.000Z`, 'C', 'nick-audio']),
   'Publish the six Recording 39 articles in review order, skipping December 25');
+const youtubeCompanions = [
+  ['dock-appointment-buffers', '2026-12-30'],
+  ['inbound-packing-errors', '2026-12-31'],
+  ['missing-pallets-at-receiving', '2027-01-04'],
+  ['warehouse-sop-new-hires', '2027-01-05'],
+  ['warehouse-picking-order-mix', '2027-01-06'],
+];
+assert.deepEqual(slots.slice(72).map(slot => [slot.slot, slot.slug, slot.pubDate, slot.rotationGroup, slot.provenance]),
+  youtubeCompanions.map(([slug, date], index) => [73 + index, slug, `${date}T14:30:00.000Z`, 'B', 'youtube-video']),
+  'Publish YT16–YT20 in review order, skipping New Year’s Day and the weekend');
 const recording39Sources = new Map([
   ['hidden-cost-of-driver-wait-time', 'https://www.oig.dot.gov/sites/default/files/library-items/40_FMCSA%20Driver%20Detention%20Final%20Report_R.pdf#page=14'],
   ['erp-delays-and-dock-bookings', 'https://martinfowler.com/articles/201701-event-driven.html'],

@@ -16,6 +16,8 @@ must stay outside production imports and output.
 
 Nick Rakovsky’s six articles from Recording 39 follow in slots 67–72 on December 21–24, 28 and 29. The queue skips December 25. They use the standard article template and existing citation cards.
 
+The five YouTube companions YT16–YT20 fill slots 73–77 on December 30–31, 2026 and January 4–6, 2027. The queue skips New Year’s Day and the weekend.
+
 | Schedule slot | Date | Source | Article |
 |---|---|---|---|
 | 50 | Thu 2026-11-26 | A | [Reporting carrier no-shows before they become client disputes](../../src/content/posts/3pl-carrier-no-shows.mdx) |
@@ -41,6 +43,11 @@ Nick Rakovsky’s six articles from Recording 39 follow in slots 67–72 on Dece
 | 70 | Thu 2026-12-24 | C | [Why I don’t want a carrier waiting on your ERP](../../src/content/posts/erp-delays-and-dock-bookings.mdx) |
 | 71 | Mon 2026-12-28 | C | [Why pay for dock scheduling if it’s already in your WMS?](../../src/content/posts/wms-appointment-scheduling.mdx) |
 | 72 | Tue 2026-12-29 | C | [What can you get out of dock scheduling before you connect it to your WMS or ERP?](../../src/content/posts/dock-scheduling-before-integration.mdx) |
+| 73 | Wed 2026-12-30 | B | [Where should you leave a gap in the dock schedule?](../../src/content/posts/dock-appointment-buffers.mdx) |
+| 74 | Thu 2026-12-31 | B | [How to fix recurring packing errors on inbound shipments](../../src/content/posts/inbound-packing-errors.mdx) |
+| 75 | Mon 2027-01-04 | B | [What to check when a delivery is one pallet short](../../src/content/posts/missing-pallets-at-receiving.mdx) |
+| 76 | Tue 2027-01-05 | B | [What did the new hire have to ask on their first shift?](../../src/content/posts/warehouse-sop-new-hires.mdx) |
+| 77 | Wed 2027-01-06 | B | [How to use order history to shorten pick routes](../../src/content/posts/warehouse-picking-order-mix.mdx) |
 
 Read the [schedule](../../docs/daily-blog-schedule.json) before assigning a new date. The staging preview reads the scheduled production articles and components. Merge and deployment install this queue.
 

@@ -1,0 +1,120 @@
+---
+const rows = [
+  ['On the order', 'order', 12],
+  ['Reported sent', 'sent', 11],
+  ['Counted at the door', 'count', 11],
+] as const;
+---
+<receiving-dispatch-check>
+  <figure class="dd-figure not-prose">
+    <figcaption class="dd-figure-title">What can the receiver account for?</figcaption>
+    <div class="rd-dispatch">
+      <h3>Shipper’s message at the gate</h3>
+      <p>We loaded 11 of the 12 pallets. We held one back after it failed inspection.</p>
+    </div>
+    <div class="rd-inputs">
+      <label>Who sees the message?
+        <select class="dd-select" data-share>
+          <option value="gate">Gate only</option>
+          <option value="both" selected>Gate and receiving</option>
+        </select>
+      </label>
+      <label>What did the receiver count?
+        <select class="dd-select" data-count>
+          {[10,11,12].map(n => <option value={n} selected={n === 11}>{n} pallets</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="rd-sheet">
+      <h3>Receiver’s copy</h3>
+      {rows.map(([label,kind,n]) => (
+        <div data-record={kind}>
+          <div class="rd-label"><span>{label}</span><b data-qty>{n}</b></div>
+          <div class="rd-pallets" aria-hidden="true">
+            {Array.from({length:12},(_,i) => (
+              <svg viewBox="0 0 34 34" data-space={i>=n?'yes':'no'} focusable="false">
+                <g class="rd-present" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4">
+                  <path d="M4 7L10 3H30V23L24 27H4Z" fill="var(--dd-figure-paper)" />
+                  <path d="M4 7H24L30 3M24 7V27" fill="none" />
+                  <path d="M12 7L18 3H22L16 7V13L14 12L12 13Z" fill="currentColor" stroke="none" />
+                  <path d="M8 20H16M8 23H13" fill="none" />
+                  <path d="M2 27H25L32 23V26L25 31H2Z" fill="var(--dd-figure-surface)" />
+                  <path d="M6 29H12M15 29H21" fill="none" />
+                </g>
+                <rect class="rd-empty" x="3" y="4" width="28" height="27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
+                <path class="rd-difference" d="M1 32H33" stroke="var(--dd-figure-accent)" stroke-width="3" />
+              </svg>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="rd-finding" aria-live="polite" aria-atomic="true">
+      <strong data-ruling>The count matches the 11 pallets reported sent.</strong>
+      <p data-follow>Purchasing still needs a delivery date for the pallet held back.</p>
+    </div>
+  </figure>
+</receiving-dispatch-check>
+<script>
+  class ReceivingDispatchCheck extends HTMLElement {
+    connectedCallback() {
+      const share = this.querySelector<HTMLSelectElement>('[data-share]')!;
+      const count = this.querySelector<HTMLSelectElement>('[data-count]')!;
+      const sent = this.querySelector<HTMLElement>('[data-record="sent"]')!;
+      const counted = this.querySelector<HTMLElement>('[data-record="count"]')!;
+      const refresh = () => {
+        const seen = share.value === 'both';
+        const n = Number(count.value);
+        sent.querySelector('[data-qty]')!.textContent = seen ? '11' : 'Unknown';
+        sent.querySelector('.rd-pallets')!.toggleAttribute('hidden', !seen);
+        counted.querySelector('[data-qty]')!.textContent = String(n);
+        counted.querySelectorAll('svg').forEach((el,i) => {
+          el.dataset.space = i < n ? 'no' : 'yes';
+          const expected = seen ? 11 : 12;
+          el.classList.toggle('rd-gap', (i<n) !== (i<expected));
+        });
+        const [result,follow] = !seen
+          ? [n===12?'The count matches the order. What did the shipper send?':(12-n===1?'One pallet short of the order.':'Two pallets short of the order.'),
+             'Ask the gate for the dispatch update before explaining the count.']
+          : n===10
+          ? ['One pallet stayed behind. One more needs checking.', 'Compare the ten pallet IDs at the door with the eleven on the dispatch record.']
+          : n===11
+          ? ['The count matches the 11 pallets reported sent.', 'Purchasing still needs a delivery date for the pallet held back.']
+          : ['The count matches the order but exceeds the dispatch record by one.', 'Check the pallet IDs with the shipper. Did the held pallet leave after all?'];
+        this.querySelector('[data-ruling]')!.textContent=result;
+        this.querySelector('[data-follow]')!.textContent=follow;
+      };
+      this.onchange=refresh;
+      refresh();
+    }
+  }
+  if (!customElements.get('receiving-dispatch-check')) customElements.define('receiving-dispatch-check', ReceivingDispatchCheck);
+</script>
+<style>
+  receiving-dispatch-check { display:block }
+  figure { display:grid; gap:1rem; container-type:inline-size; font:400 1rem/1.5 var(--dd-figure-font); }
+  p, h3 { margin:0; font: inherit; }
+  .rd-inputs { display:grid; gap:.875rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+  label { display:grid; align-content:space-between; gap:.375rem; font:600 .9375rem/1.4 var(--dd-figure-font); min-width:0; }
+  select { font-family:var(--dd-figure-font); }
+  .rd-dispatch { padding-inline-start:.875rem; border-inline-start:3px solid var(--dd-figure-line); }
+  .rd-dispatch p { margin-top:.25rem; }
+  .rd-sheet { padding:1rem; background:var(--dd-figure-surface); border-radius:.5rem; }
+  h3 { font:650 1.0625rem/1.4 var(--dd-figure-font); }
+  [data-record] { padding-top:.7rem; border-top:1px solid var(--dd-figure-line); margin-top:.7rem; }
+  .rd-label { display:flex; justify-content:space-between; gap:.5rem; align-items:baseline; font:500 1rem/1.4 var(--dd-figure-font); }
+  [data-qty] { font-variant-numeric:tabular-nums; }
+  .rd-pallets:not([hidden]) { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:.25rem; margin-top:.4rem; }
+  svg { width:100%; height:auto; max-width:2.65rem; justify-self:center; }
+  [data-space="no"] .rd-empty, [data-space="yes"] .rd-present, svg:not(.rd-gap) .rd-difference { display:none; }
+  .rd-empty { color:var(--dd-figure-muted); }
+  .rd-finding { border-inline-start:3px solid var(--dd-figure-accent); padding-inline-start:.875rem; }
+  [data-follow] { margin-top:.25rem; }
+  @container (width < 24rem) {
+    .rd-pallets:not([hidden]) { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:.1rem; }
+    .rd-dispatch { padding-inline-start:.875rem; border-inline-start:3px solid var(--dd-figure-line); }
+  .rd-dispatch p { margin-top:.25rem; }
+  .rd-sheet { padding:.75rem; }
+    svg { max-width:1.9rem; }
+  }
+</style>

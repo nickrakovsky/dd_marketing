@@ -70,7 +70,7 @@ test.beforeEach(async ({ page, baseURL }) => {
     if (request.resourceType() === 'stylesheet') return route.fulfill({ contentType: 'text/css', body: '' });
     return route.abort();
   });
-  expect(slots, 'The shared daily queue extends through December 29').toHaveLength(72);
+  expect(slots, 'The shared daily queue extends through January 6, 2027').toHaveLength(77);
   expect(slots.some(slot => slot.slug === 'warehouse-setup-checklist'), 'The checklist is evergreen, outside the daily schedule').toBe(false);
   expect(slots.slice(16, 26).map(slot => [slot.slot, slot.slug, new Date(slot.pubDate).toISOString()])).toEqual(
     octoberBatch.map(([slug, date], index) => [17 + index, slug, `${date}T14:30:00.000Z`]),
@@ -89,7 +89,8 @@ test.beforeEach(async ({ page, baseURL }) => {
       [44 + index, slug, `${date}T14:30:00.000Z`, rotationGroup, provenance, author]),
   );
   expect(slots.slice(49, 66).map(slot => slot.rotationGroup)).toEqual(['A', 'A', 'C', 'A', 'A', 'B', 'A', 'A', 'C', 'A', 'C', 'B', 'B', 'B', 'B', 'B', 'B']);
-  expect(slots.slice(66).map(slot => slot.rotationGroup)).toEqual(['C', 'C', 'C', 'C', 'C', 'C']);
+  expect(slots.slice(66, 72).map(slot => slot.rotationGroup)).toEqual(['C', 'C', 'C', 'C', 'C', 'C']);
+  expect(slots.slice(72).map(slot => slot.rotationGroup)).toEqual(['B', 'B', 'B', 'B', 'B']);
   expect(slots.slice(48).filter(slot => slot.provenance !== 'training-session')
     .map(slot => [slot.slot, slot.slug, new Date(slot.pubDate).toISOString(), slot.rotationGroup, slot.provenance, slot.author])).toEqual(
     [
@@ -110,11 +111,16 @@ test.beforeEach(async ({ page, baseURL }) => {
       [70, 'erp-delays-and-dock-bookings', '2026-12-24T14:30:00.000Z', 'C', 'nick-audio', 'Nick Rakovsky'],
       [71, 'wms-appointment-scheduling', '2026-12-28T14:30:00.000Z', 'C', 'nick-audio', 'Nick Rakovsky'],
       [72, 'dock-scheduling-before-integration', '2026-12-29T14:30:00.000Z', 'C', 'nick-audio', 'Nick Rakovsky'],
+      [73, 'dock-appointment-buffers', '2026-12-30T14:30:00.000Z', 'B', 'youtube-video', 'DataDocks Team'],
+      [74, 'inbound-packing-errors', '2026-12-31T14:30:00.000Z', 'B', 'youtube-video', 'DataDocks Team'],
+      [75, 'missing-pallets-at-receiving', '2027-01-04T14:30:00.000Z', 'B', 'youtube-video', 'DataDocks Team'],
+      [76, 'warehouse-sop-new-hires', '2027-01-05T14:30:00.000Z', 'B', 'youtube-video', 'DataDocks Team'],
+      [77, 'warehouse-picking-order-mix', '2027-01-06T14:30:00.000Z', 'B', 'youtube-video', 'DataDocks Team'],
     ],
   );
   expect(schedule.timezone).toBe('UTC-08:00');
   expect(schedule.localPublicationTime).toBe('06:30:00');
-  expect(Date.parse(schedule.previewAsOf)).toBe(Date.parse('2026-12-30T00:00:00Z'));
+  expect(Date.parse(schedule.previewAsOf)).toBe(Date.parse('2027-01-07T00:00:00Z'));
   for (const slot of slots) {
     expect(slot.slug, `Slot ${slot.slot} has a final slug`).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     expect(Number.isFinite(Date.parse(slot.pubDate)), `Slot ${slot.slot} has a publication timestamp`).toBe(true);
